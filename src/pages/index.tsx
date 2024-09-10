@@ -22,7 +22,7 @@ export default function Home() {
                 backgroundColor: "rgba(198, 198, 198 , 0.4)",
               }}
             >
-              <div className="pb-4 px-4">Hellooooooo</div>
+              <div className="pb-4 px-4">Hello</div>
               <div className={clsx("btn-bg-secondary-gradient-right")}>
                 <div className="container-xxl px-4 px-xxl-0">
                   <div className="row justify-content-end">
