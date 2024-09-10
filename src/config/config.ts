@@ -1,0 +1,12 @@
+/* eslint-disable @typescript-eslint/no-namespace */
+export interface IProcessEnv {
+  PORT?: string;
+  NEXT_PUBLIC_API_URL?: string;
+  NEXT_PUBLIC_FILE_URL?: string;
+}
+
+declare global {
+  namespace NodeJS {
+    interface ProcessEnv extends IProcessEnv {}
+  }
+}
