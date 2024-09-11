@@ -4,7 +4,7 @@ import * as _redux from "../setup";
 import { ReactNode, useEffect } from "react";
 import { useRouter } from "next/router";
 import { useScroll } from "../hooks/useScroll";
-import { useBreakpoint } from "../hooks/useBreakPoints";
+// import { useBreakpoint } from "../hooks/useBreakPoints"
 // import {AlertContainer} from './alerts/AlertContainer'
 import axios from "axios";
 import { MetaCustomHead } from "./MetaHead";
@@ -24,8 +24,8 @@ export const Layout = ({
   className,
 }: LayoutProps) => {
   const router = useRouter();
-  const { locale } = router;
-  const { isMobile } = useBreakpoint();
+  // const { locale } = router
+  // const { isMobile } = useBreakpoint()
   const { handleClickScroll } = useScroll();
 
   useEffect(() => {
@@ -52,34 +52,15 @@ export const Layout = ({
           "min-vh-100 d-flex flex-column justify-content-between",
           className
         )}
-        style={{
-          direction: locale && locale === "ar" ? "rtl" : "ltr",
-        }}
       >
-        {/* <MetaCustomHead /> */}
-        {/* <Header navItems={navItems} /> */}
-        <div
-          id="kt_content"
-          style={{
-            paddingTop:
-              isMobile && !router.pathname.includes("/auth")
-                ? "75px"
-                : router.pathname.includes("/auth")
-                ? "150px"
-                : "175px",
-          }}
-        >
-          {children}
+        <MetaCustomHead />
+        <div className="background-wrapper">
+          <header>header</header>
+
+          <div id="kt_content">{children}</div>
         </div>
-        <div
-          style={{
-            position: "absolute",
-            bottom: 0,
-            width: "100%",
-          }}
-        >
-          <Footer />
-        </div>
+        <footer className="background-wrapper">footer</footer>
+        <Footer />
         {/* <AlertContainer /> */}
       </div>
     </LayoutProvider>
