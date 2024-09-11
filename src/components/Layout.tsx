@@ -59,7 +59,6 @@ export const Layout = ({
 
           <div id="kt_content">{children}</div>
         </div>
-        <footer className="background-wrapper">footer</footer>
         <Footer />
         {/* <AlertContainer /> */}
       </div>

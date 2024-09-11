@@ -4,6 +4,7 @@
 
 :root {
   --gradient-bg: linear-gradient(180deg, #1ca457 0%, #296abf 15%, #02080f 60%);
+  --gradient-footer-bg: linear-gradient(180deg, #5ee52b,#1ca457 25%,#235a82 70% );
 }
 
 html, body, #__next {
@@ -22,6 +23,15 @@ html, body, #__next {
   background-position: center;
   min-height: 100vh;
   width: 100vw;
+}
+
+.footer-wrapper {
+  background: var(--gradient-footer-bg);
+  background-position: center;
+  align-content: center;
+  padding-top: 10vh;
+  min-height: 50vh;
+  width: '100%';
 }
 
 .landing-content {

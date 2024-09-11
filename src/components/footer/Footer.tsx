@@ -1,23 +1,23 @@
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 
-import styles from "./Footer.module.css";
 import logo from "../../../public/logo.png";
-import icon from "../../../public/fb.png";
 import TextInput from "../textInput/TextInput";
 import { Button } from "../button/Button";
+import { KTSVG } from "../icon/KSTVG";
+import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
+import instagram from "../../../public/static/images/icons/socialMedia/instagram.svg";
+import twitter from "../../../public/static/images/icons/socialMedia/twitter.svg";
+import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
+import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
+import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
   return (
-    <div
-      className={styles.footerContainer}
-      style={{
-        height: 400,
-        background: "#215f4a",
-        alignContent: "center",
-      }}
-    >
+    <div className="footer-wrapper absolute w-full">
       <div
+        className="min-h-screen flex flex-col relative pb-20"
         style={{
           display: "flex",
           flexDirection: "row",
@@ -26,12 +26,8 @@ const Footer = () => {
       >
         <Image src={logo} alt="photo" />
         <div>
-          <h2 style={{ color: "white", paddingBottom: 20 }}>
-            CONTACT & FOLLOW
-          </h2>
-          <p style={{ color: "white", paddingBottom: 20 }}>
-            Hello@1billionsummit.com
-          </p>
+          <h2 style={{ color: "white" }}>CONTACT & FOLLOW</h2>
+          <p style={{ color: "white" }}>Hello@1billionsummit.com</p>
           <div
             style={{
               display: "flex",
@@ -40,17 +36,17 @@ const Footer = () => {
               width: 300,
             }}
           >
-            <Image src={icon} alt="photo" style={{ height: 40, width: 40 }} />
-            <Image src={icon} alt="photo" style={{ height: 40, width: 40 }} />
-            <Image src={icon} alt="photo" style={{ height: 40, width: 40 }} />
-            <Image src={icon} alt="photo" style={{ height: 40, width: 40 }} />
-            <Image src={icon} alt="photo" style={{ height: 40, width: 40 }} />
-            <Image src={icon} alt="photo" style={{ height: 40, width: 40 }} />
+            <KTSVG path={fb} />
+            <KTSVG path={instagram} />
+            <KTSVG path={twitter} />
+            <KTSVG path={tiktok} />
+            <KTSVG path={linkedIn} />
+            <KTSVG path={youtube} />
           </div>
         </div>
         <div>
-          <h2 style={{ color: "white", paddingBottom: 10 }}>STAY UP TO DATE</h2>
-          <p style={{ color: "white", paddingBottom: 30, fontSize: 18 }}>
+          <h2 style={{ color: "white" }}>STAY UP TO DATE</h2>
+          <p style={{ color: "white", paddingBottom: 10, fontSize: 18 }}>
             SUBSCRIBE TO OUR NEWSLETTER
           </p>
           <div>
@@ -62,6 +58,8 @@ const Footer = () => {
                 width: 250,
                 padding: 10,
               }}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
             <Button
               style={{
