@@ -7,8 +7,7 @@ export default function Home() {
   const { isMobile } = useBreakpoint()
 
   return (
-    <>
-      <div >
+      <div>
         <Layout>
           {/* <ParticlesContainer /> */}
           <div className="overflow-hidden">
@@ -40,6 +39,5 @@ export default function Home() {
           </div>
         </Layout>
       </div>
-    </>
-  )
+  );
 }
