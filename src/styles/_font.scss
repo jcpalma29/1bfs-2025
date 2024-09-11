@@ -1,0 +1,22 @@
+// change the src url
+
+// @font-face {
+//     font-family: 'Monumentextended, sans-serif';
+//     src: url('../public/static/fonts/din-next-lt-arabic-bold-4.ttf');
+//   }
+  
+//   @font-face {
+//     font-family: 'Sen, sans-serif';
+//     src: url('../public/static/fonts/din-next-lt-arabic-regular-4.ttf');
+//   }
+  
+  .ff-mi {
+    &-regular {
+      font-family: 'Sen, sans-serif';
+    }
+  
+    &-bold {
+      font-family: 'Monumentextended, sans-serif';
+    }
+  }
+  
