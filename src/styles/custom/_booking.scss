@@ -1,0 +1,63 @@
+
+.booking-page {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    border-radius: 15px;
+  }
+
+  .booking-container {
+    padding: 5%
+  }
+
+  .booking-title {
+    padding: 10px
+  }
+
+  .ticket-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-bottom: 40px;
+  }
+  
+  .ticket-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    width: 350px;
+    // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #222;
+
+  }
+  
+  .ticket-card h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  
+  .ticket-price h3 {
+    font-size: 28px;
+    color: #28a745;
+    margin: 10px 0;
+  }
+  
+  .book-ticket-button {
+    background-color: #28a745;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .ticket-details {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .ticket-details li {
+    font-size: 14px;
+    margin: 5px 0;
+  }
+  

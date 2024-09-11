@@ -19,6 +19,8 @@ export type ColorVariant =
 export type MetronicIconSize = 'sm' | 'md' | 'lg' | 'xl' | 'default' | 'svg-icon-4' | 'svg-icon-1'
 
 export interface MetronicIconPath {
+  iconType?: string
+  iconName?: string
   path?: string
   color?: ColorVariant
 }
