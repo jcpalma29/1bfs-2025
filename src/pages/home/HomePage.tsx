@@ -22,14 +22,16 @@ export const HomePage = () => {
             isMobile ? "mobile-heading-container" : `heading-container`
           }
         >
-          <h1 className={`mb-0 text-white ff-mi-bold  `}>
+          <h1
+            className={`mb-0 text-white ff-mi-bold  ${montserrat.className} `}
+          >
             JOIN THE LARGEST
             <br /> CONTENT CREATOR EXPO!
           </h1>
           <h1
             className={`mb-9 ${
               isMobile ? "mobile-gradient-heading" : "gradient-heading"
-            } ff-mi-bold `}
+            } ff-mi-bold ${montserrat.className} `}
           >
             JAN 11, 12 & 13, 2025 DUBAI
           </h1>

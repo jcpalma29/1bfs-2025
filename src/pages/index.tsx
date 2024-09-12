@@ -6,7 +6,7 @@ import { montserrat } from "@/utils/Fonts";
 
 export default function Home() {
   return (
-    <div className={montserrat.className}>
+    <div>
       <Layout>
         <div id="landing_page" className="landing-content">
           <div>
