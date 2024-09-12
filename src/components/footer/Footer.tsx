@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 
 import logo from "../../../public/logo.png";
@@ -11,9 +11,54 @@ import twitter from "../../../public/static/images/icons/socialMedia/twitter.svg
 import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
 import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
+import { getSocialMediaLinks, postSubcriptionEmail } from "@/setup/redux/axiosCrud";
+import Link from "next/link";
+import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
+import { EVENT_CODE } from "@/config/env";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
+  const [appConfigContent, setAppConfigContent] = useState<ConfigURLModel[]>();
+  const checkSocialMediaLinks = useCallback(async () => {
+    try {
+      const { data } = await getSocialMediaLinks();
+      setAppConfigContent(data);
+    } catch (er) {
+      console.log("er", er);
+    }
+  }, []);
+
+  useEffect(() => {
+    checkSocialMediaLinks();
+  }, [checkSocialMediaLinks]);
+
+  const socialLinks = useMemo(() => {
+    if (appConfigContent) {
+      const SocialArr = appConfigContent?.filter(
+        (item) => item.code === "SOCIALLINKS"
+      );
+
+      return SocialArr[0]?.data;
+    }
+  }, [appConfigContent]);
+
+
+  const onPressSubscribe = async() => {
+    try {
+
+        const obj: EmailSubscriptionModel = {
+            email,
+            eventCode:EVENT_CODE
+        }
+      const res  =  await postSubcriptionEmail(obj)
+      if(res.status === 200) {
+        setEmail("")
+      }
+    } catch(e) {
+        console.log("error Subscribe :",e)
+    }
+  }
+
   return (
     <div className="footer-wrapper">
       <div
@@ -26,21 +71,70 @@ const Footer = () => {
         <Image src={logo} alt="photo" />
         <div>
           <h2 style={{ color: "white" }}>CONTACT & FOLLOW</h2>
-          <p style={{ color: "white" }}>Hello@1billionsummit.com</p>
+          <span style={{ color: "white" }}>Hello@1billionsummit.com</span>
           <div
             style={{
               display: "flex",
               flexDirection: "row",
               justifyContent: "space-between",
-              width: 300,
+              width: 250,
+              paddingTop: 20,
             }}
           >
-            <KTSVG path={fb} />
-            <KTSVG path={instagram} />
-            <KTSVG path={twitter} />
-            <KTSVG path={tiktok} />
-            <KTSVG path={linkedIn} />
-            <KTSVG path={youtube} />
+            {socialLinks?.FACEBOOK_LINK ? (
+              <Link
+                href={socialLinks.FACEBOOK_LINK}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <KTSVG path={fb} />
+              </Link>
+            ) : null}
+            {socialLinks?.INSTAGRAM_LINK ? (
+              <Link
+                href={socialLinks.INSTAGRAM_LINK}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <KTSVG path={instagram} />
+              </Link>
+            ) : null}
+            {socialLinks?.TWITTER_LINK ? (
+              <Link
+                href={socialLinks.TWITTER_LINK}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <KTSVG path={twitter} />
+              </Link>
+            ) : null}
+            {socialLinks?.TIKTOK_LINK ? (
+              <Link
+                href={socialLinks.TIKTOK_LINK}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <KTSVG path={tiktok} />
+              </Link>
+            ) : null}
+            {socialLinks?.LINKEDIN_LINK ? (
+              <Link
+                href={socialLinks.LINKEDIN_LINK}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <KTSVG path={linkedIn} />
+              </Link>
+            ) : null}
+            {socialLinks?.YOUTUBE_LINK ? (
+              <Link
+                href={socialLinks.YOUTUBE_LINK}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <KTSVG path={youtube} />
+              </Link>
+            ) : null}
           </div>
         </div>
         <div>
@@ -68,6 +162,7 @@ const Footer = () => {
                 height: 35,
                 width: 250,
               }}
+              onClick={onPressSubscribe}
             >
               <span style={{ color: "white", fontWeight: 900, fontSize: 19 }}>
                 SUBMIT

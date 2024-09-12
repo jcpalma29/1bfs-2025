@@ -12,11 +12,11 @@ export interface KTSVGProps extends SpanProps {
 }
 
 export const KTSVG = forwardRef<HTMLSpanElement, KTSVGProps>(
-  ({className = '', path, svgClassName, svgRef, ...spanProps}, ref) => {
+  ({className = '', path, svgClassName, ...spanProps}, ref) => {
     return (
       <span ref={ref} className={`svg-icon ${className}`} {...spanProps}>
         <Image
-           src={path}
+          src={path}
           alt="photo"
           className={svgClassName}
         />
