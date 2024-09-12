@@ -1,7 +1,7 @@
 import { Layout } from "@/components/Layout";
 import clsx from "clsx";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { HomePage } from "./home/HomePage";
+import HomePage from "./home/HomePage";
 
 export default function Home() {
   return (
