@@ -7,6 +7,8 @@ import { useScroll } from "../hooks/useScroll"
 import axios from "axios"
 import { MetaCustomHead } from "./MetaHead"
 import { LayoutProvider } from "@/hooks/useLayoutContext"
+import Footer from "./footer/Footer"
+import { Header } from "./layouts/header/Header"
 
 interface LayoutProps {
   children: ReactNode
@@ -47,11 +49,11 @@ export const Layout = ({
       >
         <MetaCustomHead />
         <div className="background-wrapper">
-          <header>header</header>
+          <Header />
 
           <div id="kt_content">{children}</div>
         </div>
-        <footer className="background-wrapper">footer</footer>
+        <Footer />
       </div>
     </LayoutProvider>
   )

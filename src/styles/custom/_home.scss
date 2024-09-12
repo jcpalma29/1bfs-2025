@@ -1,0 +1,75 @@
+.home-container {
+  background-image: linear-gradient(
+    to bottom,
+    #69bc45a8 20%,
+    #49bc9a98 30%,
+    #00a8c490 60%,
+    #387bbe77 100%
+  );
+  width: 100%;
+  height: 85vh;
+}
+body {
+}
+.heading-container {
+  padding: 20vh 20vh;
+  z-index: 1;
+}
+
+.home-ticket-button {
+  background-image: linear-gradient(
+    to right,
+    #55cea4 15%,
+    #0babb1 50%,
+    #0783e4 100%
+  );
+  color: #fff;
+  padding: 5px 25px;
+  border: none;
+  border-radius: 30px;
+  min-width: 35px;
+  display: flex;
+  cursor: pointer;
+}
+
+.mobile-gradient-heading {
+  background: linear-gradient(to right, #4fbe8d 60%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.gradient-heading {
+  background: linear-gradient(to right, #4fbe8d 60%, #ffffff 65%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.section1-container {
+  background-color: black;
+  justify-content: "space-between";
+  align-content: center;
+  align-items: center;
+  flex-direction: row;
+  display: flex;
+  height: 25vh;
+  margin: auto;
+  width: 100%;
+  overflow: auto;
+}
+
+.stat-column {
+  flex-direction: "row";
+  min-width: "auto";
+  width: "auto";
+  margin: 0 22vh;
+}
+
+.mobile-stat-column {
+  flex-direction: "row";
+  min-width: "auto";
+  width: "auto";
+  margin: 0 20px;
+  align-self: center;
+}

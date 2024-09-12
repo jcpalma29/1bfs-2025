@@ -2,6 +2,7 @@
 import { useCallback, useMemo } from "react"
 import { convertFromRaw, convertToRaw, EditorState } from "draft-js"
 import { MetronicIcon } from "@/components/icon/MetronicIcon"
+import Image from 'next/image'
 
 export interface DraftJsRendererProps {
   children?: string | null
@@ -36,7 +37,6 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
                 fontStyle: italic ? "italic" : "normal",
                 textAlign: "left",
                 fontSize: "12px",
-
               }}
             >
               {block.text}
@@ -44,55 +44,57 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
             </span>
           )
 
-          case "ordered-list-item":
-            return (
-              <span
-                key={index}
-                style={{
-                  fontSize: "13px",
-                  color: "black",
-                  paddingTop: "8px",
-                  fontWeight: fontWeight ? "bold" : "normal",
-                  textDecorationLine: "none",
-                  fontStyle: italic ? "italic" : "normal",
-                  textAlign: "left",
-                  display: "block"
-                }}
-              >
-                <MetronicIcon
-                  path="/static/images/icons/check-mark-circle.svg"
-                  size="sm"
-                  color="success"
-                />
-                {`  ${block.text}`}
-                <br />
-              </span>
-            )
-          
-          case "unordered-list-item":
-            return (
-              <span
-                key={index}
-                style={{
-                  fontSize: "13px",
-                  color: "black",
-                  paddingTop: "8px",
-                  fontWeight: fontWeight ? "bold" : "normal",
-                  textDecorationLine: "none",
-                  fontStyle: "normal",
-                  textAlign: "left", 
-                  display: "block" 
-                }}
-              >
-                <MetronicIcon
-                  path="/static/images/icons/check-mark-circle.svg"
-                  size="sm"
-                  color="success"
-                />
-                {`  ${block.text}`}
-                <br />
-              </span>
-            )
+        case "ordered-list-item":
+          return (
+            <span
+              key={index}
+              style={{
+                fontSize: "13px",
+                color: "black",
+                paddingTop: "8px",
+                fontWeight: fontWeight ? "bold" : "normal",
+                textDecorationLine: "none",
+                fontStyle: italic ? "italic" : "normal",
+                textAlign: "left",
+                display: "block",
+              }}
+            >
+              <Image
+                src="/static/images/icons/check-mark-circle.svg"
+                alt=""
+                width={22}
+                height={22}
+              />
+              {`  ${block.text}`}
+              <br />
+            </span>
+          )
+
+        case "unordered-list-item":
+          return (
+            <span
+              key={index}
+              style={{
+                fontSize: "13px",
+                color: "black",
+                paddingTop: "8px",
+                fontWeight: fontWeight ? "bold" : "normal",
+                textDecorationLine: "none",
+                fontStyle: "normal",
+                textAlign: "left",
+                display: "block",
+              }}
+            >
+               <Image
+                src="/static/images/icons/check-mark-circle.svg"
+                alt=""
+                width={22}
+                height={22}
+              />
+              {`  ${block.text}`}
+              <br />
+            </span>
+          )
         default:
           return null
       }
