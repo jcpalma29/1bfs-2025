@@ -12,7 +12,7 @@ import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
 import { NavHeader, NavHeaderItemsProps } from "./layouts/header/NavHeader";
 import content from "../../public/content/content.json";
-import { montserrat } from "../../public/static/fonts/fonts";
+import { montserrat } from "@/utils/Fonts";
 
 // import store from '../setup/redux/Store'
 

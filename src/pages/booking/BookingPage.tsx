@@ -17,7 +17,7 @@ import {
   ProductModelCreate,
 } from "@/components/models/BookingModel";
 import { CreateBooking } from "@/redux/axiosCrud";
-import { montserrat } from "../../../public/static/fonts/fonts";
+import { montserrat } from "@/utils/Fonts";
 // import { loadStripe } from "@stripe/stripe-js"
 // import { useRouter } from "next/router"
 

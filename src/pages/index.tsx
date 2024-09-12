@@ -2,7 +2,7 @@ import { Layout } from "@/components/Layout";
 import clsx from "clsx";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { HomePage } from "./home/HomePage";
-import { montserrat } from "../../public/static/fonts/fonts";
+import { montserrat } from "@/utils/Fonts";
 
 export default function Home() {
   return (

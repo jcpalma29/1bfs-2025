@@ -22,10 +22,14 @@ export const StatsSection = () => {
         </p>
       </div>
 
-      <div className={isMobile ? "mobile-stat-column" : "stat-column"}>
+      <div
+        className={isMobile ? "mobile-stat-column mb-3" : "stat-column mb-3"}
+      >
         <h1 className="mb-0 text-center text-white">
           3000
-          <span style={{ verticalAlign: "super" }}>+</span>
+          <span className="mb-1" style={{ verticalAlign: "super" }}>
+            +
+          </span>
         </h1>
         <h1
           style={{
