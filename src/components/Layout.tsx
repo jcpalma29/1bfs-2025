@@ -9,6 +9,7 @@ import { useScroll } from "../hooks/useScroll";
 import axios from "axios";
 import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
+import { Header } from "./layouts/header/Header";
 // import store from '../setup/redux/Store'
 
 interface LayoutProps {
@@ -54,7 +55,7 @@ export const Layout = ({
       >
         <MetaCustomHead />
         <div className="background-wrapper">
-          <header>header</header>
+          <Header />
 
           <div id="kt_content">{children}</div>
         </div>
