@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
 import { getSocialMediaLinks, postSubcriptionEmail } from "@/redux/axiosCrud";
+import clsx from "clsx";
 
 import TextInput from "../textInput/TextInput";
 import { Button } from "../button/Button";
@@ -68,12 +69,16 @@ const Footer = () => {
 
   return (
     <div
-      className={isMobile ? styles.footerMobileWrapper : styles.footerWrapper}
+      // className={ styles.footerWrapper}
+      className={clsx(
+        "container-fluid",
+        isMobile ? styles.footerMobileWrapper : styles.footerWrapper
+      )}
     >
-      <div className={styles.logoContainer}>
+      <div className={clsx("order-0", styles.logoContainer)}>
         <KTSVG path={logo} />
       </div>
-      <div>
+      <div className="order-1">
         <h2 style={{ color: "white" }}>CONTACT & FOLLOW</h2>
         <span style={{ color: "white" }}>Hello@1billionsummit.com</span>
         <div
@@ -141,7 +146,7 @@ const Footer = () => {
           ) : null}
         </div>
       </div>
-      <div>
+      <div className="order-2">
         <h2 style={{ color: "white" }}>STAY UP TO DATE</h2>
         <p style={{ color: "white", paddingBottom: 10, fontSize: 18 }}>
           SUBSCRIBE TO OUR NEWSLETTER

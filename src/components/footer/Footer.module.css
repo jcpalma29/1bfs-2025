@@ -16,7 +16,7 @@
   justify-content: space-around;
   background: var(--gradient-footer-bg);
   align-content: center;
-  min-height: 90vh;
+  min-height: 80vh;
   width: 'auto';
   padding-left: 10vh;
 }
