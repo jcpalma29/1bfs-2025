@@ -18,13 +18,7 @@ export const KTSVG = forwardRef<HTMLSpanElement, KTSVGProps>(
   ({ className = "", path, svgClassName, ...spanProps }, ref) => {
     return (
       <span ref={ref} className={`svg-icon ${className}`} {...spanProps}>
-        <Image
-          src={path}
-          width={20}
-          height={20}
-          alt="photo"
-          className={svgClassName}
-        />
+        <Image src={path} alt="photo" className={svgClassName} />
       </span>
     );
   }
