@@ -1,25 +1,26 @@
-import React, { useCallback, useState } from "react"
-import { DraftJsRenderer } from "@/utils/DraftJsRenderer"
-import clsx from "clsx"
-import { Button } from "@/components/button/Button"
-import { useProductCategories } from "./useBookingData"
+import React, { useCallback, useState } from "react";
+import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
+import clsx from "clsx";
+import { Button } from "@/components/button/Button";
+import { useProductCategories } from "./useBookingData";
+import { montserrat } from "../../../public/static/fonts/fonts";
 
 const BookingPage = () => {
-  const [selectedProducts, setSelectedProducts] = useState<string[]>([])
-  const {productCategories} = useProductCategories()
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const { productCategories } = useProductCategories();
 
-  const handleBookTicket = useCallback(() => {}, [])
+  const handleBookTicket = useCallback(() => {}, []);
 
   const handleProductSelection = (productCode: string) => {
     setSelectedProducts((prevSelected) =>
       prevSelected.includes(productCode)
         ? prevSelected.filter((code) => code !== productCode)
         : [...prevSelected, productCode]
-    )
-  }
+    );
+  };
 
   return (
-    <div className="booking-page">
+    <div className={`booking-page ${montserrat.className}`}>
       <div className="booking-title">
         <h1 className="fw-bold">CHOOSE YOUR TICKET</h1>
       </div>
@@ -53,7 +54,9 @@ const BookingPage = () => {
                             <>
                               <div key={product.code}>
                                 <div className="d-flex flex-row justify-content-between border-bottom">
-                                  <h4 className="fw-bold d-flex align-items-center">{product.name}</h4>
+                                  <h4 className="fw-bold d-flex align-items-center">
+                                    {product.name}
+                                  </h4>
                                   <div className="d-flex flex-row align-items-end">
                                     <h3>AED</h3>
                                     <h2 className=""> {product.price}</h2>
@@ -141,7 +144,7 @@ const BookingPage = () => {
             ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default BookingPage
+export default BookingPage;

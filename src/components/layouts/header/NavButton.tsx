@@ -2,7 +2,6 @@ import { useCallback, useMemo } from "react";
 import { NavHeaderItemsProps } from "./NavHeader";
 import clsx from "clsx";
 import { useRouter } from "next/router";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
 
 interface NavButtonProps {
   item: NavHeaderItemsProps;
@@ -10,8 +9,6 @@ interface NavButtonProps {
 }
 
 export const NavButton = ({ item, className }: NavButtonProps) => {
-  const { isMedium, isMobile } = useBreakpoint();
-
   const { pathname, push } = useRouter();
 
   const navButtonClassNames = useMemo(() => {
@@ -31,7 +28,7 @@ export const NavButton = ({ item, className }: NavButtonProps) => {
       type="button"
       className="nav-button"
       style={{
-        color: "#ffff",
+        color: "#ff",
         cursor: "pointer",
       }}
       onClick={handleClickNavButton}

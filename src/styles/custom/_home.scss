@@ -16,6 +16,15 @@ body {
   z-index: 1;
 }
 
+.mobile-heading-container {
+  padding: 20vh 8vh;
+  z-index: 1;
+}
+
+h1 {
+  font-family: var(--font-montserrat);
+}
+
 .home-ticket-button {
   background-image: linear-gradient(
     to right,
@@ -33,7 +42,7 @@ body {
 }
 
 .mobile-gradient-heading {
-  background: linear-gradient(to right, #4fbe8d 60%, #ffffff 100%);
+  background: linear-gradient(to right, #4fbe8d 60%, #4fbe8d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -47,11 +56,17 @@ body {
 }
 
 .section1-container {
-  background-color: black;
+  background-image: linear-gradient(
+    to right,
+    #3b8cd8b7 40%,
+    #4dbbb288 55%,
+    #59d790df 100%
+  );
   justify-content: "space-between";
   align-content: center;
   align-items: center;
   flex-direction: row;
+  background-color: transparent;
   display: flex;
   height: 25vh;
   margin: auto;

@@ -12,6 +12,7 @@ import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
 import { NavHeader, NavHeaderItemsProps } from "./layouts/header/NavHeader";
 import content from "../../public/content/content.json";
+import { montserrat } from "../../public/static/fonts/fonts";
 
 // import store from '../setup/redux/Store'
 
@@ -58,10 +59,13 @@ export const Layout = ({
     <LayoutProvider>
       <div
         id="kt_wrapper"
-        className={clsx(
-          "min-vh-100 d-flex flex-column justify-content-between",
-          className
-        )}
+        className={
+          (clsx(
+            "min-vh-100 d-flex flex-column justify-content-between",
+            className
+          ),
+          montserrat.className)
+        }
       >
         <MetaCustomHead />
         <div className="background-wrapper">
