@@ -6,7 +6,7 @@ import { useProductCategories } from "./useBookingData"
 
 const BookingPage = () => {
   const [selectedProducts, setSelectedProducts] = useState<string[]>([])
-  const {productCategories} = useProductCategories()
+  const { productCategories } = useProductCategories()
 
   const handleBookTicket = useCallback(() => {}, [])
 
@@ -43,7 +43,12 @@ const BookingPage = () => {
                   </>
                 )}
 
-                <div className={clsx("pt-6 mt-3", "ticket-card")}>
+                <div
+                  className={clsx("mt-3", "ticket-card", {
+                    "pt-1": category.order === 2,
+                    "pt-6": category.order !== 2,
+                  })}
+                >
                   <div className="ticket-price">
                     {category.products
                       .sort((a, b) => a.order - b.order)
@@ -52,17 +57,26 @@ const BookingPage = () => {
                           {category.order === 2 ? (
                             <>
                               <div key={product.code}>
-                                <div className="d-flex flex-row justify-content-between border-bottom">
-                                  <h4 className="fw-bold d-flex align-items-center">{product.name}</h4>
-                                  <div className="d-flex flex-row align-items-end">
-                                    <h3>AED</h3>
-                                    <h2 className=""> {product.price}</h2>
-                                  </div>
+                                <div
+                                  className="d-flex flex-row justify-content-between align-items-center"
+                                  style={{
+                                    borderBottom: "1px solid black",
+                                  }}
+                                >
+                                  <h4 className="fw-bold ps-4">
+                                    {product.name.toUpperCase()}
+                                  </h4>
 
-                                  <div className="form-check mt-2">
+                                  <div className="d-flex flex-grow-1 justify-content-end align-items-center py-1">
+                                    <h3 className="mb-1">AED</h3>
+                                    <h2 className="mb-0 me-2">
+                                      {product.price}
+                                    </h2>
+                                  </div>
+                                  <div className="form-check pe-3">
                                     <input
                                       type="checkbox"
-                                      className="form-check-input"
+                                      className="custom-checkbox-as-radio"
                                       id={`product-${product.code}`}
                                       checked={selectedProducts.includes(
                                         product.code
@@ -88,7 +102,6 @@ const BookingPage = () => {
                                       <div className="d-flex flex-row justify-content-center">
                                         <h3>AED</h3>
                                         <h2 className="ps-1">
-                                          {" "}
                                           {product.price}
                                         </h2>
                                       </div>

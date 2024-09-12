@@ -25,7 +25,8 @@
   .ticket-card {
     background: #f4f4f4;
     border-radius: 10px;
-    padding: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
     width: 350px;
     // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border: 1px solid #222;
@@ -39,12 +40,13 @@
   }
   
   .ticket-price h3 {
-    font-size: 22px;
+    font-size: 15px;
     color: 'primary';
     margin-top: 18px;
   }
   .ticket-price h2 {
-    font-size: 40px;
+    font-size: 35px;
+    font-weight: 600;
     color: 'primary';
     margin-bottom: 5px;
 
@@ -112,7 +114,6 @@
   
   
 
-
   .booking-btn-rainbow {
     background: linear-gradient(90deg, #f05a28, #b03780 35%, #4408f5);
     color: white;
@@ -133,6 +134,36 @@
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
   }
   
+ 
+  .custom-checkbox-as-radio {
+    appearance: none;
+    width: 20px; 
+    height: 20px;
+    border: 1px solid #333; 
+    border-radius: 50%;
+    background-color: white;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+  }
   
-
-
+  .custom-checkbox-as-radio:checked {
+    background-color: white; 
+  }
+  
+  .custom-checkbox-as-radio:checked::before {
+    content: '';
+    display: block;
+    width: 14px; 
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8224af, #de7a01); 
+    position: absolute;
+    top: 2px;
+    left: 2px;
+  }
+  
+  .custom-checkbox-as-radio:hover {
+    border-color: #666; 
+  }
+  
