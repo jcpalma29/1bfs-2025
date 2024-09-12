@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { getSocialMediaLinks, postSubcriptionEmail } from "@/setup/redux/axiosCrud";
+import {
+  getSocialMediaLinks,
+  postSubcriptionEmail,
+} from "@/setup/redux/axiosCrud";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 
@@ -14,8 +17,11 @@ import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.s
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
 import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
+import styles from "./Footer.module.css";
+import { useBreakpoint } from "@/hooks/useBreakPoints";
 
 const Footer = () => {
+    const { isMobile } = useBreakpoint();
   const [email, setEmail] = useState("");
   const [appConfigContent, setAppConfigContent] = useState<ConfigURLModel[]>();
   const checkSocialMediaLinks = useCallback(async () => {
@@ -41,135 +47,128 @@ const Footer = () => {
     }
   }, [appConfigContent]);
 
-
-  const onPressSubscribe = async() => {
+  const onPressSubscribe = async () => {
     try {
-
-        const obj: EmailSubscriptionModel = {
-            email,
-            eventCode:EVENT_CODE
-        }
-      const res  =  await postSubcriptionEmail(obj)
-      if(res.status === 200) {
-        setEmail("")
+      const obj: EmailSubscriptionModel = {
+        email,
+        eventCode: EVENT_CODE,
+      };
+      const res = await postSubcriptionEmail(obj);
+      if (res.status === 200) {
+        setEmail("");
       }
-    } catch(e) {
-        console.log("error Subscribe :",e)
+    } catch (e) {
+      console.log("error Subscribe :", e);
     }
-  }
+  };
 
   return (
-    <div className="footer-wrapper">
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-around",
-        }}
-      >
-        <div style={{paddingTop:25}}>
+    <div
+      className={isMobile ? styles.footerMobileWrapper : styles.footerWrapper}
+    >
+      <div className={styles.logoContainer}>
         <KTSVG path={logo} />
-        </div>
-        <div>
-          <h2 style={{ color: "white" }}>CONTACT & FOLLOW</h2>
-          <span style={{ color: "white" }}>Hello@1billionsummit.com</span>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              width: 250,
-              paddingTop: 20,
-            }}
-          >
-            {socialLinks?.FACEBOOK_LINK ? (
-              <Link
-                href={socialLinks.FACEBOOK_LINK}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <KTSVG path={fb} />
-              </Link>
-            ) : null}
-            {socialLinks?.INSTAGRAM_LINK ? (
-              <Link
-                href={socialLinks.INSTAGRAM_LINK}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <KTSVG path={instagram} />
-              </Link>
-            ) : null}
-            {socialLinks?.TWITTER_LINK ? (
-              <Link
-                href={socialLinks.TWITTER_LINK}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <KTSVG path={twitter} />
-              </Link>
-            ) : null}
-            {socialLinks?.TIKTOK_LINK ? (
-              <Link
-                href={socialLinks.TIKTOK_LINK}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <KTSVG path={tiktok} />
-              </Link>
-            ) : null}
-            {socialLinks?.LINKEDIN_LINK ? (
-              <Link
-                href={socialLinks.LINKEDIN_LINK}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <KTSVG path={linkedIn} />
-              </Link>
-            ) : null}
-            {socialLinks?.YOUTUBE_LINK ? (
-              <Link
-                href={socialLinks.YOUTUBE_LINK}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <KTSVG path={youtube} />
-              </Link>
-            ) : null}
-          </div>
-        </div>
-        <div>
-          <h2 style={{ color: "white" }}>STAY UP TO DATE</h2>
-          <p style={{ color: "white", paddingBottom: 10, fontSize: 18 }}>
-            SUBSCRIBE TO OUR NEWSLETTER
-          </p>
-          <div>
-            <TextInput
-              style={{
-                borderRadius: 20,
-                borderWidth: 0,
-                width: 230,
-                padding: 10,
-              }}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <Button
-              style={{
-                marginTop: 10,
-                borderRadius: 20,
-                borderColor: "white",
-                backgroundColor: "transparent",
-                height: 35,
-                width: 250,
-              }}
-              onClick={onPressSubscribe}
+      </div>
+      <div>
+        <h2 style={{ color: "white" }}>CONTACT & FOLLOW</h2>
+        <span style={{ color: "white" }}>Hello@1billionsummit.com</span>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            width: 250,
+            paddingTop: 20,
+          }}
+        >
+          {socialLinks?.FACEBOOK_LINK ? (
+            <Link
+              href={socialLinks.FACEBOOK_LINK}
+              rel="noopener noreferrer"
+              target="_blank"
             >
-              <span style={{ color: "white", fontWeight: 900, fontSize: 19 }}>
-                SUBMIT
-              </span>
-            </Button>
-          </div>
+              <KTSVG path={fb} />
+            </Link>
+          ) : null}
+          {socialLinks?.INSTAGRAM_LINK ? (
+            <Link
+              href={socialLinks.INSTAGRAM_LINK}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <KTSVG path={instagram} />
+            </Link>
+          ) : null}
+          {socialLinks?.TWITTER_LINK ? (
+            <Link
+              href={socialLinks.TWITTER_LINK}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <KTSVG path={twitter} />
+            </Link>
+          ) : null}
+          {socialLinks?.TIKTOK_LINK ? (
+            <Link
+              href={socialLinks.TIKTOK_LINK}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <KTSVG path={tiktok} />
+            </Link>
+          ) : null}
+          {socialLinks?.LINKEDIN_LINK ? (
+            <Link
+              href={socialLinks.LINKEDIN_LINK}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <KTSVG path={linkedIn} />
+            </Link>
+          ) : null}
+          {socialLinks?.YOUTUBE_LINK ? (
+            <Link
+              href={socialLinks.YOUTUBE_LINK}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <KTSVG path={youtube} />
+            </Link>
+          ) : null}
+        </div>
+      </div>
+      <div>
+        <h2 style={{ color: "white" }}>STAY UP TO DATE</h2>
+        <p style={{ color: "white", paddingBottom: 10, fontSize: 18 }}>
+          SUBSCRIBE TO OUR NEWSLETTER
+        </p>
+        <div>
+          <TextInput
+            style={{
+              borderRadius: 20,
+              borderWidth: 0,
+              width: 250,
+              padding: 10,
+              height: 35,
+            }}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <Button
+            style={{
+              marginTop: 10,
+              borderRadius: 20,
+              borderColor: "white",
+              backgroundColor: "transparent",
+              height: 35,
+              width: 250,
+            }}
+            onClick={onPressSubscribe}
+          >
+            <span style={{ color: "white", fontWeight: 900, fontSize: 19 }}>
+              SUBMIT
+            </span>
+          </Button>
         </div>
       </div>
     </div>

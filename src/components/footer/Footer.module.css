@@ -1,5 +1,27 @@
-.footerContainer {
-  /* height: 400px;
-  background: #215f4a; */
-  
+
+.footerWrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  background: var(--gradient-footer-bg);
+  align-content: center;
+  min-height: 50vh;
+  width: 'auto';
+  padding-top: 15vh;
 }
+
+.footerMobileWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  background: var(--gradient-footer-bg);
+  align-content: center;
+  min-height: 90vh;
+  width: 'auto';
+  padding-left: 10vh;
+}
+
+.logoContainer{
+  padding-top: 1px;
+}
+
