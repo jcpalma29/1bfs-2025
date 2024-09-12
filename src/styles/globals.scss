@@ -1,12 +1,15 @@
-@import './font';
-@import './custom/booking';
-@import './custom/colors';
+@import "./font";
+@import "./custom/booking";
+@import "./custom/colors";
+@import "./custom/home";
 
 :root {
-  --gradient-bg: linear-gradient(180deg, #1ca457 0%, #296abf 15%, #02080f 60%);
+  // --gradient-bg: linear-gradient(180deg, #1ca457 0%, #296abf 15%, #02080f 60%);
 }
 
-html, body, #__next {
+html,
+body,
+#__next {
   margin: 0;
   padding: 0;
   height: 100%;
@@ -36,7 +39,7 @@ body,
   overscroll-behavior-x: none;
   overflow-x: hidden;
   scroll-behavior: smooth !important;
-  font-family: 'Sen, sans-serif';
+  font-family: "Sen, sans-serif";
 }
 
 a {

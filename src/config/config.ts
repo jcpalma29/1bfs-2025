@@ -3,6 +3,7 @@ export interface IProcessEnv {
   PORT?: string;
   NEXT_PUBLIC_API_URL?: string;
   NEXT_PUBLIC_FILE_URL?: string;
+  NEXT_PUBLIC_STREAMING_URL: string;
 }
 
 declare global {

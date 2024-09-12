@@ -2,9 +2,8 @@ import { Layout } from "@/components/Layout";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
 import { Toolbar } from "@/components/Toolbar";
 import clsx from "clsx";
-import { BookingPage } from "./booking/BookingPage";
-import 'bootstrap/dist/css/bootstrap.min.css';
-
+import "bootstrap/dist/css/bootstrap.min.css";
+import { HomePage } from "./home/HomePage";
 
 export default function Home() {
   const { isMobile } = useBreakpoint();
@@ -17,8 +16,8 @@ export default function Home() {
             {!isMobile && (
               <Toolbar>{/* <NavHeader items={NAV_HEADER_ITEMS} /> */}</Toolbar>
             )}
-            <div className="booking-container" id="booking_products">
-              <BookingPage/>
+            <div>
+              <HomePage />
             </div>
 
             <div className={clsx("btn-bg-secondary-gradient-right")}>

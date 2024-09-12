@@ -54,7 +54,7 @@ export const Layout = ({
       >
         <MetaCustomHead />
         <div className="background-wrapper">
-          <header>header</header>
+          <div>header</div>
 
           <div id="kt_content">{children}</div>
         </div>
