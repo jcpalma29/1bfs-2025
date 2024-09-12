@@ -32,10 +32,10 @@ h1 {
 .booking-background-wrapper {
   margin: 0;
   padding: 0;
-  background: linear-gradient(180deg, #69bc45a8 0%,  #49bc9a98 5%, #487ec3 15%, #00364e 45%, #02080f 80%);
   background-size: cover;
   background-position: center;
   min-height: 100vh;
+  z-index: -1;
   width: 100vw;
 }
 

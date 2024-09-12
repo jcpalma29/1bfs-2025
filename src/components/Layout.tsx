@@ -17,39 +17,36 @@ import { montserrat } from "../../public/static/fonts/fonts";
 // import store from '../setup/redux/Store'
 
 interface LayoutProps {
-  children: ReactNode
-  className?: string
+  children: ReactNode;
+  className?: string;
 }
 _redux.setupAxios(axios);
 
 const CONTENT = content;
 
-export const Layout = ({
-  children,
-  className,
-}: LayoutProps) => {
-  const router = useRouter()
-  const { handleClickScroll } = useScroll()
+export const Layout = ({ children, className }: LayoutProps) => {
+  const router = useRouter();
+  const { handleClickScroll } = useScroll();
 
   const NAV_HEADER_ITEMS = useMemo(() => {
     return CONTENT.nav as NavHeaderItemsProps[];
   }, []);
 
   useEffect(() => {
-    const { asPath } = router
+    const { asPath } = router;
     if (!asPath.includes("#")) {
       setTimeout(() => {
-        window.scrollTo(0, 0)
-      }, 200)
+        window.scrollTo(0, 0);
+      }, 200);
     } else {
       setTimeout(() => {
-        const index = asPath.indexOf("#")
+        const index = asPath.indexOf("#");
         handleClickScroll(
           asPath.substring(index + 1, asPath.length).replaceAll("-", "_")
-        )
-      }, 400)
+        );
+      }, 400);
     }
-  }, [handleClickScroll, router, router.events])
+  }, [handleClickScroll, router, router.events]);
 
   return (
     <LayoutProvider>
@@ -72,5 +69,5 @@ export const Layout = ({
         <Footer />
       </div>
     </LayoutProvider>
-  )
-}
+  );
+};
