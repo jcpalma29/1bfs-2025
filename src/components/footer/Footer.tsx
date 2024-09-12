@@ -15,9 +15,8 @@ import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg
 const Footer = () => {
   const [email, setEmail] = useState("");
   return (
-    <div className="footer-wrapper absolute w-full">
+    <div className="footer-wrapper">
       <div
-        className="min-h-screen flex flex-col relative pb-20"
         style={{
           display: "flex",
           flexDirection: "row",
@@ -54,8 +53,7 @@ const Footer = () => {
               style={{
                 borderRadius: 20,
                 borderWidth: 0,
-                height: 35,
-                width: 250,
+                width: 230,
                 padding: 10,
               }}
               value={email}
