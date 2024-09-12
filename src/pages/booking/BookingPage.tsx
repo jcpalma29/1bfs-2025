@@ -1,22 +1,22 @@
-import React, { useCallback, useState } from "react";
-import { ServerSideProps } from "..";
-// import { MetronicIcon } from "@/components/icon/MetronicIcon";
-import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
-import clsx from "clsx";
-import { Button } from "@/components/button/Button";
+import React, { useCallback, useState } from "react"
+import { DraftJsRenderer } from "@/utils/DraftJsRenderer"
+import clsx from "clsx"
+import { Button } from "@/components/button/Button"
+import { useProductCategories } from "./useBookingData"
 
-const BookingPage = ({ productCategories }: ServerSideProps) => {
-  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+const BookingPage = () => {
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([])
+  const {productCategories} = useProductCategories()
 
-  const handleBookTicket = useCallback(() => {}, []);
+  const handleBookTicket = useCallback(() => {}, [])
 
   const handleProductSelection = (productCode: string) => {
     setSelectedProducts((prevSelected) =>
       prevSelected.includes(productCode)
         ? prevSelected.filter((code) => code !== productCode)
         : [...prevSelected, productCode]
-    );
-  };
+    )
+  }
 
   return (
     <div className="booking-page">
@@ -141,7 +141,7 @@ const BookingPage = ({ productCategories }: ServerSideProps) => {
             ))}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default BookingPage;
+export default BookingPage
