@@ -18,7 +18,7 @@ export const HomePage = () => {
     router.push("/booking");
   }, [router]);
   return (
-    <div style={{ position: "relative", top: -50 }}>
+    <div style={{ position: "relative", top: -140 }}>
       <VideoPlayer />
       <div className="mt-4 home-container">
         <div className="heading-container">

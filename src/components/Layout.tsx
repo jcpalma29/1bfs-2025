@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import React from "react";
+import React, { useMemo } from "react";
 import * as _redux from "../setup";
 import { ReactNode, useEffect } from "react";
 import { useRouter } from "next/router";
@@ -9,7 +9,9 @@ import { useScroll } from "../hooks/useScroll";
 import axios from "axios";
 import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
-import { Header } from "./layouts/header/Header";
+import { NavHeader, NavHeaderItemsProps } from "./layouts/header/NavHeader";
+import content from "../../public/content/content.json";
+
 // import store from '../setup/redux/Store'
 
 interface LayoutProps {
@@ -18,6 +20,9 @@ interface LayoutProps {
   className?: string;
 }
 _redux.setupAxios(axios);
+
+const CONTENT = content;
+
 export const Layout = ({
   children,
   // navItems,
@@ -27,6 +32,10 @@ export const Layout = ({
   // const { locale } = router
   // const { isMobile } = useBreakpoint()
   const { handleClickScroll } = useScroll();
+
+  const NAV_HEADER_ITEMS = useMemo(() => {
+    return CONTENT.nav as NavHeaderItemsProps[];
+  }, []);
 
   useEffect(() => {
     const { asPath } = router;
@@ -55,7 +64,7 @@ export const Layout = ({
       >
         <MetaCustomHead />
         <div className="background-wrapper">
-          <Header />
+          <NavHeader items={NAV_HEADER_ITEMS} />
 
           <div id="kt_content">{children}</div>
         </div>

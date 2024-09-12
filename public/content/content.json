@@ -1,0 +1,34 @@
+{
+  "nav": [
+    {
+      "title": "Sponsors",
+      "to": "#sponsors",
+      "type": "internal"
+    },
+    {
+      "title": "Exhibitors",
+      "to": "#exhibitors",
+      "type": "internal"
+    },
+    {
+      "title": "Apply As A Speaker",
+      "to": "#speaker-application",
+      "type": "internal"
+    },
+    {
+      "title": "1B PITCHES",
+      "to": "#onebillion-pitches",
+      "type": "internal"
+    },
+    {
+      "title": "Off-Summit Events",
+      "to": "#offsummit-events",
+      "type": "internal"
+    },
+    {
+      "title": "FAQS",
+      "to": "#faqs",
+      "type": "internal"
+    }
+  ]
+}
