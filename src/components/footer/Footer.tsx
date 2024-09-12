@@ -75,10 +75,10 @@ const Footer = () => {
         isMobile ? styles.footerMobileWrapper : styles.footerWrapper
       )}
     >
-      <div className={clsx("order-0", styles.logoContainer)}>
+      <div className={clsx("col-sm-4 order-0", styles.logoContainer)}>
         <KTSVG path={logo} />
       </div>
-      <div className="order-1">
+      <div className="col-sm-4 order-1">
         <h2 style={{ color: "white" }}>CONTACT & FOLLOW</h2>
         <span style={{ color: "white" }}>Hello@1billionsummit.com</span>
         <div
@@ -146,7 +146,7 @@ const Footer = () => {
           ) : null}
         </div>
       </div>
-      <div className="order-2">
+      <div className="col-sm-4 order-2">
         <h2 style={{ color: "white" }}>STAY UP TO DATE</h2>
         <p style={{ color: "white", paddingBottom: 10, fontSize: 18 }}>
           SUBSCRIBE TO OUR NEWSLETTER
