@@ -62,18 +62,17 @@ h1 {
     #12b7b7c4 60%,
     #59d790df 100%
   );
-  justify-content: "space-between";
-  align-content: center;
-  align-items: center;
-  flex-direction: row;
   background-color: transparent;
-  display: flex;
   height: 25vh;
-  margin: auto;
-  width: 100%;
-  overflow: auto;
 }
 
+.section-heading {
+  font-size: calc(3rem + 1.5vw) !important;
+}
+
+.section-p {
+  font-size: 16px;
+}
 .stat-column {
   flex-direction: "row";
   min-width: "auto";
@@ -87,4 +86,38 @@ h1 {
   width: "auto";
   margin: 0 20px;
   align-self: center;
+}
+
+@media (max-width: 576px) {
+  .title-text {
+    font-size: 16px !important;
+  }
+}
+
+// Small devices (landscape phones, less than 768px)
+@media (min-width: 576px) {
+  .title-text {
+    font-size: 16px !important;
+  }
+}
+
+// Medium devices (tablets, less than 992px)
+@media (min-width: 768px) {
+  .title-text {
+    font-size: 20px !important;
+  }
+}
+
+// Large devices (desktops, less than 1200px)
+@media (min-width: 992px) {
+  .title-text {
+    font-size: 40px !important;
+  }
+}
+
+// X-Large devices (large desktops, less than 1400px)
+@media (min-width: 1200px) {
+  .title-text {
+    font-size: 50px !important;
+  }
 }

@@ -53,7 +53,7 @@ export const NavHeader = ({ items }: NavHeaderProps) => {
           ) : (
             <div className="d-flex justify-content-between align-items-center h-100 gap-5 align-content-center">
               <div
-                className="d-flex gap-2 gap-md-3 gap-lg-2 py-2 align-items-center"
+                className="d-flex gap-2 gap-md-3 gap-lg-3 py-2 align-items-center"
                 style={{
                   overflowX: "hidden",
                   // whiteSpace: 'nowrap',

@@ -8,48 +8,46 @@ export const StatsSection = () => {
     if (isMobile) {
       return "14px";
     }
-    return "17px";
+    return "15px";
   }, [isMobile]);
   return (
-    <div className="section1-container">
-      <div className={isMobile ? "mobile-stat-column" : "stat-column"}>
-        <h1 className="mb-0 text-center text-white">7800</h1>
-        <p
-          style={{ fontSize: subtitleSize, minWidth: "100px" }}
-          className="mb-0 text-center text-white ff-mi-bold"
-        >
-          ATTENDEES
-        </p>
-      </div>
+    <div className="container-fluid section1-container  justify-content-center align-items-center align-content-center">
+      <div className="row gx-2 justify-content-center align-items-center align-content-center py-5  overflow-auto">
+        <div className={"col-4"}>
+          <h1 className=" text-center text-white title-text  fs-xs-20">7800</h1>
+          <p
+            style={{ fontSize: subtitleSize, minWidth: "100px" }}
+            className="text-center text-white section-p fs-xs-12"
+          >
+            ATTENDEES
+          </p>
+        </div>
 
-      <div
-        className={isMobile ? "mobile-stat-column mb-3" : "stat-column mb-3"}
-      >
-        <h1 className="mb-0 text-center text-white">
-          3000
-          <span className="mb-1" style={{ verticalAlign: "super" }}>
-            +
-          </span>
-        </h1>
-        <h1
-          style={{
-            fontSize: subtitleSize,
-            minWidth: "140px",
-            width: "200px",
-          }}
-          className="mb-0 text-center text-white"
-        >
-          CONTENT CREATORS
-        </h1>
-      </div>
-      <div className={isMobile ? "mobile-stat-column" : "stat-column"}>
-        <h1 className="mb-0 text-center text-white  ">195</h1>
-        <h1
-          style={{ fontSize: subtitleSize }}
-          className={`mb-0 text-center text-white ml-2 ${subtitleSize}`}
-        >
-          SPEAKERS
-        </h1>
+        <div className={" mb-1 col-4"}>
+          <h1 className="text-center text-white title-text  fs-xs-20">
+            3000
+            <span style={{ verticalAlign: "super", position: "absolute" }}>
+              +
+            </span>
+          </h1>
+          <p
+            style={{
+              fontSize: subtitleSize,
+            }}
+            className="text-center text-white section-p fs-xs-12"
+          >
+            CONTENT CREATORS
+          </p>
+        </div>
+        <div className={"col-4"}>
+          <h1 className="text-center text-white title-text fs-xs-20 ">195</h1>
+          <p
+            style={{ fontSize: subtitleSize }}
+            className={`text-center text-white ml-2 section-p fs-xs-12`}
+          >
+            SPEAKERS
+          </p>
+        </div>
       </div>
     </div>
   );
