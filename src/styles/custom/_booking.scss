@@ -1,0 +1,138 @@
+
+.booking-page {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fff;
+    border-radius: 15px;
+  }
+
+  .booking-container {
+    padding: 5%
+  }
+
+  .booking-title {
+    padding: 45px;
+    color: 'primary';
+  }
+
+  .ticket-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-bottom: 40px;
+  }
+  
+  .ticket-card {
+    background: #f4f4f4;
+    border-radius: 10px;
+    padding: 20px;
+    width: 350px;
+    // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #222;
+
+  }
+  
+  .ticket-card h4 {
+    font-size: 15px;
+    margin-bottom: 5px;
+    color: 'primary';
+  }
+  
+  .ticket-price h3 {
+    font-size: 22px;
+    color: 'primary';
+    margin-top: 18px;
+  }
+  .ticket-price h2 {
+    font-size: 40px;
+    color: 'primary';
+    margin-bottom: 5px;
+
+  }
+  
+  .book-ticket-button {
+    background-color: #28a745;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .ticket-details {
+    list-style-type: none;
+    padding-top: 25px;
+  }
+  
+  .ticket-details li {
+    font-size: 14px;
+    margin: 5px 0;
+   
+  }
+  .booking-btn {
+    background: linear-gradient(90deg, #38bdf8, #22d3ee, #a7f432);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    transition: background 0.3s ease-in-out;
+    padding: 10px;
+  }
+  
+  .booking-btn:hover {
+    background: linear-gradient(90deg, #22d3ee, #38bdf8, #a7f432);
+  }
+  
+  .booking-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+  }
+  
+  
+  .booking-btn-gold {
+    background: linear-gradient(90deg, #856a3d, #ded4c2 35%, #a57832);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    transition: background 0.3s ease-in-out;
+    padding: 10px;
+  }
+  
+  .booking-btn-gold:hover {
+    background: linear-gradient(90deg, #856a3d, #ded4c2 20%, #a57832)
+  }
+  
+  .booking-btn-gold:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+  }
+  
+  
+
+
+  .booking-btn-rainbow {
+    background: linear-gradient(90deg, #f05a28, #b03780 35%, #4408f5);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    transition: background 0.3s ease-in-out;
+    padding: 10px;
+  }
+  
+  .booking-btn-rainbow:hover {
+    background: linear-gradient(90deg, #f05a28, #b03780 35%, #4408f5);
+  }
+  
+  .booking-btn-rainbow:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+  }
+  
+  
+
+
