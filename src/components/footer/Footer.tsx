@@ -1,10 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  getSocialMediaLinks,
-  postSubcriptionEmail,
-} from "@/setup/redux/axiosCrud";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
+import { useBreakpoint } from "@/hooks/useBreakPoints";
+import { getSocialMediaLinks, postSubcriptionEmail } from "@/redux/axiosCrud";
 
 import TextInput from "../textInput/TextInput";
 import { Button } from "../button/Button";
@@ -18,7 +16,7 @@ import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg
 import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
 import styles from "./Footer.module.css";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
+import color from "../../styles/Home.module.css";
 
 const Footer = () => {
     const { isMobile } = useBreakpoint();

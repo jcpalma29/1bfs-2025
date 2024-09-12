@@ -3,6 +3,6 @@ export default function Success() {
       <div>
         <p>Your booking was successful.</p>
       </div>
-    );
+    )
   }
   

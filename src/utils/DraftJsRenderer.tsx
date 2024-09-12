@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useCallback, useMemo } from "react";
-import { convertFromRaw, convertToRaw, EditorState } from "draft-js";
-import { MetronicIcon } from "@/components/icon/MetronicIcon";
+import { useCallback, useMemo } from "react"
+import { convertFromRaw, convertToRaw, EditorState } from "draft-js"
+import { MetronicIcon } from "@/components/icon/MetronicIcon"
+import Image from 'next/image'
 
 export interface DraftJsRendererProps {
-  children?: string | null;
+  children?: string | null
 }
 
 export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
@@ -14,17 +15,17 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
         ? block.inlineStyleRanges.map(
             (style: { style: string }) => style.style === "BOLD"
           )
-        : null;
+        : null
       const underline = block.inlineStyleRanges[0]
         ? block.inlineStyleRanges.map(
             (style: { style: string }) => style.style === "UNDERLINE"
           )
-        : null;
+        : null
       const italic = block.inlineStyleRanges[0]
         ? block.inlineStyleRanges.map(
             (style: { style: string }) => style.style === "ITALIC"
           )
-        : null;
+        : null
       switch (block.type) {
         case "unstyled":
           return (
@@ -36,93 +37,94 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
                 fontStyle: italic ? "italic" : "normal",
                 textAlign: "left",
                 fontSize: "12px",
-
               }}
             >
               {block.text}
               <br />
             </span>
-          );
+          )
 
-          case "ordered-list-item":
-            return (
-              <span
-                key={index}
-                style={{
-                  fontSize: "13px",
-                  color: "black",
-                  paddingTop: "8px",
-                  fontWeight: fontWeight ? "bold" : "normal",
-                  textDecorationLine: "none",
-                  fontStyle: italic ? "italic" : "normal",
-                  textAlign: "left",
-                  display: "block"
-                }}
-              >
-                <MetronicIcon
-                  path="/static/images/icons/check-mark-circle.svg"
-                  size="sm"
-                  color="success"
-                />
-                {`  ${block.text}`}
-                <br />
-              </span>
-            );
-          
-          case "unordered-list-item":
-            return (
-              <span
-                key={index}
-                style={{
-                  fontSize: "13px",
-                  color: "black",
-                  paddingTop: "8px",
-                  fontWeight: fontWeight ? "bold" : "normal",
-                  textDecorationLine: "none",
-                  fontStyle: "normal",
-                  textAlign: "left", 
-                  display: "block" 
-                }}
-              >
-                <MetronicIcon
-                  path="/static/images/icons/check-mark-circle.svg"
-                  size="sm"
-                  color="success"
-                />
-                {`  ${block.text}`}
-                <br />
-              </span>
-            );
+        case "ordered-list-item":
+          return (
+            <span
+              key={index}
+              style={{
+                fontSize: "13px",
+                color: "black",
+                paddingTop: "8px",
+                fontWeight: fontWeight ? "bold" : "normal",
+                textDecorationLine: "none",
+                fontStyle: italic ? "italic" : "normal",
+                textAlign: "left",
+                display: "block",
+              }}
+            >
+              <Image
+                src="/static/images/icons/check-mark-circle.svg"
+                alt=""
+                width={22}
+                height={22}
+              />
+              {`  ${block.text}`}
+              <br />
+            </span>
+          )
+
+        case "unordered-list-item":
+          return (
+            <span
+              key={index}
+              style={{
+                fontSize: "13px",
+                color: "black",
+                paddingTop: "8px",
+                fontWeight: fontWeight ? "bold" : "normal",
+                textDecorationLine: "none",
+                fontStyle: "normal",
+                textAlign: "left",
+                display: "block",
+              }}
+            >
+               <Image
+                src="/static/images/icons/check-mark-circle.svg"
+                alt=""
+                width={22}
+                height={22}
+              />
+              {`  ${block.text}`}
+              <br />
+            </span>
+          )
         default:
-          return null;
+          return null
       }
-    });
-    return blocks.filter(Boolean);
-  }, []);
+    })
+    return blocks.filter(Boolean)
+  }, [])
 
   const html = useMemo(() => {
     if (children) {
       const storedState = EditorState.createWithContent(
         convertFromRaw(JSON.parse(children))
-      );
+      )
 
       try {
-        return storedState.getCurrentContent();
+        return storedState.getCurrentContent()
       } catch (e) {
-        return null;
+        return null
       }
     }
-  }, [children]);
+  }, [children])
 
   const draftJsContent = useMemo(() => {
     if (html) {
-      return convertRawToJSX(convertToRaw(html));
+      return convertRawToJSX(convertToRaw(html))
     }
-    return null;
-  }, [convertRawToJSX, html]);
+    return null
+  }, [convertRawToJSX, html])
 
   if (html) {
-    return <div>{draftJsContent}</div>;
+    return <div>{draftJsContent}</div>
   }
-  return null;
-};
+  return null
+}
