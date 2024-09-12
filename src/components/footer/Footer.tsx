@@ -16,10 +16,11 @@ import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg
 import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
 import styles from "./Footer.module.css";
-import color from "../../styles/Home.module.css";
+import { useAlerts } from "../alerts/useAlerts";
 
 const Footer = () => {
-    const { isMobile } = useBreakpoint();
+  const { isMobile } = useBreakpoint();
+  const { push } = useAlerts();
   const [email, setEmail] = useState("");
   const [appConfigContent, setAppConfigContent] = useState<ConfigURLModel[]>();
   const checkSocialMediaLinks = useCallback(async () => {
@@ -54,6 +55,11 @@ const Footer = () => {
       const res = await postSubcriptionEmail(obj);
       if (res.status === 200) {
         setEmail("");
+        push({
+          message: `Successfully subscribed to the newsletter`,
+          variant: "success",
+          timeout: 3000,
+        });
       }
     } catch (e) {
       console.log("error Subscribe :", e);
