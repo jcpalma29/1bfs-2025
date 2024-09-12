@@ -13,10 +13,11 @@ export const HomePage = () => {
     router.push("/booking");
   }, [router]);
 
+
   return (
     <div style={{ position: "relative", top: -140 }}>
       <VideoPlayer />
-      <div className="mt-4 home-container">
+      <div className="mt-5 home-container">
         <div
           className={
             isMobile ? "mobile-heading-container" : `heading-container`
