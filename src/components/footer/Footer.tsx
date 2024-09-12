@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { getSocialMediaLinks, postSubcriptionEmail } from "@/setup/redux/axiosCrud";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 
@@ -14,6 +13,7 @@ import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.s
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
 import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
+import { getSocialMediaLinks, postSubcriptionEmail } from "@/redux/axiosCrud";
 
 const Footer = () => {
   const [email, setEmail] = useState("");

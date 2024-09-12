@@ -22,7 +22,7 @@ body,
 .background-wrapper {
   margin: 0;
   padding: 0;
-  background: var(--gradient-bg);
+  background: linear-gradient(180deg, #05d1424e 0%, #487ec3 15%, #00364e 45%, #02080f 80%);
   background-size: cover;
   background-position: center;
   min-height: 100vh;
@@ -38,9 +38,7 @@ body,
 }
 
 .landing-content {
-  /* If you don't want the white background */
   background-color: transparent;
-  /* Optional: Remove the border-radius if not needed */
   border-radius: 0;
 }
 
