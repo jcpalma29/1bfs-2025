@@ -1,188 +1,147 @@
-import React from "react";
-import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
-import { EVENT_CODE } from "@/config/env";
-import { useOnChange } from "@/hooks/useOnChange";
+import React, { useCallback, useState } from "react"
+import { DraftJsRenderer } from "@/utils/DraftJsRenderer"
+import clsx from "clsx"
+import { Button } from "@/components/button/Button"
+import { useProductCategories } from "./useBookingData"
 
-export const BookingPage = () => {
-  useOnChange(EVENT_CODE, () => {
-    if (EVENT_CODE) {
-      // Call API for product categories
-      return true;
-    }
-  });
+const BookingPage = () => {
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([])
+  const {productCategories} = useProductCategories()
 
-  const getProducts: ProductCategoryModel[] = [
-    {
-      code: "3C6MDQ",
-      name: "ALL ACCESS",
-      slug: "",
-      description: "",
-      startedAt: "2025-01-10T20:00:00.000Z",
-      endedAt: "2025-01-13T19:59:59.000Z",
-      instructions: `3 days access to: Track-specific sessions, Track-specific workshops, Networking opportunities, 10% discount on off-summit events, 10% discount on closing ceremony`,
-      updatedAt: "2024-09-10T05:44:03.000Z",
-      order: 1,
-      products: [
-        {
-          code: "PRD6LIK8U",
-          name: "ALL ACCESS",
-          price: 1500,
-          qty: 1,
-          startedAt: "2025-01-10T20:00:00.000Z",
-          endedAt: "2025-01-13T19:59:59.000Z",
-          isSeated: false,
-          isConsumable: false,
-          isConvertable: false,
-          isTimeslot: false,
-          isAddon: false,
-          type: "card",
-          isPod: false,
-          isPodc: false,
-          updatedAt: "2024-09-10T05:37:50.000Z",
-          order: 1,
-        },
-      ],
-    },
-    {
-      code: "TGA6YP",
-      name: "VIP ACCESS",
-      slug: "",
-      description: "",
-      startedAt: "2025-01-10T20:00:00.000Z",
-      endedAt: "2025-01-13T19:59:59.000Z",
-      updatedAt: "2024-09-10T05:36:07.000Z",
-      order: 3,
-      products: [
-        {
-          code: "PRD16LMY6",
-          name: "VIP ACCESS",
-          price: 10000,
-          qty: 1,
-          startedAt: "2025-01-10T20:00:00.000Z",
-          endedAt: "2025-01-13T19:59:59.000Z",
-          isSeated: false,
-          isConsumable: false,
-          isConvertable: false,
-          isTimeslot: false,
-          isAddon: false,
-          type: "card",
-          isPod: false,
-          isPodc: false,
-          updatedAt: "2024-09-10T05:37:38.000Z",
-          order: 1,
-        },
-      ],
-    },
-    {
-      code: "HGGD5B",
-      name: "CHOOSE YOUR TRACK ACCESS",
-      slug: "",
-      description: "",
-      startedAt: "2025-01-10T20:00:00.000Z",
-      endedAt: "2025-01-13T19:59:59.000Z",
-      updatedAt: "2024-09-10T05:36:23.000Z",
-      order: 2,
-      products: [
-        {
-          code: "PRD6AHL5T",
-          name: "CONTENT",
-          price: 250,
-          qty: 1,
-          startedAt: "2025-01-10T20:00:00.000Z",
-          endedAt: "2025-01-13T19:59:59.000Z",
-          isSeated: false,
-          isConsumable: false,
-          isConvertable: false,
-          isTimeslot: false,
-          isAddon: false,
-          type: "card",
-          isPod: false,
-          isPodc: false,
-          updatedAt: "2024-09-10T05:38:35.000Z",
-          order: 1,
-        },
-        {
-          code: "PRD4JM5ML",
-          name: "ECONOMY",
-          price: 250,
-          qty: 1,
-          startedAt: "2025-01-10T20:00:00.000Z",
-          endedAt: "2025-01-13T19:59:59.000Z",
-          isSeated: false,
-          isConsumable: false,
-          isConvertable: false,
-          isTimeslot: false,
-          isAddon: false,
-          type: "card",
-          isPod: false,
-          isPodc: false,
-          updatedAt: "2024-09-10T05:39:02.000Z",
-          order: 2,
-        },
-        {
-          code: "PRDW1AIS6",
-          name: "TECHNOLOGY",
-          price: 250,
-          qty: 1,
-          startedAt: "2025-01-10T20:00:00.000Z",
-          endedAt: "2025-01-13T19:59:59.000Z",
-          isSeated: false,
-          isConsumable: false,
-          isConvertable: false,
-          isTimeslot: false,
-          isAddon: false,
-          type: "card",
-          isPod: false,
-          isPodc: false,
-          updatedAt: "2024-09-10T05:39:31.000Z",
-          order: 3,
-        },
-      ],
-    },
-  ];
+  const handleBookTicket = useCallback(() => {}, [])
+
+  const handleProductSelection = (productCode: string) => {
+    setSelectedProducts((prevSelected) =>
+      prevSelected.includes(productCode)
+        ? prevSelected.filter((code) => code !== productCode)
+        : [...prevSelected, productCode]
+    )
+  }
 
   return (
     <div className="booking-page">
       <div className="booking-title">
-        <h1>CHOOSE YOUR TICKET</h1>
+        <h1 className="fw-bold">CHOOSE YOUR TICKET</h1>
       </div>
       <div className="ticket-options">
-        {getProducts
-          .sort((a, b) => a.order - b.order)
-          .map((category) => (
-            <div key={category.code}>
-              {category.order === 2 ? (
-                <>
-                  <h5>{category.name}</h5>
-                </>
-              ) : (
-                <>
-                  <h2>{category.name}</h2>
-                </>
-              )}
+        {productCategories &&
+          productCategories.length > 0 &&
+          productCategories
+            .sort((a, b) => a.order - b.order)
+            .map((category) => (
+              <div key={category.code}>
+                {category.name === "TRACK ACCESS" ? (
+                  <>
+                    <h4 className="fw-bold">
+                      CHOOSE YOUR <br />
+                      TRACK ACCESS
+                    </h4>
+                  </>
+                ) : (
+                  <>
+                    <h4 className="fw-bold pt-1 pb-4">{category.name}</h4>
+                  </>
+                )}
 
-              <div className="ticket-card">
-                <div className="ticket-price">
-                  {category.products
-                    .sort((a, b) => a.order - b.order)
-                    .map((product) => (
-                      <div key={product.code}>
-                        <h4>{product.name}</h4>
-                        <h3>AED {product.price}</h3>
-                      </div>
-                    ))}
+                <div className={clsx("pt-6 mt-3", "ticket-card")}>
+                  <div className="ticket-price">
+                    {category.products
+                      .sort((a, b) => a.order - b.order)
+                      .map((product) => (
+                        <>
+                          {category.order === 2 ? (
+                            <>
+                              <div key={product.code}>
+                                <div className="d-flex flex-row justify-content-between border-bottom">
+                                  <h4 className="fw-bold d-flex align-items-center">{product.name}</h4>
+                                  <div className="d-flex flex-row align-items-end">
+                                    <h3>AED</h3>
+                                    <h2 className=""> {product.price}</h2>
+                                  </div>
+
+                                  <div className="form-check mt-2">
+                                    <input
+                                      type="checkbox"
+                                      className="form-check-input"
+                                      id={`product-${product.code}`}
+                                      checked={selectedProducts.includes(
+                                        product.code
+                                      )}
+                                      onChange={() =>
+                                        handleProductSelection(product.code)
+                                      }
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              <div className="ticket-price">
+                                {category.products
+                                  .sort((a, b) => a.order - b.order)
+                                  .map((product) => (
+                                    <div key={product.code}>
+                                      <h4 className="fw-bold">
+                                        {product.name}
+                                      </h4>
+                                      <div className="d-flex flex-row justify-content-center">
+                                        <h3>AED</h3>
+                                        <h2 className="ps-1">
+                                          {" "}
+                                          {product.price}
+                                        </h2>
+                                      </div>
+                                    </div>
+                                  ))}
+                              </div>
+                            </>
+                          )}
+                        </>
+                      ))}
+                  </div>
+
+                  {category.order !== 2 && (
+                    <Button
+                      id="book-ticket"
+                      size="sm"
+                      className={clsx(
+                        "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
+                        category.order === 1
+                          ? "booking-btn"
+                          : "booking-btn-gold"
+                      )}
+                      onClick={handleBookTicket}
+                      type="button"
+                      variant="text"
+                    >
+                      BOOK YOUR TICKET
+                    </Button>
+                  )}
+                  <ul className="ticket-details">
+                    <DraftJsRenderer>{category.instructions}</DraftJsRenderer>
+                  </ul>
+                  {category.order === 2 && (
+                    <Button
+                      id="book-ticket"
+                      size="sm"
+                      className={clsx(
+                        "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
+                        "booking-btn-rainbow"
+                      )}
+                      onClick={handleBookTicket}
+                      type="button"
+                      variant="text"
+                    >
+                      BOOK YOUR TICKET
+                    </Button>
+                  )}
                 </div>
-                <ul className="ticket-details">
-                  {category.instructions?.split(", ").map((item, index) => (
-                    <li key={index}>{item}</li>
-                  ))}
-                </ul>
-                {/* Only one button per product category */}
-                <button className="book-ticket-button">BOOK YOUR TICKET</button>
               </div>
-            </div>
-          ))}
+            ))}
       </div>
     </div>
-  );
-};
+  )
+}
+
+export default BookingPage

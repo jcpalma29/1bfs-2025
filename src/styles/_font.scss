@@ -1,22 +1,21 @@
-// change the src url
 
-// @font-face {
-//     font-family: 'Monumentextended, sans-serif';
-//     src: url('../public/static/fonts/din-next-lt-arabic-bold-4.ttf');
-//   }
+
+h1 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+p {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-weight: 300;
+}
   
-//   @font-face {
-//     font-family: 'Sen, sans-serif';
-//     src: url('../public/static/fonts/din-next-lt-arabic-regular-4.ttf');
-//   }
-  
-  .ff-mi {
+.ff-mi {
     &-regular {
-      font-family: 'Sen, sans-serif';
+      font-family: 'Roboto Condensed', sans-serif;
     }
   
     &-bold {
-      font-family: 'Monumentextended, sans-serif';
+      font-family: 'Montserrat', sans-serif;
     }
-  }
+}
   
