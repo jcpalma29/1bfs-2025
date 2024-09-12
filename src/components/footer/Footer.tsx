@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
+import { getSocialMediaLinks, postSubcriptionEmail } from "@/setup/redux/axiosCrud";
+import Link from "next/link";
+import { EVENT_CODE } from "@/config/env";
 
-import logo from "../../../public/logo.png";
 import TextInput from "../textInput/TextInput";
 import { Button } from "../button/Button";
 import { KTSVG } from "../icon/KSTVG";
@@ -11,10 +12,8 @@ import twitter from "../../../public/static/images/icons/socialMedia/twitter.svg
 import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
 import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
-import { getSocialMediaLinks, postSubcriptionEmail } from "@/setup/redux/axiosCrud";
-import Link from "next/link";
+import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
-import { EVENT_CODE } from "@/config/env";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
@@ -68,7 +67,9 @@ const Footer = () => {
           justifyContent: "space-around",
         }}
       >
-        <Image src={logo} alt="photo" />
+        <div style={{paddingTop:25}}>
+        <KTSVG path={logo} />
+        </div>
         <div>
           <h2 style={{ color: "white" }}>CONTACT & FOLLOW</h2>
           <span style={{ color: "white" }}>Hello@1billionsummit.com</span>
