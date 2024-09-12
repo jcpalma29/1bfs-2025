@@ -5,6 +5,7 @@
 @import "./custom/header";
 
 :root {
+  --gradient-footer-bg: linear-gradient(180deg, #5ee52b,#1ca457 25%,#235a82 70% );
   // --gradient-bg: linear-gradient(180deg, #1ca457 0%, #296abf 15%, #02080f 60%);
 }
 
@@ -26,6 +27,14 @@ body,
   background-position: center;
   min-height: 100vh;
   width: 100vw;
+}
+
+.footer-wrapper {
+  background: var(--gradient-footer-bg);
+  background-position: center;
+  align-content: center;
+  min-height: 50vh;
+  width: '100%';
 }
 
 .landing-content {

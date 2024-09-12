@@ -9,6 +9,7 @@ import { useScroll } from "../hooks/useScroll";
 import axios from "axios";
 import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
+import Footer from "./footer/Footer";
 import { NavHeader, NavHeaderItemsProps } from "./layouts/header/NavHeader";
 import content from "../../public/content/content.json";
 
@@ -68,8 +69,7 @@ export const Layout = ({
 
           <div id="kt_content">{children}</div>
         </div>
-        <footer className="background-wrapper">footer</footer>
-        {/* <Footer /> */}
+        <Footer />
         {/* <AlertContainer /> */}
       </div>
     </LayoutProvider>
