@@ -1,4 +1,4 @@
-import { BookingModel, BookingModelCreateParams } from "@/components/models/BookingModel"
+import { BookingModel, BookingModelCreateParams, BookingResponseModel } from "@/components/models/BookingModel"
 import { ProductCategoryModel } from "@/components/models/ProductCategoryModel"
 import { persistReducer } from "redux-persist"
 import storage from 'redux-persist/lib/storage'
@@ -76,7 +76,7 @@ export interface ActionWithPayload<T> extends Action {
       type: actionTypes.CREATE_BOOKING,
       payload: {values},
     }),
-    bookingSuccess: (booking: BookingModel) => ({
+    bookingSuccess: (booking: BookingResponseModel) => ({
       type: actionTypes.CREATE_BOOKING_SUCCESS,
       payload: {booking},
     }),
@@ -94,7 +94,7 @@ export interface ActionWithPayload<T> extends Action {
   export function* saga() {
     yield takeLatest(actionTypes.CREATE_BOOKING, function* refresh({payload}: ActionWithPayload<IAuthState>) {
       try {
-        const {data}: {data: BookingModel} = yield CreateBooking(payload?.values) 
+        const {data}: {data: BookingResponseModel} = yield CreateBooking(payload?.values) 
         yield put(actions.bookingSuccess(data))
       } catch (err: any) {
         yield put(actions.bookingFailed(err.response.data.error))

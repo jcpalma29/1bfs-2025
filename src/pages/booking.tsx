@@ -1,15 +1,21 @@
 import BookingPage from "./booking/BookingPage"
 import { Layout } from "@/components/Layout"
+import { useBreakpoint } from "@/hooks/useBreakPoints"
 import clsx from "clsx"
 
-const Bookinag = () => {
-
+const Booking = () => {
+  const { isMobile } = useBreakpoint()
 
   return (
     <div>
       <Layout>
         <div id="landing_page" className="landing-content">
-          <div className="booking-container" id="booking_products">
+          <div
+            className={clsx("booking-container", {
+              "booking-mobile-container": isMobile,
+            })}
+            id="booking_products"
+          >
             <BookingPage />
           </div>
 
@@ -24,4 +30,4 @@ const Bookinag = () => {
   )
 }
 
-export default Bookinag
+export default Booking

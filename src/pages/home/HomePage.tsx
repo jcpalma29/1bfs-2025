@@ -18,24 +18,24 @@ export const HomePage = () => {
     router.push("/booking");
   }, [router]);
   return (
-    <div style={{ position: "relative", top: -50 }}>
+    <div style={{ position: "relative", top: -140 }}>
       <VideoPlayer />
       <div className="mt-4 home-container">
         <div className="heading-container">
-          <h1 className="mb-0 text-white">
+          <h1 className="mb-0 text-white ff-mi-bold">
             JOIN THE LARGEST
             <br /> CONTENT CREATOR EXPO!
           </h1>
           <h1
             className={`mb-9 ${
               isMobile ? "mobile-gradient-heading" : "gradient-heading"
-            }`}
+            } ff-mi-bold `}
           >
             JAN 11, 12 & 13, 2025 DUBAI
           </h1>
           <button
             onClick={handleBookTicket}
-            className="mt-4 fs-9 home-ticket-button"
+            className="mt-4 fs-9 home-ticket-button ff-mi-bold"
           >
             BOOK YOUR TICKET
           </button>
@@ -47,7 +47,7 @@ export const HomePage = () => {
           <h1 className="mb-0 text-center text-white">7800</h1>
           <p
             style={{ fontSize: subtitleSize, minWidth: "100px" }}
-            className="mb-0 text-center text-white"
+            className="mb-0 text-center text-white ff-mi-bold"
           >
             ATTENDEES
           </p>
