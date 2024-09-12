@@ -16,7 +16,7 @@ export const NavButton = ({ item, className }: NavButtonProps) => {
 
   const navButtonClassNames = useMemo(() => {
     return clsx(
-      " navButton",
+      " navButton ff-mi-bold",
 
       className
     );
