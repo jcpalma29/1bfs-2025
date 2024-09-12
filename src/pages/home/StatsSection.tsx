@@ -2,7 +2,7 @@
 import { useBreakpoint } from "@/hooks/useBreakPoints";
 import { useMemo } from "react";
 
-export const StatsSection = () => {
+const StatsSection = () => {
   const { isMobile } = useBreakpoint();
   const subtitleSize = useMemo(() => {
     if (isMobile) {
@@ -52,3 +52,5 @@ export const StatsSection = () => {
     </div>
   );
 };
+
+export default StatsSection;
