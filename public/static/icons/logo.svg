@@ -4,6 +4,8 @@
     <style>
       .cls-1, .cls-2 {
         fill: #fff;
+        width: 20vh
+        height: 30px
       }
 
       .cls-2 {

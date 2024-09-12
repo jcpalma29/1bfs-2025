@@ -1,15 +1,22 @@
 import { VideoPlayer } from "@/components/video/VideoPlayer";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
-import React, { useMemo } from "react";
+import { useRouter } from "next/router";
+import React, { useCallback, useMemo } from "react";
 
 export const HomePage = () => {
   const { isMobile } = useBreakpoint();
+  const router = useRouter();
+
   const subtitleSize = useMemo(() => {
     if (isMobile) {
       return "14px";
     }
     return "17px";
   }, [isMobile]);
+
+  const handleBookTicket = useCallback(() => {
+    router.push("/booking");
+  }, [router]);
   return (
     <div style={{ position: "relative", top: -50 }}>
       <VideoPlayer />
@@ -26,7 +33,10 @@ export const HomePage = () => {
           >
             JAN 11, 12 & 13, 2025 DUBAI
           </h1>
-          <button className="mt-4 fs-9 home-ticket-button">
+          <button
+            onClick={handleBookTicket}
+            className="mt-4 fs-9 home-ticket-button"
+          >
             BOOK YOUR TICKET
           </button>
         </div>

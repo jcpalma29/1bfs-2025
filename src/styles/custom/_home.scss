@@ -24,13 +24,11 @@ body {
     #0783e4 100%
   );
   color: #fff;
-  padding: 5px 20px;
+  padding: 5px 25px;
   border: none;
   border-radius: 30px;
+  min-width: 35px;
   display: flex;
-  min-width: 25vh;
-  width: 25px;
-  max-width: 25px;
   cursor: pointer;
 }
 
@@ -38,6 +36,7 @@ body {
   background: linear-gradient(to right, #4fbe8d 60%, #ffffff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
 
 .gradient-heading {
