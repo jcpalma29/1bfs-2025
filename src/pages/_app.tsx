@@ -1,3 +1,4 @@
+import { AlertContainer } from "@/components/alerts/AlertContainer"
 import store, { persistor } from "@/setup/redux/Store"
 import "@/styles/globals.scss"
 import type { AppProps } from "next/app"
@@ -22,6 +23,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <PersistGate persistor={persistor} loading={<div>Loading ...</div>}>
         <div className={`${montserrat.className} ${robotoCondensed.className}`}>
           <Component {...pageProps} />
+          <AlertContainer />
         </div>
       </PersistGate>
     </Provider>
