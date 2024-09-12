@@ -13,43 +13,21 @@ import { useBreakpoint } from "@/hooks/useBreakPoints"
 import { EVENT_CODE } from "@/config/env"
 import {
   BookingModelCreateParams,
-  // BookingResponseModel,
   ProductModelCreate,
 } from "@/components/models/BookingModel"
 import { CreateBooking } from "@/redux/axiosCrud"
-// import { loadStripe } from "@stripe/stripe-js"
-// import { useRouter } from "next/router"
-
-
+import { useRouter } from "next/router"
 
 const BookingPage = () => {
-  // const router = useRouter()
+  const router = useRouter()
   const { isMobile } = useBreakpoint()
+  const [loading, setLoading] = useState(false)
   const [selectedProducts, setSelectedProducts] = useState<string[]>([])
   const [price, setPrice] = useState(0)
-  // const [response, setResponse] = useState<BookingResponseModel>()
   const dispatch = useDispatch()
   const productCategories = useSelector(
     (state: RootState) => state.booking.productCategories
   )
-
-  // const stripePromise = loadStripe(
-  //   response?.publishableKey
-  // )
-
-  // useEffect(() => {
-  //   const query = new URLSearchParams(window.location.search)
-  //   if (query.get('success')) {
-  //     router.push("/success")
-  //     console.log('Order placed! You will receive an email confirmation.')
-  //   }
-
-  //   if (query.get('canceled')) {
-  //     router.push("/cancelled")
-  //     console.log('Order canceled -- continue to shop around and checkout when you’re ready.')
-  //   }
-
-  // }, [router])
 
   useEffect(() => {
     if (!productCategories) {
@@ -59,6 +37,7 @@ const BookingPage = () => {
 
   const handleBookTicket = useCallback(
     (categoryOrder: number, productCode?: string) => {
+      setLoading(true)
       const bookTicket = async () => {
         try {
           const eventCode = EVENT_CODE
@@ -94,8 +73,11 @@ const BookingPage = () => {
           }
           console.log("payload", payload)
           const response = await CreateBooking(payload)
-          // setResponse(response.data)
-          console.log("Booking created successfully:", response.data)
+          if (response.data?.sessionUrl) {
+            window.location.href = response.data.sessionUrl
+          } else {
+            console.error("Session URL is not available")
+          }
         } catch (error) {
           console.error("Error creating booking:", error)
         }
@@ -105,6 +87,21 @@ const BookingPage = () => {
     },
     [productCategories, selectedProducts]
   )
+
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search)
+    if (query.get("success")) {
+      router.push("/success")
+      console.log("Order placed! You will receive an email confirmation.")
+    }
+
+    if (query.get("canceled")) {
+      router.push("/cancelled")
+      console.log(
+        "Order canceled -- continue to shop around and checkout when you’re ready."
+      )
+    }
+  }, [router])
 
   const calculateTotalForTrackAccess = (selectedProductCodes: string[]) => {
     if (!productCategories) return 0
@@ -267,6 +264,7 @@ const BookingPage = () => {
                       }
                       type="button"
                       variant="text"
+                      disabled={loading}
                     >
                       BOOK YOUR TICKET
                     </Button>
@@ -289,7 +287,7 @@ const BookingPage = () => {
                         }
                         type="button"
                         variant="text"
-                        disabled={selectedProducts.length === 0}
+                        disabled={selectedProducts.length === 0 || loading}
                       >
                         BOOK YOUR TICKET
                       </Button>
