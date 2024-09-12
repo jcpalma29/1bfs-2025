@@ -1,6 +1,6 @@
 /* eslint-disable react/display-name */
+import Image from 'next/image'
 import React, {forwardRef} from 'react'
-import SVG from 'react-inlinesvg'
 
 type SpanProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>
 
@@ -12,11 +12,15 @@ export interface KTSVGProps extends SpanProps {
 }
 
 export const KTSVG = forwardRef<HTMLSpanElement, KTSVGProps>(
-  ({className = '', path, svgClassName, svgRef, ...spanProps}, ref) => {
+  ({className = '', path, svgClassName, ...spanProps}, ref) => {
     return (
       <span ref={ref} className={`svg-icon ${className}`} {...spanProps}>
-        <SVG innerRef={svgRef} src={path} className={svgClassName} />
+        <Image
+          src={path}
+          alt="photo"
+          className={svgClassName}
+        />
       </span>
-    )
+    );
   }
 )

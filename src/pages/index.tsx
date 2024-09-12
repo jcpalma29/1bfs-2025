@@ -47,7 +47,6 @@ export default function Home({ productCategories }: ServerSideProps) {
     }
   });
   return (
-    <>
       <div>
         <Layout>
           <div id="landing_page" className="landing-content">
@@ -71,6 +70,5 @@ export default function Home({ productCategories }: ServerSideProps) {
           </div>
         </Layout>
       </div>
-    </>
   );
 }

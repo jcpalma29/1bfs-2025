@@ -9,6 +9,7 @@ import { useScroll } from "../hooks/useScroll";
 import axios from "axios";
 import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
+import Footer from "./footer/Footer";
 import { Header } from "./layouts/header/Header";
 // import store from '../setup/redux/Store'
 
@@ -59,8 +60,7 @@ export const Layout = ({
 
           <div id="kt_content">{children}</div>
         </div>
-        <footer className="background-wrapper">footer</footer>
-        {/* <Footer /> */}
+        <Footer />
         {/* <AlertContainer /> */}
       </div>
     </LayoutProvider>
