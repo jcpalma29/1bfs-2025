@@ -3,6 +3,7 @@ import {useOnMount} from '../../hooks/useOnMount'
 import Markdown from 'markdown-to-jsx'
 import { MetronicIconButton } from '../icon/MetronicIconButton'
 import React from 'react'
+import close from '../../../public/static/images/icons/Close.svg'
 
 export interface AlertCreateOptions {
   message: string
@@ -53,18 +54,18 @@ export const Alert = ({children, variant = 'dark', timeout, alertKey, onClose}: 
   })
 
   return (
-    <div className={`alert alert-${variant} p-2`} role='alert'>
+    <div className={`alert alert-${variant} p-2`} role="alert">
       <MetronicIconButton
-        variant='text'
-        path='/static/images/icons/close.svg'
-        size='sm'
+        variant="text"
+        path={close}
+        size="sm"
         classes={{
-          icon: 'svg-icon-gray-700',
+          icon: "svg-icon-gray-700",
         }}
         onClick={handleClose}
-        tooltip='Close'
+        tooltip="Close"
       />
-      <Markdown>{String(children || '')}</Markdown>
+      <Markdown>{String(children || "")}</Markdown>
     </div>
-  )
+  );
 }
