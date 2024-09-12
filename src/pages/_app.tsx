@@ -1,21 +1,23 @@
-import { AlertContainer } from "@/components/alerts/AlertContainer"
-import store, { persistor } from "@/setup/redux/Store"
-import "@/styles/globals.scss"
-import type { AppProps } from "next/app"
-import { Montserrat, Roboto_Condensed } from "next/font/google"
-import { Provider } from "react-redux"
-import { PersistGate } from "redux-persist/integration/react"
+import { AlertContainer } from "@/components/alerts/AlertContainer";
+import store, { persistor } from "@/setup/redux/Store";
+import "@/styles/globals.scss";
+import type { AppProps } from "next/app";
+import { Montserrat, Roboto_Condensed } from "next/font/google";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
 // import { ProductCategoriesProvider } from "./booking/useBookingData"
 
 const montserrat = Montserrat({
   weight: "600",
   subsets: ["latin"],
-})
+  display: "swap",
+});
 
 const robotoCondensed = Roboto_Condensed({
   weight: "300",
   subsets: ["latin"],
-})
+  display: "swap",
+});
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -27,5 +29,5 @@ export default function App({ Component, pageProps }: AppProps) {
         </div>
       </PersistGate>
     </Provider>
-  )
+  );
 }

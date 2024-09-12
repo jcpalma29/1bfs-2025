@@ -1,47 +1,48 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { DraftJsRenderer } from "@/utils/DraftJsRenderer"
-import clsx from "clsx"
-import { Button } from "@/components/button/Button"
-import { useSelector } from "react-redux"
-import { ProductCategoryModel } from "@/components/models/ProductCategoryModel"
-import { RootState } from "@/setup/redux/Store"
-import { useDispatch } from "react-redux"
-import { actions } from "@/redux/BookingRedux"
-import { Spinner } from "@/components/Spinner"
-import { ProductModel } from "@/components/models/ProductModel"
-import { useBreakpoint } from "@/hooks/useBreakPoints"
-import { EVENT_CODE } from "@/config/env"
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
+import clsx from "clsx";
+import { Button } from "@/components/button/Button";
+import { useSelector } from "react-redux";
+import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
+import { RootState } from "@/setup/redux/Store";
+import { useDispatch } from "react-redux";
+import { actions } from "@/redux/BookingRedux";
+import { Spinner } from "@/components/Spinner";
+import { ProductModel } from "@/components/models/ProductModel";
+import { useBreakpoint } from "@/hooks/useBreakPoints";
+import { EVENT_CODE } from "@/config/env";
 import {
   BookingModelCreateParams,
   ProductModelCreate,
-} from "@/components/models/BookingModel"
-import { CreateBooking } from "@/redux/axiosCrud"
-import { useRouter } from "next/router"
+} from "@/components/models/BookingModel";
+import { CreateBooking } from "@/redux/axiosCrud";
+import { useRouter } from "next/router";
+import { montserrat } from "@/utils/Fonts";
 
 const BookingPage = () => {
-  const router = useRouter()
-  const { isMobile } = useBreakpoint()
-  const [loading, setLoading] = useState(false)
-  const [selectedProducts, setSelectedProducts] = useState<string[]>([])
-  const [price, setPrice] = useState(0)
-  const dispatch = useDispatch()
+  const router = useRouter();
+  const { isMobile } = useBreakpoint();
+  const [loading, setLoading] = useState(false);
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const [price, setPrice] = useState(0);
+  const dispatch = useDispatch();
   const productCategories = useSelector(
     (state: RootState) => state.booking.productCategories
-  )
+  );
 
   useEffect(() => {
     if (!productCategories) {
-      dispatch(actions.getProductCategories())
+      dispatch(actions.getProductCategories());
     }
-  }, [dispatch, productCategories])
+  }, [dispatch, productCategories]);
 
   const handleBookTicket = useCallback(
     (categoryOrder: number, productCode?: string) => {
-      setLoading(true)
+      setLoading(true);
       const bookTicket = async () => {
         try {
-          const eventCode = EVENT_CODE
-          let productsPayload: ProductModelCreate[] = []
+          const eventCode = EVENT_CODE;
+          let productsPayload: ProductModelCreate[] = [];
 
           if (categoryOrder === 2) {
             const selectedTrackAccessProducts = productCategories
@@ -50,88 +51,88 @@ const BookingPage = () => {
                 category.products.filter((product) =>
                   selectedProducts.includes(product.code)
                 )
-              )
+              );
 
             productsPayload = selectedTrackAccessProducts.map(
               (product: ProductModel) => ({
                 code: product.code,
                 qty: 1,
               })
-            )
+            );
           } else {
             if (productCode) {
               productsPayload.push({
                 code: productCode,
                 qty: 1,
-              })
+              });
             }
           }
 
           const payload: BookingModelCreateParams = {
             products: productsPayload,
             eventCode,
-          }
-          console.log("payload", payload)
-          const response = await CreateBooking(payload)
+          };
+          console.log("payload", payload);
+          const response = await CreateBooking(payload);
           if (response.data?.sessionUrl) {
-            window.location.href = response.data.sessionUrl
+            window.location.href = response.data.sessionUrl;
           } else {
-            console.error("Session URL is not available")
+            console.error("Session URL is not available");
           }
         } catch (error) {
-          console.error("Error creating booking:", error)
+          console.error("Error creating booking:", error);
         }
-      }
+      };
 
-      bookTicket()
+      bookTicket();
     },
     [productCategories, selectedProducts]
-  )
+  );
 
   useEffect(() => {
-    const query = new URLSearchParams(window.location.search)
+    const query = new URLSearchParams(window.location.search);
     if (query.get("success")) {
-      router.push("/success")
-      console.log("Order placed! You will receive an email confirmation.")
+      router.push("/success");
+      console.log("Order placed! You will receive an email confirmation.");
     }
 
     if (query.get("canceled")) {
-      router.push("/cancelled")
+      router.push("/cancelled");
       console.log(
         "Order canceled -- continue to shop around and checkout when you’re ready."
-      )
+      );
     }
-  }, [router])
+  }, [router]);
 
   const calculateTotalForTrackAccess = (selectedProductCodes: string[]) => {
-    if (!productCategories) return 0
+    if (!productCategories) return 0;
 
     const trackAccessCategory = productCategories.find(
       (category: ProductCategoryModel) => category.order === 2
-    )
+    );
 
-    if (!trackAccessCategory) return 0
+    if (!trackAccessCategory) return 0;
 
     const total = trackAccessCategory.products
       .filter((product: ProductModel) =>
         selectedProductCodes.includes(product.code)
       )
-      .reduce((sum: any, product: any) => sum + product.price, 0)
+      .reduce((sum: any, product: any) => sum + product.price, 0);
 
-    return total
-  }
+    return total;
+  };
 
   const handleProductSelection = (productCode: string) => {
     setSelectedProducts((prevSelected) => {
       const updatedSelected = prevSelected.includes(productCode)
         ? prevSelected.filter((code) => code !== productCode)
-        : [...prevSelected, productCode]
-      const newPrice = calculateTotalForTrackAccess(updatedSelected)
-      setPrice(newPrice)
+        : [...prevSelected, productCode];
+      const newPrice = calculateTotalForTrackAccess(updatedSelected);
+      setPrice(newPrice);
 
-      return updatedSelected
-    })
-  }
+      return updatedSelected;
+    });
+  };
 
   const totalAmountTrackAccess = useMemo(() => {
     if (price > 0) {
@@ -140,17 +141,17 @@ const BookingPage = () => {
           <h4 className="pt-3 ms-3">AED</h4>
           <h2 className="mb-0 me-2">{price}</h2>
         </div>
-      )
+      );
     }
-    return null
-  }, [price])
+    return null;
+  }, [price]);
 
   if (!productCategories || productCategories.length === 0) {
-    return <Spinner className="ms-2" />
+    return <Spinner className="ms-2" />;
   }
 
   return (
-    <div className="booking-page">
+    <div className={`booking-page ${montserrat.className}`}>
       <div className="booking-title">
         <h1 className="fw-bold">CHOOSE YOUR TICKET</h1>
       </div>
@@ -298,7 +299,7 @@ const BookingPage = () => {
             ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default BookingPage
+export default BookingPage;

@@ -1,8 +1,8 @@
-import clsx from "clsx";
 import Image from "next/image";
-import React from "react";
+import React, { useCallback } from "react";
 import { NavButton } from "./NavButton";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
+import { useRouter } from "next/router";
 
 export interface NavHeaderItemsProps {
   title: string;
@@ -15,10 +15,24 @@ interface NavHeaderProps {
 }
 export const NavHeader = ({ items }: NavHeaderProps) => {
   const { isMobile } = useBreakpoint();
+  const router = useRouter();
+
+  const handleRedirect = useCallback(
+    (value?: string) => {
+      switch (value) {
+        case "home":
+          router.push("/");
+          break;
+        case "booking":
+          router.push("/booking");
+      }
+    },
+    [router]
+  );
   return (
-    <div className="header-container">
+    <div className="header-container ">
       <div className="nav-container">
-        <div className="logo-container">
+        <div onClick={() => handleRedirect("home")} className="logo-container">
           <Image
             src={"/static/icons/logo.svg"}
             className={`${"logo-header"}`}
@@ -29,20 +43,17 @@ export const NavHeader = ({ items }: NavHeaderProps) => {
         </div>
         <div className="nav-bar-container align-items-center justify-content-center align-content-center">
           {isMobile ? (
-            <div className="d-flex justify-content-between align-items-center h-100 gap-5 py-2 px-5">
+            <div className="d-flex justify-content-between align-items-center h-100 gap-5 py-0 px-5">
               <div>
-                <button className="btn btn-lg p-1 drawer-button hamburger-menu">
-                  <i
-                    className="fa fa-bars"
-                    style={{ fontSize: "20px", color: "white" }}
-                  ></i>
+                <button className="drawer-button">
+                  <span className="hamburger-icon">&#9776;</span>
                 </button>
               </div>
             </div>
           ) : (
             <div className="d-flex justify-content-between align-items-center h-100 gap-5 align-content-center">
               <div
-                className="d-flex gap-2 gap-md-3 gap-lg-2 py-2 align-items-center"
+                className="d-flex gap-2 gap-md-3 gap-lg-3 py-2 align-items-center"
                 style={{
                   overflowX: "hidden",
                   // whiteSpace: 'nowrap',
@@ -68,7 +79,12 @@ export const NavHeader = ({ items }: NavHeaderProps) => {
               minWidth: "200px",
             }}
           >
-            <button className={"nav-book-button"}>Book your Ticket</button>
+            <button
+              onClick={() => handleRedirect("booking")}
+              className={"nav-book-button"}
+            >
+              Book your Ticket
+            </button>
           </div>
         )}
       </div>

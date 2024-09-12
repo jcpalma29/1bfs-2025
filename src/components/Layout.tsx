@@ -12,55 +12,56 @@ import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
 import { NavHeader, NavHeaderItemsProps } from "./layouts/header/NavHeader";
 import content from "../../public/content/content.json";
+import { montserrat } from "@/utils/Fonts";
 
 // import store from '../setup/redux/Store'
 
 interface LayoutProps {
-  children: ReactNode
-  className?: string
+  children: ReactNode;
+  className?: string;
 }
 _redux.setupAxios(axios);
 
 const CONTENT = content;
 
-export const Layout = ({
-  children,
-  className,
-}: LayoutProps) => {
-  const router = useRouter()
-  const { handleClickScroll } = useScroll()
+export const Layout = ({ children, className }: LayoutProps) => {
+  const router = useRouter();
+  const { handleClickScroll } = useScroll();
 
   const NAV_HEADER_ITEMS = useMemo(() => {
     return CONTENT.nav as NavHeaderItemsProps[];
   }, []);
 
   useEffect(() => {
-    const { asPath } = router
+    const { asPath } = router;
     if (!asPath.includes("#")) {
       setTimeout(() => {
-        window.scrollTo(0, 0)
-      }, 200)
+        window.scrollTo(0, 0);
+      }, 200);
     } else {
       setTimeout(() => {
-        const index = asPath.indexOf("#")
+        const index = asPath.indexOf("#");
         handleClickScroll(
           asPath.substring(index + 1, asPath.length).replaceAll("-", "_")
-        )
-      }, 400)
+        );
+      }, 400);
     }
-  }, [handleClickScroll, router, router.events])
+  }, [handleClickScroll, router, router.events]);
 
   return (
     <LayoutProvider>
       <div
         id="kt_wrapper"
-        className={clsx(
-          "min-vh-100 d-flex flex-column justify-content-between",
-          className
-        )}
+        className={
+          (clsx(
+            "min-vh-100 d-flex flex-column justify-content-between",
+            className
+          ),
+          montserrat.className)
+        }
       >
         <MetaCustomHead />
-        <div >
+        <div>
           <NavHeader items={NAV_HEADER_ITEMS} />
 
           <div id="kt_content">{children}</div>
@@ -68,5 +69,5 @@ export const Layout = ({
         <Footer />
       </div>
     </LayoutProvider>
-  )
-}
+  );
+};
