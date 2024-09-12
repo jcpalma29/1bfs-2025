@@ -8,9 +8,15 @@
 
   .booking-container {
     padding-top : 55px;
-    padding-left: 80px;
-    padding-right: 80px;
-    padding-bottom: 80px;
+    padding-left: 100px;
+    padding-right: 100px;
+    padding-bottom: 100px;
+  }
+  .booking-mobile-container {
+    padding-top : 35px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
   }
 
   .booking-title {
@@ -23,6 +29,15 @@
     justify-content: center;
     gap: 20px;
     padding-bottom: 40px;
+    flex-wrap: wrap; 
+    overflow: hidden; 
+  }
+
+  .ticket-options-mobile {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    gap: 20px;
   }
   
   .ticket-card {
@@ -30,22 +45,32 @@
     border-radius: 10px;
     padding-top: 20px;
     padding-bottom: 20px;
-    width: 350px;
-    // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px; 
     border: 1px solid #222;
-
+    min-height: 45vh;
   }
   
-  .ticket-card h4 {
+  .ticket-price  h6 {
+    font-size: 14px;
+    color: 'primary';
+    margin-top: 18px;
+  }
+  .ticket-price h5 {
     font-size: 15px;
-    margin-bottom: 5px;
+    // margin-bottom: 8px;
+    color: 'primary';
+  }
+  
+  .ticket-price h4 {
+    font-size: 20px;
+    // margin-bottom: 8px;
     color: 'primary';
   }
   
   .ticket-price h3 {
-    font-size: 15px;
+    font-size: 30px;
     color: 'primary';
-    margin-top: 18px;
+    font-weight: 600;
   }
   .ticket-price h2 {
     font-size: 35px;

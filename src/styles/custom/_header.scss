@@ -1,20 +1,91 @@
 .header-container {
-  background-image: linear-gradient(to bottom, #05d142 50%, #05d1424e 100%);
-  z-index: -1;
+  background-image: linear-gradient(
+    to top,
+    #307c7900 10%,
+    #56d243 50%,
+    #56d243 100%
+  );
+  z-index: 10;
   width: 100%;
-  height: 8vh;
+  height: 12vh;
+  background-color: "transparent";
 }
 
-.logo-header {
+.mobile-logo-header {
   background: transparent;
-  width: 18vh;
+  width: 150vh;
   height: auto;
   z-index: 1;
 }
 
-.logo-container {
-  padding: 10px 20px;
+.logo-header {
+  background: transparent;
+  width: 19vh;
+  height: auto;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.nav-container {
+  padding: 22px 25px;
   align-items: center;
   align-content: center;
   display: flex;
+
+  overflow: auto;
+  align-self: center;
+  flex-direction: row;
+  justify-content: space-around;
+}
+.drawer-button {
+  border: none;
+  display: flex;
+
+  background-color: transparent;
+}
+
+.nav-bar-container {
+  padding: 0 40px;
+  overflow: hidden;
+  justify-content: center;
+  justify-self: center;
+  align-items: center;
+  align-content: center;
+  align-self: center;
+}
+
+.nav-button {
+  color: #fff;
+  margin: 0px 20px;
+  border: none;
+  display: flex;
+  background-color: transparent;
+  cursor: pointer;
+  z-index: 1;
+  font-weight: 600;
+  text-transform: uppercase;
+  min-width: auto;
+  flex-wrap: wrap;
+  max-lines: 1;
+}
+
+.nav-book-button {
+  background-color: #092330;
+  color: #fff;
+  padding: 5px 15px;
+  border: none;
+  border-radius: 30px;
+  min-width: 50px;
+  display: flex;
+  cursor: pointer;
+  text-transform: uppercase;
+  z-index: 1;
+}
+.logo-container {
+  align-items: center;
+  align-content: center;
+  display: flex;
+
+  align-self: center;
+  padding-left: 25px;
 }
