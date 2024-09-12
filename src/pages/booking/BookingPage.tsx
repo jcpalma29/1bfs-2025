@@ -1,35 +1,171 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
 import clsx from "clsx";
 import { Button } from "@/components/button/Button";
-import { useProductCategories } from "./useBookingData";
+import { useSelector } from "react-redux";
+import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
+import { RootState } from "@/setup/redux/Store";
+import { useDispatch } from "react-redux";
+import { actions } from "@/redux/BookingRedux";
+import { Spinner } from "@/components/Spinner";
+import { ProductModel } from "@/components/models/ProductModel";
+import { useBreakpoint } from "@/hooks/useBreakPoints";
+import { EVENT_CODE } from "@/config/env";
+import {
+  BookingModelCreateParams,
+  // BookingResponseModel,
+  ProductModelCreate,
+} from "@/components/models/BookingModel";
+import { CreateBooking } from "@/redux/axiosCrud";
 import { montserrat } from "../../../public/static/fonts/fonts";
+// import { loadStripe } from "@stripe/stripe-js"
+// import { useRouter } from "next/router"
 
 const BookingPage = () => {
+  // const router = useRouter()
+  const { isMobile } = useBreakpoint();
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
-  const { productCategories } = useProductCategories();
+  const [price, setPrice] = useState(0);
+  // const [response, setResponse] = useState<BookingResponseModel>()
+  const dispatch = useDispatch();
+  const productCategories = useSelector(
+    (state: RootState) => state.booking.productCategories
+  );
 
-  const handleBookTicket = useCallback(() => {}, []);
+  // const stripePromise = loadStripe(
+  //   response?.publishableKey
+  // )
+
+  // useEffect(() => {
+  //   const query = new URLSearchParams(window.location.search)
+  //   if (query.get('success')) {
+  //     router.push("/success")
+  //     console.log('Order placed! You will receive an email confirmation.')
+  //   }
+
+  //   if (query.get('canceled')) {
+  //     router.push("/cancelled")
+  //     console.log('Order canceled -- continue to shop around and checkout when you’re ready.')
+  //   }
+
+  // }, [router])
+
+  useEffect(() => {
+    if (!productCategories) {
+      dispatch(actions.getProductCategories());
+    }
+  }, [dispatch, productCategories]);
+
+  const handleBookTicket = useCallback(
+    (categoryOrder: number, productCode?: string) => {
+      const bookTicket = async () => {
+        try {
+          const eventCode = EVENT_CODE;
+          let productsPayload: ProductModelCreate[] = [];
+
+          if (categoryOrder === 2) {
+            const selectedTrackAccessProducts = productCategories
+              .filter((category: ProductCategoryModel) => category.order === 2)
+              .flatMap((category: ProductCategoryModel) =>
+                category.products.filter((product) =>
+                  selectedProducts.includes(product.code)
+                )
+              );
+
+            productsPayload = selectedTrackAccessProducts.map(
+              (product: ProductModel) => ({
+                code: product.code,
+                qty: 1,
+              })
+            );
+          } else {
+            if (productCode) {
+              productsPayload.push({
+                code: productCode,
+                qty: 1,
+              });
+            }
+          }
+
+          const payload: BookingModelCreateParams = {
+            products: productsPayload,
+            eventCode,
+          };
+          console.log("payload", payload);
+          const response = await CreateBooking(payload);
+          // setResponse(response.data)
+          console.log("Booking created successfully:", response.data);
+        } catch (error) {
+          console.error("Error creating booking:", error);
+        }
+      };
+
+      bookTicket();
+    },
+    [productCategories, selectedProducts]
+  );
+
+  const calculateTotalForTrackAccess = (selectedProductCodes: string[]) => {
+    if (!productCategories) return 0;
+
+    const trackAccessCategory = productCategories.find(
+      (category: ProductCategoryModel) => category.order === 2
+    );
+
+    if (!trackAccessCategory) return 0;
+
+    const total = trackAccessCategory.products
+      .filter((product: ProductModel) =>
+        selectedProductCodes.includes(product.code)
+      )
+      .reduce((sum: any, product: any) => sum + product.price, 0);
+
+    return total;
+  };
 
   const handleProductSelection = (productCode: string) => {
-    setSelectedProducts((prevSelected) =>
-      prevSelected.includes(productCode)
+    setSelectedProducts((prevSelected) => {
+      const updatedSelected = prevSelected.includes(productCode)
         ? prevSelected.filter((code) => code !== productCode)
-        : [...prevSelected, productCode]
-    );
+        : [...prevSelected, productCode];
+      const newPrice = calculateTotalForTrackAccess(updatedSelected);
+      setPrice(newPrice);
+
+      return updatedSelected;
+    });
   };
+
+  const totalAmountTrackAccess = useMemo(() => {
+    if (price > 0) {
+      return (
+        <div className="d-flex justify-content-center px-3 ticket-price">
+          <h4 className="pt-3 ms-3">AED</h4>
+          <h2 className="mb-0 me-2">{price}</h2>
+        </div>
+      );
+    }
+    return null;
+  }, [price]);
+
+  if (!productCategories || productCategories.length === 0) {
+    return <Spinner className="ms-2" />;
+  }
 
   return (
     <div className={`booking-page ${montserrat.className}`}>
       <div className="booking-title">
         <h1 className="fw-bold">CHOOSE YOUR TICKET</h1>
       </div>
-      <div className="ticket-options">
+      <div
+        className={clsx("ticket-options", {
+          "ticket-options-mobile": isMobile,
+        })}
+      >
         {productCategories &&
           productCategories.length > 0 &&
           productCategories
-            .sort((a, b) => a.order - b.order)
-            .map((category) => (
+            .sort((a: any, b: any) => a.order - b.order)
+            .map((category: ProductCategoryModel) => (
               <div key={category.code}>
                 {category.name === "TRACK ACCESS" ? (
                   <>
@@ -44,7 +180,12 @@ const BookingPage = () => {
                   </>
                 )}
 
-                <div className={clsx("pt-6 mt-3", "ticket-card")}>
+                <div
+                  className={clsx("mt-3", "ticket-card", {
+                    "pt-1": category.order === 2,
+                    "pt-6": category.order !== 2,
+                  })}
+                >
                   <div className="ticket-price">
                     {category.products
                       .sort((a, b) => a.order - b.order)
@@ -53,19 +194,26 @@ const BookingPage = () => {
                           {category.order === 2 ? (
                             <>
                               <div key={product.code}>
-                                <div className="d-flex flex-row justify-content-between border-bottom">
-                                  <h4 className="fw-bold d-flex align-items-center">
-                                    {product.name}
-                                  </h4>
-                                  <div className="d-flex flex-row align-items-end">
-                                    <h3>AED</h3>
-                                    <h2 className=""> {product.price}</h2>
-                                  </div>
+                                <div
+                                  className="d-flex flex-row justify-content-between align-items-center"
+                                  style={{
+                                    borderBottom: "1px solid black",
+                                  }}
+                                >
+                                  <h5 className="fw-bold ps-4 pt-8">
+                                    {product.name.toUpperCase()}
+                                  </h5>
 
-                                  <div className="form-check mt-2">
+                                  <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
+                                    <h6 className="mb-2 me-1">AED</h6>
+                                    <h3 className="mb-0 me-2">
+                                      {product.price}
+                                    </h3>
+                                  </div>
+                                  <div className="form-check pe-3">
                                     <input
                                       type="checkbox"
-                                      className="form-check-input"
+                                      className="custom-checkbox-as-radio"
                                       id={`product-${product.code}`}
                                       checked={selectedProducts.includes(
                                         product.code
@@ -85,13 +233,12 @@ const BookingPage = () => {
                                   .sort((a, b) => a.order - b.order)
                                   .map((product) => (
                                     <div key={product.code}>
-                                      <h4 className="fw-bold">
+                                      <h5 className="fw-bold pt-2">
                                         {product.name}
-                                      </h4>
+                                      </h5>
                                       <div className="d-flex flex-row justify-content-center">
-                                        <h3>AED</h3>
+                                        <h4 className="pt-3">AED</h4>
                                         <h2 className="ps-1">
-                                          {" "}
                                           {product.price}
                                         </h2>
                                       </div>
@@ -114,7 +261,9 @@ const BookingPage = () => {
                           ? "booking-btn"
                           : "booking-btn-gold"
                       )}
-                      onClick={handleBookTicket}
+                      onClick={() =>
+                        handleBookTicket(category.order, category.code)
+                      }
                       type="button"
                       variant="text"
                     >
@@ -125,19 +274,25 @@ const BookingPage = () => {
                     <DraftJsRenderer>{category.instructions}</DraftJsRenderer>
                   </ul>
                   {category.order === 2 && (
-                    <Button
-                      id="book-ticket"
-                      size="sm"
-                      className={clsx(
-                        "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
-                        "booking-btn-rainbow"
-                      )}
-                      onClick={handleBookTicket}
-                      type="button"
-                      variant="text"
-                    >
-                      BOOK YOUR TICKET
-                    </Button>
+                    <>
+                      {totalAmountTrackAccess}
+                      <Button
+                        id="book-ticket"
+                        size="sm"
+                        className={clsx(
+                          "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
+                          "booking-btn-rainbow"
+                        )}
+                        onClick={() =>
+                          handleBookTicket(category.order, category.code)
+                        }
+                        type="button"
+                        variant="text"
+                        disabled={selectedProducts.length === 0}
+                      >
+                        BOOK YOUR TICKET
+                      </Button>
+                    </>
                   )}
                 </div>
               </div>
