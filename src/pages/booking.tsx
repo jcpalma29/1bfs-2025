@@ -7,7 +7,7 @@ const Booking = () => {
   const { isMobile } = useBreakpoint()
 
   return (
-    <div>
+    <div className="booking-background-wrapper">
       <Layout>
         <div id="landing_page" className="landing-content">
           <div
