@@ -13,14 +13,14 @@ import { RootState } from "@/setup/redux/Store";
 import { useDispatch } from "react-redux";
 import { actions } from "@/redux/BookingRedux";
 import { Spinner } from "@/components/Spinner";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
 import { ProductModelCreate } from "@/components/models/BookingModel";
-import { montserrat } from "@/utils/Fonts";
 import { FormStep } from "./BookingWizard.tsx/BookingWizard";
 import { FormikContextType } from "formik";
 import { BookingWizardProductInfoValues } from "./BookingWizard.tsx/steps/BookingWizardProductInfo";
 import { ProductModel } from "@/components/models/ProductModel";
 import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
+import { Col, Container, Row } from "react-bootstrap";
+import { useOnChange } from "@/hooks/useOnChange";
 
 export interface BookingPageProps<T extends BookingWizardProductInfoValues> {
   setCurrentStep: (value: SetStateAction<FormStep>) => void;
@@ -32,7 +32,6 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
   setCurrentStep,
   formik,
 }: BookingPageProps<T>) => {
-  const { isMobile } = useBreakpoint();
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [price, setPrice] = useState(0);
   const dispatch = useDispatch();
@@ -45,6 +44,16 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
       dispatch(actions.getProductCategories());
     }
   }, [dispatch, productCategories]);
+  useOnChange(productCategories, () => {
+    if (productCategories.length) {
+      const found = productCategories.find(
+        (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
+      );
+      if (found && found.products.length) {
+        handleProductSelection(found.products[0].code);
+      }
+    }
+  });
 
   const handleBookTicket = useCallback(
     (isMultipleProducts: boolean, productCategoryCode?: string) => {
@@ -147,149 +156,291 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
   }
 
   return (
-    <div className={`booking-page ${montserrat.className}`}>
-      <div className="booking-title">
-        <h1 className="fw-bold">CHOOSE YOUR TICKET</h1>
-      </div>
-      <div
-        className={clsx("ticket-options", {
-          "ticket-options-mobile": isMobile,
-        })}
-      >
-        {productCategories &&
-          productCategories.length > 0 &&
-          productCategories
-            .sort((a: any, b: any) => a.order - b.order)
-            .map((category: ProductCategoryModel) => (
-              <div key={category.code}>
-                {category.name === "TRACK ACCESS" ? (
-                  <>
-                    <h4 className="fw-bold">
-                      CHOOSE YOUR <br />
-                      TRACK ACCESS
-                    </h4>
-                  </>
-                ) : (
-                  <>
-                    <h4 className="fw-bold pt-1 pb-4">{category.name}</h4>
-                  </>
-                )}
+    <>
+      <Container fluid>
+        <Row className="text-center">
+          <h1 className="fw-bold text-white pb-3">CHOOSE YOUR TICKET</h1>
+        </Row>
+        <Row>
+          {productCategories &&
+            productCategories.length > 0 &&
+            productCategories
+              .sort((a: any, b: any) => a.order - b.order)
+              .map((category: ProductCategoryModel) => (
+                <Col key={category.code} className="mb-5">
+                  <Container className="text-center booking-page-white">
+                    {category.name === "TRACK ACCESS" ? (
+                      <>
+                        <h4 className="fw-bold pt-4 pb-4">
+                          CHOOSE YOUR <br />
+                          TRACK ACCESS
+                        </h4>
+                      </>
+                    ) : (
+                      <>
+                        <h4 className="fw-bold pt-4 pb-4">{category.name}</h4>
+                      </>
+                    )}
+                    <Container className="ticket-card-copy px-0">
+                      {category.products
+                        .sort((a, b) => a.order - b.order)
+                        .map((product) => (
+                          <>
+                            {category.products.length > 1 ? (
+                              <>
+                                <div key={product.code}>
+                                  <div
+                                    className="d-flex flex-row justify-content-between align-items-center"
+                                    style={{
+                                      borderBottom: "1px solid black",
+                                    }}
+                                  >
+                                    <p className="fw-bold ps-2 pt-8 mb-0">
+                                      {product.name.toUpperCase()}
+                                    </p>
 
-                <div
-                  className={clsx("mt-3", "ticket-card", {
-                    "pt-1": category.name === "TRACK ACCESS",
-                    "pt-6": category.name !== "TRACK ACCESS",
-                  })}
-                >
-                  <div className="ticket-price">
-                    {category.products
-                      .sort((a, b) => a.order - b.order)
-                      .map((product) => (
-                        <>
-                          {category.products.length > 1 ? (
-                            <>
-                              <div key={product.code}>
-                                <div
-                                  className="d-flex flex-row justify-content-between align-items-center"
-                                  style={{
-                                    borderBottom: "1px solid black",
-                                  }}
-                                >
-                                  <h5 className="fw-bold ps-4 pt-8">
-                                    {product.name.toUpperCase()}
-                                  </h5>
-
-                                  <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
-                                    <h6 className="mb-2 me-1">AED</h6>
-                                    <h3 className="mb-0 me-2">
-                                      {product.price}
-                                    </h3>
-                                  </div>
-                                  <div className="form-check pe-3">
-                                    <input
-                                      type="checkbox"
-                                      className="custom-checkbox-as-radio"
-                                      id={`product-${product.code}`}
-                                      checked={selectedProducts.includes(
-                                        product.code
-                                      )}
-                                      onChange={() =>
-                                        handleProductSelection(product.code)
-                                      }
-                                    />
+                                    <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
+                                      <h6 className="me-1 pt-1 mb-0">AED</h6>
+                                      <h3 className="mb-0 me-2">
+                                        {product.price}
+                                      </h3>
+                                    </div>
+                                    <div className="form-check checkbox-access pe-3">
+                                      <input
+                                        type="checkbox"
+                                        className="custom-checkbox-as-radio"
+                                        id={`product-${product.code}`}
+                                        checked={selectedProducts.includes(
+                                          product.code
+                                        )}
+                                        onChange={() =>
+                                          handleProductSelection(product.code)
+                                        }
+                                      />
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                            </>
-                          ) : (
-                            <>
-                              <div className="ticket-price">
-                                {category.products
-                                  .sort((a, b) => a.order - b.order)
-                                  .map((product) => (
-                                    <div key={product.code}>
-                                      <h5 className="fw-bold pt-2">
-                                        {product.name}
-                                      </h5>
-                                      <div className="d-flex flex-row justify-content-center">
-                                        <h4 className="pt-3">AED</h4>
-                                        <h2 className="ps-1">
-                                          {product.price}
-                                        </h2>
+                              </>
+                            ) : (
+                              <>
+                                <div className="ticket-price">
+                                  {category.products
+                                    .sort((a, b) => a.order - b.order)
+                                    .map((product) => (
+                                      <div key={product.code}>
+                                        <h5 className="fw-bold pt-2">
+                                          {product.name}
+                                        </h5>
+                                        <div className="d-flex flex-row justify-content-center">
+                                          <h4 className="pt-3">AED</h4>
+                                          <h2 className="ps-1">
+                                            {product.price}
+                                          </h2>
+                                        </div>
                                       </div>
-                                    </div>
-                                  ))}
-                              </div>
-                            </>
+                                    ))}
+                                </div>
+                              </>
+                            )}
+                          </>
+                        ))}
+                      {category.products.length === 1 && (
+                        <Button
+                          id="book-ticket"
+                          size="sm"
+                          className={clsx(
+                            "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
+                            category.name === "ALL ACCESS"
+                              ? "booking-btn"
+                              : "booking-btn-gold"
                           )}
-                        </>
-                      ))}
-                  </div>
-
-                  {category.products.length === 1 && (
-                    <Button
-                      id="book-ticket"
-                      size="sm"
-                      className={clsx(
-                        "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
-                        category.name === "ALL ACCESS"
-                          ? "booking-btn"
-                          : "booking-btn-gold"
+                          onClick={() => handleBookTicket(false, category.code)}
+                          type="button"
+                          variant="text"
+                        >
+                          BOOK YOUR TICKET
+                        </Button>
                       )}
-                      onClick={() => handleBookTicket(false, category.code)}
-                      type="button"
-                      variant="text"
-                    >
-                      BOOK YOUR TICKET
-                    </Button>
-                  )}
-                  <ul className="ticket-details">
-                    <DraftJsRenderer>{category.instructions}</DraftJsRenderer>
-                  </ul>
-                  {category.products.length > 1 && (
+                      <div className="ticket-card-instructions">
+                        <ul className="ticket-details-copy">
+                          <DraftJsRenderer>
+                            {category.instructions}
+                          </DraftJsRenderer>
+                        </ul>
+                      </div>
+
+                      {category.products.length > 1 && (
+                        <>
+                          {totalAmountTrackAccess}
+                          <Button
+                            id="book-ticket"
+                            size="sm"
+                            className={clsx(
+                              "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
+                              "booking-btn-rainbow"
+                            )}
+                            onClick={() =>
+                              handleBookTicket(true, category.code)
+                            }
+                            type="button"
+                            variant="text"
+                            disabled={selectedProducts.length === 0}
+                          >
+                            BOOK YOUR TICKET
+                          </Button>
+                        </>
+                      )}
+                    </Container>
+                  </Container>
+                </Col>
+              ))}
+        </Row>
+      </Container>
+
+      {/* <div className={`booking-page ${montserrat.className}`}>
+        <div className="booking-title">
+          <h1 className="fw-bold">CHOOSE YOUR TICKET</h1>
+        </div>
+        <div
+          className={clsx("ticket-options", {
+            "ticket-options-mobile": isMobile,
+          })}
+        >
+          {productCategories &&
+            productCategories.length > 0 &&
+            productCategories
+              .sort((a: any, b: any) => a.order - b.order)
+              .map((category: ProductCategoryModel) => (
+                <div key={category.code}>
+                  {category.name === "TRACK ACCESS" ? (
                     <>
-                      {totalAmountTrackAccess}
+                      <h4 className="fw-bold">
+                        CHOOSE YOUR <br />
+                        TRACK ACCESS
+                      </h4>
+                    </>
+                  ) : (
+                    <>
+                      <h4 className="fw-bold pt-1 pb-4">{category.name}</h4>
+                    </>
+                  )}
+
+                  <div
+                    className={clsx("mt-3", "ticket-card", {
+                      "pt-1": category.name === "TRACK ACCESS",
+                      "pt-6": category.name !== "TRACK ACCESS",
+                    })}
+                  >
+                    <div className="ticket-price">
+                      {category.products
+                        .sort((a, b) => a.order - b.order)
+                        .map((product) => (
+                          <>
+                            {category.products.length > 1 ? (
+                              <>
+                                <div key={product.code}>
+                                  <div
+                                    className="d-flex flex-row justify-content-between align-items-center"
+                                    style={{
+                                      borderBottom: "1px solid black",
+                                    }}
+                                  >
+                                    <h5 className="fw-bold ps-4 pt-8">
+                                      {product.name.toUpperCase()}
+                                    </h5>
+
+                                    <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
+                                      <h6 className="mb-2 me-1">AED</h6>
+                                      <h3 className="mb-0 me-2">
+                                        {product.price}
+                                      </h3>
+                                    </div>
+                                    <div className="form-check pe-3">
+                                      <input
+                                        type="checkbox"
+                                        className="custom-checkbox-as-radio"
+                                        id={`product-${product.code}`}
+                                        checked={selectedProducts.includes(
+                                          product.code
+                                        )}
+                                        onChange={() =>
+                                          handleProductSelection(product.code)
+                                        }
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+                              </>
+                            ) : (
+                              <>
+                                <div className="ticket-price">
+                                  {category.products
+                                    .sort((a, b) => a.order - b.order)
+                                    .map((product) => (
+                                      <div key={product.code}>
+                                        <h5 className="fw-bold pt-2">
+                                          {product.name}
+                                        </h5>
+                                        <div className="d-flex flex-row justify-content-center">
+                                          <h4 className="pt-3">AED</h4>
+                                          <h2 className="ps-1">
+                                            {product.price}
+                                          </h2>
+                                        </div>
+                                      </div>
+                                    ))}
+                                </div>
+                              </>
+                            )}
+                          </>
+                        ))}
+                    </div>
+
+                    {category.products.length === 1 && (
                       <Button
                         id="book-ticket"
                         size="sm"
                         className={clsx(
-                          "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
-                          "booking-btn-rainbow"
+                          "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
+                          category.name === "ALL ACCESS"
+                            ? "booking-btn"
+                            : "booking-btn-gold"
                         )}
-                        onClick={() => handleBookTicket(true, category.code)}
+                        onClick={() => handleBookTicket(false, category.code)}
                         type="button"
                         variant="text"
-                        disabled={selectedProducts.length === 0}
                       >
                         BOOK YOUR TICKET
                       </Button>
-                    </>
-                  )}
+                    )}
+                    <ul className="ticket-details">
+                      <DraftJsRenderer>{category.instructions}</DraftJsRenderer>
+                    </ul>
+                    {category.products.length > 1 && (
+                      <>
+                        {totalAmountTrackAccess}
+                        <Button
+                          id="book-ticket"
+                          size="sm"
+                          className={clsx(
+                            "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
+                            "booking-btn-rainbow"
+                          )}
+                          onClick={() => handleBookTicket(true, category.code)}
+                          type="button"
+                          variant="text"
+                          disabled={selectedProducts.length === 0}
+                        >
+                          BOOK YOUR TICKET
+                        </Button>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-      </div>
-    </div>
+              ))}
+        </div>
+      </div> */}
+    </>
   );
 };
 

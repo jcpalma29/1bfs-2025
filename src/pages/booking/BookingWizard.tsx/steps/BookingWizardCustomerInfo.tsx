@@ -5,13 +5,17 @@ import clsx from "clsx";
 import { AxiosError } from "axios";
 import { FormikContextType, useFormik } from "formik";
 import * as Yup from "yup";
-import {FormStep, StepOrder } from "../BookingWizard";
+import { FormStep, StepOrder } from "../BookingWizard";
 import { useAuthStepperState } from "../../../../hooks/useAuthStepperState";
 import { useOnChange } from "@/hooks/useOnChange";
 import { LoginFields } from "@/components/forms/LoginFields";
 import { DigitInput } from "@/components/inputs/DigitInput";
 import { LoginHeader } from "@/components/forms/LoginHeader";
-import { AuthLogin, validateMfa, VerifyCustomerBookingAuthToken, } from "@/redux/axiosCrud";
+import {
+  AuthLogin,
+  validateMfa,
+  VerifyCustomerBookingAuthToken,
+} from "@/redux/axiosCrud";
 import { actions } from "@/redux/AuthRedux";
 import { Button } from "@/components/button/Button";
 
@@ -40,8 +44,8 @@ export interface BookingWizardCustomerInfoProps {
   handlePreviousClick: () => void;
   handleNextClick: () => void;
   currentStep: FormStep;
-  setIsSubmit: (data: boolean) => void
-  setToken: (token: string) => void
+  setIsSubmit: (data: boolean) => void;
+  setToken: (token: string) => void;
 }
 
 const BookingWizardCustomerInfo = ({
@@ -61,7 +65,6 @@ BookingWizardCustomerInfoProps) => {
   const [authToken, setAuthToken] = useState<string>();
   const dispatch = useDispatch();
 
-
   const sendRequestByOTP = useCallback(
     async (
       otp: string,
@@ -73,13 +76,11 @@ BookingWizardCustomerInfoProps) => {
           const { data } = await validateMfa(otp, authToken);
           dispatch(actions.login(data.token));
           const verifiedUser = await VerifyCustomerBookingAuthToken(data.token);
-          setToken(verifiedUser.token)
+          setToken(verifiedUser.token);
           if (verifiedUser) {
             dispatch(actions.fulfillUser(verifiedUser.user));
           }
           return data;
-
-
         } catch (e) {
           formik.setFieldValue("otpValue", "");
           formik.setStatus("Invalid OTP");
@@ -101,10 +102,10 @@ BookingWizardCustomerInfoProps) => {
           formik,
           authToken
         );
-        
+
         if (isOtpValid) {
           // setCurrentStep(FormStep.PRODUCT);
-          setIsSubmit(true)
+          setIsSubmit(true);
         } else if (!isOtpValid) {
           formik.setFieldValue("otpValue", "");
           formik.setStatus("Invalid OTP");
@@ -259,8 +260,8 @@ BookingWizardCustomerInfoProps) => {
   return (
     <>
       <div
-        className="bg-body rounded shadow-sm p-10 p-lg-15"
-        style={{ maxWidth: "57vw", margin: "auto" }}
+        className="bg-body rounded shadow-sm p-10 p-lg-15 signin-frm"
+        style={{ margin: "auto" }}
       >
         <form
           className={clsx("form w-100", "login-form")}
@@ -287,4 +288,4 @@ BookingWizardCustomerInfoProps) => {
 
 const OTP_LENGTH = 6;
 
-export default BookingWizardCustomerInfo
+export default BookingWizardCustomerInfo;
