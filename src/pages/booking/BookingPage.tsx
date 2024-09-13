@@ -12,7 +12,6 @@ import {
   ProductModelCreate,
 } from "@/components/models/BookingModel"
 import { montserrat } from "@/utils/Fonts"
-import { useCustomerAuth } from "../auth/useCustomerAuth"
 import { FormStep } from "./BookingWizard.tsx/BookingWizard"
 import { FormikContextType } from "formik"
 import { BookingWizardProductInfoValues } from "./BookingWizard.tsx/steps/BookingWizardProductInfo"
@@ -36,7 +35,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep
   const productCategories = useSelector(
     (state: RootState) => state.booking.productCategories
   )
-  const auth = useCustomerAuth()
+  
   useEffect(() => {
     if (!productCategories) {
       dispatch(actions.getProductCategories())
@@ -85,11 +84,8 @@ const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep
   
           formik.setFieldValue('products', productsPayload)
   
-          if (!auth) {
             setCurrentStep(FormStep.LOGIN)
-          } else {
-            setIsSubmit(true)
-          }
+      
         } catch (error) {
           console.error("Error creating booking:", error)
         }
@@ -97,7 +93,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep
   
       bookTicket()
     },
-    [auth, formik, productCategories, selectedProducts, setCurrentStep, setIsSubmit]
+    [formik, productCategories, selectedProducts, setCurrentStep]
   )
   
 
