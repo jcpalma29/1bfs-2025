@@ -4,6 +4,10 @@ import { useRouter } from "next/router";
 import React, { useCallback } from "react";
 import StatsSection from "./StatsSection";
 import { montserrat } from "@/utils/Fonts";
+import clsx from "clsx";
+import { NavHeader } from "@/components/layouts/header/NavHeader";
+import Link from "next/link";
+import Image from "next/image";
 
 const HomePage = () => {
   const { isMobile } = useBreakpoint();
@@ -14,23 +18,36 @@ const HomePage = () => {
   }, [router]);
 
   return (
-    <div style={{ position: "relative", top: -140 }}>
+    <div className="py-0 position-relative ">
       <VideoPlayer />
-      <div className="mt-5 home-container">
+
+      <div className="home-container">
+        <div className="mx-auto px-5 py-4 ">
+          <Image
+            src="/static/icons/logo.svg"
+            width="25"
+            height="25"
+            className="logo-header mx-1 mx-lg-5"
+            alt="1Billion"
+          />
+        </div>
         <div
-          className={
+          className={clsx(
+            "mt-0 col-12 ",
             isMobile ? "mobile-heading-container" : `heading-container`
-          }
+          )}
         >
           <h1
-            className={`mb-0 text-white ff-mi-bold  ${montserrat.className} `}
+            className={`mb-0 text-white ff-mi-bold heading-text  ${montserrat.className} `}
           >
             JOIN THE LARGEST
             <br /> CONTENT CREATOR EXPO!
           </h1>
           <h1
             className={`mb-9 ${
-              isMobile ? "mobile-gradient-heading" : "gradient-heading"
+              isMobile
+                ? "mobile-gradient-heading"
+                : "gradient-heading date-text"
             } ff-mi-bold ${montserrat.className} `}
           >
             JAN 11, 12 & 13, 2025 DUBAI

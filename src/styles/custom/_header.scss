@@ -1,13 +1,13 @@
 .header-container {
   background-image: linear-gradient(
     to top,
-    #307c7900 10%,
+    #307c79c9 10%,
     #56d243 50%,
     #56d243 100%
   );
-  z-index: 10;
+  z-index: 1;
   width: 100%;
-  height: 13vh;
+  height: 11vh;
   background-color: "transparent";
 }
 
@@ -17,17 +17,19 @@
   height: auto;
   z-index: 1;
 }
-
+.header {
+  z-index: 1;
+  position: relative;
+}
 .logo-header {
   background: transparent;
   width: 19vh;
   height: auto;
-  z-index: 1;
+  z-index: 10;
   flex-shrink: 0;
 }
 
 .nav-container {
-
 }
 .drawer-button {
   display: flex;
@@ -101,9 +103,9 @@
 .navbar-toggler:focus,
 .navbar-toggler:active,
 .navbar-toggler-icon:focus {
-    outline: none;
-    box-shadow: none;
-    border: none
+  outline: none;
+  box-shadow: none;
+  border: none;
 }
 
 .nav-book-button {
