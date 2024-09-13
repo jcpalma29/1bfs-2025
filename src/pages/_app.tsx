@@ -4,6 +4,8 @@ import type { AppProps } from "next/app";
 import { Montserrat, Roboto_Condensed } from "next/font/google";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { StepperStateProvider } from "./booking/BookingWizard.tsx/useAuthStepperState";
 
 import "@/styles/globals.scss";
 // import { ProductCategoriesProvider } from "./booking/useBookingData"
@@ -25,8 +27,10 @@ export default function App({ Component, pageProps }: AppProps) {
     <Provider store={store}>
       <PersistGate persistor={persistor} loading={<div>Loading ...</div>}>
         <div className={`${montserrat.className} ${robotoCondensed.className}`}>
-          <Component {...pageProps} />
-          <AlertContainer />
+          <StepperStateProvider>
+            <Component {...pageProps} />
+            <AlertContainer />
+          </StepperStateProvider>
         </div>
       </PersistGate>
     </Provider>
