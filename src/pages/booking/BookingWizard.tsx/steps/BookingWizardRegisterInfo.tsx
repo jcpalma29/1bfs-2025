@@ -95,12 +95,12 @@ export const BookingWizardRegisterInfo = ({
     // const hasPrevious = currentStepIndex > 0
     const hasNext = currentStepIndex < StepOrder.length - 1;
 
-    const handleFormKeyPress = (e: React.KeyboardEvent<HTMLFormElement>) => {
-      if (e.key === "Enter" ) {
-        e.preventDefault();
-        regformik.handleSubmit();
-      }
-    };
+    // const handleFormKeyPress = (e: React.KeyboardEvent<HTMLFormElement>) => {
+    //   if (e.key === "Enter" ) {
+    //     e.preventDefault();
+    //     regformik.handleSubmit();
+    //   }
+    // };
 
     return (
       <>
@@ -124,7 +124,7 @@ export const BookingWizardRegisterInfo = ({
                 variant="primary"
                 type="button"
                 // disabled={stepHasErrors(currentStep)}
-                onKeyPress={handleFormKeyPress}
+                // onKeyPress={handleFormKeyPress}
                 onClick={handleNextClick}
               >
                 Next
