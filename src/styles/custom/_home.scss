@@ -36,6 +36,8 @@ h1 {
   color: #fff;
   border: none;
   border-radius: 30px;
+  border-width: 0;
+  border-color: transparent;
   min-width: 300px;
   justify-content: center;
   align-items: center;
@@ -67,16 +69,12 @@ h1 {
     #59d790df 100%
   );
   background-color: transparent;
-  height: 20vh;
 }
 
 .section-heading {
   font-size: calc(3rem + 1.5vw) !important;
 }
 
-.section-p {
-  font-size: 16px;
-}
 .stat-column {
   flex-direction: "row";
   min-width: "auto";
@@ -94,10 +92,13 @@ h1 {
 
 @media (max-width: 576px) {
   .title-text {
-    font-size: 16px !important;
+    font-size: 28px !important;
   }
   .date-text {
     font-size: 40px !important;
+  }
+  .section-p {
+    font-size: 11px !important;
   }
   .heading-text {
     font-size: 30px !important ;
@@ -107,10 +108,13 @@ h1 {
 // Small devices (landscape phones, less than 768px)
 @media (min-width: 576px) {
   .title-text {
-    font-size: 16px !important;
+    font-size: 28px !important;
   }
   .date-text {
     font-size: 40px !important;
+  }
+  .section-p {
+    font-size: 11px !important;
   }
   .heading-text {
     font-size: 30px !important ;
@@ -120,11 +124,15 @@ h1 {
 // Medium devices (tablets, less than 992px)
 @media (min-width: 768px) {
   .title-text {
-    font-size: 20px !important;
+    font-size: 45px !important;
   }
   .date-text {
     font-size: 40 !important;
   }
+  .section-p {
+    font-size: 12px !important;
+  }
+
   .heading-text {
     font-size: 30px !important ;
   }
@@ -138,6 +146,9 @@ h1 {
   .date-text {
     font-size: 50px !important;
   }
+  .section-p {
+    font-size: 14px !important;
+  }
   .heading-text {
     font-size: 40px !important ;
   }
@@ -148,7 +159,9 @@ h1 {
   .title-text {
     font-size: 50px !important;
   }
-
+  .section-p {
+    font-size: 14px !important;
+  }
   .date-text {
     font-size: 60px !important;
   }
