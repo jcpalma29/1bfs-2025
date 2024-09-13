@@ -1,109 +1,106 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { SetStateAction, useCallback, useEffect, useMemo, useState } from "react"
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer"
 import clsx from "clsx"
 import { Button } from "@/components/button/Button"
 import { useSelector } from "react-redux"
-import { ProductCategoryModel } from "@/components/models/ProductCategoryModel"
 import { RootState } from "@/setup/redux/Store"
 import { useDispatch } from "react-redux"
 import { actions } from "@/redux/BookingRedux"
 import { Spinner } from "@/components/Spinner"
-import { ProductModel } from "@/components/models/ProductModel"
 import { useBreakpoint } from "@/hooks/useBreakPoints"
-import { EVENT_CODE } from "@/config/env"
 import {
-  BookingModelCreateParams,
   ProductModelCreate,
 } from "@/components/models/BookingModel"
-import { CreateBooking } from "@/redux/axiosCrud"
-import { useRouter } from "next/router"
 import { montserrat } from "@/utils/Fonts"
+import { useCustomerAuth } from "../auth/useCustomerAuth"
+import { FormStep } from "./BookingWizard.tsx/BookingWizard"
+import { FormikContextType } from "formik"
+import { BookingWizardProductInfoValues } from "./BookingWizard.tsx/steps/BookingWizardProductInfo"
+import { ProductModel } from "@/components/models/ProductModel"
+import { ProductCategoryModel } from "@/components/models/ProductCategoryModel"
 
-const BookingPage = () => {
-  const router = useRouter()
+export interface BookingPageProps<T
+extends BookingWizardProductInfoValues >  {
+  setCurrentStep: (value: SetStateAction<FormStep>) => void
+  formik: FormikContextType<T>
+  setIsSubmit: (data: boolean) => void
+
+}
+
+const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep, setIsSubmit, formik }: BookingPageProps<T>) => {
+
   const { isMobile } = useBreakpoint()
-  const [loading, setLoading] = useState(false)
   const [selectedProducts, setSelectedProducts] = useState<string[]>([])
   const [price, setPrice] = useState(0)
   const dispatch = useDispatch()
   const productCategories = useSelector(
     (state: RootState) => state.booking.productCategories
   )
-
+  const auth = useCustomerAuth()
   useEffect(() => {
     if (!productCategories) {
       dispatch(actions.getProductCategories())
     }
   }, [dispatch, productCategories])
 
+
   const handleBookTicket = useCallback(
-    (isMultipleProducts: boolean, productCode?: string) => {
-      setLoading(true)
+    (isMultipleProducts: boolean, productCategoryCode?: string) => {
       const bookTicket = async () => {
         try {
-          const eventCode = EVENT_CODE
           let productsPayload: ProductModelCreate[] = []
-
+  
           if (isMultipleProducts) {
-            const selectedTrackAccessProducts = productCategories
-              .filter(
-                (category: ProductCategoryModel) => category.products.length > 1
-              )
-              .flatMap((category: ProductCategoryModel) =>
-                category.products.filter((product) =>
+            const selectedProductsInCategories = productCategories
+              .flatMap((category: ProductCategoryModel) => 
+                category.products.filter((product: ProductModel) =>
                   selectedProducts.includes(product.code)
                 )
               )
-
-            productsPayload = selectedTrackAccessProducts.map(
+  
+            productsPayload = selectedProductsInCategories.map(
               (product: ProductModel) => ({
                 code: product.code,
                 qty: 1,
               })
             )
           } else {
-            if (productCode) {
-              productsPayload.push({
-                code: productCode,
-                qty: 1,
-              })
+            if (productCategoryCode) {
+              const category = productCategories.find(
+                (category: ProductCategoryModel) => category.code === productCategoryCode
+              )
+            
+              if (category && category.products.length === 1) {
+                const singleProduct = category.products[0]
+                productsPayload.push({
+                  code: singleProduct.code,
+                  qty: 1,
+                })
+              }
             }
+            
           }
-
-          const payload: BookingModelCreateParams = {
-            products: productsPayload,
-            eventCode,
-          }
-          const response = await CreateBooking(payload)
-          if (response.data?.sessionUrl) {
-            window.location.href = response.data.sessionUrl
+  
+          console.log('productsPayload:', productsPayload)
+  
+          formik.setFieldValue('products', productsPayload)
+  
+          if (!auth) {
+            setCurrentStep(FormStep.LOGIN)
           } else {
-            console.error("Session URL is not available")
+            setIsSubmit(true)
           }
         } catch (error) {
           console.error("Error creating booking:", error)
         }
       }
-
+  
       bookTicket()
     },
-    [productCategories, selectedProducts]
+    [auth, formik, productCategories, selectedProducts, setCurrentStep, setIsSubmit]
   )
+  
 
-  useEffect(() => {
-    const query = new URLSearchParams(window.location.search)
-    if (query.get("success")) {
-      router.push("/success")
-      console.log("Order placed! You will receive an email confirmation.")
-    }
-
-    if (query.get("canceled")) {
-      router.push("/cancelled")
-      console.log(
-        "Order canceled -- continue to shop around and checkout when you’re ready."
-      )
-    }
-  }, [router])
 
   const calculateTotalForTrackAccess = (selectedProductCodes: string[]) => {
     if (!productCategories) return 0
@@ -138,7 +135,7 @@ const BookingPage = () => {
   const totalAmountTrackAccess = useMemo(() => {
     if (price > 0) {
       return (
-          <div className="ticket-price">
+        <div className="ticket-price">
           <div className="d-flex flex-row justify-content-center ">
             <h4 className="pt-3">AED</h4>
             <h2 className="ps-1">{price}</h2>
@@ -266,7 +263,6 @@ const BookingPage = () => {
                       onClick={() => handleBookTicket(false, category.code)}
                       type="button"
                       variant="text"
-                      disabled={loading}
                     >
                       BOOK YOUR TICKET
                     </Button>
@@ -287,7 +283,7 @@ const BookingPage = () => {
                         onClick={() => handleBookTicket(true, category.code)}
                         type="button"
                         variant="text"
-                        disabled={selectedProducts.length === 0 || loading}
+                        disabled={selectedProducts.length === 0 }
                       >
                         BOOK YOUR TICKET
                       </Button>

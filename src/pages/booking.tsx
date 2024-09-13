@@ -1,7 +1,8 @@
-import BookingPage from "./booking/BookingPage"
+// import BookingPage from "./booking/BookingPage"
 import { Layout } from "@/components/Layout"
 import { useBreakpoint } from "@/hooks/useBreakPoints"
 import clsx from "clsx"
+import { BookingWizard } from "./booking/BookingWizard.tsx/BookingWizard"
 
 const Booking = () => {
   const { isMobile } = useBreakpoint()
@@ -16,7 +17,8 @@ const Booking = () => {
             })}
             id="booking_products"
           >
-            <BookingPage />
+            {/* <BookingPage /> */}
+            <BookingWizard />
           </div>
 
           <div className={clsx("btn-bg-secondary-gradient-right")}>

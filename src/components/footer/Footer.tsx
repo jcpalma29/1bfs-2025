@@ -5,7 +5,7 @@ import { useBreakpoint } from "@/hooks/useBreakPoints";
 import { getSocialMediaLinks, postSubcriptionEmail } from "@/redux/axiosCrud";
 import clsx from "clsx";
 
-import TextInput from "../textInput/TextInput";
+
 import { Button } from "../button/Button";
 import { KTSVG } from "../icon/KSTVG";
 import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
@@ -18,6 +18,7 @@ import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
 import styles from "./Footer.module.css";
 import { useAlerts } from "../alerts/useAlerts";
+import { TextInput } from "../textInput/TextInput";
 
 const Footer = () => {
   const { isMobile } = useBreakpoint();
@@ -160,7 +161,9 @@ const Footer = () => {
               padding: 10,
               height: 35,
             }}
+            noMargin
             value={email}
+            placeholder="Enter your email"
             onChange={(e) => setEmail(e.target.value)}
           />
           <Button

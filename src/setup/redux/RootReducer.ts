@@ -1,10 +1,12 @@
 import {all} from 'redux-saga/effects'
 import {combineReducers} from 'redux'
+import * as auth from '../../redux/AuthRedux'
 import * as booking from '../../redux/BookingRedux'
 import * as global from '../../redux/GlobalRedux'
 
 export const rootReducer = combineReducers({
   booking: booking.reducer,
+  auth: auth.reducer,
   global: global.reducer,
 })
 
@@ -12,6 +14,7 @@ export type RootState = ReturnType<typeof rootReducer>
 
 export function* rootSaga() {
   yield all([
-    booking.saga()
+    booking.saga(),
+    auth.saga()
 ])
 }
