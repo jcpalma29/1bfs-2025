@@ -34,14 +34,19 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
         textAlign: "left" as const,
       }
 
-      const indentLevel = block.depth ? block.depth * 15 : 0
+      const indentLevel = block.depth ? block.depth * 15 : 5
 
       switch (block.type) {
         case "unstyled":
           return (
             <span
               key={index}
-              style={{ ...baseStyles, paddingLeft: `${indentLevel}px` }}
+              style={{
+                ...baseStyles,
+                paddingLeft: '28px',
+                display: "block",
+
+              }}
             >
               {block.text}
               <br />

@@ -3,7 +3,10 @@
 @import "./custom/colors";
 @import "./custom/home";
 @import "./custom/header";
+@import "./custom/or-divider";
+@import "./custom/digit-input";
 @import "./custom/footer";
+@import "./custom/variable";
 
 :root {
   // --gradient-bg: linear-gradient(180deg, #1ca457 0%, #296abf 15%, #02080f 60%);
@@ -91,3 +94,5 @@ video {
 .cursor-pointer {
   cursor: pointer;
 }
+
+@import "../../node_modules/bootstrap/scss/bootstrap.scss";

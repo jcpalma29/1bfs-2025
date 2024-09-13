@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 import { getSocialMediaLinks, postSubcriptionEmail } from "@/redux/axiosCrud";
 
-import TextInput from "../textInput/TextInput";
+
 import { Button } from "../button/Button";
 import { KTSVG } from "../icon/KSTVG";
 import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
@@ -15,6 +15,7 @@ import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg
 import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
+import { TextInput } from "../textInput/TextInput";
 
 const Footer = () => {
   const { push } = useAlerts();
@@ -171,6 +172,8 @@ const Footer = () => {
                 height: 35,
               }}
               value={email}
+              noMargin
+                  placeholder="Enter your email"
               onChange={(e) => setEmail(e.target.value)}
             />
             <Button

@@ -1,0 +1,8 @@
+$primary: #69bc45;
+$light-primary: lighten($primary, 30%);
+$secondary: #387abe;
+
+$theme-colors: (
+  "primary": $primary,
+  "secondary": $secondary,
+);

@@ -1,0 +1,44 @@
+.digit-input {
+    position: relative;
+  
+    .digit-input-label {
+      display: flex;
+      justify-content: space-around;
+  
+      & .digit-input-item {
+        min-width: 3.5rem;
+        text-align: center;
+  
+        & .digit-input-item__value {
+          &--focused {
+            @keyframes digit-input-item-value-blink {
+              0% {
+                opacity: 1;
+              }
+              40% {
+                opacity: 0;
+              }
+              60% {
+                opacity: 0;
+              }
+              100% {
+                opacity: 1;
+              }
+            }
+            animation-name: digit-input-item-value-blink;
+            animation-duration: 0.5s;
+            animation-fill-mode: forwards;
+            animation-iteration-count: infinite;
+          }
+        }
+      }
+    }
+  
+    .digit-hidden-input {
+      position: absolute;
+      height: 0;
+      width: 0;
+      opacity: 0;
+    }
+  }
+  
