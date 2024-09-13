@@ -15,6 +15,8 @@ import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
+import { Col, Container, Row, Stack } from "react-bootstrap";
+import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
 const Footer = () => {
   const { push } = useAlerts();
@@ -69,132 +71,158 @@ const Footer = () => {
   };
 
   return (
-    <div className="container-fluid footer-bg row py-5 w-auto">
-      <div className="container row text-center py-4">
-        <div className="col-sm-4 text-start text-sm-center">
-          <KTSVG path={logo} />
-        </div>
-        <div className="col-sm-4 py-5 py-sm-0 text-start">
-          <h2 style={{ color: "white" }}>CONTACT & FOLLOW</h2>
-          <span style={{ color: "white" }}>Hello@1billionsummit.com</span>
-          <div className="container d-flex pt-3 ps-0">
-            <div className="row">
-              <div className="col-2">
-                {socialLinks?.FACEBOOK_LINK ? (
-                  <Link
-                    href={socialLinks.FACEBOOK_LINK}
-                    rel="noopener noreferrer"
-                    target="_blank"
+    <Container fluid className="footer-bg">
+      <Row>
+        <Col>
+          <Container>
+            <Row className={`py-5 text-center`}>
+              <Col xs={12} sm={12} lg={8} className="mb-5">
+                <Container>
+                  <Row>
+                    <Col xs={12} sm={12} md={6} className="mb-5">
+                      <KTSVG path={logo} />
+                    </Col>
+                    <Col xs={12} sm={12} md={6}>
+                      <h5
+                        className={`text-white ${monumentExtendedRegular.className}`}
+                      >
+                        CONTACT & FOLLOW
+                      </h5>
+                      <p className={`text-white ${robotoCondensed.className}`}>
+                        Hello@1billionsummit.com
+                      </p>
+                      <Stack
+                        direction="horizontal"
+                        gap={{ xs: 3, sm: 1, md: 3 }}
+                        className="justify-content-center"
+                      >
+                        {socialLinks?.FACEBOOK_LINK && (
+                          <Link
+                            href={socialLinks.FACEBOOK_LINK}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <KTSVG path={fb} />
+                          </Link>
+                        )}
+
+                        {socialLinks?.INSTAGRAM_LINK && (
+                          <Link
+                            href={socialLinks.INSTAGRAM_LINK}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <KTSVG path={instagram} />
+                          </Link>
+                        )}
+
+                        {socialLinks?.TWITTER_LINK && (
+                          <Link
+                            href={socialLinks.TWITTER_LINK}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <KTSVG path={twitter} />
+                          </Link>
+                        )}
+
+                        {socialLinks?.TIKTOK_LINK && (
+                          <Link
+                            href={socialLinks.TIKTOK_LINK}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <KTSVG path={tiktok} />
+                          </Link>
+                        )}
+
+                        {socialLinks?.LINKEDIN_LINK && (
+                          <Link
+                            href={socialLinks.LINKEDIN_LINK}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <KTSVG path={linkedIn} />
+                          </Link>
+                        )}
+
+                        {socialLinks?.YOUTUBE_LINK && (
+                          <Link
+                            href={socialLinks.YOUTUBE_LINK}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <KTSVG path={youtube} />
+                          </Link>
+                        )}
+                      </Stack>
+                    </Col>
+                  </Row>
+                </Container>
+              </Col>
+
+              <Col xs={12} sm={12} lg={4} className="mb-5">
+                <h5
+                  className={`text-white ${monumentExtendedRegular.className}`}
+                >
+                  STAY UP TO DATE
+                </h5>
+                <p className={`text-white ${robotoCondensed.className}`}>
+                  SUBSCRIBE TO OUR NEWSLETTER
+                </p>
+                <Stack
+                  direction="vertical"
+                  gap={2}
+                  className="align-items-center"
+                >
+                  <TextInput
+                    style={{
+                      borderRadius: 25,
+                      width: 250,
+                      height: 40,
+                    }}
+                    className={`${robotoCondensed.className}`}
+                    inputClassName="px-4 py-2 border-0"
+                    value={email}
+                    noMargin
+                    placeholder="Enter your email"
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                  <Button
+                    style={{
+                      borderRadius: 25,
+                      borderColor: "white",
+                      backgroundColor: "transparent",
+                      height: 40,
+                      width: 250,
+                    }}
+                    className={`${monumentExtendedRegular.className} text-white`}
+                    onClick={onPressSubscribe}
                   >
-                    <KTSVG path={fb} />
-                  </Link>
-                ) : null}
-              </div>
-              <div className="col-2">
-                {socialLinks?.INSTAGRAM_LINK ? (
-                  <Link
-                    href={socialLinks.INSTAGRAM_LINK}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <KTSVG path={instagram} />
-                  </Link>
-                ) : null}
-              </div>
-              <div className="col-2">
-                {socialLinks?.TWITTER_LINK ? (
-                  <Link
-                    href={socialLinks.TWITTER_LINK}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <KTSVG path={twitter} />
-                  </Link>
-                ) : null}
-              </div>
-              <div className="col-2">
-                {socialLinks?.TIKTOK_LINK ? (
-                  <Link
-                    href={socialLinks.TIKTOK_LINK}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <KTSVG path={tiktok} />
-                  </Link>
-                ) : null}
-              </div>
-              <div className="col-2">
-                {socialLinks?.LINKEDIN_LINK ? (
-                  <Link
-                    href={socialLinks.LINKEDIN_LINK}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <KTSVG path={linkedIn} />
-                  </Link>
-                ) : null}
-              </div>
-              <div className="col-2">
-                {socialLinks?.YOUTUBE_LINK ? (
-                  <Link
-                    href={socialLinks.YOUTUBE_LINK}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <KTSVG path={youtube} />
-                  </Link>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="col-sm-4 text-start">
-          <p
-            style={{
-              color: "white",
-              fontSize: 24,
-              fontWeight: 900,
-              paddingBottom: 0,
-            }}
-          >
-            STAY UP TO DATE
-          </p>
-          <p style={{ color: "white", fontSize: 18 }}>
-            SUBSCRIBE TO OUR NEWSLETTER
-          </p>
-          <div>
-            <TextInput
-              style={{
-                borderRadius: 20,
-                borderWidth: 0,
-                width: 250,
-                padding: 10,
-                height: 35,
-              }}
-              value={email}
-              noMargin
-              placeholder="Enter your email"
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <Button
-              style={{
-                marginTop: 10,
-                borderRadius: 20,
-                borderColor: "white",
-                backgroundColor: "transparent",
-                height: 35,
-                width: 250,
-              }}
-              onClick={onPressSubscribe}
-            >
-              <span style={{ color: "white", fontWeight: 900, fontSize: 19 }}>
-                SUBMIT
-              </span>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
+                    SUBMIT
+                  </Button>
+                </Stack>
+              </Col>
+            </Row>
+          </Container>
+        </Col>
+      </Row>
+      <Row>
+        <Col>
+          <Container>
+            <Row>
+              <Col>
+                <p
+                  className={`text-center d-block d-sm-none copyright pt-2 ${monumentExtendedRegular.className}`}
+                >
+                  &copy; 2025 - 1 BILLION FOLLOWERS SUMMIT
+                </p>
+              </Col>
+            </Row>
+          </Container>
+        </Col>
+      </Row>
+    </Container>
   );
 };
 
