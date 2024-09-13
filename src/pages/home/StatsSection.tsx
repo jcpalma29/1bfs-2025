@@ -1,16 +1,7 @@
 "use client";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
-import { useMemo } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 
 const StatsSection = () => {
-  const { isMobile } = useBreakpoint();
-  const subtitleSize = useMemo(() => {
-    if (isMobile) {
-      return "14px";
-    }
-    return "15px";
-  }, [isMobile]);
   return (
     <Container
       fluid
