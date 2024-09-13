@@ -1,11 +1,11 @@
 import { AlertContainer } from "@/components/alerts/AlertContainer";
 import store, { persistor } from "@/setup/redux/Store";
-import "@/styles/globals.scss";
 import type { AppProps } from "next/app";
 import { Montserrat, Roboto_Condensed } from "next/font/google";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
-import "bootstrap/dist/css/bootstrap.min.css";
+
+import "@/styles/globals.scss";
 // import { ProductCategoriesProvider } from "./booking/useBookingData"
 
 const montserrat = Montserrat({
