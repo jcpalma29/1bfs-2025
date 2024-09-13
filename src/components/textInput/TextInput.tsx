@@ -7,7 +7,6 @@ type InputProps = React.DetailedHTMLProps<
   HTMLInputElement
 >
 
-//TODO: check textinput in footer if affected
 export interface TextInputProps extends InputProps {
   label?: ReactNode
   errorMessage?: string

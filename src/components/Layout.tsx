@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import React, { useMemo } from "react";
+import React from "react";
 import * as _redux from "../setup";
 import { ReactNode, useEffect } from "react";
 import { useRouter } from "next/router";
@@ -10,8 +10,6 @@ import axios from "axios";
 import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
-import { NavHeader, NavHeaderItemsProps } from "./layouts/header/NavHeader";
-import content from "../../public/content/content.json";
 import { montserrat } from "@/utils/Fonts";
 
 // import store from '../setup/redux/Store'
@@ -22,15 +20,9 @@ interface LayoutProps {
 }
 _redux.setupAxios(axios);
 
-const CONTENT = content;
-
 export const Layout = ({ children, className }: LayoutProps) => {
   const router = useRouter();
   const { handleClickScroll } = useScroll();
-
-  const NAV_HEADER_ITEMS = useMemo(() => {
-    return CONTENT.nav as NavHeaderItemsProps[];
-  }, []);
 
   useEffect(() => {
     const { asPath } = router;
@@ -51,20 +43,16 @@ export const Layout = ({ children, className }: LayoutProps) => {
   return (
     <LayoutProvider>
       <div
-        id="kt_wrapper"
         className={
-          (clsx(
-            "min-vh-100 d-flex flex-column justify-content-between",
-            className
-          ),
+          (clsx("d-flex flex-column justify-content-between", className),
           montserrat.className)
         }
       >
         <MetaCustomHead />
         <div>
-          <NavHeader items={NAV_HEADER_ITEMS} />
+          {/* <NavHeader items={NAV_HEADER_ITEMS} /> */}
 
-          <div id="kt_content">{children}</div>
+          <div>{children}</div>
         </div>
         <Footer />
       </div>

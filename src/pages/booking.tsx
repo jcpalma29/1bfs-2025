@@ -5,7 +5,7 @@ import clsx from "clsx"
 import { BookingWizard } from "./booking/BookingWizard.tsx/BookingWizard"
 
 const Booking = () => {
-  const { isMobile } = useBreakpoint()
+  const { isMobile } = useBreakpoint();
 
   return (
     <div className="booking-background-wrapper">
@@ -21,15 +21,16 @@ const Booking = () => {
             <BookingWizard />
           </div>
 
-          <div className={clsx("btn-bg-secondary-gradient-right")}>
-            <div className="container-xxl px-4 px-xxl-0">
-              <div className="row justify-content-end"></div>
+            <div className={clsx("btn-bg-secondary-gradient-right")}>
+              <div className="container-xxl px-4 px-xxl-0">
+                <div className="row justify-content-end"></div>
+              </div>
             </div>
           </div>
-        </div>
-      </Layout>
-    </div>
-  )
-}
+        </Layout>
+      </div>
 
-export default Booking
+  );
+};
+
+export default Booking;
