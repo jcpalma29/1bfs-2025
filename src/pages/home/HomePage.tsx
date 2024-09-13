@@ -41,7 +41,7 @@ const HomePage = () => {
                           <Row className="mb-2">
                             <Col>
                               <h1
-                                className={`mb-10 text-white ${monumentExtendedRegular.className} `}
+                                className={`mb-10 text-white ${monumentExtendedRegular.className} home-tagline-text`}
                               >
                                 JOIN THE LARGEST
                                 <br /> CONTENT CREATOR EXPO!
@@ -55,7 +55,9 @@ const HomePage = () => {
                                   isMobile
                                     ? "mobile-gradient-heading"
                                     : "gradient-heading"
-                                }  ${monumentExtendedBold.className} `}
+                                }  ${
+                                  monumentExtendedBold.className
+                                }  home-tagline-text`}
                               >
                                 JAN 11, 12 & 13, 2025 DUBAI
                               </h1>
