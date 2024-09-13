@@ -5,9 +5,9 @@ import { Montserrat, Roboto_Condensed } from "next/font/google";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { StepperStateProvider } from "./booking/BookingWizard.tsx/useAuthStepperState";
 
 import "@/styles/globals.scss";
+import { StepperStateProvider } from "../hooks/useAuthStepperState";
 // import { ProductCategoriesProvider } from "./booking/useBookingData"
 
 const montserrat = Montserrat({

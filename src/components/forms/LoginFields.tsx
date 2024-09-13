@@ -1,5 +1,5 @@
+import { useAuthStepperState } from "@/hooks/useAuthStepperState";
 import { FormikProps } from "@/pages/booking/BookingWizard.tsx/steps/BookingWizardCustomerInfo";
-import { useAuthStepperState } from "@/pages/booking/BookingWizard.tsx/useAuthStepperState";
 import { OrDivider } from "@/utils/OrDivider";
 import clsx from "clsx";
 import { FormikContextType } from "formik";

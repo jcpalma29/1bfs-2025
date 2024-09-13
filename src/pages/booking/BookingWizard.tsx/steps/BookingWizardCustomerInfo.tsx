@@ -6,7 +6,7 @@ import { AxiosError } from "axios";
 import { FormikContextType, useFormik } from "formik";
 import * as Yup from "yup";
 import {FormStep, StepOrder } from "../BookingWizard";
-import { useAuthStepperState } from "../useAuthStepperState";
+import { useAuthStepperState } from "../../../../hooks/useAuthStepperState";
 import { useOnChange } from "@/hooks/useOnChange";
 import { LoginFields } from "@/components/forms/LoginFields";
 import { DigitInput } from "@/components/inputs/DigitInput";
@@ -44,7 +44,7 @@ export interface BookingWizardCustomerInfoProps {
   setToken: (token: string) => void
 }
 
-export const BookingWizardCustomerInfo = ({
+const BookingWizardCustomerInfo = ({
   clickedPrevious,
   setCurrentStep,
   setLoginPrevious,
@@ -286,3 +286,5 @@ BookingWizardCustomerInfoProps) => {
 };
 
 const OTP_LENGTH = 6;
+
+export default BookingWizardCustomerInfo

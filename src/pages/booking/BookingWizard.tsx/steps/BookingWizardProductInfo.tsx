@@ -15,7 +15,7 @@ export interface BookingWizardProductInfoProps<T
   // setIsSubmit: (data: boolean) => void
 }
 
-export const BookingWizardProductInfo = <T extends BookingWizardProductInfoValues>({
+const BookingWizardProductInfo = <T extends BookingWizardProductInfoValues>({
   formik,
   setCurrentStep,
   // setIsSubmit,
@@ -37,3 +37,5 @@ export const BookingWizardProductInfo = <T extends BookingWizardProductInfoValue
 export const STEP_PRODUCT_KEYS: Array<keyof BookingWizardProductInfoValues> = [
   'products'
 ]
+
+export default BookingWizardProductInfo

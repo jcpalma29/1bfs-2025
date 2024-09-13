@@ -6,12 +6,13 @@ import clsx from "clsx"
 import { useFormik } from "formik"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import * as yup from 'yup'
-import { BookingWizardProductInfo, BookingWizardProductInfoValues, } from "./steps/BookingWizardProductInfo"
-import { BookingWizardCustomerInfo } from "./steps/BookingWizardCustomerInfo"
-import { BookingWizardRegisterInfo } from "./steps/BookingWizardRegisterInfo"
-import { useAuthStepperState } from "./useAuthStepperState"
+import BookingWizardProductInfo, { BookingWizardProductInfoValues, } from "./steps/BookingWizardProductInfo"
+
+import { useAuthStepperState } from "../../../hooks/useAuthStepperState"
 import { CreateBooking } from "@/redux/axiosCrud"
 import { useRouter } from "next/router"
+import BookingWizardCustomerInfo from "./steps/BookingWizardCustomerInfo"
+import BookingWizardRegisterInfo from "./steps/BookingWizardRegisterInfo"
 
 export enum FormStep {
   PRODUCT = 'PRODUCT',
@@ -31,7 +32,7 @@ export interface BookingWizardFormValues
   extends BookingWizardProductInfoValues {}
 
 
-export const BookingWizard = () => {
+ const BookingWizard = () => {
   const {
     setRegisterSubmit,
     clickedRegister,
@@ -349,3 +350,4 @@ interface ProductModel {
   qty: number
 }
 
+export default BookingWizard
