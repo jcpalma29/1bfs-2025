@@ -196,7 +196,7 @@ export const BookingWizard = () => {
           <BookingWizardProductInfo
             formik={formik}
             setCurrentStep={setCurrentStep}
-            setIsSubmit={setIsSubmit}
+            // setIsSubmit={setIsSubmit}
           />
         )
       }

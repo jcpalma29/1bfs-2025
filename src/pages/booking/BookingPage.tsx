@@ -22,11 +22,11 @@ export interface BookingPageProps<T
 extends BookingWizardProductInfoValues >  {
   setCurrentStep: (value: SetStateAction<FormStep>) => void
   formik: FormikContextType<T>
-  setIsSubmit: (data: boolean) => void
+  // setIsSubmit: (data: boolean) => void
 
 }
 
-const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep, setIsSubmit, formik }: BookingPageProps<T>) => {
+const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep, formik }: BookingPageProps<T>) => {
 
   const { isMobile } = useBreakpoint()
   const [selectedProducts, setSelectedProducts] = useState<string[]>([])

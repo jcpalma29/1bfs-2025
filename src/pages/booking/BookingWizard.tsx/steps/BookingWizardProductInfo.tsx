@@ -12,12 +12,13 @@ export interface BookingWizardProductInfoProps<T
   extends BookingWizardProductInfoValues > {
   formik: FormikContextType<T>
   setCurrentStep: (value: SetStateAction<FormStep>) => void;
-  setIsSubmit: (data: boolean) => void}
+  // setIsSubmit: (data: boolean) => void
+}
 
 export const BookingWizardProductInfo = <T extends BookingWizardProductInfoValues>({
   formik,
   setCurrentStep,
-  setIsSubmit,
+  // setIsSubmit,
 }: BookingWizardProductInfoProps<T>) => {
 
 
@@ -28,7 +29,7 @@ export const BookingWizardProductInfo = <T extends BookingWizardProductInfoValue
   // }
   return (
     <>
-    <BookingPage setCurrentStep={setCurrentStep} setIsSubmit={setIsSubmit} formik={formik}/>
+    <BookingPage setCurrentStep={setCurrentStep} formik={formik}/>
     </>
   )
 }
