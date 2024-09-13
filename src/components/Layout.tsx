@@ -62,7 +62,7 @@ export const Layout = ({ children, className }: LayoutProps) => {
       >
         <MetaCustomHead />
         <div>
-          <NavHeader items={NAV_HEADER_ITEMS} />
+          {/* <NavHeader items={NAV_HEADER_ITEMS} /> */}
 
           <div id="kt_content">{children}</div>
         </div>

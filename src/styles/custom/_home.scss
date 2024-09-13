@@ -1,16 +1,17 @@
 .home-container {
   background-image: linear-gradient(
     to bottom,
-    #69bc45a8 20%,
-    #49bc9a98 30%,
-    #00a8c490 60%,
-    #387bbe77 100%
+    #5bdb38ce 5%,
+    #04635bc7 15%,
+    rgba(6, 19, 103, 0.411) 40%,
+    rgb(0, 0, 0)
   );
-  width: 100%;
   height: 85vh;
 }
-body {
+.fill-red {
+  background-color: red;
 }
+
 .heading-container {
   padding: 20vh 20vh;
   z-index: 1;
