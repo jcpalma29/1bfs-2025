@@ -69,7 +69,7 @@ const Footer = () => {
 
   return (
     <div className="container-fluid footer-bg row py-5 w-auto">
-      <div className="container row text-center">
+      <div className="container row text-center py-3">
         <div className="col-sm-4 text-start text-sm-center">
           <KTSVG path={logo} />
         </div>
