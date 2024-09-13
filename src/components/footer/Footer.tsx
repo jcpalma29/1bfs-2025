@@ -182,7 +182,7 @@ const Footer = () => {
                   <TextInput
                     style={{
                       borderRadius: 25,
-                      width: 250,
+                      width: 290,
                       height: 40,
                     }}
                     className={`${robotoCondensed.className}`}
@@ -199,7 +199,7 @@ const Footer = () => {
                       borderColor: "white",
                       backgroundColor: "transparent",
                       height: 40,
-                      width: 250,
+                      width: 290,
                     }}
                     className={`${monumentExtendedRegular.className} text-white`}
                     onClick={onPressSubscribe}
