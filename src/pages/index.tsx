@@ -3,12 +3,13 @@ import clsx from "clsx";
 import HomePage from "./home/HomePage";
 import { NavHeader } from "@/components/layouts/header/NavHeader";
 import { VideoPlayer } from "@/components/video/VideoPlayer";
+import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="container-fluid gx-0">
+    <div className="container-fluid gx-0 mb-0 mt-0">
       <Layout>
-        <div className="position-relative home-bg ">
+        <div className="position-relative mb-0 mt-0 ">
           <HomePage />
         </div>
 

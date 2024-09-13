@@ -52,16 +52,13 @@ export const Layout = ({ children, className }: LayoutProps) => {
     <LayoutProvider>
       <div
         className={
-          (clsx(
-            "min-vh-100 d-flex flex-column justify-content-between",
-            className
-          ),
+          (clsx("d-flex flex-column justify-content-between", className),
           montserrat.className)
         }
       >
         <MetaCustomHead />
         <div>
-          <NavHeader items={NAV_HEADER_ITEMS} />
+          {/* <NavHeader items={NAV_HEADER_ITEMS} /> */}
 
           <div>{children}</div>
         </div>

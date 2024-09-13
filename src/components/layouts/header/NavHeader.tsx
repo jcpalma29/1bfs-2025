@@ -41,14 +41,15 @@ export const NavHeader = ({ items }: NavHeaderProps) => {
   // );
 
   return (
-    <Navbar className=" container-fluid header-container">
-      <Container>
+    <Navbar className="container-fluid header-container px-5">
+      <Container className="px-0 mx-5 ">
         <Navbar.Brand href="/">
-          <img
+          <Image
             src="/static/icons/logo.svg"
             width="25"
             height="25"
             className="logo-header"
+            alt="1Billion"
           />
         </Navbar.Brand>
       </Container>

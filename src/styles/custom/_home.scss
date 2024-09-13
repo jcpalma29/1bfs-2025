@@ -1,10 +1,10 @@
 .home-container {
   background-image: linear-gradient(
-    to bottom,
-    #69bc45a8 20%,
-    #49bc9a98 30%,
-    #00a8c490 60%,
-    #387bbe77 100%
+    180deg,
+    #5bdb38ce 5%,
+    #04635bc7 15%,
+    rgba(6, 19, 103, 0.411) 40%,
+    rgb(0, 0, 0)
   );
   width: 100%;
   height: 85vh;
@@ -12,7 +12,7 @@
 body {
 }
 .heading-container {
-  padding: 25vh 20vh;
+  padding: 20vh 20vh;
   z-index: 1;
 }
 
@@ -66,7 +66,7 @@ h1 {
     #59d790df 100%
   );
   background-color: transparent;
-  height: 25vh;
+  height: 20vh;
 }
 
 .section-heading {
@@ -95,8 +95,11 @@ h1 {
   .title-text {
     font-size: 16px !important;
   }
-  .heading-text {
+  .date-text {
     font-size: 40px !important;
+  }
+  .heading-text {
+    font-size: 30px !important ;
   }
 }
 
@@ -105,8 +108,11 @@ h1 {
   .title-text {
     font-size: 16px !important;
   }
-  .heading-text {
+  .date-text {
     font-size: 40px !important;
+  }
+  .heading-text {
+    font-size: 30px !important ;
   }
 }
 
@@ -115,8 +121,11 @@ h1 {
   .title-text {
     font-size: 20px !important;
   }
-  .heading-text {
+  .date-text {
     font-size: 40 !important;
+  }
+  .heading-text {
+    font-size: 30px !important ;
   }
 }
 
@@ -125,8 +134,11 @@ h1 {
   .title-text {
     font-size: 40px !important;
   }
-  .heading-text {
+  .date-text {
     font-size: 50px !important;
+  }
+  .heading-text {
+    font-size: 40px !important ;
   }
 }
 
@@ -136,7 +148,10 @@ h1 {
     font-size: 50px !important;
   }
 
-  .heading-text {
+  .date-text {
     font-size: 60px !important;
+  }
+  .heading-text {
+    font-size: 45px !important ;
   }
 }

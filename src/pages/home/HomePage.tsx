@@ -7,6 +7,7 @@ import { montserrat } from "@/utils/Fonts";
 import clsx from "clsx";
 import { NavHeader } from "@/components/layouts/header/NavHeader";
 import Link from "next/link";
+import Image from "next/image";
 
 const HomePage = () => {
   const { isMobile } = useBreakpoint();
@@ -17,16 +18,22 @@ const HomePage = () => {
   }, [router]);
 
   return (
-    <div
-      style={{ top: "-150px", height: "94vh" }}
-      className="py-0 position-relative landing-height"
-    >
+    <div className="py-0 position-relative ">
       <VideoPlayer />
 
       <div className="home-container">
+        <div className="mx-auto px-5 py-4 ">
+          <Image
+            src="/static/icons/logo.svg"
+            width="25"
+            height="25"
+            className="logo-header mx-1 mx-lg-5"
+            alt="1Billion"
+          />
+        </div>
         <div
           className={clsx(
-            "mt-2 col-12 ",
+            "mt-0 col-12 ",
             isMobile ? "mobile-heading-container" : `heading-container`
           )}
         >
@@ -40,7 +47,7 @@ const HomePage = () => {
             className={`mb-9 ${
               isMobile
                 ? "mobile-gradient-heading"
-                : "gradient-heading heading-text"
+                : "gradient-heading date-text"
             } ff-mi-bold ${montserrat.className} `}
           >
             JAN 11, 12 & 13, 2025 DUBAI
