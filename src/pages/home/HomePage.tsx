@@ -2,10 +2,10 @@ import { VideoPlayer } from "@/components/video/VideoPlayer";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
 import { useRouter } from "next/router";
 import React, { useCallback } from "react";
-import { StatsSection } from "./StatsSection";
+import StatsSection from "./StatsSection";
 import { montserrat } from "@/utils/Fonts";
 
-export const HomePage = () => {
+const HomePage = () => {
   const { isMobile } = useBreakpoint();
   const router = useRouter();
 
@@ -16,7 +16,7 @@ export const HomePage = () => {
   return (
     <div style={{ position: "relative", top: -140 }}>
       <VideoPlayer />
-      <div className="mt-4 home-container">
+      <div className="mt-5 home-container">
         <div
           className={
             isMobile ? "mobile-heading-container" : `heading-container`
@@ -47,3 +47,5 @@ export const HomePage = () => {
     </div>
   );
 };
+
+export default HomePage;

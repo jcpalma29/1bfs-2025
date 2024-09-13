@@ -1,8 +1,6 @@
 import Image from "next/image";
-import React, { useCallback } from "react";
-import { NavButton } from "./NavButton";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
-import { useRouter } from "next/router";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
 
 export interface NavHeaderItemsProps {
   title: string;
@@ -14,79 +12,99 @@ interface NavHeaderProps {
   items?: NavHeaderItemsProps[];
 }
 export const NavHeader = ({ items }: NavHeaderProps) => {
-  const { isMobile } = useBreakpoint();
-  const router = useRouter();
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  const handleRedirect = useCallback(
-    (value?: string) => {
-      switch (value) {
-        case "home":
-          router.push("/");
-          break;
-        case "booking":
-          router.push("/booking");
-      }
-    },
-    [router]
-  );
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 2); // Adjust the scroll position as needed
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  // const handleRedirect = useCallback(
+  //   (value?: string) => {
+  //     switch (value) {
+  //       case "home":
+  //         router.push("/");
+  //         break;
+  //       case "booking":
+  //         router.push("/booking");
+  //     }
+  //   },
+  //   [router]
+  // );
+
   return (
-    <div className="header-container ">
-      <div className="nav-container">
-        <div onClick={() => handleRedirect("home")} className="logo-container">
-          <Image
-            src={"/static/icons/logo.svg"}
-            className={`${"logo-header"}`}
-            width={25}
-            height={25}
-            alt="1Billion"
-          />
-        </div>
-        <div className="nav-bar-container align-items-center justify-content-center align-content-center">
-          {isMobile ? (
-            <div className="d-flex justify-content-between align-items-center h-100 gap-5 py-0 px-5">
-              <div>
-                <button className="drawer-button">
-                  <span className="hamburger-icon">&#9776;</span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="d-flex justify-content-between align-items-center h-100 gap-5 align-content-center">
+    <div className="container-fluid header-container">
+      <div className="container ">
+        <div className="row gx-2 ">
+          <div className="col-12 ">
+            <nav
+              className={`navbar navbar-expand-lg  
+        navbar-light overflowy-auto fixed-top py-3   ${
+          isScrolled ? "scrolled" : "initial"
+        }`}
+            >
+              <Link className="navbar-brand px-5" href="/">
+                <Image
+                  src={"/static/icons/logo.svg"}
+                  className={`${"logo-header"}`}
+                  width={25}
+                  height={25}
+                  alt="1Billion"
+                />
+              </Link>
+
+              <button
+                style={{ marginRight: 40, border: "none" }}
+                className="navbar-toggler mb-0 box-shadow-none outline-none border-none "
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbarResponsive"
+                aria-controls="navbarResponsive"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+              >
+                <span className="navbar-toggler-icon box-shadow-none outline-none ml-4 border-none"></span>
+              </button>
+
               <div
-                className="d-flex gap-2 gap-md-3 gap-lg-3 py-2 align-items-center"
-                style={{
-                  overflowX: "hidden",
-                  // whiteSpace: 'nowrap',
-                  overflow: "hidden",
-                  overflowY: "hidden",
-                }}
+                className="collapse navbar-collapse col-3 gap-3 gap-md-3 gap-lg-4 px-3"
+                id="navbarResponsive"
               >
                 {items &&
-                  items.length &&
+                  items?.length > 0 &&
                   items.map((item, idx) => {
                     return (
-                      <NavButton key={`${item.title}${idx}`} item={item} />
+                      <ul key={idx} className="navbar-nav ml-auto">
+                        <li className="nav-item active">
+                          <Link className="nav-link text-white" href="/">
+                            {item?.title}
+                          </Link>
+                        </li>
+                      </ul>
                     );
                   })}
+
+                <ul className="navbar-nav ml-auto px-5">
+                  <li className="nav-item active">
+                    <Link
+                      className={"nav-book-button w-auto text-decoration-none"}
+                      href="/booking"
+                    >
+                      Book your Ticket
+                    </Link>
+                  </li>
+                </ul>
               </div>
-            </div>
-          )}
-        </div>
-        {isMobile ? null : (
-          <div
-            className="d-flex"
-            style={{
-              minWidth: "200px",
-            }}
-          >
-            <button
-              onClick={() => handleRedirect("booking")}
-              className={"nav-book-button"}
-            >
-              Book your Ticket
-            </button>
+            </nav>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

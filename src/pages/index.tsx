@@ -1,8 +1,6 @@
 import { Layout } from "@/components/Layout";
 import clsx from "clsx";
-import "bootstrap/dist/css/bootstrap.min.css";
-import { HomePage } from "./home/HomePage";
-import { montserrat } from "@/utils/Fonts";
+import  HomePage from "./home/HomePage";
 
 export default function Home() {
   return (
