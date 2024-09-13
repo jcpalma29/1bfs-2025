@@ -29,6 +29,11 @@ h1 {
   border-radius: 0;
 }
 
+.home-bg {
+  background-color: #5ee52b;
+  z-index: -1;
+}
+
 body,
 #__next {
   overscroll-behavior-x: none;
