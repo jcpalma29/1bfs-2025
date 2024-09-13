@@ -21,12 +21,12 @@
   border-radius: 25px !important;
   border-width: 0;
   border-color: transparent;
-  min-width: 310px;
+  min-width: 300px;
   justify-content: center;
   align-items: center;
   height: 50px;
   display: flex;
-  font-size: 20px !important;
+  font-size: 18px !important;
   cursor: pointer;
 }
 
@@ -81,10 +81,7 @@
     font-size: 40px !important;
   }
   .section-p {
-    font-size: 11px !important;
-  }
-  .heading-text {
-    font-size: 30px !important ;
+    font-size: 12px !important;
   }
 }
 
@@ -99,8 +96,11 @@
   .section-p {
     font-size: 11px !important;
   }
-  .heading-text {
-    font-size: 30px !important ;
+}
+
+@media (max-width: 667px) {
+  .home-tagline-text {
+    font-size: 24px !important;
   }
 }
 
@@ -115,10 +115,6 @@
   .section-p {
     font-size: 16px !important;
   }
-
-  .heading-text {
-    font-size: 30px !important ;
-  }
 }
 
 // Large devices (desktops, less than 1200px)
@@ -132,9 +128,6 @@
   .section-p {
     font-size: 16px !important;
   }
-  .heading-text {
-    font-size: 40px !important ;
-  }
 }
 
 // X-Large devices (large desktops, less than 1400px)
@@ -147,8 +140,5 @@
   }
   .date-text {
     font-size: 60px !important;
-  }
-  .heading-text {
-    font-size: 45px !important ;
   }
 }
