@@ -12,9 +12,9 @@ const StatsSection = () => {
   }, [isMobile]);
   return (
     <div className="container-fluid section1-container  justify-content-center align-items-center align-content-center">
-      <div className="row gx-2 justify-content-center align-items-center align-content-center py-5  overflow-auto">
+      <div className="row gx-2 mt-2 justify-content-center align-items-center align-content-center   overflow-auto">
         <div className={"col-4"}>
-          <h1 className=" text-center text-white title-text  fs-xs-20">7800</h1>
+          <h1 className=" text-center text-white title-text ">7800</h1>
           <p
             style={{ fontSize: subtitleSize, minWidth: "100px" }}
             className="text-center text-white section-p fs-xs-12"
@@ -23,27 +23,32 @@ const StatsSection = () => {
           </p>
         </div>
 
-        <div className={" mb-1 col-4"}>
-          <h1 className="text-center text-white title-text  fs-xs-20">
+        <div className={" mb-md-3 mb-sm-1 mb-1 col-4 "}>
+          <h1 className="text-center text-white title-text  ">
             3000
-            <span style={{ verticalAlign: "super", position: "absolute" }}>
+            <span
+              style={{
+                verticalAlign: "super",
+              }}
+            >
               +
             </span>
           </h1>
           <p
             style={{
               fontSize: subtitleSize,
+              paddingRight: "10px",
             }}
-            className="text-center text-white section-p fs-xs-12"
+            className="text-center text-white section-p "
           >
             CONTENT CREATORS
           </p>
         </div>
         <div className={"col-4"}>
-          <h1 className="text-center text-white title-text fs-xs-20 ">195</h1>
+          <h1 className="text-center text-white title-text ">195</h1>
           <p
             style={{ fontSize: subtitleSize }}
-            className={`text-center text-white ml-2 section-p fs-xs-12`}
+            className={`text-center text-white section-p `}
           >
             SPEAKERS
           </p>
