@@ -1,0 +1,228 @@
+import {SetStateAction, useCallback, useMemo, useState} from 'react'
+import {useFormik} from 'formik'
+import {FormStep, StepOrder} from '../BookingWizard'
+
+import * as yup from 'yup'
+import { useAuthStepperState } from '../../../../hooks/useAuthStepperState'
+import { useAlerts } from '@/components/alerts/useAlerts'
+import { EVENT_CODE } from '@/config/env'
+import { SignUpCustomer } from '@/redux/axiosCrud'
+import { useOnChange } from '@/hooks/useOnChange'
+import { useFormikTextInputHelpers } from '@/hooks/useFormikTextInputHelpers'
+import { TextInput } from '@/components/textInput/TextInput'
+import clsx from 'clsx'
+import { LoginHeader } from '@/components/forms/LoginHeader'
+import { Button } from '@/components/button/Button'
+
+export interface RegistrationCustomerInformationValues {
+  firstName: string
+  lastName: string
+  email: string
+}
+
+export interface BookingWizardRegisterInfoProps {
+  clickedPrevious: boolean
+  setRegisterPrevious: (value: boolean) => void
+  setCurrentStep: (value: SetStateAction<FormStep>) => void
+  handlePreviousClick: () => void;
+  handleNextClick: () => void;
+  currentStep: FormStep;
+}
+
+const BookingWizardRegisterInfo = ({
+  clickedPrevious,
+  setCurrentStep,
+  setRegisterPrevious,
+  handlePreviousClick,
+  handleNextClick,
+  currentStep,
+}: BookingWizardRegisterInfoProps) => {
+  const {registerSubmit, setClickedRegister,setRegisterSubmit} = useAuthStepperState()
+  const {pushError} = useAlerts()
+  const [hasSubmitted, setHasSubmitted] = useState(false)
+  const event = EVENT_CODE
+
+  const regformik = useFormik({
+    initialValues: INITIAL_VALUES,
+    validationSchema,
+    onSubmit: async (values) => {
+      if (event) {
+        try {
+          const payload = getPayload(values)
+          await SignUpCustomer(payload)
+          setHasSubmitted(true)
+          setCurrentStep(FormStep.LOGIN)
+        } catch (e: any) {
+          pushError(e)
+        }
+  
+        setClickedRegister(false)
+        setRegisterSubmit(false)
+      }
+    },
+    validateOnMount: true,
+  })
+  const textInputHelpers = useFormikTextInputHelpers(regformik)
+
+  useOnChange(registerSubmit, () => {
+    if (registerSubmit) {
+      regformik.handleSubmit()
+      setClickedRegister(false)
+      setRegisterSubmit(false)
+    }
+  })
+  useOnChange(clickedPrevious, () => {
+    if (clickedPrevious && !hasSubmitted) {
+      setRegisterPrevious(false)
+      setCurrentStep(FormStep.PRODUCT)
+      setClickedRegister(false)
+      handleBack()
+    } else if (clickedPrevious) {
+      setCurrentStep(FormStep.LOGIN)
+      setClickedRegister(false)
+      setRegisterPrevious(false)
+      handleBack()
+    }
+  })
+
+  const handleBack = useCallback(() => {
+    regformik.resetForm()
+  }, [regformik])
+
+
+  const button_actions = useMemo(() => {
+    const currentStepIndex = StepOrder.indexOf(currentStep);
+    // const hasPrevious = currentStepIndex > 0
+    const hasNext = currentStepIndex < StepOrder.length - 1;
+
+    // const handleFormKeyPress = (e: React.KeyboardEvent<HTMLFormElement>) => {
+    //   if (e.key === "Enter" ) {
+    //     e.preventDefault();
+    //     regformik.handleSubmit();
+    //   }
+    // };
+
+    return (
+      <>
+        <div className="row mt-5 mb-3 ">
+          <div className="col col-xs-12 col-md">
+            {/* {hasPrevious && ( */}
+            <Button
+              className="w-100"
+              variant="info"
+              type="button"
+              onClick={handlePreviousClick}
+            >
+              Previous
+            </Button>
+            {/* )} */}
+          </div>
+          {hasNext && (
+            <div className="col col-xs-12">
+              <Button
+                className="w-100"
+                variant="primary"
+                type="button"
+                // disabled={stepHasErrors(currentStep)}
+                // onKeyPress={handleFormKeyPress}
+                onClick={handleNextClick}
+              >
+                Next
+              </Button>
+            </div>
+          )}
+          {!hasNext && (
+            <div className="col-xs-12 col-md-6">
+              <Button
+                className="w-100"
+                variant="primary"
+                type="submit"
+                disabled={!regformik.isValid || regformik.isSubmitting}
+              >
+                BOOK
+              </Button>
+            </div>
+          )}
+        </div>
+        <div className="row g-3"></div>
+      </>
+    );
+  }, [currentStep, handlePreviousClick, handleNextClick, regformik]);
+
+  return (
+    <>
+      <div
+        className='bg-body rounded shadow-sm p-10 p-lg-15'
+        style={{maxWidth: '57vw', margin: 'auto'}}
+      >
+        <form
+      className={clsx("form w-100", "login-form")}
+          onSubmit={regformik.handleSubmit}
+          noValidate
+          id='kt_login_signin_form'
+        >
+             <LoginHeader authToken='' isSignup />
+          <div className='row'>
+            <div className='col-12'>
+              <TextInput
+                placeholder='Enter First Name'
+                label='First Name'
+                {...textInputHelpers.getProps('firstName')}
+              />
+            </div>
+            <div className='col-12'>
+              <TextInput
+                placeholder='Enter Last Name'
+                label='Last Name'
+                {...textInputHelpers.getProps('lastName')}
+              />
+            </div>
+            <div className='col-12'>
+              <TextInput
+                placeholder='Enter a valid Email'
+                label='Email'
+                {...textInputHelpers.getProps('email')}
+              />
+            </div>
+
+        
+          </div>
+        </form>
+        <div className="action-form">{button_actions}</div>
+      </div>
+    </>
+  )
+}
+
+export const getPayload = (
+  customer: RegistrationCustomerInformationValues
+) => {
+  const payload: CreateCustomerParams = {
+    firstName: customer.firstName,
+    lastName: customer.lastName,
+    email: customer.email,
+  }
+
+  return payload
+}
+
+export const INITIAL_VALUES: RegistrationCustomerInformationValues = {
+  firstName: '',
+  lastName: '',
+  email: '',
+}
+
+export const validationSchema = yup.object().shape({
+  email: yup.string().required('Please enter an email').email('Please enter a valid email'),
+  firstName: yup.string().required('Please enter first name'),
+  lastName: yup.string().required('Please enter last name'),
+ 
+})
+
+export interface CreateCustomerParams {
+  firstName: string
+  lastName: string
+  email: string
+}
+
+export default BookingWizardRegisterInfo
