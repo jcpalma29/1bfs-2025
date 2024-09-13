@@ -15,7 +15,7 @@ import {
   BookingModelCreateParams,
   ProductModelCreate,
 } from "@/components/models/BookingModel"
-import { CreateBooking,  } from "@/redux/axiosCrud"
+import { CreateBooking } from "@/redux/axiosCrud"
 import { useRouter } from "next/router"
 import { montserrat } from "@/utils/Fonts"
 
@@ -46,7 +46,9 @@ const BookingPage = () => {
 
           if (isMultipleProducts) {
             const selectedTrackAccessProducts = productCategories
-              .filter((category: ProductCategoryModel) => category.products.length > 1)
+              .filter(
+                (category: ProductCategoryModel) => category.products.length > 1
+              )
               .flatMap((category: ProductCategoryModel) =>
                 category.products.filter((product) =>
                   selectedProducts.includes(product.code)
@@ -107,7 +109,7 @@ const BookingPage = () => {
     if (!productCategories) return 0
 
     const trackAccessCategory = productCategories.find(
-      (category: ProductCategoryModel) => category.name === 'TRACK ACCESS'
+      (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
     )
 
     if (!trackAccessCategory) return 0
@@ -136,9 +138,11 @@ const BookingPage = () => {
   const totalAmountTrackAccess = useMemo(() => {
     if (price > 0) {
       return (
-        <div className="d-flex justify-content-center px-3 ticket-price">
-          <h4 className="pt-3 ms-3">AED</h4>
-          <h2 className="mb-0 me-2">{price}</h2>
+          <div className="ticket-price">
+          <div className="d-flex flex-row justify-content-center ">
+            <h4 className="pt-3">AED</h4>
+            <h2 className="ps-1">{price}</h2>
+          </div>
         </div>
       )
     }
@@ -255,13 +259,11 @@ const BookingPage = () => {
                       size="sm"
                       className={clsx(
                         "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
-                        category.name === 'ALL ACCESS'
+                        category.name === "ALL ACCESS"
                           ? "booking-btn"
                           : "booking-btn-gold"
                       )}
-                      onClick={() =>
-                        handleBookTicket(false, category.code)
-                      }
+                      onClick={() => handleBookTicket(false, category.code)}
                       type="button"
                       variant="text"
                       disabled={loading}
@@ -282,9 +284,7 @@ const BookingPage = () => {
                           "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
                           "booking-btn-rainbow"
                         )}
-                        onClick={() =>
-                          handleBookTicket(true, category.code)
-                        }
+                        onClick={() => handleBookTicket(true, category.code)}
                         type="button"
                         variant="text"
                         disabled={selectedProducts.length === 0 || loading}
