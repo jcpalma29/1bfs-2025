@@ -1,13 +1,14 @@
-import BookingPage from "./booking/BookingPage"
-import { Layout } from "@/components/Layout"
-import { useBreakpoint } from "@/hooks/useBreakPoints"
-import clsx from "clsx"
+import BookingPage from "./booking/BookingPage";
+import { Layout } from "@/components/Layout";
+import { NavHeader } from "@/components/layouts/header/NavHeader";
+import { useBreakpoint } from "@/hooks/useBreakPoints";
+import clsx from "clsx";
 
 const Booking = () => {
-  const { isMobile } = useBreakpoint()
+  const { isMobile } = useBreakpoint();
 
   return (
-    <div className="booking-background-wrapper">
+    <div className=" booking-background-wrapper">
       <Layout>
         <div id="landing_page" className="landing-content">
           <div
@@ -27,7 +28,7 @@ const Booking = () => {
         </div>
       </Layout>
     </div>
-  )
-}
+  );
+};
 
-export default Booking
+export default Booking;

@@ -51,7 +51,6 @@ export const Layout = ({ children, className }: LayoutProps) => {
   return (
     <LayoutProvider>
       <div
-        id="kt_wrapper"
         className={
           (clsx(
             "min-vh-100 d-flex flex-column justify-content-between",
@@ -64,7 +63,7 @@ export const Layout = ({ children, className }: LayoutProps) => {
         <div>
           <NavHeader items={NAV_HEADER_ITEMS} />
 
-          <div id="kt_content">{children}</div>
+          <div>{children}</div>
         </div>
         <Footer />
       </div>
