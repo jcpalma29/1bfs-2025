@@ -5,8 +5,6 @@ import React, { useCallback } from "react";
 import StatsSection from "./StatsSection";
 import { montserrat } from "@/utils/Fonts";
 import clsx from "clsx";
-import { NavHeader } from "@/components/layouts/header/NavHeader";
-import Link from "next/link";
 import Image from "next/image";
 
 const HomePage = () => {

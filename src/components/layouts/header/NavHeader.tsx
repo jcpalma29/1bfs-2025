@@ -1,6 +1,5 @@
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import { Container, Navbar } from "react-bootstrap";
 
 export interface NavHeaderItemsProps {
@@ -12,8 +11,8 @@ export interface NavHeaderItemsProps {
 interface NavHeaderProps {
   items?: NavHeaderItemsProps[];
 }
-export const NavHeader = ({ items }: NavHeaderProps) => {
-  const [isScrolled, setIsScrolled] = useState(false);
+export const NavHeader = ({}: NavHeaderProps) => {
+  const [, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
