@@ -3,7 +3,7 @@ import {useFormik} from 'formik'
 import {FormStep, StepOrder} from '../BookingWizard'
 
 import * as yup from 'yup'
-import { useAuthStepperState } from '../useAuthStepperState'
+import { useAuthStepperState } from '../../../../hooks/useAuthStepperState'
 import { useAlerts } from '@/components/alerts/useAlerts'
 import { EVENT_CODE } from '@/config/env'
 import { SignUpCustomer } from '@/redux/axiosCrud'
@@ -29,7 +29,7 @@ export interface BookingWizardRegisterInfoProps {
   currentStep: FormStep;
 }
 
-export const BookingWizardRegisterInfo = ({
+const BookingWizardRegisterInfo = ({
   clickedPrevious,
   setCurrentStep,
   setRegisterPrevious,
@@ -224,3 +224,5 @@ export interface CreateCustomerParams {
   lastName: string
   email: string
 }
+
+export default BookingWizardRegisterInfo

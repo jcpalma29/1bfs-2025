@@ -2,17 +2,17 @@ import { useAlerts } from "@/components/alerts/useAlerts"
 import { EVENT_CODE } from "@/config/env"
 import { useDebounce } from "@/hooks/useDebounce"
 import { useOnChange } from "@/hooks/useOnChange"
-import { useCustomerAuth } from "@/pages/auth/useCustomerAuth"
 import clsx from "clsx"
 import { useFormik } from "formik"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import * as yup from 'yup'
-import { BookingWizardProductInfo, BookingWizardProductInfoValues, } from "./steps/BookingWizardProductInfo"
-import { BookingWizardCustomerInfo } from "./steps/BookingWizardCustomerInfo"
-import { BookingWizardRegisterInfo } from "./steps/BookingWizardRegisterInfo"
-import { useAuthStepperState } from "./useAuthStepperState"
+import BookingWizardProductInfo, { BookingWizardProductInfoValues, } from "./steps/BookingWizardProductInfo"
+
+import { useAuthStepperState } from "../../../hooks/useAuthStepperState"
 import { CreateBooking } from "@/redux/axiosCrud"
 import { useRouter } from "next/router"
+import BookingWizardCustomerInfo from "./steps/BookingWizardCustomerInfo"
+import BookingWizardRegisterInfo from "./steps/BookingWizardRegisterInfo"
 
 export enum FormStep {
   PRODUCT = 'PRODUCT',
@@ -32,7 +32,7 @@ export interface BookingWizardFormValues
   extends BookingWizardProductInfoValues {}
 
 
-export const BookingWizard = () => {
+ const BookingWizard = () => {
   const {
     setRegisterSubmit,
     clickedRegister,
@@ -50,11 +50,10 @@ export const BookingWizard = () => {
   const [registerPrevious, setRegisterPrevious] = useState(false)
   const [token, setToken] = useState('')
   // const [resetPrevious, setResetPrevious] = useState(false)
-  const auth = useCustomerAuth()
 
-  const customerCode = useMemo(() => {
-    return auth?.getUser().code
-  }, [auth])
+  // const customerCode = useMemo(() => {
+  //   return auth?.getUser().code
+  // }, [auth])
   const formik = useFormik({
     initialValues: INITIAL_VALUES,
     onSubmit: async (values) => {
@@ -127,21 +126,16 @@ export const BookingWizard = () => {
     } else if (currentStep === FormStep.LOGIN && clickedRegister) {
       setClickedRegister(false)
       setCurrentStep(FormStep.SIGNUP)
-    } else if (currentStep === FormStep.LOGIN && auth?.isFirstLogin()) {
+    } else if (currentStep === FormStep.LOGIN) {
       setClickedRegister(false)
     } else if (currentStep === FormStep.SIGNUP) {
       setRegisterSubmit(true)
-    }  else if (currentStep === FormStep.PRODUCT && customerCode) {
-      setCurrentStep(FormStep.PAYMENT)
-    } else if (currentStep === FormStep.PRODUCT && !customerCode) {
-      setRegisterSubmit(false)
-      setCurrentStep(FormStep.LOGIN)
-    } else {
+    }  else {
       setCurrentStep((currentStep) => {
         return StepOrder[StepOrder.indexOf(currentStep) + 1]
       })
     }
-  }, [auth, clickedRegister, currentStep, customerCode, setClickedRegister, setLoginSubmit, setRegisterSubmit])
+  }, [clickedRegister, currentStep, setClickedRegister, setLoginSubmit, setRegisterSubmit])
 
 
   // const handleFormKeyPress = useCallback((e: React.KeyboardEvent<HTMLButtonElement> ) => {
@@ -158,14 +152,12 @@ export const BookingWizard = () => {
       router.push("/booking");
     } else if (currentStep === FormStep.SIGNUP) {
       setCurrentStep(FormStep.LOGIN)
-    } else if (currentStep === FormStep.PAYMENT && customerCode) {
-      setCurrentStep(FormStep.PRODUCT)
-    } else {
+    }else {
       setCurrentStep((currentStep) => {
         return StepOrder[StepOrder.indexOf(currentStep) - 1]
       })
     }
-  }, [currentStep, customerCode, router])
+  }, [currentStep, router])
 
   // const stepHasErrors = useCallback(
   //   (step: FormStep): boolean => {
@@ -205,7 +197,7 @@ export const BookingWizard = () => {
           <BookingWizardProductInfo
             formik={formik}
             setCurrentStep={setCurrentStep}
-            setIsSubmit={setIsSubmit}
+            // setIsSubmit={setIsSubmit}
           />
         )
       }
@@ -358,3 +350,4 @@ interface ProductModel {
   qty: number
 }
 
+export default BookingWizard
