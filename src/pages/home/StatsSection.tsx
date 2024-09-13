@@ -1,6 +1,7 @@
 "use client";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
 import { useMemo } from "react";
+import { Col, Container, Row } from "react-bootstrap";
 
 const StatsSection = () => {
   const { isMobile } = useBreakpoint();
@@ -11,50 +12,37 @@ const StatsSection = () => {
     return "15px";
   }, [isMobile]);
   return (
-    <div className="container-fluid section1-container  justify-content-center align-items-center align-content-center">
-      <div className="row gx-2 mt-2 justify-content-center align-items-center align-content-center   overflow-auto">
-        <div className={"col-4"}>
+    <Container
+      fluid
+      className="section1-container px-0 d-flex flex-grow-1 justify-content-center py-5"
+    >
+      <Row className="justify-content-md-center flex-grow-1 align-items-center">
+        <Col xs={4} sm={4} md={3} lg={3}>
           <h1 className=" text-center text-white title-text ">7800</h1>
-          <p
-            style={{ fontSize: subtitleSize, minWidth: "100px" }}
-            className="text-center text-white section-p fs-xs-12"
-          >
-            ATTENDEES
-          </p>
-        </div>
-
-        <div className={" mb-md-3 mb-sm-1 mb-1 col-4 "}>
+          <p className="text-center text-white section-p mb-0 ">ATTENDEES</p>
+        </Col>
+        <Col xs={4} md={3} sm={4} lg={3}>
           <h1 className="text-center text-white title-text  ">
             3000
-            <span
+            <sup
               style={{
                 verticalAlign: "super",
+                top: 1,
               }}
             >
               +
-            </span>
+            </sup>
           </h1>
-          <p
-            style={{
-              fontSize: subtitleSize,
-              paddingRight: "10px",
-            }}
-            className="text-center text-white section-p "
-          >
+          <p className="text-center text-white section-p mb-0 ">
             CONTENT CREATORS
           </p>
-        </div>
-        <div className={"col-4"}>
+        </Col>
+        <Col xs={4} md={3} sm={4} lg={3}>
           <h1 className="text-center text-white title-text ">195</h1>
-          <p
-            style={{ fontSize: subtitleSize }}
-            className={`text-center text-white section-p `}
-          >
-            SPEAKERS
-          </p>
-        </div>
-      </div>
-    </div>
+          <p className={`text-center text-white section-p mb-0 `}>SPEAKERS</p>
+        </Col>
+      </Row>
+    </Container>
   );
 };
 
