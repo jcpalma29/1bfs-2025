@@ -1,132 +1,132 @@
-import React, { SetStateAction, useCallback, useEffect, useMemo, useState } from "react"
-import { DraftJsRenderer } from "@/utils/DraftJsRenderer"
-import clsx from "clsx"
-import { Button } from "@/components/button/Button"
-import { useSelector } from "react-redux"
-import { RootState } from "@/setup/redux/Store"
-import { useDispatch } from "react-redux"
-import { actions } from "@/redux/BookingRedux"
-import { Spinner } from "@/components/Spinner"
-import { useBreakpoint } from "@/hooks/useBreakPoints"
-import {
-  ProductModelCreate,
-} from "@/components/models/BookingModel"
-import { montserrat } from "@/utils/Fonts"
-import { FormStep } from "./BookingWizard.tsx/BookingWizard"
-import { FormikContextType } from "formik"
-import { BookingWizardProductInfoValues } from "./BookingWizard.tsx/steps/BookingWizardProductInfo"
-import { ProductModel } from "@/components/models/ProductModel"
-import { ProductCategoryModel } from "@/components/models/ProductCategoryModel"
+import React, {
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
+import clsx from "clsx";
+import { Button } from "@/components/button/Button";
+import { useSelector } from "react-redux";
+import { RootState } from "@/setup/redux/Store";
+import { useDispatch } from "react-redux";
+import { actions } from "@/redux/BookingRedux";
+import { Spinner } from "@/components/Spinner";
+import { useBreakpoint } from "@/hooks/useBreakPoints";
+import { ProductModelCreate } from "@/components/models/BookingModel";
+import { montserrat } from "@/utils/Fonts";
+import { FormStep } from "./BookingWizard.tsx/BookingWizard";
+import { FormikContextType } from "formik";
+import { BookingWizardProductInfoValues } from "./BookingWizard.tsx/steps/BookingWizardProductInfo";
+import { ProductModel } from "@/components/models/ProductModel";
+import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
 
-export interface BookingPageProps<T
-extends BookingWizardProductInfoValues >  {
-  setCurrentStep: (value: SetStateAction<FormStep>) => void
-  formik: FormikContextType<T>
+export interface BookingPageProps<T extends BookingWizardProductInfoValues> {
+  setCurrentStep: (value: SetStateAction<FormStep>) => void;
+  formik: FormikContextType<T>;
   // setIsSubmit: (data: boolean) => void
-
 }
 
-const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep, formik }: BookingPageProps<T>) => {
-
-  const { isMobile } = useBreakpoint()
-  const [selectedProducts, setSelectedProducts] = useState<string[]>([])
-  const [price, setPrice] = useState(0)
-  const dispatch = useDispatch()
+const BookingPage = <T extends BookingWizardProductInfoValues>({
+  setCurrentStep,
+  formik,
+}: BookingPageProps<T>) => {
+  const { isMobile } = useBreakpoint();
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const [price, setPrice] = useState(0);
+  const dispatch = useDispatch();
   const productCategories = useSelector(
     (state: RootState) => state.booking.productCategories
-  )
-  
+  );
+
   useEffect(() => {
     if (!productCategories) {
-      dispatch(actions.getProductCategories())
+      dispatch(actions.getProductCategories());
     }
-  }, [dispatch, productCategories])
-
+  }, [dispatch, productCategories]);
 
   const handleBookTicket = useCallback(
     (isMultipleProducts: boolean, productCategoryCode?: string) => {
       const bookTicket = async () => {
         try {
-          let productsPayload: ProductModelCreate[] = []
-  
+          let productsPayload: ProductModelCreate[] = [];
+
           if (isMultipleProducts) {
-            const selectedProductsInCategories = productCategories
-              .flatMap((category: ProductCategoryModel) => 
+            const selectedProductsInCategories = productCategories.flatMap(
+              (category: ProductCategoryModel) =>
                 category.products.filter((product: ProductModel) =>
                   selectedProducts.includes(product.code)
                 )
-              )
-  
+            );
+
             productsPayload = selectedProductsInCategories.map(
               (product: ProductModel) => ({
                 code: product.code,
                 qty: 1,
               })
-            )
+            );
           } else {
             if (productCategoryCode) {
               const category = productCategories.find(
-                (category: ProductCategoryModel) => category.code === productCategoryCode
-              )
-            
+                (category: ProductCategoryModel) =>
+                  category.code === productCategoryCode
+              );
+
               if (category && category.products.length === 1) {
-                const singleProduct = category.products[0]
+                const singleProduct = category.products[0];
                 productsPayload.push({
                   code: singleProduct.code,
                   qty: 1,
-                })
+                });
               }
             }
-            
           }
-  
-          console.log('productsPayload:', productsPayload)
-  
-          formik.setFieldValue('products', productsPayload)
-  
-            setCurrentStep(FormStep.LOGIN)
-      
+
+          console.log("productsPayload:", productsPayload);
+
+          formik.setFieldValue("products", productsPayload);
+
+          setCurrentStep(FormStep.LOGIN);
         } catch (error) {
-          console.error("Error creating booking:", error)
+          console.error("Error creating booking:", error);
         }
-      }
-  
-      bookTicket()
+      };
+
+      bookTicket();
     },
     [formik, productCategories, selectedProducts, setCurrentStep]
-  )
-  
-
+  );
 
   const calculateTotalForTrackAccess = (selectedProductCodes: string[]) => {
-    if (!productCategories) return 0
+    if (!productCategories) return 0;
 
     const trackAccessCategory = productCategories.find(
       (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
-    )
+    );
 
-    if (!trackAccessCategory) return 0
+    if (!trackAccessCategory) return 0;
 
     const total = trackAccessCategory.products
       .filter((product: ProductModel) =>
         selectedProductCodes.includes(product.code)
       )
-      .reduce((sum: any, product: any) => sum + product.price, 0)
+      .reduce((sum: any, product: any) => sum + product.price, 0);
 
-    return total
-  }
+    return total;
+  };
 
   const handleProductSelection = (productCode: string) => {
     setSelectedProducts((prevSelected) => {
       const updatedSelected = prevSelected.includes(productCode)
         ? prevSelected.filter((code) => code !== productCode)
-        : [...prevSelected, productCode]
-      const newPrice = calculateTotalForTrackAccess(updatedSelected)
-      setPrice(newPrice)
+        : [...prevSelected, productCode];
+      const newPrice = calculateTotalForTrackAccess(updatedSelected);
+      setPrice(newPrice);
 
-      return updatedSelected
-    })
-  }
+      return updatedSelected;
+    });
+  };
 
   const totalAmountTrackAccess = useMemo(() => {
     if (price > 0) {
@@ -137,13 +137,13 @@ const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep
             <h2 className="ps-1">{price}</h2>
           </div>
         </div>
-      )
+      );
     }
-    return null
-  }, [price])
+    return null;
+  }, [price]);
 
   if (!productCategories || productCategories.length === 0) {
-    return <Spinner className="ms-2" />
+    return <Spinner className="ms-2" />;
   }
 
   return (
@@ -279,7 +279,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep
                         onClick={() => handleBookTicket(true, category.code)}
                         type="button"
                         variant="text"
-                        disabled={selectedProducts.length === 0 }
+                        disabled={selectedProducts.length === 0}
                       >
                         BOOK YOUR TICKET
                       </Button>
@@ -290,7 +290,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues> ({ setCurrentStep
             ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default BookingPage
+export default BookingPage;
