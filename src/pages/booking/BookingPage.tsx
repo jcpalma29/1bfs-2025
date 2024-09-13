@@ -18,7 +18,6 @@ import {
 import { CreateBooking } from "@/redux/axiosCrud";
 import { useRouter } from "next/router";
 import { montserrat } from "@/utils/Fonts";
-import { NavHeader } from "@/components/layouts/header/NavHeader";
 
 const BookingPage = () => {
   const router = useRouter();

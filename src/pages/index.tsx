@@ -1,9 +1,5 @@
 import { Layout } from "@/components/Layout";
-import clsx from "clsx";
 import HomePage from "./home/HomePage";
-import { NavHeader } from "@/components/layouts/header/NavHeader";
-import { VideoPlayer } from "@/components/video/VideoPlayer";
-import Image from "next/image";
 
 export default function Home() {
   return (
