@@ -11,7 +11,7 @@ const Cancelled = () => {
     router.push("/booking");
   };
   return (
-    <div className="container-fluid booking-page">
+    <div className="container-fluid success-page">
       <div className="container bg-white col">
         <div className="col py-5">
           <KTSVG path={error} className="pt-5" />

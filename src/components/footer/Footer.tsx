@@ -3,7 +3,6 @@ import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 import { getSocialMediaLinks, postSubcriptionEmail } from "@/redux/axiosCrud";
 
-
 import { Button } from "../button/Button";
 import { KTSVG } from "../icon/KSTVG";
 import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
@@ -60,6 +59,7 @@ const Footer = () => {
         });
       }
     } catch (e) {
+      setEmail("");
       push({
         message: `Failed to subscribe to the newsletter`,
         variant: "danger",
@@ -173,7 +173,7 @@ const Footer = () => {
               }}
               value={email}
               noMargin
-                  placeholder="Enter your email"
+              placeholder="Enter your email"
               onChange={(e) => setEmail(e.target.value)}
             />
             <Button
