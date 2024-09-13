@@ -8,23 +8,6 @@
   );
   height: 85vh;
 }
-.fill-red {
-  background-color: red;
-}
-
-.heading-container {
-  padding: 15vh 20vh;
-  z-index: 1;
-}
-
-.mobile-heading-container {
-  padding: 20vh 8vh;
-  z-index: 1;
-}
-
-h1 {
-  font-family: var(--font-montserrat);
-}
 
 .home-ticket-button {
   background-image: linear-gradient(
@@ -35,15 +18,15 @@ h1 {
   );
   color: #fff;
   border: none;
-  border-radius: 30px;
+  border-radius: 25px !important;
   border-width: 0;
   border-color: transparent;
-  min-width: 300px;
+  min-width: 310px;
   justify-content: center;
   align-items: center;
   height: 50px;
   display: flex;
-  font-size: 20px;
+  font-size: 20px !important;
   cursor: pointer;
 }
 

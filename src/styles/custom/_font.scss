@@ -1,0 +1,18 @@
+h1 {
+  font-family: var(--font-monument-extended-regular);
+}
+
+p {
+  font-family: var(--font-roboto-condensed);
+  font-weight: 300;
+}
+
+.ff-mi {
+  &-regular {
+    font-family: var(--font-roboto-condensed);
+  }
+
+  &-bold {
+    font-family: var(--font-monument-extended-bold);
+  }
+}
