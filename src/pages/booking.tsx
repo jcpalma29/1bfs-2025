@@ -2,8 +2,7 @@
 import { Layout } from "@/components/Layout"
 import { useBreakpoint } from "@/hooks/useBreakPoints"
 import clsx from "clsx"
-import { BookingWizard } from "./booking/BookingWizard.tsx/BookingWizard"
-
+import BookingWizard from "./booking/BookingWizard.tsx/BookingWizard";
 const Booking = () => {
   const { isMobile } = useBreakpoint();
 
