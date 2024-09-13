@@ -9,7 +9,7 @@ type InputProps = {
 
 const TextInput = ({ label, style, onChange, value }: InputProps) => {
   return (
-    <div style={{ display: "flex", flexDirection: "column" }}>
+    <div>
       {label && <span style={{}}>label</span>}
       <input
         type="email"
