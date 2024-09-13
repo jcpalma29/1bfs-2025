@@ -54,7 +54,10 @@ export const Alert = ({children, variant = 'dark', timeout, alertKey, onClose}: 
   })
 
   return (
-    <div className={`alert alert-${variant} p-2`} role="alert">
+    <div
+      className={`alert alert-${variant} p-2 bg-white`}
+      role="alert"
+    >
       <MetronicIconButton
         variant="text"
         path={close}
