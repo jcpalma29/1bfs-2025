@@ -56,9 +56,17 @@
     border-radius: 10px;
     padding-top: 20px;
     padding-bottom: 20px;
-    width: 300px; 
+    width: 350px; 
     border: 1px solid #222;
-    min-height: 45vh;
+    min-height: 48vh;
+  }
+
+  @media (max-width: 768px) {
+    .ticket-card {
+      width: 300px; 
+      padding-left: 20px;
+      padding-right: 20px;
+    }
   }
   
   .ticket-price  h6 {

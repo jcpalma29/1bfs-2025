@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useCallback, useMemo } from "react"
 import { convertFromRaw, convertToRaw, EditorState } from "draft-js"
-import { MetronicIcon } from "@/components/icon/MetronicIcon"
-import Image from 'next/image'
+import Image from "next/image"
 
 export interface DraftJsRendererProps {
   children?: string | null
@@ -12,32 +11,37 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
   const convertRawToJSX = useCallback((rawContentState: { blocks: any[] }) => {
     const blocks = rawContentState.blocks.map((block, index) => {
       const fontWeight = block.inlineStyleRanges[0]
-        ? block.inlineStyleRanges.map(
+        ? block.inlineStyleRanges.some(
             (style: { style: string }) => style.style === "BOLD"
           )
-        : null
+        : false
       const underline = block.inlineStyleRanges[0]
-        ? block.inlineStyleRanges.map(
+        ? block.inlineStyleRanges.some(
             (style: { style: string }) => style.style === "UNDERLINE"
           )
-        : null
+        : false
       const italic = block.inlineStyleRanges[0]
-        ? block.inlineStyleRanges.map(
+        ? block.inlineStyleRanges.some(
             (style: { style: string }) => style.style === "ITALIC"
           )
-        : null
+        : false
+
+      const baseStyles = {
+        fontWeight: fontWeight ? "bold" : "normal",
+        textDecorationLine: underline ? "underline" : "none",
+        fontStyle: italic ? "italic" : "normal",
+        fontSize: "12px",
+        textAlign: "left" as const,
+      }
+
+      const indentLevel = block.depth ? block.depth * 15 : 0
+
       switch (block.type) {
         case "unstyled":
           return (
             <span
               key={index}
-              style={{
-                fontWeight: fontWeight ? "bold" : "normal",
-                textDecorationLine: underline ? "underline" : "none",
-                fontStyle: italic ? "italic" : "normal",
-                textAlign: "left",
-                fontSize: "12px",
-              }}
+              style={{ ...baseStyles, paddingLeft: `${indentLevel}px` }}
             >
               {block.text}
               <br />
@@ -45,18 +49,17 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
           )
 
         case "ordered-list-item":
+        case "unordered-list-item":
           return (
             <span
               key={index}
               style={{
+                ...baseStyles,
+                paddingLeft: `${indentLevel}px`,
+                display: "block",
                 fontSize: "13px",
                 color: "black",
                 paddingTop: "8px",
-                fontWeight: fontWeight ? "bold" : "normal",
-                textDecorationLine: "none",
-                fontStyle: italic ? "italic" : "normal",
-                textAlign: "left",
-                display: "block",
               }}
             >
               <Image
@@ -70,31 +73,6 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
             </span>
           )
 
-        case "unordered-list-item":
-          return (
-            <span
-              key={index}
-              style={{
-                fontSize: "13px",
-                color: "black",
-                paddingTop: "8px",
-                fontWeight: fontWeight ? "bold" : "normal",
-                textDecorationLine: "none",
-                fontStyle: "normal",
-                textAlign: "left",
-                display: "block",
-              }}
-            >
-               <Image
-                src="/static/images/icons/check-mark-circle.svg"
-                alt=""
-                width={22}
-                height={22}
-              />
-              {`  ${block.text}`}
-              <br />
-            </span>
-          )
         default:
           return null
       }
@@ -104,11 +82,10 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
 
   const html = useMemo(() => {
     if (children) {
-      const storedState = EditorState.createWithContent(
-        convertFromRaw(JSON.parse(children))
-      )
-
       try {
+        const storedState = EditorState.createWithContent(
+          convertFromRaw(JSON.parse(children))
+        )
         return storedState.getCurrentContent()
       } catch (e) {
         return null
