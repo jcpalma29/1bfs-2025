@@ -1,29 +1,29 @@
-import {SetStateAction, useCallback, useMemo, useState} from 'react'
-import {useFormik} from 'formik'
-import {FormStep, StepOrder} from '../BookingWizard'
+import { SetStateAction, useCallback, useMemo, useState } from "react";
+import { useFormik } from "formik";
+import { FormStep, StepOrder } from "../BookingWizard";
 
-import * as yup from 'yup'
-import { useAuthStepperState } from '../../../../hooks/useAuthStepperState'
-import { useAlerts } from '@/components/alerts/useAlerts'
-import { EVENT_CODE } from '@/config/env'
-import { SignUpCustomer } from '@/redux/axiosCrud'
-import { useOnChange } from '@/hooks/useOnChange'
-import { useFormikTextInputHelpers } from '@/hooks/useFormikTextInputHelpers'
-import { TextInput } from '@/components/textInput/TextInput'
-import clsx from 'clsx'
-import { LoginHeader } from '@/components/forms/LoginHeader'
-import { Button } from '@/components/button/Button'
+import * as yup from "yup";
+import { useAuthStepperState } from "../../../../hooks/useAuthStepperState";
+import { useAlerts } from "@/components/alerts/useAlerts";
+import { EVENT_CODE } from "@/config/env";
+import { SignUpCustomer } from "@/redux/axiosCrud";
+import { useOnChange } from "@/hooks/useOnChange";
+import { useFormikTextInputHelpers } from "@/hooks/useFormikTextInputHelpers";
+import { TextInput } from "@/components/textInput/TextInput";
+import clsx from "clsx";
+import { LoginHeader } from "@/components/forms/LoginHeader";
+import { Button } from "@/components/button/Button";
 
 export interface RegistrationCustomerInformationValues {
-  firstName: string
-  lastName: string
-  email: string
+  firstName: string;
+  lastName: string;
+  email: string;
 }
 
 export interface BookingWizardRegisterInfoProps {
-  clickedPrevious: boolean
-  setRegisterPrevious: (value: boolean) => void
-  setCurrentStep: (value: SetStateAction<FormStep>) => void
+  clickedPrevious: boolean;
+  setRegisterPrevious: (value: boolean) => void;
+  setCurrentStep: (value: SetStateAction<FormStep>) => void;
   handlePreviousClick: () => void;
   handleNextClick: () => void;
   currentStep: FormStep;
@@ -37,10 +37,11 @@ const BookingWizardRegisterInfo = ({
   handleNextClick,
   currentStep,
 }: BookingWizardRegisterInfoProps) => {
-  const {registerSubmit, setClickedRegister,setRegisterSubmit} = useAuthStepperState()
-  const {pushError} = useAlerts()
-  const [hasSubmitted, setHasSubmitted] = useState(false)
-  const event = EVENT_CODE
+  const { registerSubmit, setClickedRegister, setRegisterSubmit } =
+    useAuthStepperState();
+  const { pushError } = useAlerts();
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const event = EVENT_CODE;
 
   const regformik = useFormik({
     initialValues: INITIAL_VALUES,
@@ -48,47 +49,46 @@ const BookingWizardRegisterInfo = ({
     onSubmit: async (values) => {
       if (event) {
         try {
-          const payload = getPayload(values)
-          await SignUpCustomer(payload)
-          setHasSubmitted(true)
-          setCurrentStep(FormStep.LOGIN)
+          const payload = getPayload(values);
+          await SignUpCustomer(payload);
+          setHasSubmitted(true);
+          setCurrentStep(FormStep.LOGIN);
         } catch (e: any) {
-          pushError(e)
+          pushError(e);
         }
-  
-        setClickedRegister(false)
-        setRegisterSubmit(false)
+
+        setClickedRegister(false);
+        setRegisterSubmit(false);
       }
     },
     validateOnMount: true,
-  })
-  const textInputHelpers = useFormikTextInputHelpers(regformik)
+  });
+  const textInputHelpers = useFormikTextInputHelpers(regformik);
 
   useOnChange(registerSubmit, () => {
     if (registerSubmit) {
-      regformik.handleSubmit()
-      setClickedRegister(false)
-      setRegisterSubmit(false)
+      regformik.handleSubmit();
+      setClickedRegister(false);
+      setRegisterSubmit(false);
     }
-  })
+  });
   useOnChange(clickedPrevious, () => {
     if (clickedPrevious && !hasSubmitted) {
-      setRegisterPrevious(false)
-      setCurrentStep(FormStep.PRODUCT)
-      setClickedRegister(false)
-      handleBack()
+      setRegisterPrevious(false);
+      setCurrentStep(FormStep.PRODUCT);
+      setClickedRegister(false);
+      handleBack();
     } else if (clickedPrevious) {
-      setCurrentStep(FormStep.LOGIN)
-      setClickedRegister(false)
-      setRegisterPrevious(false)
-      handleBack()
+      setCurrentStep(FormStep.LOGIN);
+      setClickedRegister(false);
+      setRegisterPrevious(false);
+      handleBack();
     }
-  })
+  });
 
   const handleBack = useCallback(() => {
-    regformik.resetForm()
-  }, [regformik])
-
+    regformik.resetForm();
+  }, [regformik]);
 
   const button_actions = useMemo(() => {
     const currentStepIndex = StepOrder.indexOf(currentStep);
@@ -152,77 +152,75 @@ const BookingWizardRegisterInfo = ({
   return (
     <>
       <div
-        className='bg-body rounded shadow-sm p-10 p-lg-15'
-        style={{maxWidth: '57vw', margin: 'auto'}}
+        className="bg-body rounded shadow-sm p-10 p-lg-15 signup-frm"
+        style={{ margin: "auto" }}
       >
         <form
-      className={clsx("form w-100", "login-form")}
+          className={clsx("form w-100", "login-form")}
           onSubmit={regformik.handleSubmit}
           noValidate
-          id='kt_login_signin_form'
+          id="kt_login_signin_form"
         >
-             <LoginHeader authToken='' isSignup />
-          <div className='row'>
-            <div className='col-12'>
+          <LoginHeader authToken="" isSignup />
+          <div className="row">
+            <div className="col-12">
               <TextInput
-                placeholder='Enter First Name'
-                label='First Name'
-                {...textInputHelpers.getProps('firstName')}
+                placeholder="Enter First Name"
+                label="First Name"
+                {...textInputHelpers.getProps("firstName")}
               />
             </div>
-            <div className='col-12'>
+            <div className="col-12">
               <TextInput
-                placeholder='Enter Last Name'
-                label='Last Name'
-                {...textInputHelpers.getProps('lastName')}
+                placeholder="Enter Last Name"
+                label="Last Name"
+                {...textInputHelpers.getProps("lastName")}
               />
             </div>
-            <div className='col-12'>
+            <div className="col-12">
               <TextInput
-                placeholder='Enter a valid Email'
-                label='Email'
-                {...textInputHelpers.getProps('email')}
+                placeholder="Enter a valid Email"
+                label="Email"
+                {...textInputHelpers.getProps("email")}
               />
             </div>
-
-        
           </div>
         </form>
         <div className="action-form">{button_actions}</div>
       </div>
     </>
-  )
-}
+  );
+};
 
-export const getPayload = (
-  customer: RegistrationCustomerInformationValues
-) => {
+export const getPayload = (customer: RegistrationCustomerInformationValues) => {
   const payload: CreateCustomerParams = {
     firstName: customer.firstName,
     lastName: customer.lastName,
     email: customer.email,
-  }
+  };
 
-  return payload
-}
+  return payload;
+};
 
 export const INITIAL_VALUES: RegistrationCustomerInformationValues = {
-  firstName: '',
-  lastName: '',
-  email: '',
-}
+  firstName: "",
+  lastName: "",
+  email: "",
+};
 
 export const validationSchema = yup.object().shape({
-  email: yup.string().required('Please enter an email').email('Please enter a valid email'),
-  firstName: yup.string().required('Please enter first name'),
-  lastName: yup.string().required('Please enter last name'),
- 
-})
+  email: yup
+    .string()
+    .required("Please enter an email")
+    .email("Please enter a valid email"),
+  firstName: yup.string().required("Please enter first name"),
+  lastName: yup.string().required("Please enter last name"),
+});
 
 export interface CreateCustomerParams {
-  firstName: string
-  lastName: string
-  email: string
+  firstName: string;
+  lastName: string;
+  email: string;
 }
 
-export default BookingWizardRegisterInfo
+export default BookingWizardRegisterInfo;

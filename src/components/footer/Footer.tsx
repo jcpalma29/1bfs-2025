@@ -15,12 +15,13 @@ import logo from "../../../public/static/icons/logo.svg";
 import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
-import { Col, Container, Row, Stack } from "react-bootstrap";
+import { Col, Container, Row, Spinner, Stack } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
 const Footer = () => {
   const { push } = useAlerts();
   const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const [appConfigContent, setAppConfigContent] = useState<ConfigURLModel[]>();
   const checkSocialMediaLinks = useCallback(async () => {
     try {
@@ -47,6 +48,7 @@ const Footer = () => {
 
   const onPressSubscribe = async () => {
     try {
+      setIsLoading(true);
       const obj: EmailSubscriptionModel = {
         email,
         eventCode: EVENT_CODE,
@@ -54,6 +56,7 @@ const Footer = () => {
       const res = await postSubcriptionEmail(obj);
       if (res.status === 200) {
         setEmail("");
+        setIsLoading(false);
         push({
           message: `Successfully subscribed to the newsletter`,
           variant: "success",
@@ -61,6 +64,7 @@ const Footer = () => {
         });
       }
     } catch (e) {
+      setIsLoading(false);
       setEmail("");
       push({
         message: `Failed to subscribe to the newsletter`,
@@ -187,6 +191,7 @@ const Footer = () => {
                     noMargin
                     placeholder="Enter your email"
                     onChange={(e) => setEmail(e.target.value)}
+                    disabled={isLoading}
                   />
                   <Button
                     style={{
@@ -198,8 +203,14 @@ const Footer = () => {
                     }}
                     className={`${monumentExtendedRegular.className} text-white`}
                     onClick={onPressSubscribe}
+                    disabled={isLoading}
                   >
-                    SUBMIT
+                    {isLoading && (
+                      <span className="pe-1">
+                        <Spinner animation="border" size="sm" />
+                      </span>
+                    )}
+                    <span>SUBMIT</span>
                   </Button>
                 </Stack>
               </Col>
