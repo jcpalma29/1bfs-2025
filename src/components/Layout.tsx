@@ -49,11 +49,7 @@ export const Layout = ({ children, className }: LayoutProps) => {
         }
       >
         <MetaCustomHead />
-        <div>
-          {/* <NavHeader items={NAV_HEADER_ITEMS} /> */}
-
-          <div>{children}</div>
-        </div>
+        {children}
         <Footer />
       </div>
     </LayoutProvider>

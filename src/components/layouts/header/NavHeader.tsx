@@ -1,6 +1,8 @@
-import Image from "next/image";
-import React, { useEffect, useState } from "react";
-import { Container, Navbar } from "react-bootstrap";
+import { KTSVG } from "@/components/icon/KSTVG";
+import logo from "@/../public/static/icons/logo.svg";
+import React from "react";
+import { Col, Container, Navbar, Row } from "react-bootstrap";
+import Link from "next/link";
 
 export interface NavHeaderItemsProps {
   title: string;
@@ -12,46 +14,19 @@ interface NavHeaderProps {
   items?: NavHeaderItemsProps[];
 }
 export const NavHeader = ({}: NavHeaderProps) => {
-  const [, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 2); // Adjust the scroll position as needed
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  // const handleRedirect = useCallback(
-  //   (value?: string) => {
-  //     switch (value) {
-  //       case "home":
-  //         router.push("/");
-  //         break;
-  //       case "booking":
-  //         router.push("/booking");
-  //     }
-  //   },
-  //   [router]
-  // );
-
   return (
-    <Navbar className="container-fluid header-container px-5">
-      <Container className="px-0 mx-5 ">
-        <Navbar.Brand href="/">
-          <Image
-            src="/static/icons/logo.svg"
-            width="25"
-            height="25"
-            className="logo-header"
-            alt="1Billion"
-          />
-        </Navbar.Brand>
-      </Container>
-    </Navbar>
+    <Container fluid="xl">
+      <Row>
+        <Col>
+          <Navbar expand="xl" className="py-3">
+            <Navbar.Brand>
+              <Link href="/">
+                <KTSVG path={logo} />
+              </Link>
+            </Navbar.Brand>
+          </Navbar>
+        </Col>
+      </Row>
+    </Container>
   );
 };
