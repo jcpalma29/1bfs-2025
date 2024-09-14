@@ -4,8 +4,8 @@ import React from "react";
 import StatsSection from "./StatsSection";
 import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
 import { Button, Col, Container, Row } from "react-bootstrap";
-import Image from "next/image";
 import Link from "next/link";
+import { NavHeader } from "@/components/layouts/header/NavHeader";
 
 const HomePage = () => {
   const { isMobile } = useBreakpoint();
@@ -18,19 +18,8 @@ const HomePage = () => {
             <VideoPlayer />
             <Container fluid>
               <Row>
-                <Col className="home-container d-flex flex-column ">
-                  <Container fluid="xl">
-                    <Row>
-                      <Col>
-                        <Image
-                          src="/static/icons/logo.svg"
-                          width={150}
-                          height={100}
-                          alt="logo"
-                        />
-                      </Col>
-                    </Row>
-                  </Container>
+                <Col className="home-container d-flex flex-column z-2">
+                  <NavHeader />
                   <Container
                     fluid="xl"
                     className="flex-grow-1 d-flex align-items-center flex-row"
