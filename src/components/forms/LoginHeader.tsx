@@ -32,9 +32,9 @@ export const LoginHeader = ({
   if (isSignup) {
     return (
       <div className="text-center mb-10">
-        <h1 className="text-dark mb-3">Register</h1>
+        <h1 className="text-dark mb-3">Enter Guest Details</h1>
         <div className="text-gray-400 fw-bold fs-4">
-          Enter details to register
+          {/* Enter details to register */}
         </div>
       </div>
     );
