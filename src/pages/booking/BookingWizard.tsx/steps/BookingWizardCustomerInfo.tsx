@@ -46,6 +46,8 @@ export interface BookingWizardCustomerInfoProps {
   currentStep: FormStep;
   setIsSubmit: (data: boolean) => void;
   setToken: (token: string) => void;
+  authToken?: string;
+  setAuthToken?: (token: string | undefined) => void;
 }
 
 const BookingWizardCustomerInfo = ({
@@ -57,12 +59,14 @@ const BookingWizardCustomerInfo = ({
   currentStep,
   setIsSubmit,
   setToken,
+  authToken,
+  setAuthToken,
 }: // stepHasErrors,
 BookingWizardCustomerInfoProps) => {
   const { loginSubmit, setLoginSubmit, clickedRegister, setClickedRegister } =
     useAuthStepperState();
   const otpInputRef = useRef<HTMLInputElement | null>(null);
-  const [authToken, setAuthToken] = useState<string>();
+  // const [authToken, setAuthToken] = useState<string>();
   const dispatch = useDispatch();
 
   const sendRequestByOTP = useCallback(
@@ -93,9 +97,11 @@ BookingWizardCustomerInfoProps) => {
   );
   const formik: FormikContextType<FormikProps> = useFormik({
     initialValues: loginInitialValues,
-    validationSchema: loginSchema,
+    // validationSchema: loginSchema,
     onSubmit: async (values, { setStatus }) => {
       setStatus("");
+      console.log("values", values);
+      console.log("formik", formik);
       if (values.otpValue && authToken) {
         const isOtpValid = await sendRequestByOTP(
           values.otpValue,
@@ -111,23 +117,22 @@ BookingWizardCustomerInfoProps) => {
           formik.setStatus("Invalid OTP");
         }
       } else {
-        try {
-          const { data, status } = await AuthLogin(values.username);
-          if (status === 202) {
-            setAuthToken(data.token);
-            otpInputRef.current?.focus();
-          } else {
-            dispatch(actions.login(data.token));
-          }
-        } catch (e: any) {
-          const responseError: AxiosError<unknown> = e;
-
-          if (responseError.response?.status) {
-            setStatus("Invalid username .");
-          } else {
-            setStatus("Something went wrong. Please try again later.");
-          }
-        }
+        // try {
+        //   const { data, status } = await AuthLogin(values.username);
+        //   if (status === 202) {
+        //     // setAuthToken(data.token);
+        //     otpInputRef.current?.focus();
+        //   } else {
+        //     dispatch(actions.login(data.token));
+        //   }
+        // } catch (e: any) {
+        //   const responseError: AxiosError<unknown> = e;
+        //   if (responseError.response?.status) {
+        //     setStatus("Invalid username .");
+        //   } else {
+        //     setStatus("Something went wrong. Please try again later.");
+        //   }
+        // }
       }
       setLoginSubmit(false);
     },
@@ -254,8 +259,8 @@ BookingWizardCustomerInfoProps) => {
   }, [authToken, formik.values.otpValue, handleOtpChange]);
 
   const handleBack = useCallback(() => {
+    console.log("handleBack");
     formik.resetForm();
-    setAuthToken(undefined);
   }, [formik]);
   return (
     <>
@@ -277,7 +282,7 @@ BookingWizardCustomerInfoProps) => {
               <div className="alert-text font-weight-bold">{formik.status}</div>
             </div>
           )}
-          {loginFields}
+          {/* {loginFields} */}
           {otpFields}
         </form>
         <div className="action-form">{button_actions}</div>

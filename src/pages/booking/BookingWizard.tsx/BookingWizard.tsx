@@ -50,6 +50,8 @@ const BookingWizard = () => {
   const [isSubmit, setIsSubmit] = useState(false);
   const [registerPrevious, setRegisterPrevious] = useState(false);
   const [token, setToken] = useState("");
+  const [authToken, setAuthToken] = useState<string | undefined>();
+  console.log("authToken", authToken);
   // const [resetPrevious, setResetPrevious] = useState(false)
 
   // const customerCode = useMemo(() => {
@@ -147,12 +149,16 @@ const BookingWizard = () => {
   // }, [handleNextClick])
 
   const handlePreviousClick = useCallback(() => {
+    console.log("currentStep", currentStep);
     if (currentStep === FormStep.LOGIN) {
       setLoginPrevious(true);
+      setCurrentStep(FormStep.SIGNUP);
+      setAuthToken("");
     } else if (currentStep === FormStep.PRODUCT) {
       router.push("/booking");
     } else if (currentStep === FormStep.SIGNUP) {
-      setCurrentStep(FormStep.LOGIN);
+      // router.push("/booking");
+      setCurrentStep(FormStep.PRODUCT);
     } else {
       setCurrentStep((currentStep) => {
         return StepOrder[StepOrder.indexOf(currentStep) - 1];
@@ -212,6 +218,8 @@ const BookingWizard = () => {
             currentStep={currentStep}
             setIsSubmit={setIsSubmit}
             setToken={setToken}
+            authToken={authToken}
+            setAuthToken={setAuthToken}
           />
         );
       }
@@ -224,6 +232,7 @@ const BookingWizard = () => {
             handlePreviousClick={handlePreviousClick}
             handleNextClick={handleNextClick}
             currentStep={currentStep}
+            setAuthToken={setAuthToken}
           />
         );
       }

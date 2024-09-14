@@ -96,7 +96,8 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
 
           formik.setFieldValue("products", productsPayload);
 
-          setCurrentStep(FormStep.LOGIN);
+          // setCurrentStep(FormStep.LOGIN);
+          setCurrentStep(FormStep.SIGNUP);
         } catch (error) {
           console.error("Error creating booking:", error);
         }

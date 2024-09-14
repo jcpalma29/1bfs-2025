@@ -27,6 +27,7 @@ export interface BookingWizardRegisterInfoProps {
   handlePreviousClick: () => void;
   handleNextClick: () => void;
   currentStep: FormStep;
+  setAuthToken: (token: string) => void;
 }
 
 const BookingWizardRegisterInfo = ({
@@ -36,6 +37,7 @@ const BookingWizardRegisterInfo = ({
   handlePreviousClick,
   handleNextClick,
   currentStep,
+  setAuthToken,
 }: BookingWizardRegisterInfoProps) => {
   const { registerSubmit, setClickedRegister, setRegisterSubmit } =
     useAuthStepperState();
@@ -50,7 +52,9 @@ const BookingWizardRegisterInfo = ({
       if (event) {
         try {
           const payload = getPayload(values);
-          await SignUpCustomer(payload);
+          const { data, status } = await SignUpCustomer(payload);
+          console.log("data", data);
+          setAuthToken(data.token);
           setHasSubmitted(true);
           setCurrentStep(FormStep.LOGIN);
         } catch (e: any) {
@@ -88,6 +92,7 @@ const BookingWizardRegisterInfo = ({
 
   const handleBack = useCallback(() => {
     regformik.resetForm();
+    setAuthToken("");
   }, [regformik]);
 
   const button_actions = useMemo(() => {
