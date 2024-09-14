@@ -52,8 +52,7 @@ const BookingWizardRegisterInfo = ({
       if (event) {
         try {
           const payload = getPayload(values);
-          const { data, status } = await SignUpCustomer(payload);
-          console.log("data", data);
+          const { data } = await SignUpCustomer(payload);
           setAuthToken(data.token);
           setHasSubmitted(true);
           setCurrentStep(FormStep.LOGIN);
@@ -118,7 +117,7 @@ const BookingWizardRegisterInfo = ({
               type="button"
               onClick={handlePreviousClick}
             >
-              Previous
+              Back
             </Button>
             {/* )} */}
           </div>

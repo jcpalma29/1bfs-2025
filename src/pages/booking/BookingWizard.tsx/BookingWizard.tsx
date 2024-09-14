@@ -149,7 +149,6 @@ const BookingWizard = () => {
   // }, [handleNextClick])
 
   const handlePreviousClick = useCallback(() => {
-    console.log("currentStep", currentStep);
     if (currentStep === FormStep.LOGIN) {
       setLoginPrevious(true);
       setCurrentStep(FormStep.SIGNUP);
@@ -241,6 +240,7 @@ const BookingWizard = () => {
       // }
     }
   }, [
+    authToken,
     currentStep,
     formik,
     handleNextClick,

@@ -1,18 +1,18 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { SetStateAction, useCallback, useMemo, useRef, useState } from "react";
+import { SetStateAction, useCallback, useMemo, useRef } from "react";
 import { useDispatch } from "react-redux";
 import clsx from "clsx";
-import { AxiosError } from "axios";
+// import { AxiosError } from "axios";
 import { FormikContextType, useFormik } from "formik";
 import * as Yup from "yup";
 import { FormStep, StepOrder } from "../BookingWizard";
 import { useAuthStepperState } from "../../../../hooks/useAuthStepperState";
 import { useOnChange } from "@/hooks/useOnChange";
-import { LoginFields } from "@/components/forms/LoginFields";
+// import { LoginFields } from "@/components/forms/LoginFields";
 import { DigitInput } from "@/components/inputs/DigitInput";
 import { LoginHeader } from "@/components/forms/LoginHeader";
 import {
-  AuthLogin,
+  // AuthLogin,
   validateMfa,
   VerifyCustomerBookingAuthToken,
 } from "@/redux/axiosCrud";
@@ -60,8 +60,8 @@ const BookingWizardCustomerInfo = ({
   setIsSubmit,
   setToken,
   authToken,
-  setAuthToken,
-}: // stepHasErrors,
+}: // setAuthToken,
+// stepHasErrors,
 BookingWizardCustomerInfoProps) => {
   const { loginSubmit, setLoginSubmit, clickedRegister, setClickedRegister } =
     useAuthStepperState();
@@ -100,8 +100,6 @@ BookingWizardCustomerInfoProps) => {
     // validationSchema: loginSchema,
     onSubmit: async (values, { setStatus }) => {
       setStatus("");
-      console.log("values", values);
-      console.log("formik", formik);
       if (values.otpValue && authToken) {
         const isOtpValid = await sendRequestByOTP(
           values.otpValue,
@@ -237,11 +235,11 @@ BookingWizardCustomerInfoProps) => {
     }
   });
 
-  const loginFields = useMemo(() => {
-    if (!authToken) {
-      return <LoginFields formik={formik} />;
-    }
-  }, [authToken, formik]);
+  // const loginFields = useMemo(() => {
+  //   if (!authToken) {
+  //     return <LoginFields formik={formik} />;
+  //   }
+  // }, [authToken, formik]);
 
   const otpFields = useMemo(() => {
     const isShown = Boolean(authToken);
@@ -259,7 +257,6 @@ BookingWizardCustomerInfoProps) => {
   }, [authToken, formik.values.otpValue, handleOtpChange]);
 
   const handleBack = useCallback(() => {
-    console.log("handleBack");
     formik.resetForm();
   }, [formik]);
   return (
