@@ -26,8 +26,30 @@ body,
   // );
 }
 
+.offcanvas {
+  width: 100vw !important;
+  background-image: url("../../public/static/images/icons/offcanvas-bg.png");
+  object-fit: contain;
+  background-repeat: no-repeat;
+}
+
 h1 {
   font-family: var(--font-montserrat);
+}
+
+.nav-link {
+  color: #fff !important;
+  &:hover {
+    color: #3b8cd8b7 !important;
+  }
+}
+.vstack .nav-link {
+  color: #000 !important;
+  font-size: 40px;
+  text-align: center;
+  &:hover {
+    color: #3b8cd8b7 !important;
+  }
 }
 
 .landing-content {
@@ -98,6 +120,16 @@ video {
 
 .mh-85vh {
   min-height: 85vh;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+@media (max-width: 991px) {
+  .navbar-expand-lg .hide-data-toggle {
+    display: none;
+  }
 }
 
 @import "../../node_modules/bootstrap/scss/bootstrap.scss";
