@@ -113,10 +113,10 @@ video {
   min-height: 85vh;
 }
 
-// @media (min-width: 991px) {
-//   .hide-data-toggle {
-//     display: none;
-//   }
-// }
+@media (max-width: 991px) {
+  .navbar-expand-lg .hide-data-toggle {
+    display: none;
+  }
+}
 
 @import "../../node_modules/bootstrap/scss/bootstrap.scss";
