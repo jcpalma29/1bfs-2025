@@ -1,23 +1,22 @@
 // import BookingPage from "./booking/BookingPage"
 import { Layout } from "@/components/Layout";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
 import clsx from "clsx";
 import BookingWizard from "./booking/BookingWizard.tsx/BookingWizard";
 import { NavHeader } from "@/components/layouts/header/NavHeader";
+import { Col, Container, Row } from "react-bootstrap";
 const Booking = () => {
-  const { isMobile } = useBreakpoint();
-
   return (
     <div className="booking-background-wrapper">
       <Layout>
-        <NavHeader />
+        <Container fluid="xl">
+          <Row>
+            <Col>
+              <NavHeader />
+            </Col>
+          </Row>
+        </Container>
         <div id="landing_page" className="landing-content">
-          <div
-            className={clsx("booking-container", {
-              "booking-mobile-container": isMobile,
-            })}
-            id="booking_products"
-          >
+          <div className="booking-container" id="booking_products">
             {/* <BookingPage /> */}
             <BookingWizard />
           </div>
