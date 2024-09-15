@@ -26,6 +26,12 @@ body,
   // );
 }
 
+.offcanvas {
+  width: 100vw !important;
+  background-image: url("../../public/static/images/icons/offcanvas-bg.png")
+    no-repeat;
+}
+
 h1 {
   font-family: var(--font-montserrat);
 }
