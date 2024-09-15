@@ -51,7 +51,6 @@ const BookingWizard = () => {
   const [registerPrevious, setRegisterPrevious] = useState(false);
   const [token, setToken] = useState("");
   const [authToken, setAuthToken] = useState<string | undefined>();
-  console.log("authToken", authToken);
   // const [resetPrevious, setResetPrevious] = useState(false)
 
   // const customerCode = useMemo(() => {

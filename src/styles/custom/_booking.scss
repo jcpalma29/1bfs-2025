@@ -17,8 +17,9 @@
 }
 
 .ticket-card-instructions {
+  padding-top: 20px;
+  min-height: 300px;
   // align-self: end;
-  min-height: 300px !important;
   span {
     font-size: 13px !important;
   }
