@@ -42,28 +42,28 @@ export const NavHeader = ({}: NavHeaderProps) => {
             <Nav.Link
               href="https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
               target="_blank"
-              className={`${monumentExtendedBold.className}`}
+              className={`${monumentExtendedRegular.className}`}
             >
               Sponsors
             </Nav.Link>
             <Nav.Link
               href="https://1bfs.typeform.com/to/Rt3JVYMk"
               target="_blank"
-              className={`${monumentExtendedBold.className}`}
+              className={`${monumentExtendedRegular.className}`}
             >
               Exhibitors
             </Nav.Link>
             <Nav.Link
               href="https://1bfs.typeform.com/to/TDEan8GU"
               target="_blank"
-              className={`${monumentExtendedBold.className}`}
+              className={`${monumentExtendedRegular.className}`}
             >
               Speakers
             </Nav.Link>
             <Nav.Link
               href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
               target="_blank"
-              className={`${monumentExtendedBold.className}`}
+              className={`${monumentExtendedRegular.className}`}
             >
               1B Pitches
             </Nav.Link>

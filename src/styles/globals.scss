@@ -45,7 +45,7 @@ h1 {
 }
 .vstack .nav-link {
   color: #000 !important;
-  font-size: 40px;
+  font-size: 35px;
   text-align: center;
   &:hover {
     color: #3b8cd8b7 !important;
@@ -120,6 +120,11 @@ video {
 
 .mh-85vh {
   min-height: 85vh;
+}
+.navbar-toggler {
+  &:focus {
+    box-shadow: none !important;
+  }
 }
 
 .navbar-toggler-icon {
