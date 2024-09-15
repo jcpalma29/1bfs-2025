@@ -15,6 +15,7 @@ import { LoginHeader } from "@/components/forms/LoginHeader";
 import { Button } from "@/components/button/Button";
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { Container, Row, Col } from "react-bootstrap";
 
 export interface RegistrationCustomerInformationValues {
   firstName: string;
@@ -165,51 +166,60 @@ const BookingWizardRegisterInfo = ({
   }, [currentStep, handlePreviousClick, handleNextClick, regformik, isLoad]);
 
   return (
-    <div
-      className="bg-body rounded shadow-sm p-10 p-lg-15 signup-frm"
-      style={{ margin: "auto" }}
-    >
-      <div className="bg-body rounded">
-        <form
-          className={clsx("form w-100", "p-4")}
-          onSubmit={regformik.handleSubmit}
-          noValidate
-          id="kt_login_signin_form"
-        >
-          <LoginHeader authToken="" isSignup />
-          <div className="row">
-            <div className="col-12">
-              <TextInput
-                placeholder="Enter First Name"
-                label="First Name"
-                labelClassName={`${monumentExtendedRegular.className}`}
-                inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                {...textInputHelpers.getProps("firstName")}
-              />
-            </div>
-            <div className="col-12">
-              <TextInput
-                placeholder="Enter Last Name"
-                label="Last Name"
-                labelClassName={`${monumentExtendedRegular.className}`}
-                inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                {...textInputHelpers.getProps("lastName")}
-              />
-            </div>
-            <div className="col-12">
-              <TextInput
-                placeholder="Enter a valid Email"
-                label="Email"
-                labelClassName={`${monumentExtendedRegular.className}`}
-                inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                {...textInputHelpers.getProps("email")}
-              />
+    <Container>
+      <Row className="justify-content-center align-items-center">
+        <Col xs={12} sm={10} md={8} lg={6}>
+          <div
+            className="bg-body rounded shadow-sm p-10 p-lg-15 signup-frm"
+            style={{ margin: "auto" }}
+          >
+            <div className="bg-body rounded">
+              <form
+                className={clsx("form w-100", "p-4")}
+                onSubmit={regformik.handleSubmit}
+                noValidate
+                id="kt_login_signin_form"
+              >
+                <LoginHeader authToken="" isSignup />
+                <div className="row">
+                  <div className="col-12">
+                    <TextInput
+                      placeholder="Enter First Name"
+                      label="First Name"
+                      labelClassName={`${monumentExtendedRegular.className}`}
+                      inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                      errorClassName={`${robotoCondensed.className}`}
+                      {...textInputHelpers.getProps("firstName")}
+                    />
+                  </div>
+                  <div className="col-12">
+                    <TextInput
+                      placeholder="Enter Last Name"
+                      label="Last Name"
+                      labelClassName={`${monumentExtendedRegular.className}`}
+                      inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                      errorClassName={`${robotoCondensed.className}`}
+                      {...textInputHelpers.getProps("lastName")}
+                    />
+                  </div>
+                  <div className="col-12">
+                    <TextInput
+                      placeholder="Enter a valid Email"
+                      label="Email"
+                      labelClassName={`${monumentExtendedRegular.className}`}
+                      inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                      errorClassName={`${robotoCondensed.className}`}
+                      {...textInputHelpers.getProps("email")}
+                    />
+                  </div>
+                </div>
+              </form>
+              <div className="action-form">{button_actions}</div>
             </div>
           </div>
-        </form>
-        <div className="action-form">{button_actions}</div>
-      </div>
-    </div>
+        </Col>
+      </Row>
+    </Container>
   );
 };
 

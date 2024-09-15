@@ -18,6 +18,7 @@ export interface TextInputProps extends InputProps {
   startAdornment?: ReactNode;
   endAdornment?: ReactNode;
   labelClassName?: string;
+  errorClassName?: string;
 }
 
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
@@ -35,6 +36,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       endAdornment,
       isRequired,
       labelClassName,
+      errorClassName,
       ...inputProps
     },
     ref
@@ -118,7 +120,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
         {isTouched && errorMessage && (
           <div className="fv-plugins-message-container">
             <div className="fv-help-block">
-              <span role="alert" className={`text-danger ${labelClassName}`}>
+              <span role="alert" className={`text-danger ${errorClassName}`}>
                 {errorMessage}
               </span>
             </div>

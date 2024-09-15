@@ -177,7 +177,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
 
   return (
     <>
-      <Container fluid>
+      <Container>
         <Row className="text-center">
           <h1
             className={`text-white pb-3 mb-5 ${monumentExtendedBold.className}`}
