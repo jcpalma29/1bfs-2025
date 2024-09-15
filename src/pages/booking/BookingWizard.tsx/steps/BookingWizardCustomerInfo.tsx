@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { SetStateAction, useCallback, useMemo, useRef } from "react";
+import { SetStateAction, useCallback, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import clsx from "clsx";
 // import { AxiosError } from "axios";
@@ -18,6 +18,8 @@ import {
 } from "@/redux/axiosCrud";
 import { actions } from "@/redux/AuthRedux";
 import { Button } from "@/components/button/Button";
+import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { monumentExtendedRegular } from "@/utils/Fonts";
 
 export interface FormikProps {
   username: string;
@@ -68,6 +70,7 @@ BookingWizardCustomerInfoProps) => {
   const otpInputRef = useRef<HTMLInputElement | null>(null);
   // const [authToken, setAuthToken] = useState<string>();
   const dispatch = useDispatch();
+  const [isLoad, setIsLoad] = useState(false);
 
   const sendRequestByOTP = useCallback(
     async (
@@ -77,6 +80,7 @@ BookingWizardCustomerInfoProps) => {
     ) => {
       if (otp && authToken) {
         try {
+          setIsLoad(true);
           const { data } = await validateMfa(otp, authToken);
           dispatch(actions.login(data.token));
           const verifiedUser = await VerifyCustomerBookingAuthToken(data.token);
@@ -89,6 +93,8 @@ BookingWizardCustomerInfoProps) => {
           formik.setFieldValue("otpValue", "");
           formik.setStatus("Invalid OTP");
           return false;
+        } finally {
+          setIsLoad(true);
         }
       }
       return false;
@@ -167,21 +173,26 @@ BookingWizardCustomerInfoProps) => {
               type="button"
               onClick={handlePreviousClick}
             >
-              Previous
+              <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                Previous
+              </span>
             </Button>
             {/* )} */}
           </div>
           {hasNext && (
             <div className="col col-xs-12">
               <Button
-                className="w-100"
+                className={`w-100 ${monumentExtendedRegular.className}`}
                 variant="primary"
                 type="button"
-                // disabled={stepHasErrors(currentStep)}
+                disabled={isLoad}
                 // onKeyPress={handleFormKeyPress}
                 onClick={handleNextClick}
               >
-                Next
+                <LoadingSpinner loading={isLoad} spinnerOnly />
+                <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                  Next
+                </span>
               </Button>
             </div>
           )}
