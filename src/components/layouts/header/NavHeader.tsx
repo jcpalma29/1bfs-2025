@@ -88,7 +88,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
                 aria-controls="basic-navbar-nav"
                 onClick={handleShow}
               />
-              <Navbar>
+              <Navbar className="hide-data-toggle">
                 <Nav className="ms-auto">{menuItems}</Nav>
               </Navbar>
             </Navbar>
