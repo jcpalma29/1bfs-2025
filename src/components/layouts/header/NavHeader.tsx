@@ -12,7 +12,7 @@ import {
   Stack,
 } from "react-bootstrap";
 import Link from "next/link";
-import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
+import { monumentExtendedRegular } from "@/utils/Fonts";
 
 export interface NavHeaderItemsProps {
   title: string;
