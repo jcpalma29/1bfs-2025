@@ -118,7 +118,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
         {isTouched && errorMessage && (
           <div className="fv-plugins-message-container">
             <div className="fv-help-block">
-              <span role="alert" className="text-danger">
+              <span role="alert" className={`text-danger ${labelClassName}`}>
                 {errorMessage}
               </span>
             </div>

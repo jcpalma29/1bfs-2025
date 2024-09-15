@@ -98,7 +98,7 @@ const BookingWizardRegisterInfo = ({
   const handleBack = useCallback(() => {
     regformik.resetForm();
     setAuthToken("");
-  }, [regformik]);
+  }, [regformik, setAuthToken]);
 
   const button_actions = useMemo(() => {
     const currentStepIndex = StepOrder.indexOf(currentStep);
@@ -162,7 +162,7 @@ const BookingWizardRegisterInfo = ({
         <div className="row g-3"></div>
       </>
     );
-  }, [currentStep, handlePreviousClick, handleNextClick, regformik]);
+  }, [currentStep, handlePreviousClick, handleNextClick, regformik, isLoad]);
 
   return (
     <div
