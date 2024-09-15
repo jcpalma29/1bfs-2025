@@ -12,14 +12,13 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/setup/redux/Store";
 import { useDispatch } from "react-redux";
 import { actions } from "@/redux/BookingRedux";
-import { Spinner } from "@/components/Spinner";
 import { ProductModelCreate } from "@/components/models/BookingModel";
 import { FormStep } from "./BookingWizard.tsx/BookingWizard";
 import { FormikContextType } from "formik";
 import { BookingWizardProductInfoValues } from "./BookingWizard.tsx/steps/BookingWizardProductInfo";
 import { ProductModel } from "@/components/models/ProductModel";
 import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
-import { Col, Container, Row } from "react-bootstrap";
+import { Col, Container, Row, Spinner } from "react-bootstrap";
 import { useOnChange } from "@/hooks/useOnChange";
 
 export interface BookingPageProps<T extends BookingWizardProductInfoValues> {
@@ -151,7 +150,18 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
   }, [price]);
 
   if (!productCategories || productCategories.length === 0) {
-    return <Spinner className="ms-2" />;
+    return (
+      <Container
+        fluid="xl"
+        className="justify-content-center align-items-center flex-grow-1 d-flex mh-85vh"
+      >
+        <Row>
+          <Col>
+            <Spinner variant="primary" animation="border" />
+          </Col>
+        </Row>
+      </Container>
+    );
   }
 
   return (
