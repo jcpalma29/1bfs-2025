@@ -13,7 +13,8 @@ import { TextInput } from "@/components/textInput/TextInput";
 import clsx from "clsx";
 import { LoginHeader } from "@/components/forms/LoginHeader";
 import { Button } from "@/components/button/Button";
-import { Col, Container, Row } from "react-bootstrap";
+import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
+import { LoadingSpinner } from "@/components/LoadingSpinner";
 
 export interface RegistrationCustomerInformationValues {
   firstName: string;
@@ -44,6 +45,7 @@ const BookingWizardRegisterInfo = ({
     useAuthStepperState();
   const { pushError } = useAlerts();
   const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [isLoad, setIsLoad] = useState(false);
   const event = EVENT_CODE;
 
   const regformik = useFormik({
@@ -51,6 +53,7 @@ const BookingWizardRegisterInfo = ({
     validationSchema,
     onSubmit: async (values) => {
       if (event) {
+        setIsLoad(true);
         try {
           const payload = getPayload(values);
           const { data } = await SignUpCustomer(payload);
@@ -59,6 +62,8 @@ const BookingWizardRegisterInfo = ({
           setCurrentStep(FormStep.LOGIN);
         } catch (e: any) {
           pushError(e);
+        } finally {
+          setIsLoad(false);
         }
 
         setClickedRegister(false);
@@ -118,21 +123,26 @@ const BookingWizardRegisterInfo = ({
               type="button"
               onClick={handlePreviousClick}
             >
-              Back
+              <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                Back
+              </span>
             </Button>
             {/* )} */}
           </div>
           {hasNext && (
             <div className="col col-xs-12">
               <Button
-                className="w-100"
+                className={`w-100`}
                 variant="primary"
                 type="button"
-                // disabled={stepHasErrors(currentStep)}
+                disabled={isLoad}
                 // onKeyPress={handleFormKeyPress}
                 onClick={handleNextClick}
               >
-                Next
+                <LoadingSpinner loading={isLoad} spinnerOnly />
+                <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                  Next
+                </span>
               </Button>
             </div>
           )}
@@ -172,6 +182,8 @@ const BookingWizardRegisterInfo = ({
               <TextInput
                 placeholder="Enter First Name"
                 label="First Name"
+                labelClassName={`${monumentExtendedRegular.className}`}
+                inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                 {...textInputHelpers.getProps("firstName")}
               />
             </div>
@@ -179,6 +191,8 @@ const BookingWizardRegisterInfo = ({
               <TextInput
                 placeholder="Enter Last Name"
                 label="Last Name"
+                labelClassName={`${monumentExtendedRegular.className}`}
+                inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                 {...textInputHelpers.getProps("lastName")}
               />
             </div>
@@ -186,6 +200,8 @@ const BookingWizardRegisterInfo = ({
               <TextInput
                 placeholder="Enter a valid Email"
                 label="Email"
+                labelClassName={`${monumentExtendedRegular.className}`}
+                inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                 {...textInputHelpers.getProps("email")}
               />
             </div>
