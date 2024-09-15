@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useCallback, useMemo } from "react"
-import { convertFromRaw, convertToRaw, EditorState } from "draft-js"
-import Image from "next/image"
+import { useCallback, useMemo } from "react";
+import { convertFromRaw, convertToRaw, EditorState } from "draft-js";
+import Image from "next/image";
 
 export interface DraftJsRendererProps {
-  children?: string | null
+  children?: string | null;
 }
 
 export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
@@ -14,17 +14,17 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
         ? block.inlineStyleRanges.some(
             (style: { style: string }) => style.style === "BOLD"
           )
-        : false
+        : false;
       const underline = block.inlineStyleRanges[0]
         ? block.inlineStyleRanges.some(
             (style: { style: string }) => style.style === "UNDERLINE"
           )
-        : false
+        : false;
       const italic = block.inlineStyleRanges[0]
         ? block.inlineStyleRanges.some(
             (style: { style: string }) => style.style === "ITALIC"
           )
-        : false
+        : false;
 
       const baseStyles = {
         fontWeight: fontWeight ? "bold" : "normal",
@@ -32,9 +32,9 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
         fontStyle: italic ? "italic" : "normal",
         fontSize: "12px",
         textAlign: "left" as const,
-      }
+      };
 
-      const indentLevel = block.depth ? block.depth * 15 : 5
+      const indentLevel = block.depth ? block.depth * 15 : 5;
 
       switch (block.type) {
         case "unstyled":
@@ -43,15 +43,14 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
               key={index}
               style={{
                 ...baseStyles,
-                paddingLeft: '28px',
+                paddingLeft: "28px",
                 display: "block",
-
               }}
             >
               {block.text}
               <br />
             </span>
-          )
+          );
 
         case "ordered-list-item":
         case "unordered-list-item":
@@ -70,43 +69,43 @@ export const DraftJsRenderer = ({ children }: DraftJsRendererProps) => {
               <Image
                 src="/static/images/icons/check-mark-circle.svg"
                 alt=""
-                width={22}
-                height={22}
+                width={15}
+                height={15}
               />
               {`  ${block.text}`}
               <br />
             </span>
-          )
+          );
 
         default:
-          return null
+          return null;
       }
-    })
-    return blocks.filter(Boolean)
-  }, [])
+    });
+    return blocks.filter(Boolean);
+  }, []);
 
   const html = useMemo(() => {
     if (children) {
       try {
         const storedState = EditorState.createWithContent(
           convertFromRaw(JSON.parse(children))
-        )
-        return storedState.getCurrentContent()
+        );
+        return storedState.getCurrentContent();
       } catch (e) {
-        return null
+        return null;
       }
     }
-  }, [children])
+  }, [children]);
 
   const draftJsContent = useMemo(() => {
     if (html) {
-      return convertRawToJSX(convertToRaw(html))
+      return convertRawToJSX(convertToRaw(html));
     }
-    return null
-  }, [convertRawToJSX, html])
+    return null;
+  }, [convertRawToJSX, html]);
 
   if (html) {
-    return <div>{draftJsContent}</div>
+    return <div>{draftJsContent}</div>;
   }
-  return null
-}
+  return null;
+};

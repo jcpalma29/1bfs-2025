@@ -139,10 +139,10 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
   const totalAmountTrackAccess = useMemo(() => {
     if (price > 0) {
       return (
-        <div className="">
+        <div>
           <div className="d-flex flex-row justify-content-center ">
-            <h4 className={`pt-2 ${monumentExtendedRegular.className}`}>AED</h4>
-            <h2 className="ps-1">{price}</h2>
+            <h6 className={`pt-2 ${monumentExtendedRegular.className}`}>AED</h6>
+            <h2 className="ps-1 fs-40px">{price}</h2>
           </div>
         </div>
       );
@@ -169,7 +169,9 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
     <>
       <Container fluid>
         <Row className="text-center">
-          <h1 className={`text-white pb-3 ${monumentExtendedBold.className}`}>
+          <h1
+            className={`text-white pb-3 mb-5 ${monumentExtendedBold.className}`}
+          >
             CHOOSE YOUR TICKET
           </h1>
         </Row>
@@ -207,81 +209,78 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                           {category.products
                             .sort((a, b) => a.order - b.order)
                             .map((product) => (
-                              <div className="ticket-price-detail">
+                              <div
+                                key={`${category.code}${product.code}`}
+                                className="ticket-price-detail"
+                              >
                                 {category.products.length > 1 ? (
-                                  <>
+                                  <div
+                                    key={product.code}
+                                    onClick={() =>
+                                      handleProductSelection(product.code)
+                                    }
+                                  >
                                     <div
-                                      key={product.code}
-                                      onClick={() =>
-                                        handleProductSelection(product.code)
-                                      }
+                                      className="d-flex flex-row justify-content-between align-items-center"
+                                      style={{
+                                        borderBottom: "1px solid black",
+                                      }}
                                     >
-                                      <div
-                                        className="d-flex flex-row justify-content-between align-items-center"
-                                        style={{
-                                          borderBottom: "1px solid black",
-                                        }}
+                                      <p
+                                        className={`ps-2 pt-8 mb-0 ${monumentExtendedRegular.className}`}
                                       >
-                                        <p
-                                          className={`ps-2 pt-8 mb-0 ${monumentExtendedRegular.className}`}
-                                        >
-                                          {product.name.toUpperCase()}
-                                        </p>
+                                        {product.name.toUpperCase()}
+                                      </p>
 
-                                        <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
-                                          <h6
-                                            className={`me-1 mb-0 ${monumentExtendedRegular.className}`}
-                                          >
-                                            AED
-                                          </h6>
-                                          <h3 className="mb-0 me-2">
-                                            {product.price}
-                                          </h3>
-                                        </div>
-                                        <div className="form-check checkbox-access pe-3">
-                                          <input
-                                            type="checkbox"
-                                            className="custom-checkbox-as-radio"
-                                            id={`product-${product.code}`}
-                                            checked={selectedProducts.includes(
-                                              product.code
-                                            )}
-                                            onChange={() =>
-                                              handleProductSelection(
-                                                product.code
-                                              )
-                                            }
-                                          />
-                                        </div>
+                                      <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
+                                        <h6
+                                          className={`me-1 mb-0 ${monumentExtendedRegular.className}`}
+                                        >
+                                          AED
+                                        </h6>
+                                        <h3 className="mb-0 me-2">
+                                          {product.price}
+                                        </h3>
+                                      </div>
+                                      <div className="form-check checkbox-access pe-3 ps-1">
+                                        <input
+                                          type="checkbox"
+                                          className="custom-checkbox-as-radio"
+                                          id={`product-${product.code}`}
+                                          checked={selectedProducts.includes(
+                                            product.code
+                                          )}
+                                          onChange={() =>
+                                            handleProductSelection(product.code)
+                                          }
+                                        />
                                       </div>
                                     </div>
-                                  </>
+                                  </div>
                                 ) : (
-                                  <>
-                                    <div>
-                                      {category.products
-                                        .sort((a, b) => a.order - b.order)
-                                        .map((product) => (
-                                          <div key={product.code}>
-                                            <h5
-                                              className={`pt-2 ${monumentExtendedRegular.className}`}
+                                  <div key={category?.code}>
+                                    {category.products
+                                      .sort((a, b) => a.order - b.order)
+                                      .map((product) => (
+                                        <div key={product.code}>
+                                          <h5
+                                            className={`pt-2 fs-20px my-3 ${monumentExtendedRegular.className}`}
+                                          >
+                                            {product.name}
+                                          </h5>
+                                          <div className="d-flex flex-row justify-content-center">
+                                            <h6
+                                              className={`pt-3 ${monumentExtendedRegular.className}`}
                                             >
-                                              {product.name}
-                                            </h5>
-                                            <div className="d-flex flex-row justify-content-center">
-                                              <h4
-                                                className={`pt-3 ${monumentExtendedRegular.className}`}
-                                              >
-                                                AED
-                                              </h4>
-                                              <h2 className="ps-1">
-                                                {product.price}
-                                              </h2>
-                                            </div>
+                                              AED
+                                            </h6>
+                                            <h2 className="ps-1 fs-40px">
+                                              {product.price}
+                                            </h2>
                                           </div>
-                                        ))}
-                                    </div>
-                                  </>
+                                        </div>
+                                      ))}
+                                  </div>
                                 )}
                               </div>
                             ))}
@@ -294,12 +293,12 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                             </DraftJsRenderer>
                           </ul>
                         </Row>
-                        <Row className="booked-btn">
+                        <Row className="booked-btn pb-3">
                           {category.products.length === 1 && (
                             <div>
                               <Button
                                 id="book-ticket"
-                                size="md"
+                                size="lg"
                                 className={clsx(
                                   "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
                                   category.name === "ALL ACCESS"
@@ -312,17 +311,23 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                 type="button"
                                 variant="text"
                               >
-                                BOOK YOUR TICKET
+                                <span
+                                  className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                >
+                                  BOOK YOUR TICKET
+                                </span>
                               </Button>
                             </div>
                           )}
                           {category.products.length > 1 && (
                             <>
-                              {totalAmountTrackAccess}
+                              <div className="h-50px mb-3">
+                                {totalAmountTrackAccess}
+                              </div>
                               <div>
                                 <Button
                                   id="book-ticket"
-                                  size="md"
+                                  size="lg"
                                   className={clsx(
                                     "text-white px-3 mb-1 ms-1 rounded-pill",
                                     "booking-btn-rainbow"
@@ -334,7 +339,11 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                   variant="text"
                                   disabled={selectedProducts.length === 0}
                                 >
-                                  BOOK YOUR TICKET
+                                  <span
+                                    className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                  >
+                                    BOOK YOUR TICKET
+                                  </span>
                                 </Button>
                               </div>
                             </>
