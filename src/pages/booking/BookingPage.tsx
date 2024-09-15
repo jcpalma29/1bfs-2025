@@ -19,7 +19,6 @@ import { BookingWizardProductInfoValues } from "./BookingWizard.tsx/steps/Bookin
 import { ProductModel } from "@/components/models/ProductModel";
 import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
 import { Col, Container, Row, Spinner } from "react-bootstrap";
-import { useOnChange } from "@/hooks/useOnChange";
 import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
 
 export interface BookingPageProps<T extends BookingWizardProductInfoValues> {

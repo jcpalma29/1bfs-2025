@@ -17,6 +17,7 @@ export interface TextInputProps extends InputProps {
   inputClassName?: string;
   startAdornment?: ReactNode;
   endAdornment?: ReactNode;
+  labelClassName?: string;
 }
 
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
@@ -33,6 +34,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       startAdornment,
       endAdornment,
       isRequired,
+      labelClassName,
       ...inputProps
     },
     ref
@@ -83,9 +85,10 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
         {label && (
           <div>
             <label
-              className={
-                isRequired ? "form-label w-100 required" : "form-label w-100"
-              }
+              className={clsx(
+                isRequired ? "form-label w-100 required" : "form-label w-100",
+                labelClassName
+              )}
               htmlFor={id}
             >
               {label}
