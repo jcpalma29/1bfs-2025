@@ -167,7 +167,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
               .sort((a: any, b: any) => a.order - b.order)
               .map((category: ProductCategoryModel) => (
                 <Col key={category.code} className="mb-5">
-                  <Container className="CardContainer text-center booking-page-white d-flex flex-column">
+                  <Container className="text-center booking-page-white d-flex flex-column">
                     <Row className="track-access">
                       {category.name === "TRACK ACCESS" ? (
                         <>

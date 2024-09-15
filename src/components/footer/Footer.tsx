@@ -74,21 +74,6 @@ const Footer = () => {
     }
   };
 
-  const validateEmail = useMemo(() => {
-    if (
-      String(email)
-        .toLowerCase()
-        .match(
-          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-        )
-    ) {
-      return false;
-    }
-    return true;
-  }, [email]);
-
-  const IsEmpty = email.length > 0;
-
   return (
     <Container fluid className="footer-bg">
       <Row>
@@ -218,7 +203,7 @@ const Footer = () => {
                     }}
                     className={`${monumentExtendedRegular.className} text-white`}
                     onClick={onPressSubscribe}
-                    disabled={!IsEmpty || validateEmail}
+                    disabled={isLoading}
                   >
                     {isLoading && (
                       <span className="pe-1">
