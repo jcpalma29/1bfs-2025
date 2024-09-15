@@ -13,13 +13,11 @@ const Booking = () => {
             </Col>
           </Row>
         </Container>
-        <Container fluid="xl" className="my-5">
-          <Row>
-            <Col>
-              <BookingWizard />
-            </Col>
-          </Row>
-        </Container>
+        <div id="landing_page" className="landing-content">
+          <div className="booking-container" id="booking_products">
+            <BookingWizard />
+          </div>
+        </div>
       </Layout>
     </div>
   );

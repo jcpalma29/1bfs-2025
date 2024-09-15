@@ -286,7 +286,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                             ))}
                         </Row>
 
-                        <Row className="ticket-card-instructions">
+                        <Row className="ticket-card-instructions pt-4">
                           <ul className="ticket-details-copy">
                             <DraftJsRenderer>
                               {category.instructions}
