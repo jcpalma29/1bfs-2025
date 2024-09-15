@@ -20,6 +20,7 @@ import { actions } from "@/redux/AuthRedux";
 import { Button } from "@/components/button/Button";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { monumentExtendedRegular } from "@/utils/Fonts";
+import { Col, Container, Row } from "react-bootstrap";
 
 export interface FormikProps {
   username: string;
@@ -255,7 +256,7 @@ BookingWizardCustomerInfoProps) => {
   const otpFields = useMemo(() => {
     const isShown = Boolean(authToken);
     return (
-      <div className={clsx("m-5", { "d-none": !isShown })}>
+      <div className={clsx({ "d-none": !isShown })}>
         <DigitInput
           ref={otpInputRef}
           className="mt-5"
@@ -271,31 +272,37 @@ BookingWizardCustomerInfoProps) => {
     formik.resetForm();
   }, [formik]);
   return (
-    <>
-      <div
-        className="bg-body rounded shadow-sm p-10 p-lg-15 signin-frm"
-        style={{ margin: "auto" }}
-      >
-        <form
-          className={clsx("form w-100", "login-form")}
-          onSubmit={formik.handleSubmit}
-          onKeyPress={handleFormKeyPress}
-          noValidate
-          id="kt_login_signin_form"
-        >
-          <LoginHeader authToken={authToken} />
+    <Container>
+      <Row className="justify-content-center align-items-center">
+        <Col xs={12} sm={11} md={10} lg={8}>
+          <div
+            className="bg-body rounded shadow-sm p-10 p-lg-15 signin-frm"
+            style={{ margin: "auto" }}
+          >
+            <form
+              className={clsx("form w-100", "login-form")}
+              onSubmit={formik.handleSubmit}
+              onKeyPress={handleFormKeyPress}
+              noValidate
+              id="kt_login_signin_form"
+            >
+              <LoginHeader authToken={authToken} />
 
-          {formik.status && (
-            <div className="mb-lg-15 alert alert-danger text-danger">
-              <div className="alert-text font-weight-bold">{formik.status}</div>
-            </div>
-          )}
-          {/* {loginFields} */}
-          {otpFields}
-        </form>
-        <div className="action-form">{button_actions}</div>
-      </div>
-    </>
+              {formik.status && (
+                <div className="mb-lg-15 alert alert-danger text-danger">
+                  <div className="alert-text font-weight-bold">
+                    {formik.status}
+                  </div>
+                </div>
+              )}
+              {/* {loginFields} */}
+              {otpFields}
+            </form>
+            <div className="action-form">{button_actions}</div>
+          </div>
+        </Col>
+      </Row>
+    </Container>
   );
 };
 
