@@ -94,7 +94,7 @@ BookingWizardCustomerInfoProps) => {
           formik.setStatus("Invalid OTP");
           return false;
         } finally {
-          setIsLoad(true);
+          setIsLoad(false);
         }
       }
       return false;
@@ -286,7 +286,7 @@ BookingWizardCustomerInfoProps) => {
           <LoginHeader authToken={authToken} />
 
           {formik.status && (
-            <div className="mb-lg-15 alert alert-danger">
+            <div className="mb-lg-15 alert alert-danger text-danger">
               <div className="alert-text font-weight-bold">{formik.status}</div>
             </div>
           )}
