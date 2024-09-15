@@ -17,6 +17,13 @@ body,
   width: 100%;
   min-height: 100%;
   font-family: var(--font-montserrat);
+  // background: linear-gradient(
+  //   to bottom,
+  //   #2f9c11 5%,
+  //   #036a61 15%,
+  //   #151931 70%,
+  //   #000000
+  // );
 }
 
 h1 {
@@ -62,6 +69,20 @@ a:hover {
 .h-250px {
   height: 250px !important;
 }
+.h-50px {
+  height: 50px !important;
+}
+
+.fs-40px {
+  font-size: 40px !important;
+}
+
+.fs-20px {
+  font-size: 20px !important;
+}
+.fs-15px {
+  font-size: 15px !important;
+}
 
 .bg-gradient {
   background-color: var(--gradient-bg);
@@ -73,6 +94,10 @@ video {
 
 .cursor-pointer {
   cursor: pointer;
+}
+
+.mh-85vh {
+  min-height: 85vh;
 }
 
 @import "../../node_modules/bootstrap/scss/bootstrap.scss";

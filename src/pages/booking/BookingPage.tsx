@@ -12,15 +12,15 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/setup/redux/Store";
 import { useDispatch } from "react-redux";
 import { actions } from "@/redux/BookingRedux";
-import { Spinner } from "@/components/Spinner";
 import { ProductModelCreate } from "@/components/models/BookingModel";
 import { FormStep } from "./BookingWizard.tsx/BookingWizard";
 import { FormikContextType } from "formik";
 import { BookingWizardProductInfoValues } from "./BookingWizard.tsx/steps/BookingWizardProductInfo";
 import { ProductModel } from "@/components/models/ProductModel";
 import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
-import { Col, Container, Row } from "react-bootstrap";
+import { Col, Container, Row, Spinner } from "react-bootstrap";
 import { useOnChange } from "@/hooks/useOnChange";
+import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
 
 export interface BookingPageProps<T extends BookingWizardProductInfoValues> {
   setCurrentStep: (value: SetStateAction<FormStep>) => void;
@@ -42,18 +42,29 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
   useEffect(() => {
     if (!productCategories) {
       dispatch(actions.getProductCategories());
-    }
-  }, [dispatch, productCategories]);
-  useOnChange(productCategories, () => {
-    if (productCategories.length) {
-      const found = productCategories.find(
-        (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
-      );
-      if (found && found.products.length) {
-        handleProductSelection(found.products[0].code);
+    } else {
+      setSelectedProducts([]);
+      if (productCategories.length) {
+        const found = productCategories.find(
+          (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
+        );
+        if (found && found.products.length) {
+          handleProductSelection(found.products[0].code);
+        }
       }
     }
-  });
+  }, [dispatch, productCategories]);
+
+  // useEffect(productCategories, () => {
+  //   if (productCategories.length) {
+  //     const found = productCategories.find(
+  //       (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
+  //     );
+  //     if (found && found.products.length) {
+  //       handleProductSelection(found.products[0].code);
+  //     }
+  //   }
+  // });
 
   const handleBookTicket = useCallback(
     (isMultipleProducts: boolean, productCategoryCode?: string) => {
@@ -139,10 +150,10 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
   const totalAmountTrackAccess = useMemo(() => {
     if (price > 0) {
       return (
-        <div className="ticket-price">
+        <div>
           <div className="d-flex flex-row justify-content-center ">
-            <h4 className="pt-3">AED</h4>
-            <h2 className="ps-1">{price}</h2>
+            <h6 className={`pt-2 ${monumentExtendedRegular.className}`}>AED</h6>
+            <h2 className="ps-1 fs-40px">{price}</h2>
           </div>
         </div>
       );
@@ -151,14 +162,29 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
   }, [price]);
 
   if (!productCategories || productCategories.length === 0) {
-    return <Spinner className="ms-2" />;
+    return (
+      <Container
+        fluid="xl"
+        className="justify-content-center align-items-center flex-grow-1 d-flex mh-85vh"
+      >
+        <Row>
+          <Col>
+            <Spinner variant="primary" animation="border" />
+          </Col>
+        </Row>
+      </Container>
+    );
   }
 
   return (
     <>
       <Container fluid>
         <Row className="text-center">
-          <h1 className="fw-bold text-white pb-3">CHOOSE YOUR TICKET</h1>
+          <h1
+            className={`text-white pb-3 mb-5 ${monumentExtendedBold.className}`}
+          >
+            CHOOSE YOUR TICKET
+          </h1>
         </Row>
         <Row>
           {productCategories &&
@@ -167,47 +193,67 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
               .sort((a: any, b: any) => a.order - b.order)
               .map((category: ProductCategoryModel) => (
                 <Col key={category.code} className="mb-5">
-                  <Container className="text-center booking-page-white d-flex flex-column">
+                  <Container className="CardContainer text-center booking-page-white d-flex flex-column">
                     <Row className="track-access">
                       {category.name === "TRACK ACCESS" ? (
                         <>
-                          <h4 className="fw-bold pt-4 pb-4">
+                          <h4
+                            className={`pt-4 pb-4 ${monumentExtendedRegular.className}`}
+                          >
                             CHOOSE YOUR <br />
                             TRACK ACCESS
                           </h4>
                         </>
                       ) : (
                         <>
-                          <h4 className="fw-bold pt-4 pb-4">{category.name}</h4>
+                          <h4
+                            className={`pt-4 pb-4 ${monumentExtendedRegular.className}`}
+                          >
+                            {category.name}
+                          </h4>
                         </>
                       )}
                     </Row>
                     <Container className="ticket-card-copy px-0 flex-grow-1">
                       <Row className="card-inner-details">
-                        {category.products
-                          .sort((a, b) => a.order - b.order)
-                          .map((product) => (
-                            <>
-                              {category.products.length > 1 ? (
-                                <>
-                                  <div key={product.code}>
+                        <Row className="ticket-price">
+                          {category.products
+                            .sort((a, b) => a.order - b.order)
+                            .map((product) => (
+                              <div
+                                key={`${category.code}${product.code}`}
+                                className="ticket-price-detail"
+                              >
+                                {category.products.length > 1 ? (
+                                  <div
+                                    key={product.code}
+                                    onClick={() =>
+                                      handleProductSelection(product.code)
+                                    }
+                                  >
                                     <div
                                       className="d-flex flex-row justify-content-between align-items-center"
                                       style={{
                                         borderBottom: "1px solid black",
                                       }}
                                     >
-                                      <p className="fw-bold ps-2 pt-8 mb-0">
+                                      <p
+                                        className={`ps-2 pt-8 mb-0 ${monumentExtendedRegular.className}`}
+                                      >
                                         {product.name.toUpperCase()}
                                       </p>
 
                                       <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
-                                        <h6 className="me-1 pt-1 mb-0">AED</h6>
+                                        <h6
+                                          className={`me-1 mb-0 ${monumentExtendedRegular.className}`}
+                                        >
+                                          AED
+                                        </h6>
                                         <h3 className="mb-0 me-2">
                                           {product.price}
                                         </h3>
                                       </div>
-                                      <div className="form-check checkbox-access pe-3">
+                                      <div className="form-check checkbox-access pe-3 ps-1">
                                         <input
                                           type="checkbox"
                                           className="custom-checkbox-as-radio"
@@ -222,83 +268,98 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                       </div>
                                     </div>
                                   </div>
-                                </>
-                              ) : (
-                                <>
-                                  <div className="ticket-price">
+                                ) : (
+                                  <div key={category?.code}>
                                     {category.products
                                       .sort((a, b) => a.order - b.order)
                                       .map((product) => (
                                         <div key={product.code}>
-                                          <h5 className="fw-bold pt-2">
+                                          <h5
+                                            className={`pt-2 fs-20px my-3 ${monumentExtendedRegular.className}`}
+                                          >
                                             {product.name}
                                           </h5>
                                           <div className="d-flex flex-row justify-content-center">
-                                            <h4 className="pt-3">AED</h4>
-                                            <h2 className="ps-1">
+                                            <h6
+                                              className={`pt-3 ${monumentExtendedRegular.className}`}
+                                            >
+                                              AED
+                                            </h6>
+                                            <h2 className="ps-1 fs-40px">
                                               {product.price}
                                             </h2>
                                           </div>
                                         </div>
                                       ))}
                                   </div>
-                                </>
-                              )}
-                            </>
-                          ))}
+                                )}
+                              </div>
+                            ))}
+                        </Row>
 
-                        {category.products.length === 1 && (
-                          <div className="booked-btn">
-                            <Button
-                              id="book-ticket"
-                              size="sm"
-                              className={clsx(
-                                "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
-                                category.name === "ALL ACCESS"
-                                  ? "booking-btn"
-                                  : "booking-btn-gold"
-                              )}
-                              onClick={() =>
-                                handleBookTicket(false, category.code)
-                              }
-                              type="button"
-                              variant="text"
-                            >
-                              BOOK YOUR TICKET
-                            </Button>
-                          </div>
-                        )}
-                        <div className="ticket-card-instructions">
+                        <Row className="ticket-card-instructions">
                           <ul className="ticket-details-copy">
                             <DraftJsRenderer>
                               {category.instructions}
                             </DraftJsRenderer>
                           </ul>
-                        </div>
-
-                        {category.products.length > 1 && (
-                          <>
-                            <div className="booked-btn">
-                              {totalAmountTrackAccess}
+                        </Row>
+                        <Row className="booked-btn pb-3">
+                          {category.products.length === 1 && (
+                            <div>
                               <Button
                                 id="book-ticket"
-                                size="sm"
+                                size="lg"
                                 className={clsx(
-                                  "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
-                                  "booking-btn-rainbow"
+                                  "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
+                                  category.name === "ALL ACCESS"
+                                    ? "booking-btn"
+                                    : "booking-btn-gold"
                                 )}
                                 onClick={() =>
-                                  handleBookTicket(true, category.code)
+                                  handleBookTicket(false, category.code)
                                 }
                                 type="button"
                                 variant="text"
-                                disabled={selectedProducts.length === 0}
                               >
-                                BOOK YOUR TICKET
+                                <span
+                                  className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                >
+                                  BOOK YOUR TICKET
+                                </span>
                               </Button>
                             </div>
-                          </>
-                        )}
+                          )}
+                          {category.products.length > 1 && (
+                            <>
+                              <div className="h-50px mb-3">
+                                {totalAmountTrackAccess}
+                              </div>
+                              <div>
+                                <Button
+                                  id="book-ticket"
+                                  size="lg"
+                                  className={clsx(
+                                    "text-white px-3 mb-1 ms-1 rounded-pill",
+                                    "booking-btn-rainbow"
+                                  )}
+                                  onClick={() =>
+                                    handleBookTicket(true, category.code)
+                                  }
+                                  type="button"
+                                  variant="text"
+                                  disabled={selectedProducts.length === 0}
+                                >
+                                  <span
+                                    className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                  >
+                                    BOOK YOUR TICKET
+                                  </span>
+                                </Button>
+                              </div>
+                            </>
+                          )}
+                        </Row>
                       </Row>
                     </Container>
                   </Container>

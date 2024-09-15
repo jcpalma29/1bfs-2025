@@ -13,6 +13,7 @@ import { TextInput } from "@/components/textInput/TextInput";
 import clsx from "clsx";
 import { LoginHeader } from "@/components/forms/LoginHeader";
 import { Button } from "@/components/button/Button";
+import { Col, Container, Row } from "react-bootstrap";
 
 export interface RegistrationCustomerInformationValues {
   firstName: string;
@@ -154,45 +155,45 @@ const BookingWizardRegisterInfo = ({
   }, [currentStep, handlePreviousClick, handleNextClick, regformik]);
 
   return (
-    <>
-      <div
-        className="bg-body rounded shadow-sm p-10 p-lg-15 signup-frm"
-        style={{ margin: "auto" }}
-      >
-        <form
-          className={clsx("form w-100", "login-form")}
-          onSubmit={regformik.handleSubmit}
-          noValidate
-          id="kt_login_signin_form"
-        >
-          <LoginHeader authToken="" isSignup />
-          <div className="row">
-            <div className="col-12">
-              <TextInput
-                placeholder="Enter First Name"
-                label="First Name"
-                {...textInputHelpers.getProps("firstName")}
-              />
-            </div>
-            <div className="col-12">
-              <TextInput
-                placeholder="Enter Last Name"
-                label="Last Name"
-                {...textInputHelpers.getProps("lastName")}
-              />
-            </div>
-            <div className="col-12">
-              <TextInput
-                placeholder="Enter a valid Email"
-                label="Email"
-                {...textInputHelpers.getProps("email")}
-              />
-            </div>
+    <Container className="justify-content-center">
+      <Row>
+        <Col xs={12} sm={8}>
+          <div className="bg-body rounded">
+            <form
+              onSubmit={regformik.handleSubmit}
+              noValidate
+              id="kt_login_signin_form"
+            >
+              <LoginHeader authToken="" isSignup />
+              <div className="row">
+                <div className="col-12">
+                  <TextInput
+                    placeholder="Enter First Name"
+                    label="First Name"
+                    {...textInputHelpers.getProps("firstName")}
+                  />
+                </div>
+                <div className="col-12">
+                  <TextInput
+                    placeholder="Enter Last Name"
+                    label="Last Name"
+                    {...textInputHelpers.getProps("lastName")}
+                  />
+                </div>
+                <div className="col-12">
+                  <TextInput
+                    placeholder="Enter a valid Email"
+                    label="Email"
+                    {...textInputHelpers.getProps("email")}
+                  />
+                </div>
+              </div>
+            </form>
+            <div className="action-form">{button_actions}</div>
           </div>
-        </form>
-        <div className="action-form">{button_actions}</div>
-      </div>
-    </>
+        </Col>
+      </Row>
+    </Container>
   );
 };
 
