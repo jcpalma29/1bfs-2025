@@ -1,14 +1,12 @@
 .booking-page-white {
   background-color: #fff;
-  padding: 30px !important;
+  padding: 20px !important;
   border-radius: 15px;
   height: 100%;
 }
 .ticket-card-copy {
   background: #f4f4f4;
   border-radius: 10px;
-  padding-top: 20px;
-  padding-bottom: 20px;
   border: 1px solid #222;
   min-height: 48vh;
 }
@@ -17,14 +15,37 @@
   list-style-type: none;
   padding-left: 0px;
 }
-.ticket-card-instructions {
-  padding: 20px;
+
+.ticket-card-instructions{
+ align-self: end;
+ span{
+  font-size: 13px !important;
+ }
 }
-.card-inner-details {
-  padding: 30px;
+.card-inner-details{
+  height: 100%;
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: center;
 }
 .track-access {
   height: 100px;
+  margin: 0 auto;
+}
+.booked-btn{
+  align-self: end;
+  margin-bottom: 5px !important;
+  margin-top: 10px !important;
+}
+
+.CardContainer {
+  transition: transform 0.3s;
+}
+.CardContainer:hover {
+  transform: scale(1.1);
+  border: solid;
+  border-width: 5px;
+  border-color: green;
 }
 
 .booking-page {
@@ -141,6 +162,24 @@
   border-radius: 5px;
   cursor: pointer;
 }
+  .ticket-price {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    align-self: center;
+  }
+  .ticket-price-detail {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+
+  @media (max-width: 768px) {
+    .ticket-card {
+      width: 300px; 
+      padding-left: 20px;
+      padding-right: 20px;
+
+    }
+  }
 
 .ticket-details {
   list-style-type: none;
@@ -266,8 +305,6 @@
   .ticket-card-copy {
     background: #f4f4f4;
     border-radius: 10px;
-    padding-top: 20px;
-    padding-bottom: 20px;
     border: 1px solid #222;
     min-height: 48vh;
   }
