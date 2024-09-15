@@ -7,11 +7,26 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 import "@/styles/globals.scss";
 import { StepperStateProvider } from "../hooks/useAuthStepperState";
+import { Col, Container, Row, Spinner } from "react-bootstrap";
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <Provider store={store}>
-      <PersistGate persistor={persistor} loading={<div>Loading ...</div>}>
+      <PersistGate
+        persistor={persistor}
+        loading={
+          <Container
+            fluid="xl"
+            className="justify-content-center align-items-center flex-grow-1 d-flex h-100"
+          >
+            <Row>
+              <Col>
+                <Spinner variant="primary" animation="border" />
+              </Col>
+            </Row>
+          </Container>
+        }
+      >
         <StepperStateProvider>
           <Component {...pageProps} />
           <AlertContainer />
