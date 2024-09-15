@@ -78,19 +78,19 @@ export const NavHeader = ({}: NavHeaderProps) => {
       <Container fluid="xl">
         <Row>
           <Col>
-            <Navbar expand="xl" className="py-3 justify-content-between">
+            <Navbar expand="lg" className="py-3 justify-content-between">
               <Navbar.Brand>
                 <Link href="/">
                   <KTSVG path={logo} />
                 </Link>
               </Navbar.Brand>
-              <Navbar.Toggle aria-controls="basic-navbar-nav" />
+              <Navbar.Toggle
+                aria-controls="basic-navbar-nav"
+                onClick={handleShow}
+              />
               <Navbar>
-                <KTSVG path={menuIcon} onClick={handleShow} />
-              </Navbar>
-              <Navbar.Collapse id="basic-navbar-nav">
                 <Nav className="ms-auto">{menuItems}</Nav>
-              </Navbar.Collapse>
+              </Navbar>
             </Navbar>
           </Col>
         </Row>
