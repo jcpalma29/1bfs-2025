@@ -42,18 +42,29 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
   useEffect(() => {
     if (!productCategories) {
       dispatch(actions.getProductCategories());
-    }
-  }, [dispatch, productCategories]);
-  useOnChange(productCategories, () => {
-    if (productCategories.length) {
-      const found = productCategories.find(
-        (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
-      );
-      if (found && found.products.length) {
-        handleProductSelection(found.products[0].code);
+    } else {
+      setSelectedProducts([]);
+      if (productCategories.length) {
+        const found = productCategories.find(
+          (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
+        );
+        if (found && found.products.length) {
+          handleProductSelection(found.products[0].code);
+        }
       }
     }
-  });
+  }, [dispatch, productCategories]);
+
+  // useEffect(productCategories, () => {
+  //   if (productCategories.length) {
+  //     const found = productCategories.find(
+  //       (category: ProductCategoryModel) => category.name === "TRACK ACCESS"
+  //     );
+  //     if (found && found.products.length) {
+  //       handleProductSelection(found.products[0].code);
+  //     }
+  //   }
+  // });
 
   const handleBookTicket = useCallback(
     (isMultipleProducts: boolean, productCategoryCode?: string) => {
@@ -286,7 +297,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                             ))}
                         </Row>
 
-                        <Row className="ticket-card-instructions">
+                        <Row className="ticket-card-instructions pt-4">
                           <ul className="ticket-details-copy">
                             <DraftJsRenderer>
                               {category.instructions}

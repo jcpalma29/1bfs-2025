@@ -13,6 +13,7 @@ import { TextInput } from "@/components/textInput/TextInput";
 import clsx from "clsx";
 import { LoginHeader } from "@/components/forms/LoginHeader";
 import { Button } from "@/components/button/Button";
+import { Col, Container, Row } from "react-bootstrap";
 
 export interface RegistrationCustomerInformationValues {
   firstName: string;
@@ -154,13 +155,13 @@ const BookingWizardRegisterInfo = ({
   }, [currentStep, handlePreviousClick, handleNextClick, regformik]);
 
   return (
-    <>
-      <div
-        className="bg-body rounded shadow-sm p-10 p-lg-15 signup-frm"
-        style={{ margin: "auto" }}
-      >
+    <div
+      className="bg-body rounded shadow-sm p-10 p-lg-15 signup-frm"
+      style={{ margin: "auto" }}
+    >
+      <div className="bg-body rounded">
         <form
-          className={clsx("form w-100", "login-form")}
+          className={clsx("form w-100", "p-4")}
           onSubmit={regformik.handleSubmit}
           noValidate
           id="kt_login_signin_form"
@@ -192,7 +193,7 @@ const BookingWizardRegisterInfo = ({
         </form>
         <div className="action-form">{button_actions}</div>
       </div>
-    </>
+    </div>
   );
 };
 
