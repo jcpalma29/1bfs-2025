@@ -312,22 +312,7 @@ const BookingWizard = () => {
   return (
     <form onSubmit={formik.handleSubmit}>
       {/* <div className='text-center mb-5'>{formTitle}</div> */}
-      {!hasSubmitted && (
-        <>
-          {/* <div className='d-flex justify-content-center mb-5'>
-            <ButtonCrumbs crumbs={crumbs} />
-          </div> */}
-          <div
-            className={clsx(
-              "d-flex flex-column align-items-center"
-              // "booking-container"
-            )}
-          >
-            <div className="w-100">{stepForm}</div>
-            {/* <div className='w-100 mt-3 px-5'>{actions}</div> */}
-          </div>
-        </>
-      )}
+      {!hasSubmitted && <>{stepForm}</>}
     </form>
   );
 };
