@@ -1,8 +1,7 @@
 import { KTSVG } from "@/components/icon/KSTVG";
 import logo from "@/../public/static/icons/logo.svg";
 import logoBlue from "@/../public/static/icons/logo-blue.svg";
-import menuIcon from "@/../public/static/images/icons/menu.svg";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import {
   Col,
   Container,
@@ -30,41 +29,6 @@ export const NavHeader = ({}: NavHeaderProps) => {
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
 
-  const menuItems = useMemo(() => {
-    return (
-      <Stack direction={`${show ? "vertical" : "horizontal"}`} gap={3}>
-        <Nav.Link
-          href="https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-          target="_blank"
-          className={`${monumentExtendedRegular.className}`}
-        >
-          Sponsors
-        </Nav.Link>
-        <Nav.Link
-          href="https://1bfs.typeform.com/to/Rt3JVYMk"
-          target="_blank"
-          className={`${monumentExtendedRegular.className}`}
-        >
-          Exhibitors
-        </Nav.Link>
-        <Nav.Link
-          href="https://1bfs.typeform.com/to/TDEan8GU"
-          target="_blank"
-          className={`${monumentExtendedRegular.className}`}
-        >
-          Speakers
-        </Nav.Link>
-        <Nav.Link
-          href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
-          target="_blank"
-          className={`${monumentExtendedRegular.className}`}
-        >
-          1B Pitches
-        </Nav.Link>
-      </Stack>
-    );
-  }, [show]);
-
   return (
     <>
       <Offcanvas placement="end" show={show} onHide={handleClose}>
@@ -73,7 +37,38 @@ export const NavHeader = ({}: NavHeaderProps) => {
             <KTSVG path={logoBlue} />
           </Offcanvas.Title>
         </Offcanvas.Header>
-        <Offcanvas.Body>{menuItems}</Offcanvas.Body>
+        <Offcanvas.Body>
+          <Stack direction="vertical" gap={5} className="col-md-5 mt-5 mx-auto">
+            <Nav.Link
+              href="https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+              target="_blank"
+              className={`${monumentExtendedBold.className}`}
+            >
+              Sponsors
+            </Nav.Link>
+            <Nav.Link
+              href="https://1bfs.typeform.com/to/Rt3JVYMk"
+              target="_blank"
+              className={`${monumentExtendedBold.className}`}
+            >
+              Exhibitors
+            </Nav.Link>
+            <Nav.Link
+              href="https://1bfs.typeform.com/to/TDEan8GU"
+              target="_blank"
+              className={`${monumentExtendedBold.className}`}
+            >
+              Speakers
+            </Nav.Link>
+            <Nav.Link
+              href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
+              target="_blank"
+              className={`${monumentExtendedBold.className}`}
+            >
+              1B Pitches
+            </Nav.Link>
+          </Stack>
+        </Offcanvas.Body>
       </Offcanvas>
       <Container fluid="xl">
         <Row>
@@ -87,9 +82,41 @@ export const NavHeader = ({}: NavHeaderProps) => {
               <Navbar.Toggle
                 aria-controls="basic-navbar-nav"
                 onClick={handleShow}
+                className="border-0"
               />
               <Navbar className="hide-data-toggle">
-                <Nav className="ms-auto">{menuItems}</Nav>
+                <Nav className="ms-auto">
+                  <Stack direction="horizontal" gap={3}>
+                    <Nav.Link
+                      href="https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                      target="_blank"
+                      className={`${monumentExtendedRegular.className}`}
+                    >
+                      Sponsors
+                    </Nav.Link>
+                    <Nav.Link
+                      href="https://1bfs.typeform.com/to/Rt3JVYMk"
+                      target="_blank"
+                      className={`${monumentExtendedRegular.className}`}
+                    >
+                      Exhibitors
+                    </Nav.Link>
+                    <Nav.Link
+                      href="https://1bfs.typeform.com/to/TDEan8GU"
+                      target="_blank"
+                      className={`${monumentExtendedRegular.className}`}
+                    >
+                      Speakers
+                    </Nav.Link>
+                    <Nav.Link
+                      href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
+                      target="_blank"
+                      className={`${monumentExtendedRegular.className}`}
+                    >
+                      1B Pitches
+                    </Nav.Link>
+                  </Stack>
+                </Nav>
               </Navbar>
             </Navbar>
           </Col>
