@@ -155,8 +155,7 @@ const BookingWizardRegisterInfo = ({
 
   const handleNextClick = useCallback(() => {
     regformik.handleSubmit();
-    setRegisterSubmit(true)
-  }, [regformik, setRegisterSubmit]);
+  }, [regformik]);
 
   const button_actions = useMemo(() => {
     const currentStepIndex = StepOrder.indexOf(currentStep);
@@ -310,24 +309,6 @@ export const getPayload = (customer: RegistrationCustomerInformationValues) => {
 
   photo && formData.append("photo", photo, "photo.png");
 
-  // const photo = new FileInputValueCollection<ImageInputValue>()
-  // if (customer.avatar) {
-  //   photo.add(customer.avatar)
-  // }
-
-  // const payload: CreateCustomerParams = {
-  //   firstName: customer.firstName,
-  //   lastName: customer.lastName,
-  //   email: customer.email,
-  //   mobile: customer.mobile,
-  //   nationality: customer.nationality || null,
-  //   residence: customer.residence || null,
-  // };
-
-  // return new ApiFormData<CustomerModelCreateFormDataParams>({
-  //   photo: photo,
-  //   data: JSON.stringify(payload),
-  // })
   return formData;
 };
 
