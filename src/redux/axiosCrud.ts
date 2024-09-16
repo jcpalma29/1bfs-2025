@@ -6,16 +6,18 @@ import {
 } from "@/components/models/FooterModel";
 import { ORGANIZATION_CODE } from "@/config/env";
 import axios from "axios";
-import { AuthModel, SignUpCreateParams } from "@/components/models/AuthModel";
+import { AuthModel } from "@/components/models/AuthModel";
+import { ISOCountryModel } from "@/components/models/ISOCountryModel";
 
 const AUTH_BASE_PATH = "/auth";
 
 //AUTH
 
-export const SignUpCustomer = (data: SignUpCreateParams) =>
-  axios.post<AuthModel>(`${AUTH_BASE_PATH}/sign-up`, data, {
+export const SignUpCustomer = (data: FormData) =>
+  axios.post<AuthModel>(`${AUTH_BASE_PATH}/sign-up-profile`, data, {
     headers: {
       "x-organization": ORGANIZATION_CODE,
+      'Content-Type': 'multipart/form-data',
     },
   });
 
@@ -75,6 +77,16 @@ export const CreateBooking = (data?: BookingModelCreateParams, authToken?: strin
       "x-organization": ORGANIZATION_CODE,
     },
   });
+
+
+//REGISTRATION
+export const GetCountries = () => {
+  return axios.get<ISOCountryModel[]>(`${AUTH_BASE_PATH}/country`, {
+    headers: {
+      "x-organization": ORGANIZATION_CODE,
+    },
+  });
+};
 
 export const getSocialMediaLinks = async () => {
   return axios.get<ConfigURLModel[]>("/config-group/app", {

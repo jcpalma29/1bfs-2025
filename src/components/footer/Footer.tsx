@@ -1,9 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
-import { getSocialMediaLinks, postSubcriptionEmail } from "@/redux/axiosCrud";
+import { postSubcriptionEmail } from "@/redux/axiosCrud";
 
-import { Button } from "../button/Button";
 import { KTSVG } from "../icon/KSTVG";
 import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
 import instagram from "../../../public/static/images/icons/socialMedia/instagram.svg";
@@ -12,39 +11,20 @@ import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
 import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
 import logo from "../../../public/static/icons/logo.svg";
-import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
+import { EmailSubscriptionModel, URLObjType } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
-import { Col, Container, Row, Spinner, Stack } from "react-bootstrap";
+import { Col, Container, Row, Spinner, Stack, Button } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
-const Footer = () => {
+interface FooterProps {
+  socialLinks?: URLObjType;
+}
+
+const Footer = ({ socialLinks }: FooterProps) => {
   const { push } = useAlerts();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [appConfigContent, setAppConfigContent] = useState<ConfigURLModel[]>();
-  const checkSocialMediaLinks = useCallback(async () => {
-    try {
-      const { data } = await getSocialMediaLinks();
-      setAppConfigContent(data);
-    } catch (er) {
-      console.log("er", er);
-    }
-  }, []);
-
-  useEffect(() => {
-    checkSocialMediaLinks();
-  }, [checkSocialMediaLinks]);
-
-  const socialLinks = useMemo(() => {
-    if (appConfigContent) {
-      const SocialArr = appConfigContent?.filter(
-        (item) => item.code === "SOCIALLINKS"
-      );
-
-      return SocialArr[0]?.data;
-    }
-  }, [appConfigContent]);
 
   const onPressSubscribe = async () => {
     try {

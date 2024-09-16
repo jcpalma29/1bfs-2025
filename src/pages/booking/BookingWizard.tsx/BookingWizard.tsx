@@ -3,7 +3,7 @@ import { EVENT_CODE } from "@/config/env";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useOnChange } from "@/hooks/useOnChange";
 import { useFormik } from "formik";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as yup from "yup";
 import BookingWizardProductInfo, {
   BookingWizardProductInfoValues,
@@ -50,11 +50,8 @@ const BookingWizard = () => {
   const [registerPrevious, setRegisterPrevious] = useState(false);
   const [token, setToken] = useState("");
   const [authToken, setAuthToken] = useState<string | undefined>();
-  // const [resetPrevious, setResetPrevious] = useState(false)
+  const otpInputRef = useRef<HTMLInputElement | null>(null);
 
-  // const customerCode = useMemo(() => {
-  //   return auth?.getUser().code
-  // }, [auth])
   const formik = useFormik({
     initialValues: INITIAL_VALUES,
     onSubmit: async (values) => {
@@ -139,12 +136,14 @@ const BookingWizard = () => {
     setRegisterSubmit,
   ]);
 
-  // const handleFormKeyPress = useCallback((e: React.KeyboardEvent<HTMLButtonElement> ) => {
-  //   if (e.key === 'Enter') {
-  //     e.preventDefault();
-  //     handleNextClick();
-  //   }
-  // }, [handleNextClick])
+  useEffect(() => {
+    if (currentStep === FormStep.LOGIN) {
+      setTimeout(() => {
+        otpInputRef.current?.focus();
+      }, 100);
+    }
+  }, [currentStep]);
+
 
   const handlePreviousClick = useCallback(() => {
     if (currentStep === FormStep.LOGIN) {
@@ -163,31 +162,6 @@ const BookingWizard = () => {
     }
   }, [currentStep, router]);
 
-  // const stepHasErrors = useCallback(
-  //   (step: FormStep): boolean => {
-  //     let errors = formik.errors
-  //     switch (step) {
-  //       case FormStep.PRODUCT: {
-  //         errors = pick(formik.errors, STEP_PRODUCT_KEYS)
-  //         break
-  //       }
-  //       case FormStep.LOGIN: {
-  //         errors = pick(formik.errors)
-  //         break
-  //       }
-  //       case FormStep.SIGNUP: {
-  //         errors = pick(formik.errors)
-  //         break
-  //       }
-  //       // case FormStep.PAYMENT: {
-  //       //   errors = pick(formik.errors, STEP_PAYMENT_KEYS)
-  //       //   break
-  //       // }
-  //     }
-  //     return Object.values(errors).some((value) => Boolean(value))
-  //   },
-  //   [formik.errors]
-  // )
 
   useOnChange(isSubmit, () => {
     if (isSubmit) handleBookTicket();
@@ -200,7 +174,6 @@ const BookingWizard = () => {
           <BookingWizardProductInfo
             formik={formik}
             setCurrentStep={setCurrentStep}
-            // setIsSubmit={setIsSubmit}
           />
         );
       }
@@ -217,6 +190,7 @@ const BookingWizard = () => {
             setToken={setToken}
             authToken={authToken}
             setAuthToken={setAuthToken}
+            otpRef={otpInputRef}
           />
         );
       }
@@ -227,15 +201,12 @@ const BookingWizard = () => {
             setRegisterPrevious={setRegisterPrevious}
             setCurrentStep={setCurrentStep}
             handlePreviousClick={handlePreviousClick}
-            handleNextClick={handleNextClick}
+            // handleNextClick={handleNextClick}
             currentStep={currentStep}
             setAuthToken={setAuthToken}
           />
         );
       }
-      // case FormStep.PAYMENT: {
-      //   return <BookingWizardPaymentInformation formik={formik} onSubmit={formik.handleSubmit} />
-      // }
     }
   }, [
     authToken,
@@ -246,59 +217,6 @@ const BookingWizard = () => {
     loginPrevious,
     registerPrevious,
   ]);
-
-  // const paymentHasValues = useMemo(() => {
-  //   const values = pick(formik.values, STEP_PAYMENT_KEYS)
-  //   return Object.values(values).some((value) => Boolean(value))
-  // }, [formik.values])
-
-  //  const actions = useMemo(() => {
-  //     const currentStepIndex = StepOrder.indexOf(currentStep)
-  //     // const hasPrevious = currentStepIndex > 0
-  //     const hasNext = (currentStepIndex < StepOrder.length - 1)
-
-  //     return (
-  //       <>
-  //         <div className='row mt-5 mb-3'>
-  //           <div className='col col-xs-12 col-md'>
-  //             {/* {hasPrevious && ( */}
-  //             <Button className='w-100' variant='info' type='button' onClick={handlePreviousClick}>
-  //               Previous
-  //             </Button>
-  //             {/* )} */}
-  //           </div>
-  //           {hasNext && (
-  //             <div className='col col-xs-12'>
-  //               <Button
-  //                 className='w-100'
-  //                 variant='primary'
-  //                 type='button'
-  //                 disabled={stepHasErrors(currentStep)}
-  //                 onKeyPress={handleFormKeyPress}
-  //                 onClick={handleNextClick}
-  //               >
-  //                 Next
-  //               </Button>
-  //             </div>
-  //           )}
-  //           {!hasNext && (
-  //             <div className='col-xs-12 col-md-6'>
-  //               <Button
-  //                 className='w-100'
-  //                 variant='primary'
-  //                 type='submit'
-  //                 disabled={!formik.isValid || formik.isSubmitting}
-  //               >
-  //                 BOOK
-  //               </Button>
-  //             </div>
-  //           )}
-  //         </div>
-  //         <div className='row g-3'></div>
-  //       </>
-  //     )
-  //   }, [currentStep, handlePreviousClick, stepHasErrors, handleFormKeyPress, handleNextClick, formik.isValid, formik.isSubmitting])
-
   const debouncedValidate = useDebounce(500);
 
   useOnChange(formik.values, () => {
@@ -309,7 +227,6 @@ const BookingWizard = () => {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {/* <div className='text-center mb-5'>{formTitle}</div> */}
       {!hasSubmitted && <>{stepForm}</>}
     </form>
   );

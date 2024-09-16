@@ -1,12 +1,24 @@
 .home-container {
   background-image: linear-gradient(
     to bottom,
-    #2f9c11ce,
+    #2f9c11e6 5%,
     #036a61c7 15%,
     #15193169 70%,
     #000000d6
   );
   height: 85vh;
+}
+
+.gradient-bg {
+  background-image: linear-gradient(
+    to bottom,
+    #2f9c11e6 5%,
+    #036a61c7 15%,
+    #15193169 70%,
+    #000000d6
+  );
+  box-shadow: none;
+  border: none;
 }
 
 .home-ticket-button {
@@ -73,6 +85,41 @@
   align-self: center;
 }
 
+.home-button-header {
+  background-color: #092330 !important;
+  color: #fff;
+  border: none;
+  border-radius: 20px !important;
+  border-width: 0;
+  // border-color: #55cea4;
+  border-color: transparent !important;
+  min-width: 200px;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  display: flex;
+  font-size: 11px !important;
+  cursor: pointer;
+}
+
+.home-button-header-mobile {
+  background-color: #092330 !important;
+  color: #fff;
+  border: none;
+  border-radius: 30px !important;
+  border-width: 0;
+  border-color: transparent !important;
+  width: 290px;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+  display: flex;
+  font-size: 18px !important;
+  align-self: center;
+  cursor: pointer;
+}
+
+
 @media (max-width: 576px) {
   .title-text {
     font-size: 24px !important;
@@ -81,6 +128,9 @@
     font-size: 40px !important;
   }
   .section-p {
+    font-size: 12px !important;
+  }
+  .heading-subtitle-text {
     font-size: 12px !important;
   }
 }
@@ -96,10 +146,23 @@
   .section-p {
     font-size: 11px !important;
   }
+
+  .heading-subtitle-text {
+    font-size: 12px !important;
+  }
+  .exhibitor-heading {
+    font-size: 20px;
+  }
 }
 
 @media (max-width: 667px) {
-  .home-tagline-text {
+  .heading-tagline-text {
+    font-size: 24px !important;
+  }
+  .heading-heading-subtitle-text {
+    font-size: 15px !important;
+  }
+  .exhibitor-heading {
     font-size: 24px !important;
   }
 }
@@ -115,6 +178,12 @@
   .section-p {
     font-size: 16px !important;
   }
+  .heading-subtitle-text {
+    font-size: 18px !important;
+  }
+  .exhibitor-heading {
+    font-size: 40px;
+  }
 }
 
 // Large devices (desktops, less than 1200px)
@@ -127,6 +196,9 @@
   }
   .section-p {
     font-size: 16px !important;
+  }
+  .heading-subtitle-text {
+    font-size: 18px !important;
   }
 }
 

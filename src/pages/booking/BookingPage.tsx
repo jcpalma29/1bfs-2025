@@ -20,6 +20,7 @@ import { ProductModel } from "@/components/models/ProductModel";
 import { ProductCategoryModel } from "@/components/models/ProductCategoryModel";
 import { Col, Container, Row, Spinner } from "react-bootstrap";
 import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
+import Link from "next/link";
 
 export interface BookingPageProps<T extends BookingWizardProductInfoValues> {
   setCurrentStep: (value: SetStateAction<FormStep>) => void;
@@ -137,13 +138,21 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
 
   const handleProductSelection = (productCode: string) => {
     setSelectedProducts((prevSelected) => {
-      const updatedSelected = prevSelected.includes(productCode)
-        ? prevSelected.filter((code) => code !== productCode)
-        : [...prevSelected, productCode];
-      const newPrice = calculateTotalForTrackAccess(updatedSelected);
-      setPrice(newPrice);
-
-      return updatedSelected;
+      if (prevSelected.includes(productCode)) {
+        const updatedSelected = prevSelected.filter(
+          (code) => code !== productCode
+        );
+        const newPrice = calculateTotalForTrackAccess(updatedSelected);
+        setPrice(newPrice);
+        return updatedSelected;
+      } else if (prevSelected.length < 2) {
+        const updatedSelected = [...prevSelected, productCode];
+        const newPrice = calculateTotalForTrackAccess(updatedSelected);
+        setPrice(newPrice);
+        return updatedSelected;
+      } else {
+        return prevSelected;
+      }
     });
   };
 
@@ -151,9 +160,9 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
     if (price > 0) {
       return (
         <div>
-          <div className="d-flex flex-row justify-content-center ">
-            <h6 className={`pt-2 ${monumentExtendedRegular.className}`}>AED</h6>
-            <h2 className="ps-1 fs-40px">{price}</h2>
+          <div className="d-flex flex-row justify-content-center align-items-end ">
+            <h6 className={`${monumentExtendedRegular.className}`}>AED</h6>
+            <h2 className="ps-1 fs-40px mb-0">{price}</h2>
           </div>
         </div>
       );
@@ -245,7 +254,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
 
                                       <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
                                         <h6
-                                          className={`me-1 mb-0 ${monumentExtendedRegular.className}`}
+                                          className={`me-1 mb-0  ${monumentExtendedRegular.className}`}
                                         >
                                           AED
                                         </h6>
@@ -307,27 +316,29 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                         <Row className="booked-btn pb-3">
                           {category.products.length === 1 && (
                             <div>
-                              <Button
-                                id="book-ticket"
-                                size="lg"
-                                className={clsx(
-                                  "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
-                                  category.name === "ALL ACCESS"
-                                    ? "booking-btn"
-                                    : "booking-btn-gold"
-                                )}
-                                onClick={() =>
-                                  handleBookTicket(false, category.code)
-                                }
-                                type="button"
-                                variant="text"
-                              >
-                                <span
-                                  className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                              <Link href={""}>
+                                <Button
+                                  id="book-ticket"
+                                  size="lg"
+                                  className={clsx(
+                                    "text-white px-3 mb-1 ms-1 rounded-pill mb-10 border-0",
+                                    category.name === "ALL ACCESS"
+                                      ? "booking-btn"
+                                      : "booking-btn-gold"
+                                  )}
+                                  onClick={() =>
+                                    handleBookTicket(false, category.code)
+                                  }
+                                  type="button"
+                                  variant="text"
                                 >
-                                  BOOK YOUR TICKET
-                                </span>
-                              </Button>
+                                  <span
+                                    className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                  >
+                                    BOOK YOUR TICKET
+                                  </span>
+                                </Button>
+                              </Link>
                             </div>
                           )}
                           {category.products.length > 1 && (
@@ -336,26 +347,28 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                 {totalAmountTrackAccess}
                               </div>
                               <div>
-                                <Button
-                                  id="book-ticket"
-                                  size="lg"
-                                  className={clsx(
-                                    "text-white px-3 mb-1 ms-1 rounded-pill",
-                                    "booking-btn-rainbow"
-                                  )}
-                                  onClick={() =>
-                                    handleBookTicket(true, category.code)
-                                  }
-                                  type="button"
-                                  variant="text"
-                                  disabled={selectedProducts.length === 0}
-                                >
-                                  <span
-                                    className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                <Link href={""}>
+                                  <Button
+                                    id="book-ticket"
+                                    size="lg"
+                                    className={clsx(
+                                      "text-white px-3 mb-1 ms-1 rounded-pill border-0",
+                                      "booking-btn-rainbow"
+                                    )}
+                                    onClick={() =>
+                                      handleBookTicket(true, category.code)
+                                    }
+                                    type="button"
+                                    variant="text"
+                                    disabled={selectedProducts.length === 0}
                                   >
-                                    BOOK YOUR TICKET
-                                  </span>
-                                </Button>
+                                    <span
+                                      className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                    >
+                                      BOOK YOUR TICKET
+                                    </span>
+                                  </Button>
+                                </Link>
                               </div>
                             </>
                           )}
