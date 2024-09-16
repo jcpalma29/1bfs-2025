@@ -29,7 +29,9 @@ const FloatingButton = () => {
   }, [showButton]);
 
   return showButton ? (
-    <Container className="d-block d-sm-none position-fixed bottom-0 mb-5 end-0 me-3">
+    <Container
+      className={`d-block d-sm-none position-fixed bottom-0 mb-5 ${styles.footerBookingButtonContainer}`}
+    >
       <Row>
         <Col className="text-end">
           <Link href={"/booking"} className={monumentExtendedRegular.className}>
