@@ -22,7 +22,7 @@ export default function Exhibitors() {
               <Row>
                 <Col className="d-flex  flex-grow-1 flex-column">
                   <h1
-                    className={`text-white ${monumentExtendedBold.className} exhibitor-heading mb-3`}
+                    className={`text-white ${monumentExtendedBold.className} home-tagline-text mb-3`}
                   >
                     SHOWCASE YOUR BRAND
                     <br /> TO A GLOBAL AUDIENCE
