@@ -31,9 +31,9 @@ export default function Home({ socialLinks }: PageProps) {
           <div className="position-relative mb-0 mt-0 ">
             <HomePage />
           </div>
-          {/* <FloatingButton /> */}
         </Layout>
       </div>
+      <FloatingButton />
     </>
   );
 }
