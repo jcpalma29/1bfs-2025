@@ -28,7 +28,6 @@ interface NavHeaderProps {
 export const NavHeader = ({}: NavHeaderProps) => {
   const currentPathName = usePathname();
   const [show, setShow] = useState(false);
-  const pathname = usePathname();
 
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -64,7 +63,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
         >
           1B Pitches
         </Nav.Link>
-        {pathname !== "/booking" && (
+        {currentPathName !== "/booking" && (
           <Nav.Link href="/booking">
             <Button
               className={`${
@@ -80,7 +79,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
         )}
       </>
     );
-  }, [show, pathname, currentPathName]);
+  }, [show, currentPathName]);
 
   return (
     <>
