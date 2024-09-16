@@ -160,9 +160,9 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
     if (price > 0) {
       return (
         <div>
-          <div className="d-flex flex-row justify-content-center ">
-            <h6 className={`pt-2 ${monumentExtendedRegular.className}`}>AED</h6>
-            <h2 className="ps-1 fs-40px">{price}</h2>
+          <div className="d-flex flex-row justify-content-center align-items-end ">
+            <h6 className={`${monumentExtendedRegular.className}`}>AED</h6>
+            <h2 className="ps-1 fs-40px mb-0">{price}</h2>
           </div>
         </div>
       );
@@ -254,7 +254,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
 
                                       <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
                                         <h6
-                                          className={`me-1 mb-0 ${monumentExtendedRegular.className}`}
+                                          className={`me-1 mb-0  ${monumentExtendedRegular.className}`}
                                         >
                                           AED
                                         </h6>
