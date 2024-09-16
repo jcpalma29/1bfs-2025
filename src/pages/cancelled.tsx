@@ -30,7 +30,7 @@ const Cancelled = () => {
           src="/static/images/icons/lottieIcons/lottie-cancelled.json"
           style={{ height: '300px', width: '300px' }}
         />
-        <h2 className={clsx("pt-4", monumentExtendedBold.className)}>Your payment was Cancelled!</h2>
+        <h2 className={clsx("pt-4", monumentExtendedBold.className)}>Your payment was cancelled!</h2>
         <h5 >Please try again</h5>
         <div className="pt-4">
           <Button
