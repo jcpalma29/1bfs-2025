@@ -137,13 +137,19 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
 
   const handleProductSelection = (productCode: string) => {
     setSelectedProducts((prevSelected) => {
-      const updatedSelected = prevSelected.includes(productCode)
-        ? prevSelected.filter((code) => code !== productCode)
-        : [...prevSelected, productCode];
-      const newPrice = calculateTotalForTrackAccess(updatedSelected);
-      setPrice(newPrice);
-
-      return updatedSelected;
+      if (prevSelected.includes(productCode)) {
+        const updatedSelected = prevSelected.filter((code) => code !== productCode);
+        const newPrice = calculateTotalForTrackAccess(updatedSelected);
+        setPrice(newPrice);
+        return updatedSelected;
+      } else if (prevSelected.length < 2) {
+        const updatedSelected = [...prevSelected, productCode];
+        const newPrice = calculateTotalForTrackAccess(updatedSelected);
+        setPrice(newPrice);
+        return updatedSelected;
+      } else {
+        return prevSelected;
+      }
     });
   };
 
