@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { SetStateAction, useCallback, useMemo, useRef, useState } from "react";
+import { SetStateAction, useCallback, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import clsx from "clsx";
 // import { AxiosError } from "axios";
@@ -51,6 +51,7 @@ export interface BookingWizardCustomerInfoProps {
   setToken: (token: string) => void;
   authToken?: string;
   setAuthToken?: (token: string | undefined) => void;
+  otpRef: React.MutableRefObject<HTMLInputElement | null>
 }
 
 const BookingWizardCustomerInfo = ({
@@ -63,12 +64,12 @@ const BookingWizardCustomerInfo = ({
   setIsSubmit,
   setToken,
   authToken,
+  otpRef,
 }: // setAuthToken,
 // stepHasErrors,
 BookingWizardCustomerInfoProps) => {
   const { loginSubmit, setLoginSubmit, clickedRegister, setClickedRegister } =
     useAuthStepperState();
-  const otpInputRef = useRef<HTMLInputElement | null>(null);
   // const [authToken, setAuthToken] = useState<string>();
   const dispatch = useDispatch();
   const [isLoad, setIsLoad] = useState(false);
@@ -258,7 +259,7 @@ BookingWizardCustomerInfoProps) => {
     return (
       <div className={clsx({ "d-none": !isShown })}>
         <DigitInput
-          ref={otpInputRef}
+          ref={otpRef}
           className="mt-5"
           value={formik.values.otpValue}
           onChange={handleOtpChange}
