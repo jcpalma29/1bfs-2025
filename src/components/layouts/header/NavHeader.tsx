@@ -58,8 +58,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
               Speakers
             </Nav.Link>
             <Nav.Link
-              href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
-              target="_blank"
+              href="/1b-pitches"
               className={`${monumentExtendedRegular.className}`}
             >
               1B Pitches
@@ -104,8 +103,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
                       Speakers
                     </Nav.Link>
                     <Nav.Link
-                      href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
-                      target="_blank"
+                      href="/1b-pitches"
                       className={`${monumentExtendedRegular.className}`}
                     >
                       1B Pitches
