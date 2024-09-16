@@ -1,15 +1,31 @@
 import { Layout } from "@/components/Layout";
 import HomePage from "./home/HomePage";
 import Head from "next/head";
+import { URLObjType } from "@/components/models/FooterModel";
+import { getSocialMediaLinks } from "@/redux/axiosCrud";
 
-export default function Home() {
+interface PageProps {
+  socialLinks?: URLObjType;
+}
+
+export const getServerSideProps = async () => {
+  try {
+    const { data } = await getSocialMediaLinks();
+    const socialLinks = data?.filter((item) => item.code === "SOCIALLINKS");
+    return { props: { socialLinks: socialLinks[0]?.data } };
+  } catch (er) {
+    console.log("er", er);
+  }
+};
+
+export default function Home({ socialLinks }: PageProps) {
   return (
     <>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <div className="container-fluid gx-0 mb-0 mt-0">
-        <Layout>
+        <Layout socialLinks={socialLinks}>
           <div className="position-relative mb-0 mt-0 ">
             <HomePage />
           </div>
