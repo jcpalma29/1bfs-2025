@@ -17,7 +17,7 @@ export default function Speakers() {
       </Head>
       <div className="container-fluid gx-0 mb-0 mt-0">
         <Layout>
-          <ContainerWrapper height="85vh" src="/static/images/bg-exhibit.png">
+          <ContainerWrapper height="85vh" src="/static/images/bg-speaker.png">
             <Container className="align-items-center d-flex  ">
               <Row>
                 <Col className="d-flex  flex-grow-1 flex-column">
