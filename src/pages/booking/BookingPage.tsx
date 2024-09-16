@@ -311,7 +311,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                 id="book-ticket"
                                 size="lg"
                                 className={clsx(
-                                  "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
+                                  "text-white px-3 mb-1 ms-1 rounded-pill mb-10 border-0",
                                   category.name === "ALL ACCESS"
                                     ? "booking-btn"
                                     : "booking-btn-gold"
@@ -340,7 +340,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                   id="book-ticket"
                                   size="lg"
                                   className={clsx(
-                                    "text-white px-3 mb-1 ms-1 rounded-pill",
+                                    "text-white px-3 mb-1 ms-1 rounded-pill border-0",
                                     "booking-btn-rainbow"
                                   )}
                                   onClick={() =>
