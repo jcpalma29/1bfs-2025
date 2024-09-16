@@ -34,7 +34,7 @@ const Success = () => {
         <h5>Thank you for the payment.</h5>
         <div className="pt-4">
           <Button
-            id="book-ticket"
+            id="success-ticket"
             size="md"
             className="text-white px-3 mb-1 ms-1 rounded-pill mb-10 border-0 booking-btn"
             onClick={onClickBtn}

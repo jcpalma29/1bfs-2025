@@ -3,6 +3,13 @@ const PUBLIC_FILE_URL = process.env.NEXT_PUBLIC_FILE_URL || "";
 const EVENT_CODE = process.env.NEXT_PUBLIC_EVENT_CODE;
 const ORGANIZATION_CODE = process.env.NEXT_PUBLIC_ORGANIZATION_CODE;
 const PUBLIC_STREAMING_URL = process.env.NEXT_PUBLIC_STREAMING_VIDEO;
+const AVATAR_WIDTH = process.env.REACT_APP_AVATAR_WIDTH
+  ? parseInt(process.env.REACT_APP_AVATAR_WIDTH)
+  : 250
+const AVATAR_HEIGHT = process.env.REACT_APP_AVATAR_HEIGHT
+  ? parseInt(process.env.REACT_APP_AVATAR_HEIGHT)
+  : 250
+
 
 if (!API_URL) {
   throw new Error("Undefined NEXT_PUBLIC_API_URL");
@@ -20,4 +27,6 @@ export {
   EVENT_CODE,
   ORGANIZATION_CODE,
   PUBLIC_STREAMING_URL,
+  AVATAR_HEIGHT,
+  AVATAR_WIDTH,
 };
