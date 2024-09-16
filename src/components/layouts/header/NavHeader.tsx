@@ -41,7 +41,6 @@ export const NavHeader = ({}: NavHeaderProps) => {
           <Stack direction="vertical" gap={5} className="col-md-5 mt-5 mx-auto">
             <Nav.Link
               href="/sponsors"
-              target="_blank"
               className={`${monumentExtendedRegular.className}`}
             >
               Sponsors
@@ -89,7 +88,6 @@ export const NavHeader = ({}: NavHeaderProps) => {
                   <Stack direction="horizontal" gap={3}>
                     <Nav.Link
                       href="/sponsors"
-                      target="_blank"
                       className={`${monumentExtendedRegular.className}`}
                     >
                       Sponsors
