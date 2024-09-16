@@ -37,7 +37,10 @@ export default function Exhibitors() {
                     <br /> creators, and industry leaders from around the world.
                   </p>
                   <Link
-                    href={"/booking"}
+                    href={
+                      "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                    }
+                    target="_blank"
                     className={monumentExtendedRegular.className}
                   >
                     <Button
