@@ -39,13 +39,13 @@ export default function Sponsors({ socialLinks }: PageProps) {
               <Row>
                 <Col className="d-flex  flex-grow-1 flex-column">
                   <h1
-                    className={`text-white ${monumentExtendedBold.className} sponsors-heading mb-3`}
+                    className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
                   >
                     UNLOCK UNMATCHED
                     <br /> OPPORTUNITIES
                   </h1>
                   <p
-                    className={`text-white ${robotoCondensed.className} mb-4 subtitle-text`}
+                    className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text`}
                   >
                     Join the world’s most influential gathering of digital
                     content
