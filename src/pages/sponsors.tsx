@@ -1,8 +1,13 @@
-import React from "react";
-import { Container, Col, Row, Button } from "react-bootstrap";
-import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
 import { Layout } from "@/components/Layout";
 import Head from "next/head";
+import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
+import { Button, Col, Container, Row } from "react-bootstrap";
+import {
+  monumentExtendedBold,
+  monumentExtendedRegular,
+  robotoCondensed,
+} from "@/utils/Fonts";
+import Link from "next/link";
 
 export default function Sponsors() {
   return (
@@ -12,38 +17,51 @@ export default function Sponsors() {
       </Head>
       <div className="container-fluid gx-0 mb-0 mt-0">
         <Layout>
-          <div className="position-relative mb-0 mt-0 ">
-            <ContainerWrapper
-              height="85vh"
-              src="/static/images/icons/1billionsummit.jpg"
-            >
-              <Container>
-                <Row>
-                  <Col className={"col-lg-8"}>
-                    <h1 className="text-light">
-                      UNLOCK UNMATCHED OPPORTUNITIES
-                    </h1>
-                    <p className="text-light">
-                      Join the world’s most influential gathering of digital
-                      content creators, industry pioneers, and thought leaders.
-                      Partnering with the 1 Billion Followers Summit places your
-                      brand at the forefront of innovation and creativity,
-                      offering unparalleled exposure and engagement
-                      opportunities.
-                    </p>
+          <ContainerWrapper height="85vh" src="/static/images/bg-exhibit.png">
+            <Container className="align-items-center d-flex  ">
+              <Row>
+                <Col className="d-flex  flex-grow-1 flex-column">
+                  <h1
+                    className={`text-white ${monumentExtendedBold.className} sponsors-heading mb-3`}
+                  >
+                    UNLOCK UNMATCHED
+                    <br /> OPPORTUNITIES
+                  </h1>
+                  <p
+                    className={`text-white ${robotoCondensed.className} mb-4 subtitle-text`}
+                  >
+                    Join the world’s most influential gathering of digital
+                    content
+                    <br />
+                    creators, industry pioneers, and thought leaders. Partnering
+                    with
+                    <br />
+                    the 1 Billion Followers Summit places your brand at the
+                    forefront of
+                    <br />
+                    innovation and creativity, offering unparalleled exposure
+                    and
+                    <br />
+                    engagement opportunities.
+                  </p>
+                  <Link
+                    href={
+                      "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                    }
+                    target="_blank"
+                    className={monumentExtendedRegular.className}
+                  >
                     <Button
                       className="home-ticket-button border-0 text-white"
                       size="lg"
-                      href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
-                      target="_blank"
                     >
-                      APPLY NOW!
+                      APPLY NOW
                     </Button>
-                  </Col>
-                </Row>
-              </Container>
-            </ContainerWrapper>
-          </div>
+                  </Link>
+                </Col>
+              </Row>
+            </Container>
+          </ContainerWrapper>
         </Layout>
       </div>
     </>

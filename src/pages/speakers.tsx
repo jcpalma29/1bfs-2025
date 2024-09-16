@@ -1,10 +1,15 @@
-import React from "react";
-import { Container, Col, Row, Button } from "react-bootstrap";
-import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
 import { Layout } from "@/components/Layout";
 import Head from "next/head";
+import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
+import { Button, Col, Container, Row } from "react-bootstrap";
+import {
+  monumentExtendedBold,
+  monumentExtendedRegular,
+  robotoCondensed,
+} from "@/utils/Fonts";
+import Link from "next/link";
 
-export default function Sponsors() {
+export default function Speakers() {
   return (
     <>
       <Head>
@@ -12,38 +17,56 @@ export default function Sponsors() {
       </Head>
       <div className="container-fluid gx-0 mb-0 mt-0">
         <Layout>
-          <div className="position-relative mb-0 mt-0 ">
-            <ContainerWrapper
-              height="85vh"
-              src="/static/images/icons/1billionsummit.jpg"
-            >
-              <Container>
-                <Row>
-                  <Col className={"col-lg-8"}>
-                    <h1 className="text-light">
-                      SHARE YOUR VISION WITH THE WORLD
-                    </h1>
-                    <p className="text-light">
-                      Are you a trailblazer in your field with groundbreaking
-                      ideas and insights? The 2025 1 Billion Followers Summit is
-                      your platform to influence and engage a global community
-                      of influencers, content creators, and digital innovators.
-                      Join us and leave your mark on the future of digital
-                      content and creativity.
-                    </p>
+          <ContainerWrapper height="85vh" src="/static/images/bg-exhibit.png">
+            <Container className="align-items-center d-flex  ">
+              <Row>
+                <Col className="d-flex  flex-grow-1 flex-column">
+                  <h1
+                    className={`text-white ${monumentExtendedBold.className} speakers-heading mb-3`}
+                  >
+                    SHARE YOUR
+                    <br />
+                    VISION WITH
+                    <br />
+                    THE WORLD
+                  </h1>
+                  <p
+                    className={`text-white ${robotoCondensed.className} mb-4 subtitle-text`}
+                  >
+                    Are you a trailblazer in your field with
+                    <br />
+                    groundbreaking ideas and insights? The
+                    <br />
+                    2025 1 Billion Followers Summit is your
+                    <br />
+                    platform to influence and engage a global
+                    <br />
+                    community of influencers, content
+                    <br />
+                    creators, and digital innovators. Join us
+                    <br />
+                    and leave your mark on the future of
+                    <br />
+                    digital content and creativity.
+                  </p>
+                  <Link
+                    href={
+                      "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                    }
+                    target="_blank"
+                    className={monumentExtendedRegular.className}
+                  >
                     <Button
                       className="home-ticket-button border-0 text-white"
                       size="lg"
-                      href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
-                      target="_blank"
                     >
-                      APPLY NOW!
+                      APPLY NOW
                     </Button>
-                  </Col>
-                </Row>
-              </Container>
-            </ContainerWrapper>
-          </div>
+                  </Link>
+                </Col>
+              </Row>
+            </Container>
+          </ContainerWrapper>
         </Layout>
       </div>
     </>

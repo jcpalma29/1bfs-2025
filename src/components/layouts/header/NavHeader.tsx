@@ -53,7 +53,6 @@ export const NavHeader = ({}: NavHeaderProps) => {
             </Nav.Link>
             <Nav.Link
               href="/speakers"
-              target="_blank"
               className={`${monumentExtendedRegular.className}`}
             >
               Speakers
@@ -100,7 +99,6 @@ export const NavHeader = ({}: NavHeaderProps) => {
                     </Nav.Link>
                     <Nav.Link
                       href="/speakers"
-                      target="_blank"
                       className={`${monumentExtendedRegular.className}`}
                     >
                       Speakers
