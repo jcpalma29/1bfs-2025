@@ -32,8 +32,8 @@ export default function Home({ socialLinks }: PageProps) {
             <HomePage />
           </div>
         </Layout>
+        <FloatingButton />
       </div>
-      <FloatingButton />
     </>
   );
 }
