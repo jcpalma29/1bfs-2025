@@ -24,7 +24,7 @@ const Cancelled = () => {
           <Button
             id="book-ticket"
             size="md"
-            className="text-white px-3 mb-1 ms-1 rounded-pill mb-10 booking-btn-rainbow"
+            className="text-white px-3 mb-1 ms-1 rounded-pill mb-10 border-0 booking-btn-rainbow"
             onClick={onClickBtn}
             type="button"
             variant="text"

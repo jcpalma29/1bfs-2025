@@ -24,7 +24,7 @@ const Success = () => {
           <Button
             id="book-ticket"
             size="md"
-            className="text-white px-3 mb-1 ms-1 rounded-pill mb-10 booking-btn"
+            className="text-white px-3 mb-1 ms-1 rounded-pill mb-10 border-0 booking-btn"
             onClick={onClickBtn}
             type="button"
             variant="text"
