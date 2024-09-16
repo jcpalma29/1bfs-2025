@@ -28,7 +28,7 @@ const FloatingButton = () => {
   return showButton ? (
     <Link href={"/booking"} className={monumentExtendedRegular.className}>
       <Button
-        className={`d-block d-sm-none position-fixed bottom-0 mb-5 end-0 border-0 text-white ps-5 pe-4 z-1 btn-booking`}
+        className={`d-block d-sm-none position-fixed bottom-0 mb-5 end-0 border-0 text-white ps-5 pe-4 py-2 z-1 btn-booking`}
         size="sm"
       >
         BOOK YOUR TICKET
