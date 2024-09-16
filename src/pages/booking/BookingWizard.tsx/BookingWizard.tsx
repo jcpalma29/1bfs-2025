@@ -3,7 +3,7 @@ import { EVENT_CODE } from "@/config/env";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useOnChange } from "@/hooks/useOnChange";
 import { useFormik } from "formik";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as yup from "yup";
 import BookingWizardProductInfo, {
   BookingWizardProductInfoValues,
@@ -50,6 +50,7 @@ const BookingWizard = () => {
   const [registerPrevious, setRegisterPrevious] = useState(false);
   const [token, setToken] = useState("");
   const [authToken, setAuthToken] = useState<string | undefined>();
+  const otpInputRef = useRef<HTMLInputElement | null>(null);
   // const [resetPrevious, setResetPrevious] = useState(false)
 
   // const customerCode = useMemo(() => {
@@ -139,6 +140,14 @@ const BookingWizard = () => {
     setRegisterSubmit,
   ]);
 
+  useEffect(() => {
+    if (currentStep === FormStep.LOGIN) {
+      setTimeout(() => {
+        otpInputRef.current?.focus();
+      }, 100);
+    }
+  }, [currentStep]);
+
   // const handleFormKeyPress = useCallback((e: React.KeyboardEvent<HTMLButtonElement> ) => {
   //   if (e.key === 'Enter') {
   //     e.preventDefault();
@@ -217,6 +226,7 @@ const BookingWizard = () => {
             setToken={setToken}
             authToken={authToken}
             setAuthToken={setAuthToken}
+            otpRef={otpInputRef}
           />
         );
       }
