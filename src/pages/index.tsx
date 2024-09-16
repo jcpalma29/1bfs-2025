@@ -53,7 +53,7 @@ export default function Home({ socialLinks }: PageProps) {
               <Row className="mb-2">
                 <Col>
                   <h1
-                    className={`mb-10 text-white ${monumentExtendedRegular.className} home-tagline-text`}
+                    className={`mb-10 text-white ${monumentExtendedRegular.className} heading-tagline-text`}
                   >
                     JOIN THE LARGEST
                     <br /> CONTENT CREATOR EXPO!

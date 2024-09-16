@@ -22,14 +22,14 @@ export default function Speakers() {
               <Row>
                 <Col className="d-flex  flex-grow-1 flex-column">
                   <h1
-                    className={`text-white ${monumentExtendedBold.className} speakers-heading mb-3`}
+                    className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
                   >
                     SHARE YOUR VISION
                     <br />
                     WITH THE WORLD
                   </h1>
                   <p
-                    className={`text-white ${robotoCondensed.className} mb-4 subtitle-text`}
+                    className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text`}
                   >
                     Are you a trailblazer in your field with groundbreaking
                     ideas and insights?
