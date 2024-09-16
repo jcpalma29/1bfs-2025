@@ -137,13 +137,19 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
 
   const handleProductSelection = (productCode: string) => {
     setSelectedProducts((prevSelected) => {
-      const updatedSelected = prevSelected.includes(productCode)
-        ? prevSelected.filter((code) => code !== productCode)
-        : [...prevSelected, productCode];
-      const newPrice = calculateTotalForTrackAccess(updatedSelected);
-      setPrice(newPrice);
-
-      return updatedSelected;
+      if (prevSelected.includes(productCode)) {
+        const updatedSelected = prevSelected.filter((code) => code !== productCode);
+        const newPrice = calculateTotalForTrackAccess(updatedSelected);
+        setPrice(newPrice);
+        return updatedSelected;
+      } else if (prevSelected.length < 2) {
+        const updatedSelected = [...prevSelected, productCode];
+        const newPrice = calculateTotalForTrackAccess(updatedSelected);
+        setPrice(newPrice);
+        return updatedSelected;
+      } else {
+        return prevSelected;
+      }
     });
   };
 
@@ -311,7 +317,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                 id="book-ticket"
                                 size="lg"
                                 className={clsx(
-                                  "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
+                                  "text-white px-3 mb-1 ms-1 rounded-pill mb-10 border-0",
                                   category.name === "ALL ACCESS"
                                     ? "booking-btn"
                                     : "booking-btn-gold"
@@ -340,7 +346,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                   id="book-ticket"
                                   size="lg"
                                   className={clsx(
-                                    "text-white px-3 mb-1 ms-1 rounded-pill",
+                                    "text-white px-3 mb-1 ms-1 rounded-pill border-0",
                                     "booking-btn-rainbow"
                                   )}
                                   onClick={() =>
