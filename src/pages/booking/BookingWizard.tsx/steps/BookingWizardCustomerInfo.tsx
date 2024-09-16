@@ -2,18 +2,25 @@
 import { SetStateAction, useCallback, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import clsx from "clsx";
-import { AxiosError } from "axios";
+// import { AxiosError } from "axios";
 import { FormikContextType, useFormik } from "formik";
 import * as Yup from "yup";
-import {FormStep, StepOrder } from "../BookingWizard";
+import { FormStep, StepOrder } from "../BookingWizard";
 import { useAuthStepperState } from "../../../../hooks/useAuthStepperState";
 import { useOnChange } from "@/hooks/useOnChange";
-import { LoginFields } from "@/components/forms/LoginFields";
+// import { LoginFields } from "@/components/forms/LoginFields";
 import { DigitInput } from "@/components/inputs/DigitInput";
 import { LoginHeader } from "@/components/forms/LoginHeader";
-import { AuthLogin, validateMfa, VerifyCustomerBookingAuthToken, } from "@/redux/axiosCrud";
+import {
+  // AuthLogin,
+  validateMfa,
+  VerifyCustomerBookingAuthToken,
+} from "@/redux/axiosCrud";
 import { actions } from "@/redux/AuthRedux";
 import { Button } from "@/components/button/Button";
+import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { monumentExtendedRegular } from "@/utils/Fonts";
+import { Col, Container, Row } from "react-bootstrap";
 
 export interface FormikProps {
   username: string;
@@ -40,8 +47,10 @@ export interface BookingWizardCustomerInfoProps {
   handlePreviousClick: () => void;
   handleNextClick: () => void;
   currentStep: FormStep;
-  setIsSubmit: (data: boolean) => void
-  setToken: (token: string) => void
+  setIsSubmit: (data: boolean) => void;
+  setToken: (token: string) => void;
+  authToken?: string;
+  setAuthToken?: (token: string | undefined) => void;
 }
 
 const BookingWizardCustomerInfo = ({
@@ -53,14 +62,16 @@ const BookingWizardCustomerInfo = ({
   currentStep,
   setIsSubmit,
   setToken,
-}: // stepHasErrors,
+  authToken,
+}: // setAuthToken,
+// stepHasErrors,
 BookingWizardCustomerInfoProps) => {
   const { loginSubmit, setLoginSubmit, clickedRegister, setClickedRegister } =
     useAuthStepperState();
   const otpInputRef = useRef<HTMLInputElement | null>(null);
-  const [authToken, setAuthToken] = useState<string>();
+  // const [authToken, setAuthToken] = useState<string>();
   const dispatch = useDispatch();
-
+  const [isLoad, setIsLoad] = useState(false);
 
   const sendRequestByOTP = useCallback(
     async (
@@ -70,20 +81,21 @@ BookingWizardCustomerInfoProps) => {
     ) => {
       if (otp && authToken) {
         try {
+          setIsLoad(true);
           const { data } = await validateMfa(otp, authToken);
           dispatch(actions.login(data.token));
           const verifiedUser = await VerifyCustomerBookingAuthToken(data.token);
-          setToken(verifiedUser.token)
+          setToken(verifiedUser.token);
           if (verifiedUser) {
             dispatch(actions.fulfillUser(verifiedUser.user));
           }
           return data;
-
-
         } catch (e) {
           formik.setFieldValue("otpValue", "");
           formik.setStatus("Invalid OTP");
           return false;
+        } finally {
+          setIsLoad(false);
         }
       }
       return false;
@@ -92,7 +104,7 @@ BookingWizardCustomerInfoProps) => {
   );
   const formik: FormikContextType<FormikProps> = useFormik({
     initialValues: loginInitialValues,
-    validationSchema: loginSchema,
+    // validationSchema: loginSchema,
     onSubmit: async (values, { setStatus }) => {
       setStatus("");
       if (values.otpValue && authToken) {
@@ -101,32 +113,31 @@ BookingWizardCustomerInfoProps) => {
           formik,
           authToken
         );
-        
+
         if (isOtpValid) {
           // setCurrentStep(FormStep.PRODUCT);
-          setIsSubmit(true)
+          setIsSubmit(true);
         } else if (!isOtpValid) {
           formik.setFieldValue("otpValue", "");
           formik.setStatus("Invalid OTP");
         }
       } else {
-        try {
-          const { data, status } = await AuthLogin(values.username);
-          if (status === 202) {
-            setAuthToken(data.token);
-            otpInputRef.current?.focus();
-          } else {
-            dispatch(actions.login(data.token));
-          }
-        } catch (e: any) {
-          const responseError: AxiosError<unknown> = e;
-
-          if (responseError.response?.status) {
-            setStatus("Invalid username .");
-          } else {
-            setStatus("Something went wrong. Please try again later.");
-          }
-        }
+        // try {
+        //   const { data, status } = await AuthLogin(values.username);
+        //   if (status === 202) {
+        //     // setAuthToken(data.token);
+        //     otpInputRef.current?.focus();
+        //   } else {
+        //     dispatch(actions.login(data.token));
+        //   }
+        // } catch (e: any) {
+        //   const responseError: AxiosError<unknown> = e;
+        //   if (responseError.response?.status) {
+        //     setStatus("Invalid username .");
+        //   } else {
+        //     setStatus("Something went wrong. Please try again later.");
+        //   }
+        // }
       }
       setLoginSubmit(false);
     },
@@ -163,21 +174,26 @@ BookingWizardCustomerInfoProps) => {
               type="button"
               onClick={handlePreviousClick}
             >
-              Previous
+              <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                Previous
+              </span>
             </Button>
             {/* )} */}
           </div>
           {hasNext && (
             <div className="col col-xs-12">
               <Button
-                className="w-100"
+                className={`w-100 ${monumentExtendedRegular.className}`}
                 variant="primary"
                 type="button"
-                // disabled={stepHasErrors(currentStep)}
+                disabled={isLoad}
                 // onKeyPress={handleFormKeyPress}
                 onClick={handleNextClick}
               >
-                Next
+                <LoadingSpinner loading={isLoad} spinnerOnly />
+                <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                  Next
+                </span>
               </Button>
             </div>
           )}
@@ -231,16 +247,16 @@ BookingWizardCustomerInfoProps) => {
     }
   });
 
-  const loginFields = useMemo(() => {
-    if (!authToken) {
-      return <LoginFields formik={formik} />;
-    }
-  }, [authToken, formik]);
+  // const loginFields = useMemo(() => {
+  //   if (!authToken) {
+  //     return <LoginFields formik={formik} />;
+  //   }
+  // }, [authToken, formik]);
 
   const otpFields = useMemo(() => {
     const isShown = Boolean(authToken);
     return (
-      <div className={clsx("m-5", { "d-none": !isShown })}>
+      <div className={clsx({ "d-none": !isShown })}>
         <DigitInput
           ref={otpInputRef}
           className="mt-5"
@@ -254,37 +270,42 @@ BookingWizardCustomerInfoProps) => {
 
   const handleBack = useCallback(() => {
     formik.resetForm();
-    setAuthToken(undefined);
   }, [formik]);
   return (
-    <>
-      <div
-        className="bg-body rounded shadow-sm p-10 p-lg-15"
-        style={{ maxWidth: "57vw", margin: "auto" }}
-      >
-        <form
-          className={clsx("form w-100", "login-form")}
-          onSubmit={formik.handleSubmit}
-          onKeyPress={handleFormKeyPress}
-          noValidate
-          id="kt_login_signin_form"
-        >
-          <LoginHeader authToken={authToken} />
+    <Container>
+      <Row className="justify-content-center align-items-center">
+        <Col xs={12} sm={11} md={10} lg={8}>
+          <div
+            className="bg-body rounded shadow-sm p-10 p-lg-15 signin-frm"
+            style={{ margin: "auto" }}
+          >
+            <form
+              className={clsx("form w-100", "login-form")}
+              onSubmit={formik.handleSubmit}
+              onKeyPress={handleFormKeyPress}
+              noValidate
+              id="kt_login_signin_form"
+            >
+              <LoginHeader authToken={authToken} />
 
-          {formik.status && (
-            <div className="mb-lg-15 alert alert-danger">
-              <div className="alert-text font-weight-bold">{formik.status}</div>
-            </div>
-          )}
-          {loginFields}
-          {otpFields}
-        </form>
-        <div className="action-form">{button_actions}</div>
-      </div>
-    </>
+              {formik.status && (
+                <div className="mb-lg-15 alert alert-danger text-danger">
+                  <div className="alert-text font-weight-bold">
+                    {formik.status}
+                  </div>
+                </div>
+              )}
+              {/* {loginFields} */}
+              {otpFields}
+            </form>
+            <div className="action-form">{button_actions}</div>
+          </div>
+        </Col>
+      </Row>
+    </Container>
   );
 };
 
 const OTP_LENGTH = 6;
 
-export default BookingWizardCustomerInfo
+export default BookingWizardCustomerInfo;

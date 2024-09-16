@@ -1,6 +1,6 @@
 .digit-input {
     position: relative;
-  
+
     .digit-input-label {
       display: flex;
       justify-content: space-around;
@@ -42,3 +42,19 @@
     }
   }
   
+  @media (max-width: 576px) {
+    .digit-input {
+      // position: relative;
+      display: flex;
+      justify-content: center;
+      .digit-input-label {
+        // display: flex;
+        // justify-content: space-around;
+    
+        & .digit-input-item {
+          min-width: 1.5rem;
+          // text-align: center;
+        }
+      }
+    }
+  }

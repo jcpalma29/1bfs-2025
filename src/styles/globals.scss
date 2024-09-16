@@ -1,4 +1,3 @@
-@import "./font";
 @import "./custom/booking";
 @import "./custom/colors";
 @import "./custom/home";
@@ -9,11 +8,6 @@
 @import "./custom/variable";
 @import "./custom/success";
 
-
-:root {
-  // --gradient-bg: linear-gradient(180deg, #1ca457 0%, #296abf 15%, #02080f 60%);
-}
-
 html,
 body,
 #__next {
@@ -23,10 +17,39 @@ body,
   width: 100%;
   min-height: 100%;
   font-family: var(--font-montserrat);
+  // background: linear-gradient(
+  //   to bottom,
+  //   #2f9c11 5%,
+  //   #036a61 15%,
+  //   #151931 70%,
+  //   #000000
+  // );
+}
+
+.offcanvas {
+  width: 100vw !important;
+  background-image: url("../../public/static/images/icons/offcanvas-bg.png");
+  object-fit: contain;
+  background-repeat: no-repeat;
 }
 
 h1 {
   font-family: var(--font-montserrat);
+}
+
+.nav-link {
+  color: #fff !important;
+  &:hover {
+    color: #3b8cd8b7 !important;
+  }
+}
+.vstack .nav-link {
+  color: #000 !important;
+  font-size: 35px;
+  text-align: center;
+  &:hover {
+    color: #3b8cd8b7 !important;
+  }
 }
 
 .landing-content {
@@ -68,6 +91,20 @@ a:hover {
 .h-250px {
   height: 250px !important;
 }
+.h-50px {
+  height: 50px !important;
+}
+
+.fs-40px {
+  font-size: 40px !important;
+}
+
+.fs-20px {
+  font-size: 20px !important;
+}
+.fs-15px {
+  font-size: 15px !important;
+}
 
 .bg-gradient {
   background-color: var(--gradient-bg);
@@ -77,24 +114,27 @@ video {
   object-fit: cover;
 }
 
-.particles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 10;
-}
-
-.particle {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background-color: rgba(185, 180, 180, 0.56);
-}
-
 .cursor-pointer {
   cursor: pointer;
+}
+
+.mh-85vh {
+  min-height: 85vh;
+}
+.navbar-toggler {
+  &:focus {
+    box-shadow: none !important;
+  }
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+@media (max-width: 991px) {
+  .navbar-expand-lg .hide-data-toggle {
+    display: none;
+  }
 }
 
 @import "../../node_modules/bootstrap/scss/bootstrap.scss";

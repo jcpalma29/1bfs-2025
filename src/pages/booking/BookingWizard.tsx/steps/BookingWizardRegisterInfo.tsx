@@ -1,32 +1,36 @@
-import {SetStateAction, useCallback, useMemo, useState} from 'react'
-import {useFormik} from 'formik'
-import {FormStep, StepOrder} from '../BookingWizard'
+import { SetStateAction, useCallback, useMemo, useState } from "react";
+import { useFormik } from "formik";
+import { FormStep, StepOrder } from "../BookingWizard";
 
-import * as yup from 'yup'
-import { useAuthStepperState } from '../../../../hooks/useAuthStepperState'
-import { useAlerts } from '@/components/alerts/useAlerts'
-import { EVENT_CODE } from '@/config/env'
-import { SignUpCustomer } from '@/redux/axiosCrud'
-import { useOnChange } from '@/hooks/useOnChange'
-import { useFormikTextInputHelpers } from '@/hooks/useFormikTextInputHelpers'
-import { TextInput } from '@/components/textInput/TextInput'
-import clsx from 'clsx'
-import { LoginHeader } from '@/components/forms/LoginHeader'
-import { Button } from '@/components/button/Button'
+import * as yup from "yup";
+import { useAuthStepperState } from "../../../../hooks/useAuthStepperState";
+import { useAlerts } from "@/components/alerts/useAlerts";
+import { EVENT_CODE } from "@/config/env";
+import { SignUpCustomer } from "@/redux/axiosCrud";
+import { useOnChange } from "@/hooks/useOnChange";
+import { useFormikTextInputHelpers } from "@/hooks/useFormikTextInputHelpers";
+import { TextInput } from "@/components/textInput/TextInput";
+import clsx from "clsx";
+import { LoginHeader } from "@/components/forms/LoginHeader";
+import { Button } from "@/components/button/Button";
+import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
+import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { Container, Row, Col } from "react-bootstrap";
 
 export interface RegistrationCustomerInformationValues {
-  firstName: string
-  lastName: string
-  email: string
+  firstName: string;
+  lastName: string;
+  email: string;
 }
 
 export interface BookingWizardRegisterInfoProps {
-  clickedPrevious: boolean
-  setRegisterPrevious: (value: boolean) => void
-  setCurrentStep: (value: SetStateAction<FormStep>) => void
+  clickedPrevious: boolean;
+  setRegisterPrevious: (value: boolean) => void;
+  setCurrentStep: (value: SetStateAction<FormStep>) => void;
   handlePreviousClick: () => void;
   handleNextClick: () => void;
   currentStep: FormStep;
+  setAuthToken: (token: string) => void;
 }
 
 const BookingWizardRegisterInfo = ({
@@ -36,59 +40,66 @@ const BookingWizardRegisterInfo = ({
   handlePreviousClick,
   handleNextClick,
   currentStep,
+  setAuthToken,
 }: BookingWizardRegisterInfoProps) => {
-  const {registerSubmit, setClickedRegister,setRegisterSubmit} = useAuthStepperState()
-  const {pushError} = useAlerts()
-  const [hasSubmitted, setHasSubmitted] = useState(false)
-  const event = EVENT_CODE
+  const { registerSubmit, setClickedRegister, setRegisterSubmit } =
+    useAuthStepperState();
+  const { pushError } = useAlerts();
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [isLoad, setIsLoad] = useState(false);
+  const event = EVENT_CODE;
 
   const regformik = useFormik({
     initialValues: INITIAL_VALUES,
     validationSchema,
     onSubmit: async (values) => {
       if (event) {
+        setIsLoad(true);
         try {
-          const payload = getPayload(values)
-          await SignUpCustomer(payload)
-          setHasSubmitted(true)
-          setCurrentStep(FormStep.LOGIN)
+          const payload = getPayload(values);
+          const { data } = await SignUpCustomer(payload);
+          setAuthToken(data.token);
+          setHasSubmitted(true);
+          setCurrentStep(FormStep.LOGIN);
         } catch (e: any) {
-          pushError(e)
+          pushError(e);
+        } finally {
+          setIsLoad(false);
         }
-  
-        setClickedRegister(false)
-        setRegisterSubmit(false)
+
+        setClickedRegister(false);
+        setRegisterSubmit(false);
       }
     },
     validateOnMount: true,
-  })
-  const textInputHelpers = useFormikTextInputHelpers(regformik)
+  });
+  const textInputHelpers = useFormikTextInputHelpers(regformik);
 
   useOnChange(registerSubmit, () => {
     if (registerSubmit) {
-      regformik.handleSubmit()
-      setClickedRegister(false)
-      setRegisterSubmit(false)
+      regformik.handleSubmit();
+      setClickedRegister(false);
+      setRegisterSubmit(false);
     }
-  })
+  });
   useOnChange(clickedPrevious, () => {
     if (clickedPrevious && !hasSubmitted) {
-      setRegisterPrevious(false)
-      setCurrentStep(FormStep.PRODUCT)
-      setClickedRegister(false)
-      handleBack()
+      setRegisterPrevious(false);
+      setCurrentStep(FormStep.PRODUCT);
+      setClickedRegister(false);
+      handleBack();
     } else if (clickedPrevious) {
-      setCurrentStep(FormStep.LOGIN)
-      setClickedRegister(false)
-      setRegisterPrevious(false)
-      handleBack()
+      setCurrentStep(FormStep.LOGIN);
+      setClickedRegister(false);
+      setRegisterPrevious(false);
+      handleBack();
     }
-  })
+  });
 
   const handleBack = useCallback(() => {
-    regformik.resetForm()
-  }, [regformik])
-
+    regformik.resetForm();
+    setAuthToken("");
+  }, [regformik, setAuthToken]);
 
   const button_actions = useMemo(() => {
     const currentStepIndex = StepOrder.indexOf(currentStep);
@@ -113,21 +124,26 @@ const BookingWizardRegisterInfo = ({
               type="button"
               onClick={handlePreviousClick}
             >
-              Previous
+              <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                Back
+              </span>
             </Button>
             {/* )} */}
           </div>
           {hasNext && (
             <div className="col col-xs-12">
               <Button
-                className="w-100"
+                className={`w-100`}
                 variant="primary"
                 type="button"
-                // disabled={stepHasErrors(currentStep)}
+                disabled={isLoad}
                 // onKeyPress={handleFormKeyPress}
                 onClick={handleNextClick}
               >
-                Next
+                <LoadingSpinner loading={isLoad} spinnerOnly />
+                <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                  Next
+                </span>
               </Button>
             </div>
           )}
@@ -147,82 +163,95 @@ const BookingWizardRegisterInfo = ({
         <div className="row g-3"></div>
       </>
     );
-  }, [currentStep, handlePreviousClick, handleNextClick, regformik]);
+  }, [currentStep, handlePreviousClick, handleNextClick, regformik, isLoad]);
 
   return (
-    <>
-      <div
-        className='bg-body rounded shadow-sm p-10 p-lg-15'
-        style={{maxWidth: '57vw', margin: 'auto'}}
-      >
-        <form
-      className={clsx("form w-100", "login-form")}
-          onSubmit={regformik.handleSubmit}
-          noValidate
-          id='kt_login_signin_form'
-        >
-             <LoginHeader authToken='' isSignup />
-          <div className='row'>
-            <div className='col-12'>
-              <TextInput
-                placeholder='Enter First Name'
-                label='First Name'
-                {...textInputHelpers.getProps('firstName')}
-              />
+    <Container>
+      <Row className="justify-content-center align-items-center">
+        <Col xs={12} sm={10} md={8} lg={6}>
+          <div
+            className="bg-body rounded shadow-sm p-10 p-lg-15 signup-frm"
+            style={{ margin: "auto" }}
+          >
+            <div className="bg-body rounded">
+              <form
+                className={clsx("form w-100", "p-4")}
+                onSubmit={regformik.handleSubmit}
+                noValidate
+                id="kt_login_signin_form"
+              >
+                <LoginHeader authToken="" isSignup />
+                <div className="row">
+                  <div className="col-12">
+                    <TextInput
+                      placeholder="Enter First Name"
+                      label="First Name"
+                      labelClassName={`${monumentExtendedRegular.className}`}
+                      inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                      errorClassName={`${robotoCondensed.className}`}
+                      {...textInputHelpers.getProps("firstName")}
+                    />
+                  </div>
+                  <div className="col-12">
+                    <TextInput
+                      placeholder="Enter Last Name"
+                      label="Last Name"
+                      labelClassName={`${monumentExtendedRegular.className}`}
+                      inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                      errorClassName={`${robotoCondensed.className}`}
+                      {...textInputHelpers.getProps("lastName")}
+                    />
+                  </div>
+                  <div className="col-12">
+                    <TextInput
+                      placeholder="Enter a valid Email"
+                      label="Email"
+                      labelClassName={`${monumentExtendedRegular.className}`}
+                      inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                      errorClassName={`${robotoCondensed.className}`}
+                      {...textInputHelpers.getProps("email")}
+                    />
+                  </div>
+                </div>
+              </form>
+              <div className="action-form">{button_actions}</div>
             </div>
-            <div className='col-12'>
-              <TextInput
-                placeholder='Enter Last Name'
-                label='Last Name'
-                {...textInputHelpers.getProps('lastName')}
-              />
-            </div>
-            <div className='col-12'>
-              <TextInput
-                placeholder='Enter a valid Email'
-                label='Email'
-                {...textInputHelpers.getProps('email')}
-              />
-            </div>
-
-        
           </div>
-        </form>
-        <div className="action-form">{button_actions}</div>
-      </div>
-    </>
-  )
-}
+        </Col>
+      </Row>
+    </Container>
+  );
+};
 
-export const getPayload = (
-  customer: RegistrationCustomerInformationValues
-) => {
+export const getPayload = (customer: RegistrationCustomerInformationValues) => {
   const payload: CreateCustomerParams = {
     firstName: customer.firstName,
     lastName: customer.lastName,
     email: customer.email,
-  }
+  };
 
-  return payload
-}
+  return payload;
+};
 
 export const INITIAL_VALUES: RegistrationCustomerInformationValues = {
-  firstName: '',
-  lastName: '',
-  email: '',
-}
+  firstName: "",
+  lastName: "",
+  email: "",
+};
 
 export const validationSchema = yup.object().shape({
-  email: yup.string().required('Please enter an email').email('Please enter a valid email'),
-  firstName: yup.string().required('Please enter first name'),
-  lastName: yup.string().required('Please enter last name'),
- 
-})
+  email: yup
+    .string()
+    .required("Please enter an email")
+    .email("Please enter a valid email"),
+  firstName: yup.string().required("Please enter first name"),
+  lastName: yup.string().required("Please enter last name"),
+});
 
 export interface CreateCustomerParams {
-  firstName: string
-  lastName: string
-  email: string
+  firstName: string;
+  lastName: string;
+  email: string;
 }
 
-export default BookingWizardRegisterInfo
+export default BookingWizardRegisterInfo;

@@ -1,37 +1,36 @@
 import { AlertContainer } from "@/components/alerts/AlertContainer";
 import store, { persistor } from "@/setup/redux/Store";
 import type { AppProps } from "next/app";
-import { Montserrat, Roboto_Condensed } from "next/font/google";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 import "@/styles/globals.scss";
 import { StepperStateProvider } from "../hooks/useAuthStepperState";
-// import { ProductCategoriesProvider } from "./booking/useBookingData"
-
-const montserrat = Montserrat({
-  weight: "600",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const robotoCondensed = Roboto_Condensed({
-  weight: "300",
-  subsets: ["latin"],
-  display: "swap",
-});
+import { Col, Container, Row, Spinner } from "react-bootstrap";
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <Provider store={store}>
-      <PersistGate persistor={persistor} loading={<div>Loading ...</div>}>
-        <div className={`${montserrat.className} ${robotoCondensed.className}`}>
-          <StepperStateProvider>
-            <Component {...pageProps} />
-            <AlertContainer />
-          </StepperStateProvider>
-        </div>
+      <PersistGate
+        persistor={persistor}
+        loading={
+          <Container
+            fluid="xl"
+            className="justify-content-center align-items-center flex-grow-1 d-flex h-100"
+          >
+            <Row>
+              <Col>
+                <Spinner variant="primary" animation="border" />
+              </Col>
+            </Row>
+          </Container>
+        }
+      >
+        <StepperStateProvider>
+          <Component {...pageProps} />
+          <AlertContainer />
+        </StepperStateProvider>
       </PersistGate>
     </Provider>
   );

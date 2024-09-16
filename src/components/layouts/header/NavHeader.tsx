@@ -1,6 +1,18 @@
-import Image from "next/image";
-import React, { useEffect, useState } from "react";
-import { Container, Navbar } from "react-bootstrap";
+import { KTSVG } from "@/components/icon/KSTVG";
+import logo from "@/../public/static/icons/logo.svg";
+import logoBlue from "@/../public/static/icons/logo-blue.svg";
+import React, { useState } from "react";
+import {
+  Col,
+  Container,
+  Nav,
+  Navbar,
+  Offcanvas,
+  Row,
+  Stack,
+} from "react-bootstrap";
+import Link from "next/link";
+import { monumentExtendedRegular } from "@/utils/Fonts";
 
 export interface NavHeaderItemsProps {
   title: string;
@@ -12,46 +24,104 @@ interface NavHeaderProps {
   items?: NavHeaderItemsProps[];
 }
 export const NavHeader = ({}: NavHeaderProps) => {
-  const [, setIsScrolled] = useState(false);
+  const [show, setShow] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 2); // Adjust the scroll position as needed
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  // const handleRedirect = useCallback(
-  //   (value?: string) => {
-  //     switch (value) {
-  //       case "home":
-  //         router.push("/");
-  //         break;
-  //       case "booking":
-  //         router.push("/booking");
-  //     }
-  //   },
-  //   [router]
-  // );
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
 
   return (
-    <Navbar className="container-fluid header-container px-5">
-      <Container className="px-0 mx-5 ">
-        <Navbar.Brand href="/">
-          <Image
-            src="/static/icons/logo.svg"
-            width="25"
-            height="25"
-            className="logo-header"
-            alt="1Billion"
-          />
-        </Navbar.Brand>
+    <>
+      <Offcanvas placement="end" show={show} onHide={handleClose}>
+        <Offcanvas.Header closeButton>
+          <Offcanvas.Title>
+            <KTSVG path={logoBlue} />
+          </Offcanvas.Title>
+        </Offcanvas.Header>
+        <Offcanvas.Body>
+          <Stack direction="vertical" gap={5} className="col-md-5 mt-5 mx-auto">
+            <Nav.Link
+              href="https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+              target="_blank"
+              className={`${monumentExtendedRegular.className}`}
+            >
+              Sponsors
+            </Nav.Link>
+            <Nav.Link
+              href="https://1bfs.typeform.com/to/Rt3JVYMk"
+              target="_blank"
+              className={`${monumentExtendedRegular.className}`}
+            >
+              Exhibitors
+            </Nav.Link>
+            <Nav.Link
+              href="https://1bfs.typeform.com/to/TDEan8GU"
+              target="_blank"
+              className={`${monumentExtendedRegular.className}`}
+            >
+              Speakers
+            </Nav.Link>
+            <Nav.Link
+              href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
+              target="_blank"
+              className={`${monumentExtendedRegular.className}`}
+            >
+              1B Pitches
+            </Nav.Link>
+          </Stack>
+        </Offcanvas.Body>
+      </Offcanvas>
+      <Container fluid="xl">
+        <Row>
+          <Col>
+            <Navbar expand="lg" className="py-3 justify-content-between">
+              <Navbar.Brand>
+                <Link href="/">
+                  <KTSVG path={logo} />
+                </Link>
+              </Navbar.Brand>
+              <Navbar.Toggle
+                aria-controls="basic-navbar-nav"
+                onClick={handleShow}
+                className="border-0"
+              />
+              <Navbar className="hide-data-toggle">
+                <Nav className="ms-auto">
+                  <Stack direction="horizontal" gap={3}>
+                    <Nav.Link
+                      href="https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                      target="_blank"
+                      className={`${monumentExtendedRegular.className}`}
+                    >
+                      Sponsors
+                    </Nav.Link>
+                    <Nav.Link
+                      href="https://1bfs.typeform.com/to/Rt3JVYMk"
+                      target="_blank"
+                      className={`${monumentExtendedRegular.className}`}
+                    >
+                      Exhibitors
+                    </Nav.Link>
+                    <Nav.Link
+                      href="https://1bfs.typeform.com/to/TDEan8GU"
+                      target="_blank"
+                      className={`${monumentExtendedRegular.className}`}
+                    >
+                      Speakers
+                    </Nav.Link>
+                    <Nav.Link
+                      href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
+                      target="_blank"
+                      className={`${monumentExtendedRegular.className}`}
+                    >
+                      1B Pitches
+                    </Nav.Link>
+                  </Stack>
+                </Nav>
+              </Navbar>
+            </Navbar>
+          </Col>
+        </Row>
       </Container>
-    </Navbar>
+    </>
   );
 };

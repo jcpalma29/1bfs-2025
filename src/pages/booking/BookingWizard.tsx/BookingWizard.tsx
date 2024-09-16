@@ -1,24 +1,25 @@
-import { useAlerts } from "@/components/alerts/useAlerts"
-import { EVENT_CODE } from "@/config/env"
-import { useDebounce } from "@/hooks/useDebounce"
-import { useOnChange } from "@/hooks/useOnChange"
-import clsx from "clsx"
-import { useFormik } from "formik"
-import { useCallback, useEffect, useMemo, useState } from "react"
-import * as yup from 'yup'
-import BookingWizardProductInfo, { BookingWizardProductInfoValues, } from "./steps/BookingWizardProductInfo"
+import { useAlerts } from "@/components/alerts/useAlerts";
+import { EVENT_CODE } from "@/config/env";
+import { useDebounce } from "@/hooks/useDebounce";
+import { useOnChange } from "@/hooks/useOnChange";
+import { useFormik } from "formik";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import * as yup from "yup";
+import BookingWizardProductInfo, {
+  BookingWizardProductInfoValues,
+} from "./steps/BookingWizardProductInfo";
 
-import { useAuthStepperState } from "../../../hooks/useAuthStepperState"
-import { CreateBooking } from "@/redux/axiosCrud"
-import { useRouter } from "next/router"
-import BookingWizardCustomerInfo from "./steps/BookingWizardCustomerInfo"
-import BookingWizardRegisterInfo from "./steps/BookingWizardRegisterInfo"
+import { useAuthStepperState } from "../../../hooks/useAuthStepperState";
+import { CreateBooking } from "@/redux/axiosCrud";
+import { useRouter } from "next/router";
+import BookingWizardCustomerInfo from "./steps/BookingWizardCustomerInfo";
+import BookingWizardRegisterInfo from "./steps/BookingWizardRegisterInfo";
 
 export enum FormStep {
-  PRODUCT = 'PRODUCT',
-  LOGIN = 'LOGIN',
-  SIGNUP = 'SIGNUP',
-  PAYMENT = 'PAYMENT',
+  PRODUCT = "PRODUCT",
+  LOGIN = "LOGIN",
+  SIGNUP = "SIGNUP",
+  PAYMENT = "PAYMENT",
 }
 
 export const StepOrder = [
@@ -26,29 +27,29 @@ export const StepOrder = [
   FormStep.LOGIN,
   FormStep.SIGNUP,
   FormStep.PAYMENT,
-]
+];
 
 export interface BookingWizardFormValues
   extends BookingWizardProductInfoValues {}
 
-
- const BookingWizard = () => {
+const BookingWizard = () => {
   const {
     setRegisterSubmit,
     clickedRegister,
     setClickedRegister,
     setLoginSubmit,
     // setResetSubmit,
-  } = useAuthStepperState()
-  const [currentStep, setCurrentStep] = useState(FormStep.PRODUCT)
+  } = useAuthStepperState();
+  const [currentStep, setCurrentStep] = useState(FormStep.PRODUCT);
   const router = useRouter();
-  const {pushError} = useAlerts()
-  const [hasSubmitted, setHasSubmitted] = useState(false)
-  const eventCode = EVENT_CODE
-  const [loginPrevious, setLoginPrevious] = useState(false)
-  const [isSubmit, setIsSubmit] = useState(false)
-  const [registerPrevious, setRegisterPrevious] = useState(false)
-  const [token, setToken] = useState('')
+  const { pushError } = useAlerts();
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const eventCode = EVENT_CODE;
+  const [loginPrevious, setLoginPrevious] = useState(false);
+  const [isSubmit, setIsSubmit] = useState(false);
+  const [registerPrevious, setRegisterPrevious] = useState(false);
+  const [token, setToken] = useState("");
+  const [authToken, setAuthToken] = useState<string | undefined>();
   // const [resetPrevious, setResetPrevious] = useState(false)
 
   // const customerCode = useMemo(() => {
@@ -59,24 +60,23 @@ export interface BookingWizardFormValues
     onSubmit: async (values) => {
       if (eventCode) {
         try {
-          const payload = getPayload(values, eventCode)
-          await CreateBooking(payload) //TODO
-          setHasSubmitted(true)
+          const payload = getPayload(values, eventCode);
+          await CreateBooking(payload); //TODO
+          setHasSubmitted(true);
         } catch (e: any) {
-          pushError(e)
+          pushError(e);
         }
       }
     },
     validationSchema,
     validateOnMount: true,
-  })
-
+  });
 
   useOnChange(clickedRegister, () => {
     if (clickedRegister) {
-      setCurrentStep(FormStep.SIGNUP)
+      setCurrentStep(FormStep.SIGNUP);
     }
-  })
+  });
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -93,50 +93,51 @@ export interface BookingWizardFormValues
     }
   }, [router]);
 
-   const handleBookTicket = useCallback(
-    () => {
-      const bookTicket = async () => {
-        try {
-          const eventCode = EVENT_CODE;
-      
-          const payload: BookingModelCreateParams = {
-            products: formik.values.products,
-            eventCode,
-          };
-          const response = await CreateBooking(payload, token);
-          if (response.data?.sessionUrl) {
-            window.location.href = response.data.sessionUrl;
-          } else {
-            console.error("Session URL is not available");
-          }
-        } catch (error) {
-          console.error("Error creating booking:", error);
+  const handleBookTicket = useCallback(() => {
+    const bookTicket = async () => {
+      try {
+        const eventCode = EVENT_CODE;
+
+        const payload: BookingModelCreateParams = {
+          products: formik.values.products,
+          eventCode,
+        };
+        const response = await CreateBooking(payload, token);
+        if (response.data?.sessionUrl) {
+          window.location.href = response.data.sessionUrl;
+        } else {
+          console.error("Session URL is not available");
         }
-      };
+      } catch (error) {
+        console.error("Error creating booking:", error);
+      }
+    };
 
-      bookTicket();
-    },
-    [formik.values.products, token]
-  );
-
+    bookTicket();
+  }, [formik.values.products, token]);
 
   const handleNextClick = useCallback(() => {
     if (currentStep === FormStep.LOGIN && !clickedRegister) {
-      setLoginSubmit(true)
+      setLoginSubmit(true);
     } else if (currentStep === FormStep.LOGIN && clickedRegister) {
-      setClickedRegister(false)
-      setCurrentStep(FormStep.SIGNUP)
+      setClickedRegister(false);
+      setCurrentStep(FormStep.SIGNUP);
     } else if (currentStep === FormStep.LOGIN) {
-      setClickedRegister(false)
+      setClickedRegister(false);
     } else if (currentStep === FormStep.SIGNUP) {
-      setRegisterSubmit(true)
-    }  else {
+      setRegisterSubmit(true);
+    } else {
       setCurrentStep((currentStep) => {
-        return StepOrder[StepOrder.indexOf(currentStep) + 1]
-      })
+        return StepOrder[StepOrder.indexOf(currentStep) + 1];
+      });
     }
-  }, [clickedRegister, currentStep, setClickedRegister, setLoginSubmit, setRegisterSubmit])
-
+  }, [
+    clickedRegister,
+    currentStep,
+    setClickedRegister,
+    setLoginSubmit,
+    setRegisterSubmit,
+  ]);
 
   // const handleFormKeyPress = useCallback((e: React.KeyboardEvent<HTMLButtonElement> ) => {
   //   if (e.key === 'Enter') {
@@ -147,17 +148,20 @@ export interface BookingWizardFormValues
 
   const handlePreviousClick = useCallback(() => {
     if (currentStep === FormStep.LOGIN) {
-      setLoginPrevious(true)
+      setLoginPrevious(true);
+      setCurrentStep(FormStep.SIGNUP);
+      setAuthToken("");
     } else if (currentStep === FormStep.PRODUCT) {
       router.push("/booking");
     } else if (currentStep === FormStep.SIGNUP) {
-      setCurrentStep(FormStep.LOGIN)
-    }else {
+      // router.push("/booking");
+      setCurrentStep(FormStep.PRODUCT);
+    } else {
       setCurrentStep((currentStep) => {
-        return StepOrder[StepOrder.indexOf(currentStep) - 1]
-      })
+        return StepOrder[StepOrder.indexOf(currentStep) - 1];
+      });
     }
-  }, [currentStep, router])
+  }, [currentStep, router]);
 
   // const stepHasErrors = useCallback(
   //   (step: FormStep): boolean => {
@@ -186,9 +190,8 @@ export interface BookingWizardFormValues
   // )
 
   useOnChange(isSubmit, () => {
-    if(isSubmit)
-      handleBookTicket()
-  })
+    if (isSubmit) handleBookTicket();
+  });
 
   const stepForm = useMemo(() => {
     switch (currentStep) {
@@ -199,7 +202,7 @@ export interface BookingWizardFormValues
             setCurrentStep={setCurrentStep}
             // setIsSubmit={setIsSubmit}
           />
-        )
+        );
       }
       case FormStep.LOGIN: {
         return (
@@ -212,8 +215,10 @@ export interface BookingWizardFormValues
             currentStep={currentStep}
             setIsSubmit={setIsSubmit}
             setToken={setToken}
+            authToken={authToken}
+            setAuthToken={setAuthToken}
           />
-        )
+        );
       }
       case FormStep.SIGNUP: {
         return (
@@ -224,130 +229,124 @@ export interface BookingWizardFormValues
             handlePreviousClick={handlePreviousClick}
             handleNextClick={handleNextClick}
             currentStep={currentStep}
+            setAuthToken={setAuthToken}
           />
-        )
+        );
       }
       // case FormStep.PAYMENT: {
       //   return <BookingWizardPaymentInformation formik={formik} onSubmit={formik.handleSubmit} />
       // }
     }
-  }, [currentStep, formik, handleNextClick, handlePreviousClick, loginPrevious, registerPrevious])
-
+  }, [
+    authToken,
+    currentStep,
+    formik,
+    handleNextClick,
+    handlePreviousClick,
+    loginPrevious,
+    registerPrevious,
+  ]);
 
   // const paymentHasValues = useMemo(() => {
   //   const values = pick(formik.values, STEP_PAYMENT_KEYS)
   //   return Object.values(values).some((value) => Boolean(value))
   // }, [formik.values])
 
-//  const actions = useMemo(() => {
-//     const currentStepIndex = StepOrder.indexOf(currentStep)
-//     // const hasPrevious = currentStepIndex > 0
-//     const hasNext = (currentStepIndex < StepOrder.length - 1)
+  //  const actions = useMemo(() => {
+  //     const currentStepIndex = StepOrder.indexOf(currentStep)
+  //     // const hasPrevious = currentStepIndex > 0
+  //     const hasNext = (currentStepIndex < StepOrder.length - 1)
 
-//     return (
-//       <>
-//         <div className='row mt-5 mb-3'>
-//           <div className='col col-xs-12 col-md'>
-//             {/* {hasPrevious && ( */}
-//             <Button className='w-100' variant='info' type='button' onClick={handlePreviousClick}>
-//               Previous
-//             </Button>
-//             {/* )} */}
-//           </div>
-//           {hasNext && (
-//             <div className='col col-xs-12'>
-//               <Button
-//                 className='w-100'
-//                 variant='primary'
-//                 type='button'
-//                 disabled={stepHasErrors(currentStep)}
-//                 onKeyPress={handleFormKeyPress}
-//                 onClick={handleNextClick}
-//               >
-//                 Next
-//               </Button>
-//             </div>
-//           )}
-//           {!hasNext && (
-//             <div className='col-xs-12 col-md-6'>
-//               <Button
-//                 className='w-100'
-//                 variant='primary'
-//                 type='submit'
-//                 disabled={!formik.isValid || formik.isSubmitting}
-//               >
-//                 BOOK
-//               </Button>
-//             </div>
-//           )}
-//         </div>
-//         <div className='row g-3'></div>
-//       </>
-//     )
-//   }, [currentStep, handlePreviousClick, stepHasErrors, handleFormKeyPress, handleNextClick, formik.isValid, formik.isSubmitting])
+  //     return (
+  //       <>
+  //         <div className='row mt-5 mb-3'>
+  //           <div className='col col-xs-12 col-md'>
+  //             {/* {hasPrevious && ( */}
+  //             <Button className='w-100' variant='info' type='button' onClick={handlePreviousClick}>
+  //               Previous
+  //             </Button>
+  //             {/* )} */}
+  //           </div>
+  //           {hasNext && (
+  //             <div className='col col-xs-12'>
+  //               <Button
+  //                 className='w-100'
+  //                 variant='primary'
+  //                 type='button'
+  //                 disabled={stepHasErrors(currentStep)}
+  //                 onKeyPress={handleFormKeyPress}
+  //                 onClick={handleNextClick}
+  //               >
+  //                 Next
+  //               </Button>
+  //             </div>
+  //           )}
+  //           {!hasNext && (
+  //             <div className='col-xs-12 col-md-6'>
+  //               <Button
+  //                 className='w-100'
+  //                 variant='primary'
+  //                 type='submit'
+  //                 disabled={!formik.isValid || formik.isSubmitting}
+  //               >
+  //                 BOOK
+  //               </Button>
+  //             </div>
+  //           )}
+  //         </div>
+  //         <div className='row g-3'></div>
+  //       </>
+  //     )
+  //   }, [currentStep, handlePreviousClick, stepHasErrors, handleFormKeyPress, handleNextClick, formik.isValid, formik.isSubmitting])
 
-  const debouncedValidate = useDebounce(500)
+  const debouncedValidate = useDebounce(500);
 
   useOnChange(formik.values, () => {
     debouncedValidate(() => {
-      formik.validateForm()
-    })
-  })
+      formik.validateForm();
+    });
+  });
 
   return (
     <form onSubmit={formik.handleSubmit}>
       {/* <div className='text-center mb-5'>{formTitle}</div> */}
-      {!hasSubmitted && (
-        <>
-          {/* <div className='d-flex justify-content-center mb-5'>
-            <ButtonCrumbs crumbs={crumbs} />
-          </div> */}
-          <div
-            className={clsx('d-flex flex-column align-items-center', 'booking-container')}
-          >
-            <div className='w-100'>{stepForm}</div>
-            {/* <div className='w-100 mt-3 px-5'>{actions}</div> */}
-          </div>
-        </>
-      )}
+      {!hasSubmitted && <>{stepForm}</>}
     </form>
-  )
-}
+  );
+};
 
 export const getPayload = (
   data: BookingWizardFormValues,
   eventCode: string
 ): BookingModelCreateParams => {
-  
   const payload: BookingModelCreateParams = {
     eventCode: eventCode,
     products: data.products.map((item: any) => ({
       code: item.code,
       qty: 1,
-  
     })),
-  }
+  };
 
-  return payload
-}
+  return payload;
+};
 export const INITIAL_VALUES: BookingWizardFormValues = {
   products: [],
-}
+};
 export const validationSchema = yup.object().shape({
   //   email: yup.string().required('Please enter an email').email('Please enter a valid email'),
   //   firstName: yup.string().required('Please enter first name'),
   //   lastName: yup.string().required('Please enter last name'),
   //   bookingDate: yup.date().required('Please select time and date.'),
-})
+});
 
 export interface BookingModelCreateParams {
-  eventCode: string
-  products: ProductModel[]
+  eventCode: string;
+  products: ProductModel[];
 }
 
 interface ProductModel {
-  code: string
-  qty: number
+  code: string;
+  qty: number;
 }
 
-export default BookingWizard
+export default BookingWizard;

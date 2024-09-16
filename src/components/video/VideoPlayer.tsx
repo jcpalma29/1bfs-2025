@@ -17,7 +17,7 @@ export const VideoPlayer = () => {
     setPlaying(true);
   }, []);
   return (
-    <div style={{ zIndex: -1, width: "100%", position: "absolute" }}>
+    <div style={{ width: "100%", position: "absolute" }} className="z-1">
       <ReactPlayer
         ref={playerRef}
         playing={isPlaying}
