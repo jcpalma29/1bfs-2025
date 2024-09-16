@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
-import { getSocialMediaLinks, postSubcriptionEmail } from "@/redux/axiosCrud";
+import {  postSubcriptionEmail } from "@/redux/axiosCrud";
 
 import { Button } from "../button/Button";
 import { KTSVG } from "../icon/KSTVG";
@@ -18,33 +18,15 @@ import { TextInput } from "../textInput/TextInput";
 import { Col, Container, Row, Spinner, Stack } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
-const Footer = () => {
+interface FooterProps {
+  socialLinks?: ConfigURLModel;
+}
+
+
+const Footer = ({ socialLinks }: FooterProps) => {
   const { push } = useAlerts();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [appConfigContent, setAppConfigContent] = useState<ConfigURLModel[]>();
-  const checkSocialMediaLinks = useCallback(async () => {
-    try {
-      const { data } = await getSocialMediaLinks();
-      setAppConfigContent(data);
-    } catch (er) {
-      console.log("er", er);
-    }
-  }, []);
-
-  useEffect(() => {
-    checkSocialMediaLinks();
-  }, [checkSocialMediaLinks]);
-
-  const socialLinks = useMemo(() => {
-    if (appConfigContent) {
-      const SocialArr = appConfigContent?.filter(
-        (item) => item.code === "SOCIALLINKS"
-      );
-
-      return SocialArr[0]?.data;
-    }
-  }, [appConfigContent]);
 
   const onPressSubscribe = async () => {
     try {
