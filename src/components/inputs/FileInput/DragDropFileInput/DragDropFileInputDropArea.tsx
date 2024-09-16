@@ -58,9 +58,9 @@ export const DragDropFileInputDropArea = <T extends BaseFileInputValue>({
     if (!value.hasValue()) {
       return (
         <>
-          <Button size="lg">
+          <div className="mb-2">
             <KTSVG path={files} />
-          </Button>
+          </div>
           <span className="text-center">{placeholderText}</span>
         </>
       );
