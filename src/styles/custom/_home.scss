@@ -1,12 +1,24 @@
 .home-container {
   background-image: linear-gradient(
     to bottom,
-    #2f9c11ce,
+    #2f9c11e6 5%,
     #036a61c7 15%,
     #15193169 70%,
     #000000d6
   );
   height: 85vh;
+}
+
+.gradient-bg {
+  background-image: linear-gradient(
+    to bottom,
+    #2f9c11e6 5%,
+    #036a61c7 15%,
+    #15193169 70%,
+    #000000d6
+  );
+  box-shadow: none;
+  border: none;
 }
 
 .home-ticket-button {
