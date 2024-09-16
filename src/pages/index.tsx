@@ -12,8 +12,24 @@ import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
 import Link from "next/link";
 import StatsSection from "@/components/home/StatsSection";
+import { URLObjType } from "@/components/models/FooterModel";
+import { getSocialMediaLinks } from "@/redux/axiosCrud";
 
-export default function Home() {
+interface PageProps {
+  socialLinks?: URLObjType;
+}
+
+export const getServerSideProps = async () => {
+  try {
+    const { data } = await getSocialMediaLinks();
+    const socialLinks = data?.filter((item) => item.code === "SOCIALLINKS");
+    return { props: { socialLinks: socialLinks[0]?.data } };
+  } catch (er) {
+    console.log("er", er);
+  }
+};
+
+export default function Home({ socialLinks }: PageProps) {
   const { isMobile } = useBreakpoint();
 
   return (
@@ -22,7 +38,7 @@ export default function Home() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <div className="container-fluid gx-0 mb-0 mt-0">
-        <Layout>
+        <Layout socialLinks={socialLinks}>
           <ContainerWrapper
             height="85vh"
             isVideo={true}
