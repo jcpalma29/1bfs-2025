@@ -2,12 +2,12 @@
 import { Layout } from "@/components/Layout";
 import HomePage from "./home/HomePage";
 import Head from "next/head";
-import { ConfigURLModel } from "@/components/models/FooterModel";
+import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
 
 interface PageProps {
-  socialLinks?: ConfigURLModel;
+  socialLinks?: URLObjType;
 }
 
 export const getServerSideProps = async () => {

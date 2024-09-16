@@ -11,18 +11,19 @@ import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
 import { montserrat } from "@/utils/Fonts";
-import { ConfigURLModel } from "./models/FooterModel";
+import {  URLObjType } from "./models/FooterModel";
 
 // import store from '../setup/redux/Store'
 
 interface LayoutProps {
   children: ReactNode;
   className?: string;
-  socialLinks?: ConfigURLModel
+  socialLinks?: URLObjType
 }
 _redux.setupAxios(axios);
 
 export const Layout = ({ children, className, socialLinks }: LayoutProps) => {
+  console.log("socialLinks", socialLinks);
   const router = useRouter();
   const { handleClickScroll } = useScroll();
 

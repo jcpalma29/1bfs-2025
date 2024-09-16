@@ -12,14 +12,14 @@ import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
 import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
 import logo from "../../../public/static/icons/logo.svg";
-import { ConfigURLModel, EmailSubscriptionModel } from "../models/FooterModel";
+import { EmailSubscriptionModel, URLObjType } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
 import { Col, Container, Row, Spinner, Stack } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
 interface FooterProps {
-  socialLinks?: ConfigURLModel;
+  socialLinks?: URLObjType;
 }
 
 
