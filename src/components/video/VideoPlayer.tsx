@@ -1,9 +1,13 @@
-"use client";
-import { PUBLIC_STREAMING_URL } from "@/config/env";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ReactPlayer from "react-player";
 
-export const VideoPlayer = () => {
+interface VideoProps {
+  src: string;
+  height: string;
+  thumbnail: string;
+}
+
+export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
   const playerRef = useRef<ReactPlayer>(null);
   const [isPlaying, setPlaying] = useState<boolean>(false);
 
@@ -12,27 +16,36 @@ export const VideoPlayer = () => {
       playerRef.current.seekTo(1, "seconds");
     }
   }, []);
-
   useEffect(() => {
     setPlaying(true);
   }, []);
   return (
     <div style={{ width: "100%", position: "absolute" }} className="z-1">
+      {isPlaying ? null : (
+        <div
+          style={{
+            backgroundImage: `url(${thumbnail})`,
+            height: "85vh",
+          }}
+          className="bg-image"
+        />
+      )}
       <ReactPlayer
         ref={playerRef}
         playing={isPlaying}
         volume={1}
         playsinline={true}
         style={{ zIndex: -1 }}
-        url={PUBLIC_STREAMING_URL}
+        url={src}
         muted={true}
         width={"100%"}
-        height={"85vh"}
+        height={height}
         controls={false}
         loop={true}
         onReady={() => {
           setPlaying(true);
         }}
+        onStart={() => console.log("playing now")}
         onPlay={handleVideoOnPlay}
       />
     </div>
