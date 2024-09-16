@@ -16,7 +16,7 @@ const FloatingButton = () => {
       const windoscrollY = window.scrollY;
       
       const bottom =
-      windowHeight + windoscrollY - document.body.offsetHeight >= 470;
+      windowHeight + windoscrollY - document.body.offsetHeight >= 370;
 
       if (bottom == true) {
         setShowButton(true);
