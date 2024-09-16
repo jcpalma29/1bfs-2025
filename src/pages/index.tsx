@@ -1,3 +1,4 @@
+"use client";
 import { Layout } from "@/components/Layout";
 import Head from "next/head";
 import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
@@ -14,7 +15,7 @@ import Link from "next/link";
 import StatsSection from "@/components/home/StatsSection";
 import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
-import { unstable_noStore as noStore } from "next/cache";
+import FloatingButton from "@/components/FloatingButton/FloatingButton";
 
 interface PageProps {
   socialLinks?: URLObjType;
@@ -32,8 +33,6 @@ export const getServerSideProps = async () => {
 
 export default function Home({ socialLinks }: PageProps) {
   const { isMobile } = useBreakpoint();
-
-  noStore();
   return (
     <>
       <Head>
@@ -91,6 +90,7 @@ export default function Home({ socialLinks }: PageProps) {
 
           <StatsSection />
         </Layout>
+        <FloatingButton />
       </div>
     </>
   );
