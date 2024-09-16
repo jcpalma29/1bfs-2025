@@ -34,6 +34,8 @@ export default function Sponsors() {
                     <Button
                       className="home-ticket-button border-0 text-white"
                       size="lg"
+                      href="https://1bfs.typeform.com/to/UWSHJ7ZL?typeform-source=www.1billionsummit.com"
+                      target="_blank"
                     >
                       APPLY NOW!
                     </Button>
