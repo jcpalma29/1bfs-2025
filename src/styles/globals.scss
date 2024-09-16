@@ -138,12 +138,13 @@ video {
 }
 
 .btn-booking {
-  background-image: linear-gradient(
-    to right,
-    #55cea4 15%,
-    #0babb1 50%,
-    #0783e4 100%
-  );
+  // background-image: linear-gradient(
+  //   to right,
+  //   #55cea4 15%,
+  //   #0babb1 50%,
+  //   #0783e4 100%
+  // );
+  background-color: #092330 !important;
   border: none;
   border-width: 0;
   font-size: 18px !important;
