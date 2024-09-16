@@ -19,7 +19,7 @@ export default function Sponsors() {
             >
               <Container>
                 <Row>
-                  <Col className={"col-6"}>
+                  <Col className={"col-lg-8"}>
                     <h1 className="text-light">
                       SHARE YOUR VISION WITH THE WORLD
                     </h1>
