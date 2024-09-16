@@ -40,8 +40,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
         <Offcanvas.Body>
           <Stack direction="vertical" gap={5} className="col-md-5 mt-5 mx-auto">
             <Nav.Link
-              href="https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-              target="_blank"
+              href="/sponsors"
               className={`${monumentExtendedRegular.className}`}
             >
               Sponsors
@@ -53,8 +52,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
               Exhibitors
             </Nav.Link>
             <Nav.Link
-              href="https://1bfs.typeform.com/to/TDEan8GU"
-              target="_blank"
+              href="/speakers"
               className={`${monumentExtendedRegular.className}`}
             >
               Speakers
@@ -87,8 +85,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
                 <Nav className="ms-auto">
                   <Stack direction="horizontal" gap={3}>
                     <Nav.Link
-                      href="https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-                      target="_blank"
+                      href="/sponsors"
                       className={`${monumentExtendedRegular.className}`}
                     >
                       Sponsors
@@ -101,8 +98,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
                       Exhibitors
                     </Nav.Link>
                     <Nav.Link
-                      href="https://1bfs.typeform.com/to/TDEan8GU"
-                      target="_blank"
+                      href="/speakers"
                       className={`${monumentExtendedRegular.className}`}
                     >
                       Speakers
