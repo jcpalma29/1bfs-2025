@@ -3,6 +3,8 @@ import React from "react";
 import check from "../../public/static/images/icons/payment-success.svg";
 import { Button } from "@/components/button/Button";
 import { useRouter } from "next/router";
+import clsx from "clsx";
+import { montserrat } from "@/utils/Fonts";
 
 const Success = () => {
   const router = useRouter();
@@ -11,7 +13,7 @@ const Success = () => {
     router.push("/");
   };
   return (
-    <div className="container-fluid success-page">
+    <div className={clsx("container-fluid success-page", montserrat.className)}>
       <div className="container bg-white col">
         <div className="col py-5">
           <KTSVG path={check} className="pt-5" />
