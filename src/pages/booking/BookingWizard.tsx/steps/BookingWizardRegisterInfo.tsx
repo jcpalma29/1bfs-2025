@@ -222,6 +222,7 @@ const BookingWizardRegisterInfo = ({
               <LoginHeader authToken="" isSignup />
               <Stack gap={3}>
                 <TextInput
+                  isRequired
                   noMargin
                   placeholder="Enter First Name"
                   label="First Name"
@@ -231,6 +232,7 @@ const BookingWizardRegisterInfo = ({
                   {...textInputHelpers.getProps("firstName")}
                 />
                 <TextInput
+                  isRequired
                   placeholder="Enter Last Name"
                   label="Last Name"
                   noMargin
@@ -240,6 +242,7 @@ const BookingWizardRegisterInfo = ({
                   {...textInputHelpers.getProps("lastName")}
                 />
                 <TextInput
+                  isRequired
                   placeholder="Enter a valid Email"
                   label="Email"
                   noMargin
@@ -249,6 +252,7 @@ const BookingWizardRegisterInfo = ({
                   {...textInputHelpers.getProps("email")}
                 />
                 <MobileNumberInput
+                  isRequired
                   noMargin
                   inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                   helperClassName={`${robotoCondensed.className}`}
