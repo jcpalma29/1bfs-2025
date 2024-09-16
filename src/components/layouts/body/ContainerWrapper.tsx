@@ -1,5 +1,4 @@
 import { VideoPlayer } from "@/components/video/VideoPlayer";
-import Image from "next/image";
 import React, { ReactNode } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import { GradientBackground } from "../header/GradientBackground";
@@ -7,10 +6,11 @@ import { NavHeader } from "../header/NavHeader";
 
 interface ContainerWrapperProps {
   children: ReactNode;
+  height: string;
   className?: string;
-  height?: string;
   isVideo?: boolean;
   src?: string;
+  thumbnail?: string;
 }
 
 export const ContainerWrapper = ({
@@ -18,27 +18,32 @@ export const ContainerWrapper = ({
   height,
   isVideo,
   src,
+  thumbnail,
 }: ContainerWrapperProps) => {
   return (
     <Container fluid className="p-0 ">
       <Row>
         <Col style={{ height }} className={`d-flex position-relative`}>
           {isVideo ? (
-            <VideoPlayer />
-          ) : (
-            <Image
-              src={src ? src : "/static/images/icons/1billionsummit.jpg"}
-              width={`${window.innerWidth}`}
-              height={window.innerHeight}
-              style={{ zIndex: -1, position: "absolute" }}
-              alt="1billion"
+            <VideoPlayer
+              src={src || ""}
+              height={height}
+              thumbnail={thumbnail || ""}
             />
-          )}
+          ) : src ? (
+            <div
+              style={{
+                backgroundImage: `url(${src})`,
+                height,
+              }}
+              className="bg-image"
+            />
+          ) : null}
           <GradientBackground>
             <NavHeader />
             <Container
-              fluid="xl"
-              className="py-5 mt-5 flex-grow-1 d-flex align-items-center flex-row"
+              fluid={"xl"}
+              className="mt-lg-5 mt-md-3 py-md-3 mt-3 py-3 py-lg-5 d-flex flex-grow-8 align-items-center align-content-center"
             >
               <Row className="mb-5">
                 <Col className="mb-5">{children}</Col>
