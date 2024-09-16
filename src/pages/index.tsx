@@ -14,6 +14,7 @@ import Link from "next/link";
 import StatsSection from "@/components/home/StatsSection";
 import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
+import { unstable_noStore as noStore } from "next/cache";
 
 interface PageProps {
   socialLinks?: URLObjType;
@@ -32,6 +33,7 @@ export const getServerSideProps = async () => {
 export default function Home({ socialLinks }: PageProps) {
   const { isMobile } = useBreakpoint();
 
+  noStore();
   return (
     <>
       <Head>

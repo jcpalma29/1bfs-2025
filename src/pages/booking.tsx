@@ -4,6 +4,7 @@ import { NavHeader } from "@/components/layouts/header/NavHeader";
 import { Col, Container, Row } from "react-bootstrap";
 import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
+import { unstable_noStore as noStore } from "next/cache";
 
 interface PageProps {
   socialLinks?: URLObjType;
@@ -21,6 +22,7 @@ export const getServerSideProps = async () => {
 
 
 const Booking = ({ socialLinks }: PageProps) => {
+  noStore()
   return (
     <div className="booking-background-wrapper">
       <Layout socialLinks={socialLinks}>

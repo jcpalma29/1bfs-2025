@@ -23,7 +23,6 @@ export interface LayoutProps {
 _redux.setupAxios(axios);
 
 export const Layout = ({ children, className, socialLinks }: LayoutProps) => {
-  console.log("socialLinks", socialLinks);
   const router = useRouter();
   const { handleClickScroll } = useScroll();
 
