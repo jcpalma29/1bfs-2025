@@ -219,12 +219,6 @@ const BookingWizardRegisterInfo = ({
             style={{ margin: "auto" }}
           >
             <div className="bg-body rounded form w-100 pt-2 px-4">
-              {/* <form
-                className={clsx("form w-100", "p-4")}
-                onSubmit={regformik.handleSubmit}
-                noValidate
-                id="kt_login_signin_form"
-              > */}
               <LoginHeader authToken="" isSignup />
               <Stack gap={3}>
                 <TextInput
@@ -284,7 +278,7 @@ const BookingWizardRegisterInfo = ({
                   {...regformik.getFieldProps("residence")}
                 />
 
-                {/* <AvatarImageInput
+                <AvatarImageInput
                   label="Profile Photo"
                   labelClassName={`${monumentExtendedRegular.className}`}
                   className={clsx(
@@ -293,9 +287,8 @@ const BookingWizardRegisterInfo = ({
                   )}
                   value={regformik.values.avatar}
                   onChange={handleAvatarChange}
-                /> */}
+                />
               </Stack>
-              {/* </form> */}
               <div className="action-form">{button_actions}</div>
             </div>
           </div>
