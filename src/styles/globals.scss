@@ -65,8 +65,10 @@ h1 {
 .bg-image {
   width: 100%;
   position: absolute;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .landing-content {
