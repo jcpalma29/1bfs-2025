@@ -2,11 +2,11 @@ import { Layout } from "@/components/Layout";
 import BookingWizard from "./booking/BookingWizard.tsx/BookingWizard";
 import { NavHeader } from "@/components/layouts/header/NavHeader";
 import { Col, Container, Row } from "react-bootstrap";
-import { ConfigURLModel } from "@/components/models/FooterModel";
+import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
 
 interface PageProps {
-  socialLinks?: ConfigURLModel;
+  socialLinks?: URLObjType;
 }
 
 export const getServerSideProps = async () => {

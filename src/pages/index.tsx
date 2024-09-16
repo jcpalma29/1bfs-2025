@@ -1,11 +1,11 @@
 import { Layout } from "@/components/Layout";
 import HomePage from "./home/HomePage";
 import Head from "next/head";
-import { ConfigURLModel } from "@/components/models/FooterModel";
+import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
 
 interface PageProps {
-  socialLinks?: ConfigURLModel;
+  socialLinks?: URLObjType;
 }
 
 export const getServerSideProps = async () => {
