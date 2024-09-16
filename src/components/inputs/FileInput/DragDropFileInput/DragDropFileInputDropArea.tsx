@@ -3,7 +3,6 @@ import { DragEvent, useCallback, useMemo } from "react";
 import { BaseFileInputValue } from "../BaseFileInputValue";
 import { FileInputValueCollection } from "../FileInputValueCollection";
 import { DragDropFileInputDragAreaThumbnail } from "./DragDropFileInputDropAreaThumbnail";
-import { Button } from "@/components/button/Button";
 import { KTSVG } from "@/components/icon/KSTVG";
 import files from "../../../../../public/static/images/icons/files.svg";
 
