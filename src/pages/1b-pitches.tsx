@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
+import FloatingButton from "@/components/FloatingButton/FloatingButton";
 
 interface PageProps {
   socialLinks?: URLObjType;
@@ -81,6 +82,7 @@ export default function OneBPitches({ socialLinks }: PageProps) {
             </Container>
           </ContainerWrapper>
         </Layout>
+        <FloatingButton />
       </div>
     </>
   );
