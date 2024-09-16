@@ -22,13 +22,13 @@ export default function Exhibitors() {
               <Row>
                 <Col className="d-flex  flex-grow-1 flex-column">
                   <h1
-                    className={`text-white ${monumentExtendedBold.className} exhibitor-heading mb-3`}
+                    className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
                   >
                     SHOWCASE YOUR BRAND
                     <br /> TO A GLOBAL AUDIENCE
                   </h1>
                   <p
-                    className={`text-white ${robotoCondensed.className} mb-4 subtitle-text`}
+                    className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text `}
                   >
                     Join us at the 1 Billion Followers Summit and take advantage
                     <br /> of an unparalleled platform to showcase your brand,

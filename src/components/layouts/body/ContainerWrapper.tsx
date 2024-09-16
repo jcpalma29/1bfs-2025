@@ -43,7 +43,7 @@ export const ContainerWrapper = ({
             <NavHeader />
             <Container
               fluid={"xl"}
-              className="mt-lg-5 mt-md-3 py-md-3 mt-3 py-3 py-lg-5 d-flex flex-grow-8 align-items-center align-content-center"
+              className=" d-flex flex-grow-1 align-items-center align-content-center"
             >
               <Row className="mb-5">
                 <Col className="mb-5">{children}</Col>
