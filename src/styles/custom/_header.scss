@@ -58,7 +58,16 @@
   align-content: center;
   align-self: center;
 }
-
+.header-bg {
+  background-image: linear-gradient(
+    to bottom,
+    #2f9c11ce 20%,
+    #036a61c7 90%,
+    #15193169 100%,
+    #000000d6
+  );
+  background-color: transparent;
+}
 #HamburgerMenu a:link,
 #HamburgerMenu a:hover,
 #HamburgerMenu a:visited {

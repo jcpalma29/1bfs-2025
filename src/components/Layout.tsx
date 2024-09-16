@@ -15,7 +15,7 @@ import {  URLObjType } from "./models/FooterModel";
 
 // import store from '../setup/redux/Store'
 
-interface LayoutProps {
+export interface LayoutProps {
   children: ReactNode;
   className?: string;
   socialLinks?: URLObjType

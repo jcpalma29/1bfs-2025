@@ -7,6 +7,7 @@
 @import "./custom/footer";
 @import "./custom/variable";
 @import "./custom/success";
+@import "./custom/drag-drop-file-input";
 
 html,
 body,
@@ -40,7 +41,11 @@ h1 {
 .nav-link {
   color: #fff !important;
   &:hover {
-    color: #3b8cd8b7 !important;
+    color: #eaa004 !important;
+  }
+  &:active {
+    color: #ffff;
+    font-weight: 600;
   }
 }
 .vstack .nav-link {
@@ -48,8 +53,15 @@ h1 {
   font-size: 35px;
   text-align: center;
   &:hover {
-    color: #3b8cd8b7 !important;
+    color: #eaa004 !important;
   }
+}
+
+.bg-image {
+  width: 100%;
+  position: absolute;
+  object-fit: contain;
+  object-position: center;
 }
 
 .landing-content {

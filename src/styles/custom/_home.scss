@@ -1,12 +1,24 @@
 .home-container {
   background-image: linear-gradient(
     to bottom,
-    #2f9c11ce,
+    #2f9c11e6 5%,
     #036a61c7 15%,
     #15193169 70%,
     #000000d6
   );
   height: 85vh;
+}
+
+.gradient-bg {
+  background-image: linear-gradient(
+    to bottom,
+    #2f9c11e6 5%,
+    #036a61c7 15%,
+    #15193169 70%,
+    #000000d6
+  );
+  box-shadow: none;
+  border: none;
 }
 
 .home-ticket-button {
@@ -83,6 +95,9 @@
   .section-p {
     font-size: 12px !important;
   }
+  .subtitle-text {
+    font-size: 12px !important;
+  }
 }
 
 // Small devices (landscape phones, less than 768px)
@@ -96,10 +111,23 @@
   .section-p {
     font-size: 11px !important;
   }
+
+  .subtitle-text {
+    font-size: 12px !important;
+  }
+  .exhibitor-heading {
+    font-size: 20px;
+  }
 }
 
 @media (max-width: 667px) {
   .home-tagline-text {
+    font-size: 24px !important;
+  }
+  .subtitle-text {
+    font-size: 15px !important;
+  }
+  .exhibitor-heading {
     font-size: 24px !important;
   }
 }
@@ -115,6 +143,12 @@
   .section-p {
     font-size: 16px !important;
   }
+  .subtitle-text {
+    font-size: 18px !important;
+  }
+  .exhibitor-heading {
+    font-size: 40px;
+  }
 }
 
 // Large devices (desktops, less than 1200px)
@@ -127,6 +161,9 @@
   }
   .section-p {
     font-size: 16px !important;
+  }
+  .subtitle-text {
+    font-size: 18px !important;
   }
 }
 
