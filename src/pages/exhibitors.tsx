@@ -53,9 +53,7 @@ export default function Exhibitors({ socialLinks }: PageProps) {
                   <br /> creators, and industry leaders from around the world.
                 </p>
                 <Link
-                  href={
-                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-                  }
+                  href={"https://1bfs.typeform.com/to/Rt3JVYMk"}
                   target="_blank"
                   className={monumentExtendedRegular.className}
                 >
