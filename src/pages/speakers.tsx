@@ -22,30 +22,26 @@ export default function Speakers() {
               <Row>
                 <Col className="d-flex  flex-grow-1 flex-column">
                   <h1
-                    className={`text-white ${monumentExtendedBold.className} speakers-heading mb-3`}
+                    className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
                   >
-                    SHARE YOUR
+                    SHARE YOUR VISION
                     <br />
-                    VISION WITH
-                    <br />
-                    THE WORLD
+                    WITH THE WORLD
                   </h1>
                   <p
-                    className={`text-white ${robotoCondensed.className} mb-4 subtitle-text`}
+                    className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text`}
                   >
-                    Are you a trailblazer in your field with
+                    Are you a trailblazer in your field with groundbreaking
+                    ideas and insights?
                     <br />
-                    groundbreaking ideas and insights? The
+                    The 2025 1 Billion Followers Summit is your platform to
+                    influence and
                     <br />
-                    2025 1 Billion Followers Summit is your
+                    engage a global community of influencers, content creators,
+                    and
                     <br />
-                    platform to influence and engage a global
-                    <br />
-                    community of influencers, content
-                    <br />
-                    creators, and digital innovators. Join us
-                    <br />
-                    and leave your mark on the future of
+                    digital innovators. Join us and leave your mark on the
+                    future of
                     <br />
                     digital content and creativity.
                   </p>
