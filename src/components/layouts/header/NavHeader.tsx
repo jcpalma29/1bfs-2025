@@ -95,7 +95,6 @@ export const NavHeader = ({}: NavHeaderProps) => {
                     </Nav.Link>
                     <Nav.Link
                       href="/exhibitors"
-                      active={true}
                       className={`${monumentExtendedRegular.className}`}
                     >
                       Exhibitors

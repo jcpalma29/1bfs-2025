@@ -28,7 +28,7 @@ export default function Exhibitors() {
                     <br /> TO A GLOBAL AUDIENCE
                   </h1>
                   <p
-                    className={`text-white ${robotoCondensed.className} mb-4 subtitle-text`}
+                    className={`text-white ${robotoCondensed.className} mb-4 subtitle-text `}
                   >
                     Join us at the 1 Billion Followers Summit and take advantage
                     <br /> of an unparalleled platform to showcase your brand,

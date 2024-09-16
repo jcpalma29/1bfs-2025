@@ -13,7 +13,7 @@ export const GradientBackground = ({ children }: GradientLayoutProps) => {
       className="z-2 p-0 gradient-bg flex-grow-1 d-flex flex-column"
     >
       <Row className="flex-grow-1">
-        <Col>{children}</Col>
+        <Col className="d-flex flex-column">{children}</Col>
       </Row>
     </Container>
   );
