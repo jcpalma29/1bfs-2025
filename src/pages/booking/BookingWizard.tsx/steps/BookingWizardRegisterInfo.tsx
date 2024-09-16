@@ -30,6 +30,7 @@ import { SelectInput, SelectInputItem } from "@/components/inputs/SelectInput";
 import { ISOCountryModel } from "@/components/models/ISOCountryModel";
 import { FileInputValueCollection } from "@/components/inputs/FileInput/FileInputValueCollection";
 import { ApiFormData } from "@/utils/ApiFormData";
+import Link from "next/link";
 
 export interface RegistrationCustomerInformationValues {
   firstName: string;
@@ -166,16 +167,18 @@ const BookingWizardRegisterInfo = ({
         <div className="row mt-5 mb-3 ">
           <div className="col col-xs-12 col-md">
             {/* {hasPrevious && ( */}
-            <Button
-              className="w-100"
-              variant="info"
-              type="button"
-              onClick={handlePreviousClick}
-            >
-              <span className={`ps-2  ${monumentExtendedRegular.className}`}>
-                Back
-              </span>
-            </Button>
+            <Link href={""}>
+              <Button
+                className="w-100"
+                variant="info"
+                type="button"
+                onClick={handlePreviousClick}
+              >
+                <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                  Back
+                </span>
+              </Button>
+            </Link>
             {/* )} */}
           </div>
           {hasNext && (
