@@ -283,6 +283,10 @@
   border-color: #666;
 }
 
+input[type="checkbox" i]:disabled {
+  background-color: #9b9797 !important;
+}
+
 .login-form {
   padding-top: 30px;
   padding-left: 50px;

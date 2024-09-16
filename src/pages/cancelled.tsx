@@ -1,25 +1,30 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Player } from "@lottiefiles/react-lottie-player";
 import { Button } from "@/components/button/Button";
 import { useRouter } from "next/router";
 import clsx from "clsx";
-import { monumentExtendedRegular } from "@/utils/Fonts";
+import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import Link from "next/link";
 import { KTSVG } from "@/components/icon/KSTVG";
 import logo from "../../public/static/icons/logo.svg";
 
 const Cancelled = () => {
   const router = useRouter();
-
-  const onClickBtn = () => {
-    router.push("/booking");
-  };
+  const [timer, setTimer] = useState<number>(5);
 
   useEffect(() => {
     {
-      setTimeout(() => {
-        router.push("/booking");
-      }, 5000);
+      let count = 5;
+      const timerx = setInterval(() => {
+        count--;
+        setTimer(count);
+        if (count === 0) {
+          clearInterval(timerx);
+          router.push("/booking");
+        }
+      }, 1000);
+
+      return () => clearInterval(timerx);
     }
   }, [router]);
 
@@ -37,21 +42,30 @@ const Cancelled = () => {
           src="/static/images/icons/lottieIcons/lottie-cancelled.json"
           style={{ height: "300px", width: "300px" }}
         />
-        <h2 className={clsx("pt-4 fs-4", monumentExtendedRegular.className)}>
-          Your payment was cancelled
-        </h2>
-        <h5 className="fs-5">Please try again</h5>
-        <div className="pt-4 mb-4">
-          <Button
-            id="book-ticket"
-            size="md"
-            className="text-white px-3 mb-1 ms-1 rounded-pill mb-10 border-0 booking-btn"
-            onClick={onClickBtn}
-            type="button"
-            variant="text"
-          >
-            BACK TO BOOKING
-          </Button>
+        <h3 className={clsx("pt-4", monumentExtendedRegular.className)}>
+          Payment Failed
+        </h3>
+        <div className="w-100 d-flex justify-content-center mt-4">
+          <p className={robotoCondensed.className}>
+            REDIRECTING IN (
+            <span className={clsx("mx-1", monumentExtendedRegular.className)}>
+              {timer}
+            </span>
+            )
+          </p>
+        </div>
+        <div className="pt-4 mb-5">
+          <Link href="/booking">
+            <Button
+              id="book-ticket"
+              size="md"
+              className="text-white px-3 mt-10 ms-1 rounded-pill mb-10 border-0 booking-btn-success"
+              type="button"
+              variant="text"
+            >
+              RETRY BOOKING
+            </Button>
+          </Link>
         </div>
         <Link href="/">
           <KTSVG path={logo} />
