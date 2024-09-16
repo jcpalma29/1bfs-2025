@@ -47,7 +47,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
               Sponsors
             </Nav.Link>
             <Nav.Link
-              href="https://1bfs.typeform.com/to/Rt3JVYMk"
+              href="/exhibitors"
               target="_blank"
               className={`${monumentExtendedRegular.className}`}
             >
@@ -95,7 +95,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
                       Sponsors
                     </Nav.Link>
                     <Nav.Link
-                      href="https://1bfs.typeform.com/to/Rt3JVYMk"
+                      href="/exhibitors"
                       target="_blank"
                       className={`${monumentExtendedRegular.className}`}
                     >
