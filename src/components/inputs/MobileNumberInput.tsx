@@ -21,6 +21,7 @@ export interface MobileNumberInputProps
   isTouched?: boolean;
   noMargin?: boolean;
   labelClassName?: string;
+  isRequired?: boolean;
 }
 
 export const MobileNumberInput = ({
@@ -38,6 +39,7 @@ export const MobileNumberInput = ({
   labelClassName,
   helperClassName,
   noMargin,
+  isRequired,
   ...inputProps
 }: MobileNumberInputProps) => {
   const handleChange = useCallback(
@@ -72,7 +74,11 @@ export const MobileNumberInput = ({
   return (
     <div className={clsx({ "mb-5": !noMargin }, className)}>
       {label && (
-        <InputLabel className={labelClassName} htmlFor={id}>
+        <InputLabel
+          className={labelClassName}
+          htmlFor={id}
+          isRequired={isRequired}
+        >
           {label}
         </InputLabel>
       )}

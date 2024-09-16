@@ -1,14 +1,27 @@
-import {DetailedHTMLProps, LabelHTMLAttributes} from 'react'
-import clsx from 'clsx'
+import { DetailedHTMLProps, LabelHTMLAttributes } from "react";
+import clsx from "clsx";
 
-type LabelProps = DetailedHTMLProps<LabelHTMLAttributes<HTMLLabelElement>, HTMLLabelElement>
+type LabelProps = DetailedHTMLProps<
+  LabelHTMLAttributes<HTMLLabelElement>,
+  HTMLLabelElement
+>;
 
-export interface InputLabelProps extends LabelProps {}
+export interface InputLabelProps extends LabelProps {
+  isRequired?: boolean;
+}
 
-export const InputLabel = ({children, className, ...props}: LabelProps) => {
+export const InputLabel = ({
+  children,
+  className,
+  isRequired,
+  ...props
+}: InputLabelProps) => {
   return (
-    <label className={clsx('form-label', className)} {...props}>
+    <label
+      className={clsx("form-label", isRequired && "required", className)}
+      {...props}
+    >
       {children}
     </label>
-  )
-}
+  );
+};
