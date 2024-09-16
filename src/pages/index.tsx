@@ -1,8 +1,10 @@
+"use client";
 import { Layout } from "@/components/Layout";
 import HomePage from "./home/HomePage";
 import Head from "next/head";
 import { ConfigURLModel } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
+import FloatingButton from "@/components/FloatingButton/FloatingButton";
 
 interface PageProps {
   socialLinks?: ConfigURLModel;
@@ -29,6 +31,7 @@ export default function Home({ socialLinks }: PageProps) {
           <div className="position-relative mb-0 mt-0 ">
             <HomePage />
           </div>
+          {/* <FloatingButton /> */}
         </Layout>
       </div>
     </>
