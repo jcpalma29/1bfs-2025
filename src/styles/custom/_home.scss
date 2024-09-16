@@ -85,6 +85,41 @@
   align-self: center;
 }
 
+.home-button-header {
+  background-color: #092330 !important;
+  color: #fff;
+  border: none;
+  border-radius: 25px !important;
+  border-width: 0;
+  // border-color: #55cea4;
+  border-color: transparent !important;
+  min-width: 250px;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  display: flex;
+  font-size: 15px !important;
+  cursor: pointer;
+}
+
+.home-button-header-mobile {
+  background-color: #092330 !important;
+  color: #fff;
+  border: none;
+  border-radius: 30px !important;
+  border-width: 0;
+  border-color: transparent !important;
+  width: 300px;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+  display: flex;
+  font-size: 18px !important;
+  align-self: center;
+  cursor: pointer;
+}
+
+
 @media (max-width: 576px) {
   .title-text {
     font-size: 24px !important;
