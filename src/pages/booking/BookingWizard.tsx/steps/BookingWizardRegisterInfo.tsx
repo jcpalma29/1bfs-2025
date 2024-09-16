@@ -16,6 +16,7 @@ import { Button } from "@/components/button/Button";
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { Container, Row, Col } from "react-bootstrap";
+import Link from "next/link";
 
 export interface RegistrationCustomerInformationValues {
   firstName: string;
@@ -118,16 +119,18 @@ const BookingWizardRegisterInfo = ({
         <div className="row mt-5 mb-3 ">
           <div className="col col-xs-12 col-md">
             {/* {hasPrevious && ( */}
-            <Button
-              className="w-100"
-              variant="info"
-              type="button"
-              onClick={handlePreviousClick}
-            >
-              <span className={`ps-2  ${monumentExtendedRegular.className}`}>
-                Back
-              </span>
-            </Button>
+            <Link href={""}>
+              <Button
+                className="w-100"
+                variant="info"
+                type="button"
+                onClick={handlePreviousClick}
+              >
+                <span className={`ps-2  ${monumentExtendedRegular.className}`}>
+                  Back
+                </span>
+              </Button>
+            </Link>
             {/* )} */}
           </div>
           {hasNext && (
