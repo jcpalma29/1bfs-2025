@@ -3,6 +3,7 @@ import HomePage from "./home/HomePage";
 import Head from "next/head";
 import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
+import { unstable_noStore as noStore } from "next/cache";
 
 interface PageProps {
   socialLinks?: URLObjType;
@@ -19,6 +20,7 @@ export const getServerSideProps = async () => {
 };
 
 export default function Home({ socialLinks }: PageProps) {
+  noStore()
   return (
     <>
       <Head>
