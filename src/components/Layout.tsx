@@ -12,7 +12,7 @@ import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
 import { URLObjType } from "./models/FooterModel";
 import { Container } from "react-bootstrap";
-import { monumentExtendedRegular } from "@/utils/Fonts";
+import { montserrat } from "@/utils/Fonts";
 
 // import store from '../setup/redux/Store'
 
@@ -50,7 +50,7 @@ export const Layout = ({ children, className, socialLinks }: LayoutProps) => {
           className={clsx(
             "d-flex flex-column justify-content-between",
             className,
-            monumentExtendedRegular.className
+            montserrat.className
           )}
         >
           <MetaCustomHead />

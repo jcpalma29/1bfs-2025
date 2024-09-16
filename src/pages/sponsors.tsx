@@ -59,9 +59,7 @@ export default function Sponsors({ socialLinks }: PageProps) {
                   engagement opportunities.
                 </p>
                 <Link
-                  href={
-                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-                  }
+                  href={"https://1bfs.typeform.com/to/HR2dQTLJ"}
                   target="_blank"
                   className={monumentExtendedRegular.className}
                 >

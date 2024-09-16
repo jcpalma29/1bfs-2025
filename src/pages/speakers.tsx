@@ -63,9 +63,7 @@ export default function Speakers({ socialLinks }: PageProps) {
                   digital content and creativity.
                 </p>
                 <Link
-                  href={
-                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-                  }
+                  href={"https://1bfs.typeform.com/to/TDEan8GU"}
                   target="_blank"
                   className={monumentExtendedRegular.className}
                 >
