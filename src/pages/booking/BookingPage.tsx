@@ -274,7 +274,8 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                             product.code
                                           )}
                                           disabled={
-                                            selectedProducts.length === 2
+                                            selectedProducts.length === 2 &&
+                                            !selectedProducts.includes(product.code)
                                           }
                                           onChange={() =>
                                             handleProductSelection(product.code)
