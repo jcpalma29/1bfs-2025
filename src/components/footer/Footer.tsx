@@ -81,7 +81,7 @@ const Footer = ({ socialLinks }: FooterProps) => {
                     </Col>
                     <Col xs={12} sm={12} md={6}>
                       <h5
-                        className={`text-white ${monumentExtendedRegular.className}`}
+                        className={`text-white fs-18px ${monumentExtendedRegular.className}`}
                       >
                         CONTACT & FOLLOW
                       </h5>
@@ -160,7 +160,7 @@ const Footer = ({ socialLinks }: FooterProps) => {
 
               <Col xs={12} sm={12} lg={4} className="mb-5">
                 <h5
-                  className={`text-white ${monumentExtendedRegular.className}`}
+                  className={`text-white fs-18px ${monumentExtendedRegular.className}`}
                 >
                   STAY UP TO DATE
                 </h5>
