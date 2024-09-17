@@ -32,22 +32,20 @@ export default function Sponsors({ appData }: PageProps) {
       </Head>
       <Layout appData={appData}>
         <ContainerWrapper height="85vh" src="/static/images/bg-partner.png">
-          <Container className="align-items-center d-flex  ">
+          <Container className="mb-5">
             <Row>
-              <Col md={8} lg={8} sm={10} xs={12} className="flex-column">
+              <Col md={8} lg={8} sm={10} xs={12}>
                 <h1
-                  className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
+                  className={`text-white ${monumentExtendedBold.className} mb-5`}
                 >
                   UNLOCK UNMATCHED OPPORTUNITIES
                 </h1>
-                <p
-                  className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text`}
-                >
-                  Join the world’s most influential gathering of digital content
+                <p className={`text-white ${robotoCondensed.className} mb-4`}>
+                  {`Join the world’s most influential gathering of digital content
                   creators, industry pioneers, and thought leaders. Partnering
                   with the 1 Billion Followers Summit places your brand at the
                   forefront of innovation and creativity, offering unparalleled
-                  exposure and engagement opportunities.
+                  exposure and engagement opportunities.`}
                 </p>
                 <Link
                   href={"https://1bfs.typeform.com/to/HR2dQTLJ"}

@@ -16,21 +16,26 @@ import StatsSection from "@/components/home/StatsSection";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
 import AboutUs from "@/components/home/AboutUs";
+import OurPartners from "@/components/home/OurPartners";
+import { GetPartners } from "@/data/api/Partners";
+import { Partner } from "@/data/types/Partner";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
+  partners?: Partner[];
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData();
-    return { props: { appData } };
+    const partners = await GetPartners();
+    return { props: { appData, partners } };
   } catch (er) {
     return {};
   }
 };
 
-export default function Home({ appData }: PageProps) {
+export default function Home({ appData, partners }: PageProps) {
   const { isMobile } = useBreakpoint();
   return (
     <>
@@ -87,6 +92,7 @@ export default function Home({ appData }: PageProps) {
 
         <StatsSection />
         <AboutUs />
+        <OurPartners partners={partners} />
         <FloatingButton />
       </Layout>
     </>
