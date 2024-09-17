@@ -78,9 +78,9 @@ export default function Sponsors({ socialLinks }: PageProps) {
           <Container className="form-container">
             <Row>
               <Col className="d-flex flex-grow-1 flex-column">
-                <div className={styles.sponsorForm}>
+                <Container className={styles.sponsorForm}>
                   <SponsorForm />
-                </div>
+                </Container>
               </Col>
             </Row>
           </Container>

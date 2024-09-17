@@ -108,14 +108,14 @@ const SponsorForm = () => {
   return (
     <Container>
       <Row className="justify-content-center align-items-center">
-        <Col xs={12} sm={10} md={8} lg={12}>
+        <Col xs={12} sm={10} md={8} lg={8}>
           <div
             className="bg-body rounded p-10 p-lg-15 signup-frm"
             style={{ margin: "auto" }}
           >
             <div className="bg-body rounded form w-100 pt-2 px-4">
-              <Stack gap={3}>
-                <Row className="g-3">
+              <Stack gap={4}>
+                <Row className="g-4">
                      <Col xs={12} sm={6} className="mb-3 mb-sm-0">
                     <TextInput
                       isRequired
