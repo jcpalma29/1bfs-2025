@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ReactPlayer from "react-player";
 
 interface VideoProps {
@@ -45,7 +45,7 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
         width={"100%"}
         controls={false}
         loop={true}
-        onReady={(player: ReactPlayer) => {
+        onReady={() => {
           setPlaying(true);
           setFinishedLoading(true);
         }}

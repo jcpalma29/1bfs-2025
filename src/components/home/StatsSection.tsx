@@ -1,4 +1,3 @@
-"use client";
 import { Col, Container, Row } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
