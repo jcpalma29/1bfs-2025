@@ -16,6 +16,7 @@ import StatsSection from "@/components/home/StatsSection";
 import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
+import AboutUs from "@/components/home/AboutUs";
 
 interface PageProps {
   socialLinks?: URLObjType;
@@ -88,6 +89,7 @@ export default function Home({ socialLinks }: PageProps) {
         </ContainerWrapper>
 
         <StatsSection />
+        <AboutUs />
         <FloatingButton />
       </Layout>
       {/* </div> */}
