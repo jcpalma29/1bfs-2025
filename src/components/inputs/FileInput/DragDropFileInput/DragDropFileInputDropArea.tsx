@@ -3,7 +3,6 @@ import { DragEvent, useCallback, useMemo } from "react";
 import { BaseFileInputValue } from "../BaseFileInputValue";
 import { FileInputValueCollection } from "../FileInputValueCollection";
 import { DragDropFileInputDragAreaThumbnail } from "./DragDropFileInputDropAreaThumbnail";
-import { Button } from "@/components/button/Button";
 import { KTSVG } from "@/components/icon/KSTVG";
 import files from "../../../../../public/static/images/icons/files.svg";
 
@@ -58,9 +57,9 @@ export const DragDropFileInputDropArea = <T extends BaseFileInputValue>({
     if (!value.hasValue()) {
       return (
         <>
-          <Button size="lg">
+          <div className="mb-2">
             <KTSVG path={files} />
-          </Button>
+          </div>
           <span className="text-center">{placeholderText}</span>
         </>
       );

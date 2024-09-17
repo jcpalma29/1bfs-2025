@@ -10,15 +10,16 @@ import axios from "axios";
 import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
+import { URLObjType } from "./models/FooterModel";
+import { Container } from "react-bootstrap";
 import { montserrat } from "@/utils/Fonts";
-import {  URLObjType } from "./models/FooterModel";
 
 // import store from '../setup/redux/Store'
 
 export interface LayoutProps {
   children: ReactNode;
   className?: string;
-  socialLinks?: URLObjType
+  socialLinks?: URLObjType;
 }
 _redux.setupAxios(axios);
 
@@ -44,16 +45,19 @@ export const Layout = ({ children, className, socialLinks }: LayoutProps) => {
 
   return (
     <LayoutProvider>
-      <div
-        className={
-          (clsx("d-flex flex-column justify-content-between", className),
-          montserrat.className)
-        }
-      >
-        <MetaCustomHead />
-        {children}
-        <Footer socialLinks={socialLinks} />
-      </div>
+      <Container fluid className="gx-0 my-0 overflow-x-hidden">
+        <div
+          className={clsx(
+            "d-flex flex-column justify-content-between",
+            className,
+            montserrat.className
+          )}
+        >
+          <MetaCustomHead />
+          {children}
+          <Footer socialLinks={socialLinks} />
+        </div>
+      </Container>
     </LayoutProvider>
   );
 };

@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
-import {  postSubcriptionEmail } from "@/redux/axiosCrud";
+import { postSubcriptionEmail } from "@/redux/axiosCrud";
 
-import { Button } from "../button/Button";
 import { KTSVG } from "../icon/KSTVG";
 import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
 import instagram from "../../../public/static/images/icons/socialMedia/instagram.svg";
@@ -15,13 +14,12 @@ import logo from "../../../public/static/icons/logo.svg";
 import { EmailSubscriptionModel, URLObjType } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
-import { Col, Container, Row, Spinner, Stack } from "react-bootstrap";
+import { Col, Container, Row, Spinner, Stack, Button } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
 interface FooterProps {
   socialLinks?: URLObjType;
 }
-
 
 const Footer = ({ socialLinks }: FooterProps) => {
   const { push } = useAlerts();

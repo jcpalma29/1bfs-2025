@@ -3,6 +3,7 @@ import logo from "@/../public/static/icons/logo.svg";
 import logoBlue from "@/../public/static/icons/logo-blue.svg";
 import React, { useMemo, useState } from "react";
 import {
+  Button,
   Col,
   Container,
   Nav,
@@ -62,9 +63,23 @@ export const NavHeader = ({}: NavHeaderProps) => {
         >
           1B Pitches
         </Nav.Link>
+        {currentPathName !== "/booking" && (
+          <Nav.Link href="/booking">
+            <Button
+              className={`${
+                show ? "home-button-header-mobile" : "home-button-header"
+              } border-2 text-white`}
+              size="sm"
+            >
+              <span className={`${monumentExtendedRegular.className}`}>
+                BOOK YOUR TICKET
+              </span>
+            </Button>
+          </Nav.Link>
+        )}
       </>
     );
-  }, []);
+  }, [show, currentPathName]);
 
   return (
     <>

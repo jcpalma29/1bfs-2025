@@ -186,9 +186,9 @@ const BookingWizardRegisterInfo = ({
               <Button
                 className={`w-100`}
                 variant="primary"
-                type="button" 
+                type="button"
                 disabled={!regformik.isValid || regformik.isSubmitting}
-                onClick={handleNextClick} 
+                onClick={handleNextClick}
               >
                 <LoadingSpinner loading={isLoad} spinnerOnly />
                 <span className={`ps-2  ${monumentExtendedRegular.className}`}>
@@ -197,12 +197,18 @@ const BookingWizardRegisterInfo = ({
               </Button>
             </div>
           )}
-  
         </div>
         <div className="row g-3"></div>
       </>
     );
-  }, [currentStep, handlePreviousClick, regformik.isValid, regformik.isSubmitting, handleNextClick, isLoad]);
+  }, [
+    currentStep,
+    handlePreviousClick,
+    regformik.isValid,
+    regformik.isSubmitting,
+    handleNextClick,
+    isLoad,
+  ]);
 
   return (
     <Container>
@@ -213,83 +219,80 @@ const BookingWizardRegisterInfo = ({
             style={{ margin: "auto" }}
           >
             <div className="bg-body rounded form w-100 pt-2 px-4">
-              {/* <form
-                className={clsx("form w-100", "p-4")}
-                onSubmit={regformik.handleSubmit}
-                noValidate
-                id="kt_login_signin_form"
-              > */}
-                <LoginHeader authToken="" isSignup />
-                <Stack gap={3}>
-                  <TextInput
-                    noMargin
-                    placeholder="Enter First Name"
-                    label="First Name"
-                    labelClassName={`${monumentExtendedRegular.className}`}
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    errorClassName={`${robotoCondensed.className}`}
-                    {...textInputHelpers.getProps("firstName")}
-                  />
-                  <TextInput
-                    placeholder="Enter Last Name"
-                    label="Last Name"
-                    noMargin
-                    labelClassName={`${monumentExtendedRegular.className}`}
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    errorClassName={`${robotoCondensed.className}`}
-                    {...textInputHelpers.getProps("lastName")}
-                  />
-                  <TextInput
-                    placeholder="Enter a valid Email"
-                    label="Email"
-                    noMargin
-                    labelClassName={`${monumentExtendedRegular.className}`}
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    errorClassName={`${robotoCondensed.className}`}
-                    {...textInputHelpers.getProps("email")}
-                  />
-                  <MobileNumberInput
-                    noMargin
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    helperClassName={`${robotoCondensed.className}`}
-                    placeholder="Enter a valid Mobile Number"
-                    labelClassName={`${monumentExtendedRegular.className}`}
-                    label="Mobile"
-                    helperMessage="Ex: +971551234567"
-                    {...stringInputHelpers.getProps("mobile")}
-                    className={`${monumentExtendedRegular.className}`}
-                  />
-                  <SelectInput
-                    noMargin
-                    placeholder="Select Nationality"
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    label="Nationality"
-                    labelClassName={`${monumentExtendedRegular.className}`}
-                    items={countryList}
-                    {...regformik.getFieldProps("nationality")}
-                  />
-                  <SelectInput
-                    noMargin
-                    placeholder="Select Residence"
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    label="Residence"
-                    labelClassName={`${monumentExtendedRegular.className}`}
-                    items={countryList}
-                    {...regformik.getFieldProps("residence")}
-                  />
+              <LoginHeader authToken="" isSignup />
+              <Stack gap={3}>
+                <TextInput
+                  isRequired
+                  noMargin
+                  placeholder="Enter First Name"
+                  label="First Name"
+                  labelClassName={`${monumentExtendedRegular.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps("firstName")}
+                />
+                <TextInput
+                  isRequired
+                  placeholder="Enter Last Name"
+                  label="Last Name"
+                  noMargin
+                  labelClassName={`${monumentExtendedRegular.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps("lastName")}
+                />
+                <TextInput
+                  isRequired
+                  placeholder="Enter a valid Email"
+                  label="Email"
+                  noMargin
+                  labelClassName={`${monumentExtendedRegular.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps("email")}
+                />
+                <MobileNumberInput
+                  isRequired
+                  noMargin
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  helperClassName={`${robotoCondensed.className}`}
+                  placeholder="Enter a valid Mobile Number"
+                  labelClassName={`${monumentExtendedRegular.className}`}
+                  label="Mobile"
+                  helperMessage="Ex: +971551234567"
+                  {...stringInputHelpers.getProps("mobile")}
+                  className={`${monumentExtendedRegular.className}`}
+                />
+                <SelectInput
+                  noMargin
+                  placeholder="Select Nationality"
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  label="Nationality"
+                  labelClassName={`${monumentExtendedRegular.className}`}
+                  items={countryList}
+                  {...regformik.getFieldProps("nationality")}
+                />
+                <SelectInput
+                  noMargin
+                  placeholder="Select Residence"
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  label="Residence"
+                  labelClassName={`${monumentExtendedRegular.className}`}
+                  items={countryList}
+                  {...regformik.getFieldProps("residence")}
+                />
 
-                  <AvatarImageInput
-                    label="Profile Photo"
-                    labelClassName={`${monumentExtendedRegular.className}`}
-                    className={clsx(
-                      "border border-primary rounded mb-7",
-                      `${robotoCondensed.className}`
-                    )}
-                    value={regformik.values.avatar}
-                    onChange={handleAvatarChange}
-                  />
-                </Stack>
-              {/* </form> */}
+                <AvatarImageInput
+                  label="Profile Photo"
+                  labelClassName={`${monumentExtendedRegular.className}`}
+                  className={clsx(
+                    "border border-primary rounded mb-7",
+                    `${robotoCondensed.className}`
+                  )}
+                  value={regformik.values.avatar}
+                  onChange={handleAvatarChange}
+                />
+              </Stack>
               <div className="action-form">{button_actions}</div>
             </div>
           </div>
