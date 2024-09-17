@@ -8,6 +8,7 @@ const AboutUs = () => {
         <Col
           style={{
             minHeight: "65vh",
+            overflow: "hidden",
           }}
           className="d-flex flex-column position-relative"
         >
@@ -18,7 +19,10 @@ const AboutUs = () => {
             className="img-bg-container"
           />
 
-          <Container className="d-flex flex-grow-1 py-5 z-2 flex-column justify-content-center">
+          <Container
+            className="d-flex flex-grow-1 py-5 z-2 flex-column justify-content-center"
+            style={{ height: "100%" }}
+          >
             <Row>
               <Col className="flex-column">
                 <Container>
