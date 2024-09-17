@@ -1,4 +1,3 @@
-"use client";
 import { Col, Container, Row } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
@@ -44,10 +43,10 @@ const AboutUs = () => {
                             <h3
                               className={`text-white ${robotoCondensed.className}`}
                             >
-                              The 1 Billion Followers Summit is an unparalleled
+                              {`The 1 Billion Followers Summit is an unparalleled
                               three-days experience, converging the world's top
                               creators and industry experts for entertainment
-                              and professional growth.
+                              and professional growth.`}
                             </h3>
                           </Col>
                         </Row>
