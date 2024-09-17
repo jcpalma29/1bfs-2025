@@ -66,7 +66,7 @@ const BookingWizardRegisterInfo = ({
   const { pushError } = useAlerts();
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [countries, setCountries] = useState<ISOCountryModel[]>();
-  const [isLoad, setIsLoad] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const event = EVENT_CODE;
 
   const regformik = useFormik({
@@ -74,7 +74,7 @@ const BookingWizardRegisterInfo = ({
     validationSchema,
     onSubmit: async (values) => {
       if (event) {
-        setIsLoad(true);
+        setIsLoading(true);
         try {
           const payload = getPayload(values);
           const { data } = await SignUpCustomer(payload);
@@ -84,7 +84,7 @@ const BookingWizardRegisterInfo = ({
         } catch (e: any) {
           pushError(e);
         } finally {
-          setIsLoad(false);
+          setIsLoading(false);
         }
 
         setClickedRegister(false);
@@ -173,9 +173,10 @@ const BookingWizardRegisterInfo = ({
                 variant="info"
                 type="button"
                 onClick={handlePreviousClick}
+                disabled={isLoading}
               >
                 <span className={`ps-2  ${monumentExtendedRegular.className}`}>
-                  Back
+                  Previous
                 </span>
               </Button>
             </Link>
@@ -184,13 +185,16 @@ const BookingWizardRegisterInfo = ({
           {hasNext && (
             <div className="col col-xs-12">
               <Button
-                className={`w-100`}
+                className='w-100'
+                style={{
+                  border: regformik.isValid && !regformik.isSubmitting ? '1px solid #333' : 'none'
+                }}
                 variant="primary"
                 type="button"
                 disabled={!regformik.isValid || regformik.isSubmitting}
                 onClick={handleNextClick}
               >
-                <LoadingSpinner loading={isLoad} spinnerOnly />
+                <LoadingSpinner loading={isLoading} spinnerOnly />
                 <span className={`ps-2  ${monumentExtendedRegular.className}`}>
                   Next
                 </span>
@@ -207,7 +211,7 @@ const BookingWizardRegisterInfo = ({
     regformik.isValid,
     regformik.isSubmitting,
     handleNextClick,
-    isLoad,
+    isLoading,
   ]);
 
   return (

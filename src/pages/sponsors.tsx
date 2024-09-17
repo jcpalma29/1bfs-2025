@@ -7,9 +7,9 @@ import {
   monumentExtendedRegular,
   robotoCondensed,
 } from "@/utils/Fonts";
-import Link from "next/link";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
+import Link from "next/link";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -50,9 +50,7 @@ export default function Sponsors({ appData }: PageProps) {
                   exposure and engagement opportunities.
                 </p>
                 <Link
-                  href={
-                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-                  }
+                  href={"https://1bfs.typeform.com/to/HR2dQTLJ"}
                   target="_blank"
                   className={monumentExtendedRegular.className}
                 >

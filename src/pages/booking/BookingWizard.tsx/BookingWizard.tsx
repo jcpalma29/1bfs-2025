@@ -47,6 +47,7 @@ const BookingWizard = () => {
   const eventCode = EVENT_CODE;
   const [loginPrevious, setLoginPrevious] = useState(false);
   const [isSubmit, setIsSubmit] = useState(false);
+  const [isBookingSubmitted, setIsBookingSubmitted] = useState(false);
   const [registerPrevious, setRegisterPrevious] = useState(false);
   const [token, setToken] = useState("");
   const [authToken, setAuthToken] = useState<string | undefined>();
@@ -58,7 +59,7 @@ const BookingWizard = () => {
       if (eventCode) {
         try {
           const payload = getPayload(values, eventCode);
-          await CreateBooking(payload); //TODO
+          await CreateBooking(payload); 
           setHasSubmitted(true);
         } catch (e: any) {
           pushError(e);
@@ -100,11 +101,14 @@ const BookingWizard = () => {
           eventCode,
         };
         const response = await CreateBooking(payload, token);
-        if (response.data?.sessionUrl) {
+
+        if (response.data.sessionUrl) {
           window.location.href = response.data.sessionUrl;
+
         } else {
           console.error("Session URL is not available");
         }
+        setIsBookingSubmitted(true)
       } catch (error) {
         console.error("Error creating booking:", error);
       }
@@ -112,6 +116,7 @@ const BookingWizard = () => {
 
     bookTicket();
   }, [formik.values.products, token]);
+  
 
   const handleNextClick = useCallback(() => {
     if (currentStep === FormStep.LOGIN && !clickedRegister) {
@@ -224,6 +229,12 @@ const BookingWizard = () => {
       formik.validateForm();
     });
   });
+
+  useOnChange(isBookingSubmitted, () => {
+    if(isBookingSubmitted){
+      formik.resetForm()
+    }
+  })
 
   return (
     <form onSubmit={formik.handleSubmit}>
