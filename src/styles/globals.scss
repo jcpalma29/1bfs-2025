@@ -184,6 +184,13 @@ video {
   background-size: cover;
 }
 
+.z-4 {
+  z-index: 4 !important;
+}
+.z-10 {
+  z-index: 10 !important;
+}
+
 @media (max-width: 991px) {
   .navbar-expand-lg .hide-data-toggle {
     display: none;

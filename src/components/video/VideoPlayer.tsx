@@ -22,14 +22,18 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
   }, []);
   return (
     <div
-      style={{ width: "100%", position: "absolute", minHeight: height, height }}
+      style={{ width: "100%", position: "absolute", height: "100%" }}
       className="z-1"
     >
       {isFinishedLoading ? null : (
         <div
           style={{
             backgroundImage: `url(${thumbnail})`,
-            height,
+            backgroundRepeat: `no-repeat`,
+            objectFit: "cover",
+            objectPosition: "center",
+            backgroundSize: "cover",
+            height: "-webkit-fill-available",
           }}
         />
       )}
@@ -38,7 +42,6 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
         playing={isPlaying}
         volume={1}
         playsinline={true}
-        style={{ zIndex: -1 }}
         url={src}
         muted={true}
         height={"100%"}
