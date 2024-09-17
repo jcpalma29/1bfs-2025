@@ -10,6 +10,7 @@ interface VideoProps {
 export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
   const playerRef = useRef<ReactPlayer>(null);
   const [isPlaying, setPlaying] = useState<boolean>(false);
+  const [isFinishedLoading, setFinishedLoading] = useState(false);
 
   const handleVideoOnPlay = useCallback(() => {
     if (playerRef && playerRef.current) {
@@ -24,13 +25,12 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
       style={{ width: "100%", position: "absolute", minHeight: height, height }}
       className="z-1"
     >
-      {isPlaying ? null : (
+      {isFinishedLoading ? null : (
         <div
           style={{
             backgroundImage: `url(${thumbnail})`,
             height,
           }}
-          className="bg-image"
         />
       )}
       <ReactPlayer
@@ -47,8 +47,8 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
         loop={true}
         onReady={() => {
           setPlaying(true);
+          setFinishedLoading(true);
         }}
-        onStart={() => console.log("playing now")}
         onPlay={handleVideoOnPlay}
       />
     </div>
