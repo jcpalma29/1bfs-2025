@@ -185,9 +185,12 @@ const BookingWizardRegisterInfo = ({
           {hasNext && (
             <div className="col col-xs-12">
               <Button
-                className='w-100'
+                className="w-100"
                 style={{
-                  border: regformik.isValid && !regformik.isSubmitting ? '1px solid #333' : 'none'
+                  border:
+                    regformik.isValid && !regformik.isSubmitting
+                      ? "1px solid #333"
+                      : "none",
                 }}
                 variant="primary"
                 type="button"
