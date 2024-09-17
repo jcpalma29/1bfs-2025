@@ -262,7 +262,10 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                           {product.price}
                                         </h3>
                                       </div>
-                                      <div className="form-check checkbox-access pe-3 ps-1">
+                                      <div
+                                        className="form-check checkbox-access pe-3 ps-1"
+                                        onClick={(e) => e.stopPropagation()}
+                                      >
                                         <input
                                           type="checkbox"
                                           className="custom-checkbox-as-radio"
@@ -271,7 +274,8 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                             product.code
                                           )}
                                           disabled={
-                                            selectedProducts.length === 2
+                                            selectedProducts.length === 2 &&
+                                            !selectedProducts.includes(product.code)
                                           }
                                           onChange={() =>
                                             handleProductSelection(product.code)

@@ -8,62 +8,53 @@ import {
   robotoCondensed,
 } from "@/utils/Fonts";
 import Link from "next/link";
-import { URLObjType } from "@/components/models/FooterModel";
-import { getSocialMediaLinks } from "@/redux/axiosCrud";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
+import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
 
 interface PageProps {
-  socialLinks?: URLObjType;
+  appData?: DefaulLayoutDataProps;
 }
 
 export const getServerSideProps = async () => {
   try {
-    const { data } = await getSocialMediaLinks();
-    const socialLinks = data?.filter((item) => item.code === "SOCIALLINKS");
-    return { props: { socialLinks: socialLinks[0]?.data } };
+    const appData = await DefaulLayoutData();
+    return { props: { appData } };
   } catch (er) {
     console.log("er", er);
   }
 };
 
-export default function Speakers({ socialLinks }: PageProps) {
+export default function Speakers({ appData }: PageProps) {
   return (
     <>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <Layout socialLinks={socialLinks}>
+      <Layout appData={appData}>
         <ContainerWrapper height="85vh" src="/static/images/bg-speaker.png">
           <Container className="align-items-center d-flex  ">
             <Row>
-              <Col className="d-flex  flex-grow-1 flex-column">
+              <Col md={8} lg={8} sm={10} xs={12} className="flex-column">
                 <h1
                   className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
                 >
-                  SHARE YOUR VISION
-                  <br />
-                  WITH THE WORLD
+                  SHARE YOUR VISION WITH THE WORLD
                 </h1>
                 <p
                   className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text`}
                 >
                   Are you a trailblazer in your field with groundbreaking ideas
-                  and insights?
-                  <br />
-                  The 2025 1 Billion Followers Summit is your platform to
-                  influence and
-                  <br />
-                  engage a global community of influencers, content creators,
-                  and
-                  <br />
-                  digital innovators. Join us and leave your mark on the future
-                  of
-                  <br />
-                  digital content and creativity.
+                  and insights? The 2025 1 Billion Followers Summit is your
+                  platform to influence and engage a global community of
+                  influencers, content creators, and digital innovators. Join us
+                  and leave your mark on the future of digital content and
+                  creativity.
                 </p>
                 <Link
-                  href={"https://1bfs.typeform.com/to/TDEan8GU"}
+                  href={
+                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                  }
                   target="_blank"
                   className={monumentExtendedRegular.className}
                 >

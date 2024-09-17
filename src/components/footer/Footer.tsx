@@ -11,17 +11,18 @@ import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
 import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
 import logo from "../../../public/static/icons/logo.svg";
-import { EmailSubscriptionModel, URLObjType } from "../models/FooterModel";
+import { EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
 import { Col, Container, Row, Spinner, Stack, Button } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
+import { DefaulLayoutDataProps } from "@/data";
 
 interface FooterProps {
-  socialLinks?: URLObjType;
+  appData?: DefaulLayoutDataProps;
 }
 
-const Footer = ({ socialLinks }: FooterProps) => {
+const Footer = ({ appData }: FooterProps) => {
   const { push } = useAlerts();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -81,7 +82,7 @@ const Footer = ({ socialLinks }: FooterProps) => {
                     </Col>
                     <Col xs={12} sm={12} md={6}>
                       <h5
-                        className={`text-white ${monumentExtendedRegular.className}`}
+                        className={`text-white fs-18px ${monumentExtendedRegular.className}`}
                       >
                         CONTACT & FOLLOW
                       </h5>
@@ -93,9 +94,9 @@ const Footer = ({ socialLinks }: FooterProps) => {
                         gap={{ xs: 3, sm: 1, md: 3 }}
                         className="justify-content-center"
                       >
-                        {socialLinks?.FACEBOOK_LINK && (
+                        {appData?.config?.FACEBOOK_LINK && (
                           <Link
-                            href={socialLinks.FACEBOOK_LINK}
+                            href={appData?.config.FACEBOOK_LINK}
                             rel="noopener noreferrer"
                             target="_blank"
                           >
@@ -103,9 +104,9 @@ const Footer = ({ socialLinks }: FooterProps) => {
                           </Link>
                         )}
 
-                        {socialLinks?.INSTAGRAM_LINK && (
+                        {appData?.config?.INSTAGRAM_LINK && (
                           <Link
-                            href={socialLinks.INSTAGRAM_LINK}
+                            href={appData?.config.INSTAGRAM_LINK}
                             rel="noopener noreferrer"
                             target="_blank"
                           >
@@ -113,9 +114,9 @@ const Footer = ({ socialLinks }: FooterProps) => {
                           </Link>
                         )}
 
-                        {socialLinks?.TWITTER_LINK && (
+                        {appData?.config?.TWITTER_LINK && (
                           <Link
-                            href={socialLinks.TWITTER_LINK}
+                            href={appData?.config.TWITTER_LINK}
                             rel="noopener noreferrer"
                             target="_blank"
                           >
@@ -123,9 +124,9 @@ const Footer = ({ socialLinks }: FooterProps) => {
                           </Link>
                         )}
 
-                        {socialLinks?.TIKTOK_LINK && (
+                        {appData?.config?.TIKTOK_LINK && (
                           <Link
-                            href={socialLinks.TIKTOK_LINK}
+                            href={appData?.config.TIKTOK_LINK}
                             rel="noopener noreferrer"
                             target="_blank"
                           >
@@ -133,9 +134,9 @@ const Footer = ({ socialLinks }: FooterProps) => {
                           </Link>
                         )}
 
-                        {socialLinks?.LINKEDIN_LINK && (
+                        {appData?.config?.LINKEDIN_LINK && (
                           <Link
-                            href={socialLinks.LINKEDIN_LINK}
+                            href={appData?.config.LINKEDIN_LINK}
                             rel="noopener noreferrer"
                             target="_blank"
                           >
@@ -143,9 +144,9 @@ const Footer = ({ socialLinks }: FooterProps) => {
                           </Link>
                         )}
 
-                        {socialLinks?.YOUTUBE_LINK && (
+                        {appData?.config?.YOUTUBE_LINK && (
                           <Link
-                            href={socialLinks.YOUTUBE_LINK}
+                            href={appData?.config.YOUTUBE_LINK}
                             rel="noopener noreferrer"
                             target="_blank"
                           >
@@ -160,7 +161,7 @@ const Footer = ({ socialLinks }: FooterProps) => {
 
               <Col xs={12} sm={12} lg={4} className="mb-5">
                 <h5
-                  className={`text-white ${monumentExtendedRegular.className}`}
+                  className={`text-white fs-18px ${monumentExtendedRegular.className}`}
                 >
                   STAY UP TO DATE
                 </h5>

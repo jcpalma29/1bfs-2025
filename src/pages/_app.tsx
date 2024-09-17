@@ -9,6 +9,8 @@ import "@/styles/globals.scss";
 import { StepperStateProvider } from "../hooks/useAuthStepperState";
 import { Col, Container, Row, Spinner } from "react-bootstrap";
 
+import "@/data/middleware/FetchPlus";
+
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <Provider store={store}>

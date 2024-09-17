@@ -10,20 +10,20 @@ import axios from "axios";
 import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
-import { URLObjType } from "./models/FooterModel";
 import { Container } from "react-bootstrap";
 import { montserrat } from "@/utils/Fonts";
+import { DefaulLayoutDataProps } from "@/data";
 
 // import store from '../setup/redux/Store'
 
 export interface LayoutProps {
   children: ReactNode;
   className?: string;
-  socialLinks?: URLObjType;
+  appData?: DefaulLayoutDataProps;
 }
 _redux.setupAxios(axios);
 
-export const Layout = ({ children, className, socialLinks }: LayoutProps) => {
+export const Layout = ({ children, className, appData }: LayoutProps) => {
   const router = useRouter();
   const { handleClickScroll } = useScroll();
 
@@ -55,7 +55,7 @@ export const Layout = ({ children, className, socialLinks }: LayoutProps) => {
         >
           <MetaCustomHead />
           {children}
-          <Footer socialLinks={socialLinks} />
+          <Footer appData={appData} />
         </div>
       </Container>
     </LayoutProvider>
