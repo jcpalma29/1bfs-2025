@@ -78,7 +78,9 @@ const Footer = ({ appData }: FooterProps) => {
                 <Container>
                   <Row>
                     <Col xs={12} sm={12} md={6} className="mb-5">
-                      <KTSVG path={logo} />
+                      <Link href="/">
+                        <KTSVG path={logo} />
+                      </Link>
                     </Col>
                     <Col xs={12} sm={12} md={6}>
                       <h5
