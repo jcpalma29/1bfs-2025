@@ -8,21 +8,17 @@ const AboutUs = () => {
         <Col
           style={{
             minHeight: "65vh",
-            height: "65vh",
           }}
           className="d-flex flex-column position-relative"
         >
           <div
             style={{
               backgroundImage: "url(/static/images/bg-about-us.png)",
-              zIndex: -1,
-              position: "absolute",
-              height: "100%",
-              width: "100%",
             }}
+            className="img-bg-container"
           />
 
-          <Container className="d-flex flex-grow-1 z-2 flex-column justify-content-center">
+          <Container className="d-flex flex-grow-1 py-5 z-2 flex-column justify-content-center">
             <Row>
               <Col className="flex-column">
                 <Container>
