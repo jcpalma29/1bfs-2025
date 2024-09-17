@@ -3,11 +3,11 @@ import ReactPlayer from "react-player";
 
 interface VideoProps {
   src: string;
-  height: string;
+  height?: string;
   thumbnail: string;
 }
 
-export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
+export const VideoPlayer = ({ src, thumbnail }: VideoProps) => {
   const playerRef = useRef<ReactPlayer>(null);
   const [isPlaying, setPlaying] = useState<boolean>(false);
   const [isFinishedLoading, setFinishedLoading] = useState(false);
