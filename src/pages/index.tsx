@@ -13,34 +13,31 @@ import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
 import Link from "next/link";
 import StatsSection from "@/components/home/StatsSection";
-import { URLObjType } from "@/components/models/FooterModel";
-import { getSocialMediaLinks } from "@/redux/axiosCrud";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
+import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
 import AboutUs from "@/components/home/AboutUs";
 
 interface PageProps {
-  socialLinks?: URLObjType;
+  appData?: DefaulLayoutDataProps;
 }
 
 export const getServerSideProps = async () => {
   try {
-    const { data } = await getSocialMediaLinks();
-    const socialLinks = data?.filter((item) => item.code === "SOCIALLINKS");
-    return { props: { socialLinks: socialLinks[0]?.data } };
+    const appData = await DefaulLayoutData();
+    return { props: { appData } };
   } catch (er) {
-    console.log("er", er);
+    return {};
   }
 };
 
-export default function Home({ socialLinks }: PageProps) {
+export default function Home({ appData }: PageProps) {
   const { isMobile } = useBreakpoint();
   return (
     <>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      {/* <div className="container-fluid gx-0 mb-0 mt-0"> */}
-      <Layout socialLinks={socialLinks}>
+      <Layout appData={appData}>
         <ContainerWrapper
           height="85vh"
           isVideo={true}
@@ -92,7 +89,6 @@ export default function Home({ socialLinks }: PageProps) {
         <AboutUs />
         <FloatingButton />
       </Layout>
-      {/* </div> */}
     </>
   );
 }
