@@ -92,7 +92,9 @@ export default function Home({ appData, partners }: PageProps) {
 
         <StatsSection />
         <AboutUs />
-        <OurPartners partners={partners} />
+        {partners && partners?.length > 0 && (
+          <OurPartners partners={partners} />
+        )}
         <FloatingButton />
       </Layout>
     </>
