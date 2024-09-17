@@ -4,7 +4,7 @@ import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
 const AboutUs = () => {
   return (
-    <Container fluid className=" p-0 ">
+    <Container fluid className="p-0 ">
       <Row>
         <Col
           style={{
@@ -23,11 +23,8 @@ const AboutUs = () => {
             }}
           />
 
-          <Container
-            fluid={"xl"}
-            className="d-flex flex-grow-1 z-2 flex-column justify-content-center"
-          >
-            <Row className="">
+          <Container className="d-flex flex-grow-1 z-2 flex-column justify-content-center">
+            <Row>
               <Col className="flex-column">
                 <Container>
                   <Row>
