@@ -3,13 +3,14 @@ import ReactPlayer from "react-player";
 
 interface VideoProps {
   src: string;
-  height: string;
+  height?: string;
   thumbnail: string;
 }
 
-export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
+export const VideoPlayer = ({ src, thumbnail }: VideoProps) => {
   const playerRef = useRef<ReactPlayer>(null);
   const [isPlaying, setPlaying] = useState<boolean>(false);
+  const [isFinishedLoading, setFinishedLoading] = useState(false);
 
   const handleVideoOnPlay = useCallback(() => {
     if (playerRef && playerRef.current) {
@@ -21,16 +22,15 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
   }, []);
   return (
     <div
-      style={{ width: "100%", position: "absolute", minHeight: height, height }}
+      style={{ width: "100%", position: "absolute", height: "100%" }}
       className="z-1"
     >
-      {isPlaying ? null : (
+      {isFinishedLoading ? null : (
         <div
           style={{
             backgroundImage: `url(${thumbnail})`,
-            height,
           }}
-          className="bg-image"
+          className="video-thumbnail"
         />
       )}
       <ReactPlayer
@@ -38,7 +38,6 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
         playing={isPlaying}
         volume={1}
         playsinline={true}
-        style={{ zIndex: -1 }}
         url={src}
         muted={true}
         height={"100%"}
@@ -47,8 +46,8 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
         loop={true}
         onReady={() => {
           setPlaying(true);
+          setFinishedLoading(true);
         }}
-        onStart={() => console.log("playing now")}
         onPlay={handleVideoOnPlay}
       />
     </div>

@@ -83,6 +83,7 @@ export const MobileNumberInput = ({
         </InputLabel>
       )}
       <PhoneInput
+        className="me-0"
         smartCaret={false}
         numberInputProps={{
           ...inputProps,

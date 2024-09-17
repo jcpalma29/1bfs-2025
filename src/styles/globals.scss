@@ -70,6 +70,7 @@ h1 {
   background-repeat: no-repeat;
   background-size: cover;
   height: -webkit-fill-available;
+  height: 100%;
 }
 
 .landing-content {
@@ -172,6 +173,48 @@ video {
   font-weight: 700;
   padding-left: 0.25rem;
   position: relative;
+}
+
+.img-bg-container {
+  position: absolute;
+  height: -webkit-fill-available;
+  height: 100%;
+  width: 100%;
+  background-repeat: no-repeat;
+  object-fit: cover;
+  object-position: center;
+  background-size: cover;
+}
+
+.video-thumbnail {
+  height: -webkit-fill-available;
+  height: 100%;
+  width: 100%;
+  background-repeat: no-repeat;
+  object-fit: cover;
+  object-position: center;
+  background-size: cover;
+}
+
+.PhoneInput {
+  .PhoneInputCountry {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    margin-right: 0 !important;
+    border: 1px solid #69bc45 !important;
+    border-radius: 0.375rem 0 0 0.375rem !important;
+  }
+  input {
+    border-radius: 0 0.375rem 0.375rem 0 !important;
+    border-left: 0 !important;
+  }
+}
+
+.z-4 {
+  z-index: 4 !important;
+}
+.z-10 {
+  z-index: 10 !important;
 }
 
 @media (max-width: 991px) {

@@ -15,6 +15,7 @@ import Link from "next/link";
 import StatsSection from "@/components/home/StatsSection";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
+import AboutUs from "@/components/home/AboutUs";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -85,6 +86,7 @@ export default function Home({ appData }: PageProps) {
         </ContainerWrapper>
 
         <StatsSection />
+        <AboutUs />
         <FloatingButton />
       </Layout>
     </>

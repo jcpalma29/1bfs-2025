@@ -239,6 +239,12 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                     onClick={() =>
                                       handleProductSelection(product.code)
                                     }
+                                    style={{
+                                      cursor:
+                                        selectedProducts.length < 2
+                                          ? "pointer"
+                                          : "default",
+                                    }}
                                   >
                                     <div
                                       className="d-flex flex-row justify-content-between align-items-center"
@@ -275,7 +281,9 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                           )}
                                           disabled={
                                             selectedProducts.length === 2 &&
-                                            !selectedProducts.includes(product.code)
+                                            !selectedProducts.includes(
+                                              product.code
+                                            )
                                           }
                                           onChange={() =>
                                             handleProductSelection(product.code)
@@ -358,6 +366,12 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                   <Button
                                     id="book-ticket"
                                     size="lg"
+                                    style={{
+                                      cursor:
+                                        selectedProducts.length === 0
+                                          ? "default"
+                                          : "pointer",
+                                    }}
                                     className={clsx(
                                       "text-white px-3 mb-1 ms-1 rounded-pill border-0",
                                       "booking-btn-rainbow"
@@ -371,6 +385,12 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                   >
                                     <span
                                       className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                      style={{
+                                        cursor:
+                                          selectedProducts.length === 0
+                                            ? "default"
+                                            : "pointer",
+                                      }}
                                     >
                                       BOOK YOUR TICKET
                                     </span>
@@ -388,149 +408,7 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
         </Row>
       </Container>
 
-      {/* <div className={`booking-page ${montserrat.className}`}>
-        <div className="booking-title">
-          <h1 className="fw-bold">CHOOSE YOUR TICKET</h1>
-        </div>
-        <div
-          className={clsx("ticket-options", {
-            "ticket-options-mobile": isMobile,
-          })}
-        >
-          {productCategories &&
-            productCategories.length > 0 &&
-            productCategories
-              .sort((a: any, b: any) => a.order - b.order)
-              .map((category: ProductCategoryModel) => (
-                <div key={category.code}>
-                  {category.name === "TRACK ACCESS" ? (
-                    <>
-                      <h4 className="fw-bold">
-                        CHOOSE YOUR <br />
-                        TRACK ACCESS
-                      </h4>
-                    </>
-                  ) : (
-                    <>
-                      <h4 className="fw-bold pt-1 pb-4">{category.name}</h4>
-                    </>
-                  )}
 
-                  <div
-                    className={clsx("mt-3", "ticket-card", {
-                      "pt-1": category.name === "TRACK ACCESS",
-                      "pt-6": category.name !== "TRACK ACCESS",
-                    })}
-                  >
-                    <div className="ticket-price">
-                      {category.products
-                        .sort((a, b) => a.order - b.order)
-                        .map((product) => (
-                          <>
-                            {category.products.length > 1 ? (
-                              <>
-                                <div key={product.code}>
-                                  <div
-                                    className="d-flex flex-row justify-content-between align-items-center"
-                                    style={{
-                                      borderBottom: "1px solid black",
-                                    }}
-                                  >
-                                    <h5 className="fw-bold ps-4 pt-8">
-                                      {product.name.toUpperCase()}
-                                    </h5>
-
-                                    <div className="d-flex flex-grow-1 justify-content-end align-items-center py-2">
-                                      <h6 className="mb-2 me-1">AED</h6>
-                                      <h3 className="mb-0 me-2">
-                                        {product.price}
-                                      </h3>
-                                    </div>
-                                    <div className="form-check pe-3">
-                                      <input
-                                        type="checkbox"
-                                        className="custom-checkbox-as-radio"
-                                        id={`product-${product.code}`}
-                                        checked={selectedProducts.includes(
-                                          product.code
-                                        )}
-                                        onChange={() =>
-                                          handleProductSelection(product.code)
-                                        }
-                                      />
-                                    </div>
-                                  </div>
-                                </div>
-                              </>
-                            ) : (
-                              <>
-                                <div className="ticket-price">
-                                  {category.products
-                                    .sort((a, b) => a.order - b.order)
-                                    .map((product) => (
-                                      <div key={product.code}>
-                                        <h5 className="fw-bold pt-2">
-                                          {product.name}
-                                        </h5>
-                                        <div className="d-flex flex-row justify-content-center">
-                                          <h4 className="pt-3">AED</h4>
-                                          <h2 className="ps-1">
-                                            {product.price}
-                                          </h2>
-                                        </div>
-                                      </div>
-                                    ))}
-                                </div>
-                              </>
-                            )}
-                          </>
-                        ))}
-                    </div>
-
-                    {category.products.length === 1 && (
-                      <Button
-                        id="book-ticket"
-                        size="sm"
-                        className={clsx(
-                          "text-white px-3 mb-1 ms-1 rounded-pill mb-10",
-                          category.name === "ALL ACCESS"
-                            ? "booking-btn"
-                            : "booking-btn-gold"
-                        )}
-                        onClick={() => handleBookTicket(false, category.code)}
-                        type="button"
-                        variant="text"
-                      >
-                        BOOK YOUR TICKET
-                      </Button>
-                    )}
-                    <ul className="ticket-details">
-                      <DraftJsRenderer>{category.instructions}</DraftJsRenderer>
-                    </ul>
-                    {category.products.length > 1 && (
-                      <>
-                        {totalAmountTrackAccess}
-                        <Button
-                          id="book-ticket"
-                          size="sm"
-                          className={clsx(
-                            "text-white fw-bolder px-3 mb-1 ms-1 rounded-pill",
-                            "booking-btn-rainbow"
-                          )}
-                          onClick={() => handleBookTicket(true, category.code)}
-                          type="button"
-                          variant="text"
-                          disabled={selectedProducts.length === 0}
-                        >
-                          BOOK YOUR TICKET
-                        </Button>
-                      </>
-                    )}
-                  </div>
-                </div>
-              ))}
-        </div>
-      </div> */}
     </>
   );
 };
