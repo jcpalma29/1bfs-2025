@@ -1,17 +1,19 @@
 import { Layout } from "@/components/Layout";
 import Head from "next/head";
 import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
-import { Col, Container, Row } from "react-bootstrap";
+import { Button, Col, Container, Row } from "react-bootstrap";
 import {
   monumentExtendedBold,
+  monumentExtendedRegular,
   // monumentExtendedRegular,
   robotoCondensed,
 } from "@/utils/Fonts";
 // import Link from "next/link";
-import SponsorForm from "@/components/forms/sponsor/SponsorForm";
-import styles from '../components/forms/sponsor/SponsorForm.module.scss'
+// import SponsorForm from "@/components/forms/sponsor/SponsorForm";
+// import styles from '../components/forms/sponsor/SponsorForm.module.scss'
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
+import Link from "next/link";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -51,7 +53,7 @@ export default function Sponsors({ appData }: PageProps) {
                   forefront of innovation and creativity, offering unparalleled
                   exposure and engagement opportunities.
                 </p>
-                {/* <Link
+                <Link
                   href={"https://1bfs.typeform.com/to/HR2dQTLJ"}
                   target="_blank"
                   className={monumentExtendedRegular.className}
@@ -62,17 +64,17 @@ export default function Sponsors({ appData }: PageProps) {
                   >
                     APPLY NOW
                   </Button>
-                </Link> */}
-                <h4
+                </Link>
+                {/* <h4
                   className={`${monumentExtendedBold.className} my-3, ${styles.rainbowText}`}
                 >
                   PARTNER WITH US NOW:
-                </h4>
+                </h4> */}
               </Col>
             </Row>
           </Container>
         </ContainerWrapper>
-        <div className={styles.sponsor}>
+        {/* <div className={styles.sponsor}>
           <Container className="form-container">
             <Row>
               <Col className="d-flex flex-grow-1 flex-column">
@@ -82,7 +84,7 @@ export default function Sponsors({ appData }: PageProps) {
               </Col>
             </Row>
           </Container>
-        </div>
+        </div> */}
         <FloatingButton />
       </Layout>
     </>
