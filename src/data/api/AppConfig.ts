@@ -2,7 +2,7 @@ import fetchPlus from "../middleware/FetchPlus";
 import { ConfigModel } from "../types/ConfigModel";
 import { ConfigData } from "../types/ConfigData";
 
-export const GetAppConfig = async (): Promise<ConfigData> => {
+const GetAppConfig = async (): Promise<ConfigData> => {
   try {
     const res = await fetchPlus(`/config-group/app`);
     const data: ConfigModel[] = await res.json();
@@ -15,3 +15,5 @@ export const GetAppConfig = async (): Promise<ConfigData> => {
     return Promise.reject({});
   }
 };
+
+export { GetAppConfig };
