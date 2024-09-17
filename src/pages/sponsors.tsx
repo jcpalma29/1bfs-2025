@@ -8,31 +8,29 @@ import {
   robotoCondensed,
 } from "@/utils/Fonts";
 import Link from "next/link";
-import { URLObjType } from "@/components/models/FooterModel";
-import { getSocialMediaLinks } from "@/redux/axiosCrud";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
+import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
 
 interface PageProps {
-  socialLinks?: URLObjType;
+  appData?: DefaulLayoutDataProps;
 }
 
 export const getServerSideProps = async () => {
   try {
-    const { data } = await getSocialMediaLinks();
-    const socialLinks = data?.filter((item) => item.code === "SOCIALLINKS");
-    return { props: { socialLinks: socialLinks[0]?.data } };
+    const appData = await DefaulLayoutData();
+    return { props: { appData } };
   } catch (er) {
-    console.log("er", er);
+    return {};
   }
 };
 
-export default function Sponsors({ socialLinks }: PageProps) {
+export default function Sponsors({ appData }: PageProps) {
   return (
     <>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <Layout socialLinks={socialLinks}>
+      <Layout appData={appData}>
         <ContainerWrapper height="85vh" src="/static/images/bg-partner.png">
           <Container className="align-items-center d-flex  ">
             <Row>
