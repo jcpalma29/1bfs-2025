@@ -239,6 +239,12 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                     onClick={() =>
                                       handleProductSelection(product.code)
                                     }
+                                    style={{
+                                      cursor:
+                                        selectedProducts.length < 2
+                                          ? "pointer"
+                                          : "default",
+                                    }}
                                   >
                                     <div
                                       className="d-flex flex-row justify-content-between align-items-center"
@@ -275,7 +281,9 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                           )}
                                           disabled={
                                             selectedProducts.length === 2 &&
-                                            !selectedProducts.includes(product.code)
+                                            !selectedProducts.includes(
+                                              product.code
+                                            )
                                           }
                                           onChange={() =>
                                             handleProductSelection(product.code)
@@ -358,6 +366,12 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                   <Button
                                     id="book-ticket"
                                     size="lg"
+                                    style={{
+                                      cursor:
+                                        selectedProducts.length === 0
+                                          ? "default"
+                                          : "pointer",
+                                    }}
                                     className={clsx(
                                       "text-white px-3 mb-1 ms-1 rounded-pill border-0",
                                       "booking-btn-rainbow"
@@ -371,6 +385,12 @@ const BookingPage = <T extends BookingWizardProductInfoValues>({
                                   >
                                     <span
                                       className={`${monumentExtendedRegular.className} p-3 fs-15px`}
+                                      style={{
+                                        cursor:
+                                          selectedProducts.length === 0
+                                            ? "default"
+                                            : "pointer",
+                                      }}
                                     >
                                       BOOK YOUR TICKET
                                     </span>

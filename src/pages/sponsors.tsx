@@ -1,16 +1,18 @@
 import { Layout } from "@/components/Layout";
 import Head from "next/head";
 import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
-import { Button, Col, Container, Row } from "react-bootstrap";
+import { Col, Container, Row } from "react-bootstrap";
 import {
   monumentExtendedBold,
-  monumentExtendedRegular,
+  // monumentExtendedRegular,
   robotoCondensed,
 } from "@/utils/Fonts";
-import Link from "next/link";
+// import Link from "next/link";
 import { URLObjType } from "@/components/models/FooterModel";
 import { getSocialMediaLinks } from "@/redux/axiosCrud";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
+import SponsorForm from "@/components/forms/sponsor/SponsorForm";
+import styles from '../components/forms/sponsor/SponsorForm.module.scss'
 
 interface PageProps {
   socialLinks?: URLObjType;
@@ -58,7 +60,7 @@ export default function Sponsors({ socialLinks }: PageProps) {
                   <br />
                   engagement opportunities.
                 </p>
-                <Link
+                {/* <Link
                   href={"https://1bfs.typeform.com/to/HR2dQTLJ"}
                   target="_blank"
                   className={monumentExtendedRegular.className}
@@ -69,11 +71,27 @@ export default function Sponsors({ socialLinks }: PageProps) {
                   >
                     APPLY NOW
                   </Button>
-                </Link>
+                </Link> */}
+                <h4
+                  className={`${monumentExtendedBold.className} my-3, ${styles.rainbowText}`}
+                >
+                  PARTNER WITH US NOW:
+                </h4>
               </Col>
             </Row>
           </Container>
         </ContainerWrapper>
+        <div className={styles.sponsor}>
+          <Container className="form-container">
+            <Row>
+              <Col className="d-flex flex-grow-1 flex-column">
+                <div className={styles.sponsorForm}>
+                  <SponsorForm />
+                </div>
+              </Col>
+            </Row>
+          </Container>
+        </div>
         <FloatingButton />
       </Layout>
     </>
