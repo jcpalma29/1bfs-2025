@@ -9,7 +9,7 @@ const montserrat = Montserrat({
 });
 
 const robotoCondensed = Roboto_Condensed({
-  weight: "300",
+  weight: ["300", "600"],
   subsets: ["latin"],
   variable: "--font-roboto-condensed",
 });

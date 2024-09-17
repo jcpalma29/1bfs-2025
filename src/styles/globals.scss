@@ -8,6 +8,7 @@
 @import "./custom/variable";
 @import "./custom/success";
 @import "./custom/drag-drop-file-input";
+@import "./custom/accourdion";
 
 html,
 body,
@@ -208,6 +209,10 @@ video {
     border-radius: 0 0.375rem 0.375rem 0 !important;
     border-left: 0 !important;
   }
+}
+
+.bg-track-color {
+  background-color: #00232f;
 }
 
 .z-4 {
