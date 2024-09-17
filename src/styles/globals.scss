@@ -69,6 +69,7 @@ h1 {
   object-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  height: -webkit-fill-available;
 }
 
 .landing-content {
@@ -154,6 +155,10 @@ video {
   &:focus {
     box-shadow: none !important;
   }
+}
+
+.fs-18px {
+  font-size: 18px;
 }
 
 .navbar-toggler-icon {
