@@ -178,6 +178,17 @@ video {
 .img-bg-container {
   position: absolute;
   height: -webkit-fill-available;
+  height: 100%;
+  width: 100%;
+  background-repeat: no-repeat;
+  object-fit: cover;
+  object-position: center;
+  background-size: cover;
+}
+
+.video-thumbnail {
+  height: -webkit-fill-available;
+  height: 100%;
   width: 100%;
   background-repeat: no-repeat;
   object-fit: cover;

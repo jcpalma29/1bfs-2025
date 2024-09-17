@@ -29,12 +29,8 @@ export const VideoPlayer = ({ src, thumbnail }: VideoProps) => {
         <div
           style={{
             backgroundImage: `url(${thumbnail})`,
-            backgroundRepeat: `no-repeat`,
-            objectFit: "cover",
-            objectPosition: "center",
-            backgroundSize: "cover",
-            height: "-webkit-fill-available",
           }}
+          className="video-thumbnail"
         />
       )}
       <ReactPlayer
