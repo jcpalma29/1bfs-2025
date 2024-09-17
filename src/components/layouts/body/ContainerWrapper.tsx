@@ -23,7 +23,10 @@ export const ContainerWrapper = ({
   return (
     <Container fluid className="p-0 ">
       <Row>
-        <Col style={{ height }} className={`d-flex position-relative`}>
+        <Col
+          style={{ minHeight: height, height }}
+          className={`d-flex position-relative`}
+        >
           {isVideo ? (
             <VideoPlayer
               src={src || ""}
@@ -34,19 +37,15 @@ export const ContainerWrapper = ({
             <div
               style={{
                 backgroundImage: `url(${src})`,
-                height,
               }}
               className="bg-image"
             />
           ) : null}
           <GradientBackground>
             <NavHeader />
-            <Container
-              fluid={"xl"}
-              className=" d-flex flex-grow-1 align-items-center align-content-center"
-            >
+            <Container fluid={"xl"} className=" ">
               <Row className="mb-5">
-                <Col className="mb-5">{children}</Col>
+                <Col className="my-5 mb-5">{children}</Col>
               </Row>
             </Container>
           </GradientBackground>

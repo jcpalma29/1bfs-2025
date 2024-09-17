@@ -20,12 +20,15 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
     setPlaying(true);
   }, []);
   return (
-    <div style={{ width: "100%", position: "absolute" }} className="z-1">
+    <div
+      style={{ width: "100%", position: "absolute", minHeight: height, height }}
+      className="z-1"
+    >
       {isPlaying ? null : (
         <div
           style={{
             backgroundImage: `url(${thumbnail})`,
-            height: "85vh",
+            height,
           }}
           className="bg-image"
         />
@@ -38,8 +41,8 @@ export const VideoPlayer = ({ src, height, thumbnail }: VideoProps) => {
         style={{ zIndex: -1 }}
         url={src}
         muted={true}
+        height={"100%"}
         width={"100%"}
-        height={height}
         controls={false}
         loop={true}
         onReady={() => {

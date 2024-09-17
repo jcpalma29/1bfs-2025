@@ -67,6 +67,7 @@ h1 {
   position: absolute;
   object-fit: contain;
   object-position: center;
+  height: -webkit-fill-available;
 }
 
 .landing-content {

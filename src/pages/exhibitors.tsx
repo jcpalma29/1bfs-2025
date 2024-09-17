@@ -15,26 +15,24 @@ export default function Exhibitors() {
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <div className="container-fluid gx-0 mb-0 mt-0">
+      <div className="container-fluid gx-0 p-0 mb-0 mt-0">
         <Layout>
           <ContainerWrapper height="85vh" src="/static/images/bg-exhibit.png">
-            <Container className="align-items-center d-flex  ">
+            <Container className="align-items-center  ">
               <Row>
-                <Col className="d-flex  flex-grow-1 flex-column">
+                <Col md={8} lg={8} sm={10} xs={12} className=" flex-column">
                   <h1
                     className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
                   >
-                    SHOWCASE YOUR BRAND
-                    <br /> TO A GLOBAL AUDIENCE
+                    SHOWCASE YOUR BRAND TO A GLOBAL AUDIENCE
                   </h1>
                   <p
                     className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text `}
                   >
                     Join us at the 1 Billion Followers Summit and take advantage
-                    <br /> of an unparalleled platform to showcase your brand,
-                    <br /> products, and services to over 30,000 influencers,
-                    content
-                    <br /> creators, and industry leaders from around the world.
+                    of an unparalleled platform to showcase your brand,
+                    products, and services to over 30,000 influencers, content
+                    creators, and industry leaders from around the world.
                   </p>
                   <Link
                     href={
