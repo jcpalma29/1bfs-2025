@@ -34,30 +34,25 @@ export default function Sponsors({ appData }: PageProps) {
         <ContainerWrapper height="85vh" src="/static/images/bg-partner.png">
           <Container className="align-items-center d-flex  ">
             <Row>
-              <Col className="d-flex  flex-grow-1 flex-column">
+              <Col md={8} lg={8} sm={10} xs={12} className="flex-column">
                 <h1
                   className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
                 >
-                  UNLOCK UNMATCHED
-                  <br /> OPPORTUNITIES
+                  UNLOCK UNMATCHED OPPORTUNITIES
                 </h1>
                 <p
                   className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text`}
                 >
                   Join the world’s most influential gathering of digital content
-                  <br />
                   creators, industry pioneers, and thought leaders. Partnering
-                  with
-                  <br />
-                  the 1 Billion Followers Summit places your brand at the
-                  forefront of
-                  <br />
-                  innovation and creativity, offering unparalleled exposure and
-                  <br />
-                  engagement opportunities.
+                  with the 1 Billion Followers Summit places your brand at the
+                  forefront of innovation and creativity, offering unparalleled
+                  exposure and engagement opportunities.
                 </p>
                 <Link
-                  href={"https://1bfs.typeform.com/to/HR2dQTLJ"}
+                  href={
+                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                  }
                   target="_blank"
                   className={monumentExtendedRegular.className}
                 >

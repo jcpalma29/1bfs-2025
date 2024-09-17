@@ -69,6 +69,7 @@ h1 {
   object-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  height: -webkit-fill-available;
 }
 
 .landing-content {

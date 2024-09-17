@@ -35,33 +35,26 @@ export default function Speakers({ appData }: PageProps) {
         <ContainerWrapper height="85vh" src="/static/images/bg-speaker.png">
           <Container className="align-items-center d-flex  ">
             <Row>
-              <Col className="d-flex  flex-grow-1 flex-column">
+              <Col md={8} lg={8} sm={10} xs={12} className="flex-column">
                 <h1
                   className={`text-white ${monumentExtendedBold.className} heading-tagline-text mb-3`}
                 >
-                  SHARE YOUR VISION
-                  <br />
-                  WITH THE WORLD
+                  SHARE YOUR VISION WITH THE WORLD
                 </h1>
                 <p
                   className={`text-white ${robotoCondensed.className} mb-4 heading-subtitle-text`}
                 >
                   Are you a trailblazer in your field with groundbreaking ideas
-                  and insights?
-                  <br />
-                  The 2025 1 Billion Followers Summit is your platform to
-                  influence and
-                  <br />
-                  engage a global community of influencers, content creators,
-                  and
-                  <br />
-                  digital innovators. Join us and leave your mark on the future
-                  of
-                  <br />
-                  digital content and creativity.
+                  and insights? The 2025 1 Billion Followers Summit is your
+                  platform to influence and engage a global community of
+                  influencers, content creators, and digital innovators. Join us
+                  and leave your mark on the future of digital content and
+                  creativity.
                 </p>
                 <Link
-                  href={"https://1bfs.typeform.com/to/TDEan8GU"}
+                  href={
+                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                  }
                   target="_blank"
                   className={monumentExtendedRegular.className}
                 >
