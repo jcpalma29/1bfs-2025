@@ -29,14 +29,14 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
           >
             <Accordion.Item eventKey={i.toString()}>
               <Accordion.Header
-                className={`${
+                className={` ${
                   robotoCondensed.className
                 } bg-${_location.slug?.toLowerCase()}`}
               >
-                {_location.name}
+                {_location.name.toUpperCase()}
               </Accordion.Header>
               <Accordion.Body
-                className={`text-white ${robotoCondensed.className}`}
+                className={`text-white  ${robotoCondensed.className}`}
               >
                 {_location.description}
               </Accordion.Body>
@@ -71,7 +71,7 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
               }}
             >
               <h1
-                className={`text-white c-accordion-title ${robotoCondensed.className}`}
+                className={`text-white text-uppercase c-accordion-title ${robotoCondensed.className}`}
               >
                 {_location.name}
               </h1>
