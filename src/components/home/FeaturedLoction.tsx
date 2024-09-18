@@ -33,7 +33,7 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
                   robotoCondensed.className
                 } bg-${_location.slug?.toLowerCase()}`}
               >
-                {_location.name.toUpperCase()}
+                {_location.name}
               </Accordion.Header>
               <Accordion.Body
                 className={`text-white  ${robotoCondensed.className}`}
