@@ -97,7 +97,6 @@ export default function Home({ appData, partners, locations }: PageProps) {
 
         <StatsSection />
         <AboutUs />
-
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />
         )}

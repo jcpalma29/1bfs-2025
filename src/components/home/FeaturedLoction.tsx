@@ -1,5 +1,9 @@
 import { Location } from "@/data/types/Location";
-import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
+import {
+  monumentExtendedRegular,
+  robotoCondensed,
+  robotoCondensedBold,
+} from "@/utils/Fonts";
 import clsx from "clsx";
 import { useCallback, useState } from "react";
 import { Accordion, Col, Collapse, Container, Row } from "react-bootstrap";
@@ -30,7 +34,13 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
             <Accordion.Item eventKey={i.toString()}>
               <Accordion.Header
                 className={` ${
-                  robotoCondensed.className
+                  key
+                    ? key === i.toString()
+                      ? robotoCondensedBold.className
+                      : robotoCondensed.className
+                    : i === 0
+                    ? robotoCondensedBold.className
+                    : robotoCondensed.className
                 } bg-${_location.slug?.toLowerCase()}`}
               >
                 {_location.name}
@@ -71,7 +81,11 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
               }}
             >
               <h1
-                className={`text-white text-uppercase c-accordion-title ${robotoCondensed.className}`}
+                className={`text-white text-uppercase c-accordion-title ${
+                  key === _location?.slug?.toLowerCase()
+                    ? robotoCondensedBold.className
+                    : robotoCondensed.className
+                }`}
               >
                 {_location.name}
               </h1>
