@@ -115,11 +115,7 @@ const FeaturedLocation = ({ location }: SectionProps) => {
                         >
                           TECHNOLOGY TRACK
                         </h1>
-                        <h1
-                          className={`text-white ${robotoCondensed.className}`}
-                        >
-                          +
-                        </h1>
+                        <div className={"c-accordion-caret"} />
                       </div>
                     </Col>
                     <Col
@@ -140,11 +136,7 @@ const FeaturedLocation = ({ location }: SectionProps) => {
                         >
                           CONTENT TRACK
                         </h1>
-                        <h1
-                          className={`text-white ${robotoCondensed.className}`}
-                        >
-                          +
-                        </h1>
+                        <div className={"c-accordion-caret"} />
                       </div>
                     </Col>
                     <Col
@@ -165,11 +157,7 @@ const FeaturedLocation = ({ location }: SectionProps) => {
                         >
                           ECONOMY TRACK
                         </h1>
-                        <h1
-                          className={`text-white ${robotoCondensed.className}`}
-                        >
-                          +
-                        </h1>
+                        <div className={"c-accordion-caret"} />
                       </div>
                     </Col>
                   </Row>
