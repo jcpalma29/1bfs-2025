@@ -22,6 +22,7 @@ import { Partner } from "@/data/types/Partner";
 import FeaturedLocation from "@/components/home/FeaturedLoction";
 import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
+import FeaturedSpeaker from "@/components/home/FeaturedSpeaker";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -97,7 +98,7 @@ export default function Home({ appData, partners, locations }: PageProps) {
 
         <StatsSection />
         <AboutUs />
-
+        {/* <FeaturedSpeaker /> */}
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />
         )}
