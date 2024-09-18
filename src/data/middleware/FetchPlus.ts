@@ -7,10 +7,10 @@ const fetchPlus = (url: string, options?: any): Promise<Response> => {
     ...{
       headers: {
         "x-organization": ORGANIZATION_CODE,
+        "Content-Type": "application/json",
       },
     },
   };
-
   return fetch(parseURL, parseOptions);
 };
 
