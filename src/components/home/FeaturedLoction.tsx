@@ -12,84 +12,95 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
   const [eventKey, setEventKey] = useState<string>("technology");
   const [mobileKey, setMobileKey] = useState<string>("");
 
-  const mobileAccordionContent = useCallback((key: string) => {
-    return locations?.map((_location, i) => {
-      return (
-        <Accordion
-          className="c-accordion"
-          defaultActiveKey={"0"}
-          activeKey={key || "0"}
-          onSelect={(eventkey) => {
-            if (eventkey) {
-              setMobileKey(eventkey?.toString());
-            }
-          }}
-        >
-          <Accordion.Item eventKey={i.toString()}>
-            <Accordion.Header
-              className={`${
-                robotoCondensed.className
-              } bg-${_location.slug?.toLowerCase()}`}
-            >
-              {_location.name}
-            </Accordion.Header>
-            <Accordion.Body
-              className={`text-white ${robotoCondensed.className}`}
-            >
-              {_location.description}
-            </Accordion.Body>
-          </Accordion.Item>
-        </Accordion>
-      );
-    });
-  }, []);
-
-  const accordionHeadings = useCallback((key: string) => {
-    return locations?.map((_location, i) => {
-      return (
-        <Col
-          sm={4}
-          className={clsx(
-            `c-accordion-item bg-${_location.slug?.toLowerCase()}`,
-            `${key === _location.slug?.toLowerCase() && "active"}`
-          )}
-        >
-          <div
-            className="c-accordion-body d-flex flex-column justify-content-between px-3 py-4"
-            aria-controls={`expand-key-${_location.slug?.toLowerCase()}`}
-            aria-expanded={key === _location.slug?.toLowerCase()}
-            onClick={() => {
-              if (_location?.slug) {
-                setEventKey(_location.slug.toLowerCase());
+  const mobileAccordionContent = useCallback(
+    (key: string) => {
+      return locations?.map((_location, i) => {
+        return (
+          <Accordion
+            key={i}
+            className="c-accordion"
+            defaultActiveKey={"0"}
+            activeKey={key || "0"}
+            onSelect={(eventkey) => {
+              if (eventkey) {
+                setMobileKey(eventkey?.toString());
               }
             }}
           >
-            <h1
-              className={`text-white c-accordion-title ${robotoCondensed.className}`}
-            >
-              {_location.name}
-            </h1>
-            <div className={"c-accordion-caret"} />
-          </div>
-        </Col>
-      );
-    });
-  }, []);
+            <Accordion.Item eventKey={i.toString()}>
+              <Accordion.Header
+                className={`${
+                  robotoCondensed.className
+                } bg-${_location.slug?.toLowerCase()}`}
+              >
+                {_location.name}
+              </Accordion.Header>
+              <Accordion.Body
+                className={`text-white ${robotoCondensed.className}`}
+              >
+                {_location.description}
+              </Accordion.Body>
+            </Accordion.Item>
+          </Accordion>
+        );
+      });
+    },
+    [locations]
+  );
 
-  const collapsedDescription = useCallback((key: string) => {
-    return locations?.map((_location, i) => {
-      return (
-        <Collapse in={key === _location?.slug?.toLowerCase()}>
-          <div
-            id={`expand-key-${_location?.slug?.toLowerCase()}`}
-            className={`my-5 mx-2 fs-regular fs-3 text-white ${robotoCondensed.className}`}
+  const accordionHeadings = useCallback(
+    (key: string) => {
+      return locations?.map((_location, i) => {
+        return (
+          <Col
+            key={i}
+            sm={4}
+            className={clsx(
+              `c-accordion-item bg-${_location.slug?.toLowerCase()}`,
+              `${key === _location.slug?.toLowerCase() && "active"}`
+            )}
           >
-            <p>{_location.description}</p>
-          </div>
-        </Collapse>
-      );
-    });
-  }, []);
+            <div
+              className="c-accordion-body d-flex flex-column justify-content-between px-3 py-4"
+              aria-controls={`expand-key-${_location.slug?.toLowerCase()}`}
+              aria-expanded={key === _location.slug?.toLowerCase()}
+              onClick={() => {
+                if (_location?.slug) {
+                  setEventKey(_location.slug.toLowerCase());
+                }
+              }}
+            >
+              <h1
+                className={`text-white c-accordion-title ${robotoCondensed.className}`}
+              >
+                {_location.name}
+              </h1>
+              <div className={"c-accordion-caret"} />
+            </div>
+          </Col>
+        );
+      });
+    },
+    [locations]
+  );
+
+  const collapsedDescription = useCallback(
+    (key: string) => {
+      return locations?.map((_location, i) => {
+        return (
+          <Collapse key={i} in={key === _location?.slug?.toLowerCase()}>
+            <div
+              id={`expand-key-${_location?.slug?.toLowerCase()}`}
+              className={`my-5 mx-2 fs-regular fs-3 text-white ${robotoCondensed.className}`}
+            >
+              <p>{_location.description}</p>
+            </div>
+          </Collapse>
+        );
+      });
+    },
+    [locations]
+  );
 
   return (
     <Container fluid className="px-0 bg-track-color">
