@@ -7,6 +7,7 @@ const GetLocations = async (): Promise<Location[]> => {
     const res = await fetchPlus(`/location/event/${EVENT_CODE}`, {
       method: "POST",
       body: JSON.stringify({ filters: { isFeatured: true } }),
+      headers: { "Content-Type": "application/json" },
     });
 
     const data: Location[] = await res.json();
