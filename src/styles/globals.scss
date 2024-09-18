@@ -8,6 +8,7 @@
 @import "./custom/variable";
 @import "./custom/success";
 @import "./custom/drag-drop-file-input";
+@import "./custom/accourdion";
 
 html,
 body,
@@ -210,11 +211,23 @@ video {
   }
 }
 
+.bg-track-color {
+  background-color: #00232f;
+}
+
 .z-4 {
   z-index: 4 !important;
 }
 .z-10 {
   z-index: 10 !important;
+}
+
+.fs-regular {
+  font-weight: 300 !important;
+}
+
+.c--body {
+  min-height: 300px;
 }
 
 @media (max-width: 991px) {

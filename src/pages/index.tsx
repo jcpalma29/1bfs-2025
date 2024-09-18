@@ -19,6 +19,7 @@ import AboutUs from "@/components/home/AboutUs";
 import OurPartners from "@/components/home/OurPartners";
 import { GetPartners } from "@/data/api/Partners";
 import { Partner } from "@/data/types/Partner";
+import FeaturedLocation from "@/components/home/FeaturedLoction";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -92,6 +93,7 @@ export default function Home({ appData, partners }: PageProps) {
 
         <StatsSection />
         <AboutUs />
+        <FeaturedLocation />
         {partners && partners?.length > 0 && (
           <OurPartners partners={partners} />
         )}

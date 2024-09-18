@@ -1,0 +1,188 @@
+.c-accordion {
+  .c-accordion-item {
+    height: 250px;
+    background-color: #00232f;
+    border: 1px solid #fff;
+    border-collapse: collapse !important;
+    box-shadow: none !important;
+    font-weight: 300;
+    text-align: left;
+    &:first-child {
+      border-right: 0 !important;
+    }
+    &:last-child {
+      border-left: 0 !important;
+    }
+    .c-accordion-body {
+      height: 100%;
+    }
+    &.bg-tech,
+    &.bg-content,
+    &.bg-economy {
+      &:hover {
+        h1 {
+          font-weight: 600;
+        }
+      }
+      &.active {
+        height: 278px;
+        border-bottom: 0 !important;
+        .c-accordion-body {
+          height: 90%;
+          h1 {
+            font-weight: 600;
+          }
+        }
+      }
+    }
+    &.bg-tech {
+      &:hover {
+        background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
+      }
+      &.active {
+        background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
+        clip-path: polygon(
+          50% 0%,
+          100% 0,
+          100% 90%,
+          24% 90%,
+          17% 100%,
+          10% 90%,
+          0 90%,
+          0 0
+        );
+      }
+    }
+    &.bg-content {
+      &:hover {
+        background: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
+      }
+      &.active {
+        background: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
+        clip-path: polygon(
+          50% 0%,
+          100% 0,
+          100% 90%,
+          24% 90%,
+          17% 100%,
+          10% 90%,
+          0 90%,
+          0 0
+        );
+      }
+    }
+    &.bg-economy {
+      &:hover {
+        background: linear-gradient(45deg, #4565bb 20%, #246fe6 45%, #0321b3);
+      }
+      &.active {
+        background: linear-gradient(45deg, #4565bb 20%, #246fe6 45%, #0321b3);
+        clip-path: polygon(
+          50% 0%,
+          100% 0,
+          100% 90%,
+          24% 90%,
+          17% 100%,
+          10% 90%,
+          0 90%,
+          0 0
+        );
+      }
+    }
+  }
+
+  &.accordion {
+    border: 0 !important;
+    .accordion-item {
+      border-radius: 0 !important;
+      border: 1px solid #fff;
+      border-collapse: collapse !important;
+      background-color: #00232f;
+      box-shadow: none !important;
+      font-weight: 300;
+
+      .accordion-header {
+        .accordion-button {
+          font-size: 22px;
+          border-radius: 0 !important;
+          border: 0;
+          box-shadow: none !important;
+          background-color: #00232f;
+          color: #fff;
+          &:not(.collapsed) {
+            font-weight: 600;
+            padding-bottom: 28px !important;
+            &::after {
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='%23ffffff' id='minus'%3E%3Cpath d='M0 3v2h8V3H0z'%3E%3C/path%3E%3C/svg%3E%0A");
+            }
+          }
+          &::after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xml:space='preserve' width='512' height='512' fill='%23ffffff' id='plus'%3E%3Cpath d='M448 224H288V64h-64v160H64v64h160v160h64V288h160z'%3E%3C/path%3E%3C/svg%3E%0A");
+          }
+        }
+      }
+
+      .bg-tech.accordion-header {
+        .accordion-button {
+          &:not(.collapsed) {
+            background: linear-gradient(
+              90deg,
+              #55cea4 15%,
+              #0babb1 50%,
+              #0783e4
+            );
+            clip-path: polygon(
+              50% 0%,
+              100% 0,
+              100% 80%,
+              24% 80%,
+              17% 100%,
+              10% 80%,
+              0 80%,
+              0 0
+            );
+          }
+        }
+      }
+      .bg-content.accordion-header {
+        .accordion-button {
+          &:not(.collapsed) {
+            background: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
+            clip-path: polygon(
+              50% 0%,
+              100% 0,
+              100% 80%,
+              24% 80%,
+              17% 100%,
+              10% 80%,
+              0 80%,
+              0 0
+            ) !important;
+          }
+        }
+      }
+      .bg-economy.accordion-header {
+        .accordion-button {
+          &:not(.collapsed) {
+            background: linear-gradient(
+              45deg,
+              #4565bb 20%,
+              #246fe6 45%,
+              #0321b3
+            );
+            clip-path: polygon(
+              50% 0%,
+              100% 0,
+              100% 80%,
+              24% 80%,
+              17% 100%,
+              10% 80%,
+              0 80%,
+              0 0
+            ) !important;
+          }
+        }
+      }
+    }
+  }
+}
