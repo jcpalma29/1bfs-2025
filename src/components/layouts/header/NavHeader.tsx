@@ -111,7 +111,7 @@ export const NavHeader = ({}: NavHeaderProps) => {
               />
               <Navbar className="hide-data-toggle">
                 <Nav className="ms-auto">
-                  <Stack direction="horizontal" gap={3}>
+                  <Stack direction="horizontal" gap={2}>
                     {menuItems}
                   </Stack>
                 </Nav>

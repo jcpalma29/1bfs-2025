@@ -1,4 +1,3 @@
-"use client";
 import { Col, Container, Row } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
@@ -9,21 +8,21 @@ const AboutUs = () => {
         <Col
           style={{
             minHeight: "65vh",
-            height: "65vh",
+            overflow: "hidden",
           }}
           className="d-flex flex-column position-relative"
         >
           <div
             style={{
               backgroundImage: "url(/static/images/bg-about-us.png)",
-              zIndex: -1,
-              position: "absolute",
-              height: "100%",
-              width: "100%",
             }}
+            className="img-bg-container"
           />
 
-          <Container className="d-flex flex-grow-1 z-2 flex-column justify-content-center">
+          <Container
+            className="d-flex flex-grow-1 py-5 z-2 flex-column justify-content-center"
+            style={{ height: "100%" }}
+          >
             <Row>
               <Col className="flex-column">
                 <Container>
@@ -44,10 +43,10 @@ const AboutUs = () => {
                             <h3
                               className={`text-white ${robotoCondensed.className}`}
                             >
-                              The 1 Billion Followers Summit is an unparalleled
+                              {`The 1 Billion Followers Summit is an unparalleled
                               three-days experience, converging the world's top
                               creators and industry experts for entertainment
-                              and professional growth.
+                              and professional growth.`}
                             </h3>
                           </Col>
                         </Row>

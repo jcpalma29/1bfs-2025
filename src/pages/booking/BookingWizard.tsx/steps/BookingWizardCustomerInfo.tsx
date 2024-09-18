@@ -72,7 +72,7 @@ BookingWizardCustomerInfoProps) => {
     useAuthStepperState();
   // const [authToken, setAuthToken] = useState<string>();
   const dispatch = useDispatch();
-  const [isLoad, setIsLoad] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const sendRequestByOTP = useCallback(
     async (
@@ -81,8 +81,9 @@ BookingWizardCustomerInfoProps) => {
       authToken: string
     ) => {
       if (otp && authToken) {
+        setIsLoading(true);
+
         try {
-          setIsLoad(true);
           const { data } = await validateMfa(otp, authToken);
           dispatch(actions.login(data.token));
           const verifiedUser = await VerifyCustomerBookingAuthToken(data.token);
@@ -96,7 +97,7 @@ BookingWizardCustomerInfoProps) => {
           formik.setStatus("Invalid OTP");
           return false;
         } finally {
-          setIsLoad(false);
+          setIsLoading(false);
         }
       }
       return false;
@@ -174,6 +175,7 @@ BookingWizardCustomerInfoProps) => {
               variant="info"
               type="button"
               onClick={handlePreviousClick}
+              disabled={isLoading}
             >
               <span className={`ps-2  ${monumentExtendedRegular.className}`}>
                 Previous
@@ -187,11 +189,11 @@ BookingWizardCustomerInfoProps) => {
                 className={`w-100 ${monumentExtendedRegular.className}`}
                 variant="primary"
                 type="button"
-                disabled={isLoad}
+                disabled={isLoading}
                 // onKeyPress={handleFormKeyPress}
                 onClick={handleNextClick}
               >
-                <LoadingSpinner loading={isLoad} spinnerOnly />
+                <LoadingSpinner loading={isLoading} spinnerOnly />
                 <span className={`ps-2  ${monumentExtendedRegular.className}`}>
                   Next
                 </span>
