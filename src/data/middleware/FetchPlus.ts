@@ -1,16 +1,15 @@
 import { API_URL, ORGANIZATION_CODE } from "@/config/env";
 
 const fetchPlus = (url: string, options?: any): Promise<Response> => {
-  const parseURL = `${API_URL}${url}`;
-  const parseOptions = {
-    ...options,
-    ...{
-      headers: {
-        "x-organization": ORGANIZATION_CODE,
-      },
-    },
-  };
+  const reqHeaders = new Headers();
+  reqHeaders.set("x-organization", ORGANIZATION_CODE);
+  if (options?.headers && typeof options?.headers === "object") {
+    for (const [key, value] of Object.entries(options?.headers))
+      if (value && typeof value === "string") reqHeaders.set(key, value);
+  }
 
+  const parseURL = `${API_URL}${url}`;
+  const parseOptions = { ...options, headers: reqHeaders };
   return fetch(parseURL, parseOptions);
 };
 

@@ -9,7 +9,13 @@ const montserrat = Montserrat({
 });
 
 const robotoCondensed = Roboto_Condensed({
-  weight: "300",
+  weight: ["300"],
+  subsets: ["latin"],
+  variable: "--font-roboto-condensed",
+});
+
+const robotoCondensedBold = Roboto_Condensed({
+  weight: ["700"],
   subsets: ["latin"],
   variable: "--font-roboto-condensed",
 });
@@ -31,4 +37,5 @@ export {
   robotoCondensed,
   monumentExtendedBold,
   monumentExtendedRegular,
+  robotoCondensedBold,
 };
