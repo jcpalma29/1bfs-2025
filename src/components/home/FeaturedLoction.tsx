@@ -1,20 +1,14 @@
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
-import { ReactNode, useMemo } from "react";
-import {
-  Accordion,
-  Button,
-  ButtonGroup,
-  Col,
-  Container,
-  Row,
-  Stack,
-} from "react-bootstrap";
+import clsx from "clsx";
+import { useState } from "react";
+import { Accordion, Col, Collapse, Container, Row } from "react-bootstrap";
 
 interface SectionProps {
   location?: [];
 }
 
 const FeaturedLocation = ({ location }: SectionProps) => {
+  const [eventKey, setEventKey] = useState<string>("tech");
   return (
     <Container fluid className="px-0 bg-track-color">
       <Row>
@@ -38,10 +32,10 @@ const FeaturedLocation = ({ location }: SectionProps) => {
             </Row>
             <Row className="d-block d-sm-none">
               <Col>
-                <Accordion className="mobile" defaultActiveKey="0">
+                <Accordion className="c-accordion" defaultActiveKey="0">
                   <Accordion.Item eventKey="0">
                     <Accordion.Header
-                      className={`${robotoCondensed.className}`}
+                      className={`${robotoCondensed.className} bg-tech`}
                     >
                       TECHNOLOGY TRACK
                     </Accordion.Header>
@@ -60,7 +54,7 @@ const FeaturedLocation = ({ location }: SectionProps) => {
                   </Accordion.Item>
                   <Accordion.Item eventKey="1">
                     <Accordion.Header
-                      className={`${robotoCondensed.className}`}
+                      className={`${robotoCondensed.className} bg-content`}
                     >
                       CONTENT TRACK
                     </Accordion.Header>
@@ -79,7 +73,7 @@ const FeaturedLocation = ({ location }: SectionProps) => {
                   </Accordion.Item>
                   <Accordion.Item eventKey="3">
                     <Accordion.Header
-                      className={`${robotoCondensed.className}`}
+                      className={`${robotoCondensed.className} bg-economy`}
                     >
                       ECONOMY TRACK
                     </Accordion.Header>
@@ -99,64 +93,130 @@ const FeaturedLocation = ({ location }: SectionProps) => {
                 </Accordion>
               </Col>
             </Row>
-            <Row className="d-none d-sm-block my-5">
+            <Row className="d-none d-sm-block mt-5">
               <Col>
-                <ButtonGroup aria-label="Feature Location" className="desktop">
-                  <Button className="bg-tech">
-                    <Stack gap={5} className="p-3">
-                      <Col>
+                <Container className="px-0">
+                  <Row className="c-accordion">
+                    <Col
+                      sm={4}
+                      className={clsx(
+                        "c-accordion-item bg-tech",
+                        `${eventKey === "tech" && "active"}`
+                      )}
+                    >
+                      <div
+                        className="c-accordion-body d-flex flex-column justify-content-between px-3 py-4"
+                        aria-controls="expand-key-tech"
+                        aria-expanded={eventKey === "tech"}
+                        onClick={() => setEventKey("tech")}
+                      >
                         <h1
                           className={`text-white ${robotoCondensed.className}`}
                         >
                           TECHNOLOGY TRACK
                         </h1>
-                      </Col>
-                      <Col className="align-content-end">
                         <h1
                           className={`text-white ${robotoCondensed.className}`}
                         >
                           +
                         </h1>
-                      </Col>
-                    </Stack>
-                  </Button>
-                  <Button className="bg-content active">
-                    <Stack gap={5} className="p-3">
-                      <Col>
+                      </div>
+                    </Col>
+                    <Col
+                      sm={4}
+                      className={clsx(
+                        "c-accordion-item bg-content",
+                        `${eventKey === "content" && "active"}`
+                      )}
+                    >
+                      <div
+                        className="c-accordion-body d-flex flex-column justify-content-between px-3 py-4"
+                        aria-controls="expand-key-content"
+                        aria-expanded={eventKey === "content"}
+                        onClick={() => setEventKey("content")}
+                      >
                         <h1
                           className={`text-white ${robotoCondensed.className}`}
                         >
                           CONTENT TRACK
                         </h1>
-                      </Col>
-                      <Col className="align-content-end">
                         <h1
                           className={`text-white ${robotoCondensed.className}`}
                         >
                           +
                         </h1>
-                      </Col>
-                    </Stack>
-                  </Button>
-                  <Button className="bg-economy">
-                    <Stack gap={5} className="p-3">
-                      <Col>
+                      </div>
+                    </Col>
+                    <Col
+                      sm={4}
+                      className={clsx(
+                        "c-accordion-item bg-economy",
+                        `${eventKey === "economy" && "active"}`
+                      )}
+                    >
+                      <div
+                        className="c-accordion-body d-flex flex-column justify-content-between px-3 py-4"
+                        aria-controls="expand-key-economy"
+                        aria-expanded={eventKey === "economy"}
+                        onClick={() => setEventKey("economy")}
+                      >
                         <h1
                           className={`text-white ${robotoCondensed.className}`}
                         >
                           ECONOMY TRACK
                         </h1>
-                      </Col>
-                      <Col className="align-content-end">
                         <h1
                           className={`text-white ${robotoCondensed.className}`}
                         >
                           +
                         </h1>
-                      </Col>
-                    </Stack>
-                  </Button>
-                </ButtonGroup>
+                      </div>
+                    </Col>
+                  </Row>
+                  <Row>
+                    <Col className="c--body">
+                      <Collapse in={eventKey === "tech"}>
+                        <div
+                          id="expand-key-tech"
+                          className={`my-5 mx-2 fs-regular text-white ${robotoCondensed.className}`}
+                        >
+                          <p>
+                            Anim pariatur cliche reprehenderit, enim eiusmod
+                            high life accusamus terry richardson ad squid. Nihil
+                            anim keffiyeh helvetica, craft beer labore wes
+                            anderson cred nesciunt sapiente ea proident. Anim
+                            pariatur cliche reprehenderit, enim eiusmod high
+                            life accusamus terry richardson ad squid. Nihil anim
+                            keffiyeh helvetica, craft beer labore wes anderson
+                            cred nesciunt sapiente ea proident.
+                          </p>
+                        </div>
+                      </Collapse>
+                      <Collapse in={eventKey === "content"}>
+                        <div
+                          id="expand-key-content"
+                          className={`my-5 mx-2 fs-regular text-white ${robotoCondensed.className}`}
+                        >
+                          Anim pariatur cliche reprehenderit, enim eiusmod high
+                          life accusamus terry richardson ad squid. Nihil anim
+                          keffiyeh helvetica, craft beer labore wes anderson
+                          cred nesciunt sapiente ea proident.
+                        </div>
+                      </Collapse>
+                      <Collapse in={eventKey === "economy"}>
+                        <div
+                          id="expand-key-economy"
+                          className={`my-5 mx-2 fs-regular text-white ${robotoCondensed.className}`}
+                        >
+                          Anim pariatur cliche reprehenderit, enim eiusmod high
+                          life accusamus terry richardson ad squid. Nihil anim
+                          keffiyeh helvetica, craft beer labore wes anderson
+                          cred nesciunt sapiente ea proident.
+                        </div>
+                      </Collapse>
+                    </Col>
+                  </Row>
+                </Container>
               </Col>
             </Row>
           </Container>

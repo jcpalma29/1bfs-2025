@@ -222,6 +222,14 @@ video {
   z-index: 10 !important;
 }
 
+.fs-regular {
+  font-weight: 300 !important;
+}
+
+.c--body {
+  min-height: 300px;
+}
+
 @media (max-width: 991px) {
   .navbar-expand-lg .hide-data-toggle {
     display: none;
