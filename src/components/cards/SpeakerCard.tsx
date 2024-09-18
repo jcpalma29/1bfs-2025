@@ -24,7 +24,7 @@ const SpeakerCard = () => {
               </Card.Title>
               <Card.Text className={`${robotoCondensed.className}`}>
                 Some quick example text to build on the card title and make up
-                the bulk of the card's content.
+                the bulk of the cards content.
               </Card.Text>
             </Card.Body>
           </Card>
@@ -47,7 +47,7 @@ const SpeakerCard = () => {
               </Card.Title>
               <Card.Text className={`${robotoCondensed.className}`}>
                 Some quick example text to build on the card title and make up
-                the bulk of the card's content.
+                the bulk of the cards content.
               </Card.Text>
             </Card.Body>
           </Card>
@@ -70,7 +70,7 @@ const SpeakerCard = () => {
               </Card.Title>
               <Card.Text className={`${robotoCondensed.className}`}>
                 Some quick example text to build on the card title and make up
-                the bulk of the card's content.
+                the bulk of the cards content.
               </Card.Text>
             </Card.Body>
           </Card>
