@@ -16,6 +16,7 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
     return locations?.map((_location, i) => {
       return (
         <Accordion
+          key={i}
           className="c-accordion"
           defaultActiveKey={"0"}
           activeKey={key || "0"}
@@ -48,6 +49,7 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
     return locations?.map((_location, i) => {
       return (
         <Col
+          key={i}
           sm={4}
           className={clsx(
             `c-accordion-item bg-${_location.slug?.toLowerCase()}`,
@@ -79,7 +81,7 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
   const collapsedDescription = useCallback((key: string) => {
     return locations?.map((_location, i) => {
       return (
-        <Collapse in={key === _location?.slug?.toLowerCase()}>
+        <Collapse key={i} in={key === _location?.slug?.toLowerCase()}>
           <div
             id={`expand-key-${_location?.slug?.toLowerCase()}`}
             className={`my-5 mx-2 fs-regular fs-3 text-white ${robotoCondensed.className}`}
