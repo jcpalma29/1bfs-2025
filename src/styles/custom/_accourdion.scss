@@ -21,7 +21,7 @@
         height: 30px;
       }
     }
-    &.bg-tech,
+    &.bg-technology,
     &.bg-content,
     &.bg-economy {
       &:hover {
@@ -46,7 +46,7 @@
       }
     }
 
-    &.bg-tech {
+    &.bg-technology {
       &:hover {
         background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
       }
@@ -133,7 +133,7 @@
         }
       }
 
-      .bg-tech.accordion-header {
+      .bg-technology.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
             background: linear-gradient(
@@ -196,5 +196,23 @@
         }
       }
     }
+  }
+}
+
+@media (min-width: 576px) {
+  .c-accordion-title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 632px) {
+  .c-accordion-title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .c-accordion-title {
+    font-size: 1.8rem;
   }
 }
