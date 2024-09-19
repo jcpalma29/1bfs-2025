@@ -1,6 +1,7 @@
 import { PUBLIC_FILE_URL } from "@/config/env";
 import { Speaker } from "@/data/types/Speaker";
-import { monumentExtendedBold, robotoCondensed } from "@/utils/Fonts";
+import { useBreakpoint } from "@/hooks/useBreakPoints";
+import { robotoCondensed } from "@/utils/Fonts";
 import React, { useMemo } from "react";
 import { Card, Col, Container, Row } from "react-bootstrap";
 interface SpeakerProps {
@@ -8,6 +9,7 @@ interface SpeakerProps {
   idx?: number;
 }
 const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
+  const { isMobile } = useBreakpoint();
   const imageUrl = useMemo(() => {
     if (speaker?.photo) {
       return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}`;
@@ -17,7 +19,8 @@ const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
     <Card
       key={idx}
       style={{
-        minWidth: "13rem",
+        minWidth: isMobile ? "9rem" : "11rem",
+        height: "210px",
         minHeight: "210px",
         position: "relative",
         display: "inline-table",

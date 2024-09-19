@@ -10,7 +10,7 @@ import {
 } from "react-bootstrap";
 import SpeakerCard from "../cards/SpeakerCard";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import Link from "next/link";
 import { SpeakerGroup } from "@/data/types/SpeakerGroup";
 import { Speaker } from "@/data/types/Speaker";
@@ -20,35 +20,17 @@ interface SectionProps {
 }
 
 const FeaturedSpeaker = ({ speakers }: SectionProps) => {
-  const { isMobile, isMedium } = useBreakpoint();
+  const { isMobile } = useBreakpoint();
 
-  const reduceSpeakers = (acc: any[][], cur: any, index: number) => {
-    const groupIndex = Math.floor(index / (isMobile || isMedium ? 3 : 4));
-    if (!acc[groupIndex]) acc[groupIndex] = [];
-    acc[groupIndex].push(cur);
-    return acc;
-  };
-
-  const mobileCardContent = useCallback((_speakers: Speaker[]) => {
-    return _speakers ? (
-      <Carousel interval={null} style={{ minHeight: "300px" }}>
-        {_speakers.map((_speaker, i) => {
-          return (
-            <Carousel.Item key={i}>
-              <Stack
-                direction="vertical"
-                style={{ minHeight: "300px" }}
-                className="justify-content-center align-items-center"
-                gap={4}
-              >
-                <SpeakerCard idx={i} speaker={_speaker} />
-              </Stack>
-            </Carousel.Item>
-          );
-        })}
-      </Carousel>
-    ) : null;
-  }, []);
+  const reduceSpeakers = useCallback(
+    (acc: any[][], cur: any, index: number) => {
+      const groupIndex = Math.floor(index / (isMobile ? 2 : 4));
+      if (!acc[groupIndex]) acc[groupIndex] = [];
+      acc[groupIndex].push(cur);
+      return acc;
+    },
+    [isMobile]
+  );
 
   const desktopCardContent = useCallback((_speakers: Speaker[]) => {
     return _speakers ? (
@@ -62,7 +44,8 @@ const FeaturedSpeaker = ({ speakers }: SectionProps) => {
               <Stack
                 direction="horizontal"
                 style={{ minHeight: "300px" }}
-                className="justify-content-center align-items-center gap-md-2 gap-lg-4 gap-sm-2 gap-xs-2 gap-xl-4"
+                gap={3}
+                className="justify-content-center align-items-center gap-md-2 gap-lg-4 gap-sm-3 gap-xs-3 gap-xl-4"
               >
                 {item.map((_speaker: any, i: any) => {
                   return <SpeakerCard idx={i} speaker={_speaker} />;
@@ -74,7 +57,7 @@ const FeaturedSpeaker = ({ speakers }: SectionProps) => {
       </Carousel>
     ) : null;
   }, []);
-  const speakerGroupAccordion = useCallback(() => {
+  const speakerGroupAccordion = useMemo(() => {
     return speakers && speakers.length > 0
       ? speakers.map((_speakerGroup, i) => {
           return (
@@ -92,9 +75,7 @@ const FeaturedSpeaker = ({ speakers }: SectionProps) => {
                 {_speakerGroup?.cmsSpeakers &&
                 _speakerGroup.cmsSpeakers?.length > 0 ? (
                   <>
-                    {isMobile
-                      ? mobileCardContent(_speakerGroup.cmsSpeakers)
-                      : desktopCardContent(_speakerGroup?.cmsSpeakers)}
+                    {desktopCardContent(_speakerGroup?.cmsSpeakers)}
 
                     <Container className="px-0 d-flex justify-content-center">
                       <Row>
@@ -120,7 +101,7 @@ const FeaturedSpeaker = ({ speakers }: SectionProps) => {
           );
         })
       : null;
-  }, []);
+  }, [isMobile]);
   return (
     <Container fluid className="px-0 bg-white">
       <Row>
@@ -147,7 +128,7 @@ const FeaturedSpeaker = ({ speakers }: SectionProps) => {
                   className="speaker-accordion px-0"
                   defaultActiveKey="0"
                 >
-                  {speakerGroupAccordion()}
+                  {speakerGroupAccordion}
                 </Accordion>
               </Col>
             </Row>
