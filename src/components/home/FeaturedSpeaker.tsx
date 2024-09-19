@@ -130,7 +130,7 @@ const FeaturedSpeaker = ({}: SectionProps) => {
     <Container fluid className="px-0 bg-white">
       <Row>
         <Col>
-          <Container className="p-3 my-5">
+          <Container className="p-4 my-5" fluid={"xl"}>
             <Row>
               <Col>
                 <h1 className={` ${monumentExtendedRegular.className} mb-4`}>
