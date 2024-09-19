@@ -10,6 +10,7 @@
 @import "./custom/drag-drop-file-input";
 @import "./custom/accourdion";
 @import "./custom/carousel.scss";
+@import "./custom/navbar";
 
 html,
 body,
@@ -27,39 +28,8 @@ body,
   font-weight: 300;
 }
 
-.offcanvas {
-  width: 100vw !important;
-  background-image: url("../../public/static/images/offcanvas-bg.png");
-  object-fit: contain;
-  background-repeat: no-repeat;
-}
-
 h1 {
   font-family: var(--font-montserrat);
-}
-
-.nav-link {
-  color: #fff !important;
-  &:hover {
-    color: #eaa004 !important;
-  }
-  &.active {
-    color: #eaa004 !important;
-    font-weight: 600;
-  }
-}
-
-.vstack .nav-link {
-  color: #000 !important;
-  font-size: 35px;
-  text-align: center;
-  &:hover {
-    color: #eaa004 !important;
-  }
-  &.active {
-    color: #eaa004 !important;
-    font-weight: 600;
-  }
 }
 
 .bg-image {
@@ -152,18 +122,9 @@ video {
 .mh-85vh {
   min-height: 85vh;
 }
-.navbar-toggler {
-  &:focus {
-    box-shadow: none !important;
-  }
-}
 
 .fs-18px {
   font-size: 18px;
-}
-
-.navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
 .required:after {
