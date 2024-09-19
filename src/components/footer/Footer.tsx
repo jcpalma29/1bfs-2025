@@ -27,6 +27,10 @@ const Footer = ({ appData }: FooterProps) => {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const DateYear = useMemo((): string => {
+    return new Date().getFullYear().toString();
+  }, []);
+
   const onPressSubscribe = async () => {
     try {
       setIsLoading(true);
@@ -222,7 +226,7 @@ const Footer = ({ appData }: FooterProps) => {
                 <p
                   className={`text-center d-block d-sm-none copyright pt-2 ${monumentExtendedRegular.className}`}
                 >
-                  &copy; 2025 - 1 BILLION FOLLOWERS SUMMIT
+                  &copy; {DateYear} - 1 BILLION FOLLOWERS SUMMIT
                 </p>
               </Col>
             </Row>
