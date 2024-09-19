@@ -1,125 +1,93 @@
 import { KTSVG } from "@/components/icon/KSTVG";
 import logo from "@/../public/static/icons/logo.svg";
 import logoBlue from "@/../public/static/icons/logo-blue.svg";
-import React, { useMemo, useState } from "react";
-import {
-  Button,
-  Col,
-  Container,
-  Nav,
-  Navbar,
-  Offcanvas,
-  Row,
-  Stack,
-} from "react-bootstrap";
+import React, { useMemo } from "react";
+import { Button, Container, Nav, Navbar, Offcanvas } from "react-bootstrap";
 import Link from "next/link";
-import { monumentExtendedRegular } from "@/utils/Fonts";
+import { robotoCondensed } from "@/utils/Fonts";
 import { usePathname } from "next/navigation";
 
-export interface NavHeaderItemsProps {
-  title: string;
-  to: string;
-  type: string;
-}
-
-interface NavHeaderProps {
-  items?: NavHeaderItemsProps[];
-}
-export const NavHeader = ({}: NavHeaderProps) => {
+export const NavHeader = () => {
   const currentPathName = usePathname();
-  const [show, setShow] = useState(false);
-
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
 
   const menuItems = useMemo(() => {
     return (
-      <>
+      <Nav className="align-items-center">
         <Nav.Link
           href="/sponsors"
-          className={`${monumentExtendedRegular.className}`}
+          className={`${robotoCondensed.className}`}
           active={currentPathName === "/sponsors"}
         >
           Sponsors
         </Nav.Link>
         <Nav.Link
           href="/exhibitors"
-          className={`${monumentExtendedRegular.className}`}
+          className={`${robotoCondensed.className}`}
           active={currentPathName == "/exhibitors"}
         >
           Exhibitors
         </Nav.Link>
         <Nav.Link
           href="/speakers"
-          className={`${monumentExtendedRegular.className}`}
+          className={`${robotoCondensed.className}`}
           active={currentPathName === "/speakers"}
         >
-          Speakers
+          Apply as a Speakers
         </Nav.Link>
         <Nav.Link
           href="/1b-pitches"
-          className={`${monumentExtendedRegular.className}`}
+          className={`${robotoCondensed.className}`}
           active={currentPathName === "/1b-pitches"}
         >
           1B Pitches
         </Nav.Link>
+        {/* <Nav.Link
+          href="/faq"
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === "/faq"}
+        >
+          FAQ
+        </Nav.Link> */}
         {currentPathName !== "/booking" && (
           <Nav.Link href="/booking">
-            <Button
-              className={`${
-                show ? "home-button-header-mobile" : "home-button-header"
-              } border-2 text-white`}
-              size="sm"
-            >
-              <span className={`${monumentExtendedRegular.className}`}>
+            <Button className="nav-booking" size="sm">
+              <span className={`${robotoCondensed.className}`}>
                 BOOK YOUR TICKET
               </span>
             </Button>
           </Nav.Link>
         )}
-      </>
+      </Nav>
     );
-  }, [show, currentPathName]);
+  }, [currentPathName]);
 
   return (
-    <>
-      <Offcanvas placement="end" show={show} onHide={handleClose}>
-        <Offcanvas.Header closeButton>
-          <Offcanvas.Title>
-            <KTSVG path={logoBlue} />
-          </Offcanvas.Title>
-        </Offcanvas.Header>
-        <Offcanvas.Body>
-          <Stack direction="vertical" gap={5} className="col-md-5 mt-5 mx-auto">
+    <Navbar expand="lg" className="py-3 justify-content-between">
+      <Container fluid="lg">
+        <Navbar.Brand>
+          <Link href="/">
+            <KTSVG path={logo} />
+          </Link>
+        </Navbar.Brand>
+        <Navbar.Toggle
+          aria-controls="offcanvas-navbar-expand"
+          className="border-0"
+        />
+        <Navbar.Offcanvas
+          placement="end"
+          aria-labelledby="offcanvas-navbar-expand"
+          id="offcanvas-navbar-expand"
+        >
+          <Offcanvas.Header closeButton>
+            <Offcanvas.Title>
+              <KTSVG path={logoBlue} />
+            </Offcanvas.Title>
+          </Offcanvas.Header>
+          <Offcanvas.Body className="align-self-end">
             {menuItems}
-          </Stack>
-        </Offcanvas.Body>
-      </Offcanvas>
-      <Container fluid="xl">
-        <Row>
-          <Col>
-            <Navbar expand="lg" className="py-3 justify-content-between">
-              <Navbar.Brand>
-                <Link href="/">
-                  <KTSVG path={logo} />
-                </Link>
-              </Navbar.Brand>
-              <Navbar.Toggle
-                aria-controls="basic-navbar-nav"
-                onClick={handleShow}
-                className="border-0"
-              />
-              <Navbar className="hide-data-toggle">
-                <Nav className="ms-auto">
-                  <Stack direction="horizontal" gap={2}>
-                    {menuItems}
-                  </Stack>
-                </Nav>
-              </Navbar>
-            </Navbar>
-          </Col>
-        </Row>
+          </Offcanvas.Body>
+        </Navbar.Offcanvas>
       </Container>
-    </>
+    </Navbar>
   );
 };
