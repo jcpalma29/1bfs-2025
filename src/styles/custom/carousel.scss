@@ -1,14 +1,22 @@
 .card {
   &:hover {
     background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
+    .speaker-img-container {
+      background: linear-gradient(
+        180deg,
+        transparent 0,
+        rgba(0, 0, 0, 0.401) 100%
+      );
+    }
     .follower-text {
       display: flex;
+      bottom: -10px;
       .follower-title {
         font-size: 20px;
         line-height: 10px;
         color: #52c6a9;
       }
-      .follower-text {
+      .follower-p {
         font-size: 13px;
         color: #52c6a9;
       }

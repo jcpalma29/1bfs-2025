@@ -25,14 +25,14 @@ const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
               <Row className="px-0 d-flex flex-grow-1">
                 <Col>
                   <Card.Img variant="top" src="/static/images/Example.png" />
-                  <div className="z-2 px-4 follower-text position-absolute bottom-0  flex-column">
+                  <div className="z-2 px-4 py-0 follower-text justify-content-end position-absolute   flex-column">
                     <h4
-                      className={`py-0 mb-0 follower-title ${monumentExtendedBold.className}`}
+                      className={`py-0 mt-3 mb-0 follower-title ${monumentExtendedBold.className}`}
                     >
                       {speaker?.followers}
                     </h4>
                     <p
-                      className={`py-0 pt-0 mt-0 follower-text ${robotoCondensed.className}`}
+                      className={`py-0 pt-0 mt-1 follower-p ${robotoCondensed.className}`}
                     >
                       Followers
                     </p>
