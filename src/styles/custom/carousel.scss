@@ -28,6 +28,7 @@
   .card-title {
     color: #b6bac0;
     font-size: 14px;
+    font-weight: bold;
   }
 
   .card-text {
@@ -36,6 +37,7 @@
     display: flex;
     flex-grow: 1;
     width: 100%;
+    overflow: hidden;
   }
 
   .carousel-indicators {

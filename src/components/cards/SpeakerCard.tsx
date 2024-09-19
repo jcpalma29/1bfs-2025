@@ -41,7 +41,7 @@ const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
               </Row>
             </Container>
             <Card.Body className="py-2 p-3">
-              <Card.Title className={`${monumentExtendedBold.className} mb-1 `}>
+              <Card.Title className={`${robotoCondensed.className} mb-0 `}>
                 {speaker?.name}
               </Card.Title>
               <Card.Text className={`${robotoCondensed.className}`}>

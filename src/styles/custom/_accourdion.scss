@@ -216,14 +216,22 @@
       }
 
       .bg-day1.accordion-header {
+        h1 {
+          font-weight: bold;
+        }
         .accordion-button {
           background-color: #027fe3;
+          font-weight: bold;
         }
       }
       .bg-day2.accordion-header {
+        h1 {
+          font-weight: bold;
+        }
         .accordion-button {
           background-color: #4bb4b8;
           margin-top: 10px;
+          font-weight: bold;
         }
       }
 

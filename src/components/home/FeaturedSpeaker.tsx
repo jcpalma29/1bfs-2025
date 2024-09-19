@@ -154,7 +154,7 @@ const FeaturedSpeaker = ({}: SectionProps) => {
                 >
                   <Accordion.Item eventKey="0">
                     <Accordion.Header
-                      className={`${robotoCondensedBold.className} bg-day1`}
+                      className={`${robotoCondensed.className} bg-day1`}
                     >
                       DAY 1
                     </Accordion.Header>
@@ -166,7 +166,7 @@ const FeaturedSpeaker = ({}: SectionProps) => {
                         <Row>
                           <Col className="align-items-center">
                             <Link
-                              href={"/booking"}
+                              href={"/speakers"}
                               className={monumentExtendedRegular.className}
                             >
                               <Button
@@ -183,7 +183,7 @@ const FeaturedSpeaker = ({}: SectionProps) => {
                   </Accordion.Item>
                   <Accordion.Item eventKey="1">
                     <Accordion.Header
-                      className={`${robotoCondensedBold.className} bg-day2`}
+                      className={`${robotoCondensed.className} bg-day2`}
                     >
                       Day 2
                     </Accordion.Header>
@@ -199,7 +199,7 @@ const FeaturedSpeaker = ({}: SectionProps) => {
                   </Accordion.Item>
                   <Accordion.Item eventKey="3">
                     <Accordion.Header
-                      className={`${robotoCondensedBold.className} bg-day3`}
+                      className={`${robotoCondensed.className} bg-day3`}
                     >
                       Day 3
                     </Accordion.Header>
