@@ -1,82 +1,57 @@
 import { monumentExtendedBold, robotoCondensed } from "@/utils/Fonts";
 import React from "react";
 import { Card, Col, Container, Row } from "react-bootstrap";
-
-const SpeakerCard = () => {
+interface SpeakerProps {
+  speaker?: any;
+  idx?: number;
+}
+const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
   return (
-    <Container fluid className="px-5">
-      <Row>
-        <Col className="px-4">
-          <Card
-            style={{
-              width: "18rem",
-              height: "280px",
-              position: "relative",
-              display: "inline-table",
-              backgroundColor: "#bcbbc0",
-              borderColor: "transparent",
-            }}
-          >
-            <Card.Img variant="top" src="/static/images/Example.png" />
-            <Card.Body>
-              <Card.Title className={`${monumentExtendedBold.className}`}>
-                Card Title
+    <Card
+      key={idx}
+      style={{
+        minWidth: "13rem",
+        minHeight: "210px",
+        position: "relative",
+        display: "inline-table",
+        backgroundColor: "#bcbbc0",
+        borderColor: "transparent",
+      }}
+    >
+      <Container className="mb-0 px-0">
+        <Row>
+          <Col>
+            <Container className="px-0 p-0 d-flex speaker-img-container">
+              <Row className="px-0 d-flex flex-grow-1">
+                <Col>
+                  <Card.Img variant="top" src="/static/images/Example.png" />
+                  <div className="z-2 px-4 follower-text position-absolute bottom-0  flex-column">
+                    <h4
+                      className={`py-0 mb-0 follower-title ${monumentExtendedBold.className}`}
+                    >
+                      {speaker?.followers}
+                    </h4>
+                    <p
+                      className={`py-0 pt-0 mt-0 follower-text ${robotoCondensed.className}`}
+                    >
+                      Followers
+                    </p>
+                  </div>
+                </Col>
+              </Row>
+            </Container>
+            <Card.Body className="py-2 p-3">
+              <Card.Title className={`${monumentExtendedBold.className} mb-1 `}>
+                {speaker?.name}
               </Card.Title>
               <Card.Text className={`${robotoCondensed.className}`}>
-                Some quick example text to build on the card title and make up
-                the bulk of the cards content.
+                {speaker?.description}
               </Card.Text>
             </Card.Body>
-          </Card>
-        </Col>
-        <Col className="px-4">
-          <Card
-            style={{
-              width: "18rem",
-              height: "280px",
-              position: "relative",
-              display: "inline-table",
-              backgroundColor: "#bcbbc0",
-              borderColor: "transparent",
-            }}
-          >
-            <Card.Img variant="top" src="/static/images/Example.png" />
-            <Card.Body>
-              <Card.Title className={`${monumentExtendedBold.className}`}>
-                Card Title
-              </Card.Title>
-              <Card.Text className={`${robotoCondensed.className}`}>
-                Some quick example text to build on the card title and make up
-                the bulk of the cards content.
-              </Card.Text>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col className="px-4">
-          <Card
-            style={{
-              width: "18rem",
-              height: "280px",
-              position: "relative",
-              display: "inline-table",
-              backgroundColor: "#bcbbc0",
-              borderColor: "transparent",
-            }}
-          >
-            <Card.Img variant="top" src="/static/images/Example.png" />
-            <Card.Body>
-              <Card.Title className={`${monumentExtendedBold.className}`}>
-                Card Title
-              </Card.Title>
-              <Card.Text className={`${robotoCondensed.className}`}>
-                Some quick example text to build on the card title and make up
-                the bulk of the cards content.
-              </Card.Text>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
-    </Container>
+          </Col>
+        </Row>
+      </Container>
+    </Card>
   );
 };
 
