@@ -1,11 +1,37 @@
 .c-accordion {
+  --c-border-color: #666666;
+  --c-section-background-color: #00232f;
+
+  --fs-3: calc(1.3rem + 0.6vw) !important;
+  --fs-4: calc(1.275rem + 0.3vw) !important;
+
+  // TRACK COLORS
+  --bg-track-technology: linear-gradient(
+    45deg,
+    #55cea4 15%,
+    #0babb1 50%,
+    #0783e4
+  );
+  --bg-track-content: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
+  --bg-track-economy: linear-gradient(45deg, #4565bb 20%, #246fe6 45%, #0321b3);
+
+  --clip-path-xl: polygon(
+    50% 0%,
+    100% 0,
+    100% 90%,
+    45% 90%,
+    30% 100%,
+    15% 90%,
+    0 90%,
+    0 0
+  );
+
   .c-accordion-item {
     height: 250px;
-    background-color: #00232f;
-    border: 1px solid #fff;
+    background-color: var(--c-section-background-color);
+    border: 1px solid var(--c-border-color);
     border-collapse: collapse !important;
     box-shadow: none !important;
-    font-weight: 300;
     text-align: left;
     &:first-child {
       border-right: 0 !important;
@@ -26,16 +52,17 @@
     &.bg-economy {
       &:hover {
         h1 {
-          font-weight: 600;
+          font-weight: bold;
         }
       }
       &.active {
         height: 278px;
         border-bottom: 0 !important;
+        clip-path: var(--clip-path-xl);
         .c-accordion-body {
           height: 90%;
           h1 {
-            font-weight: 600;
+            font-weight: bold;
           }
           .c-accordion-caret {
             content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='%23ffffff' id='minus'%3E%3Cpath d='M0 3v2h8V3H0z'%3E%3C/path%3E%3C/svg%3E%0A");
@@ -47,57 +74,21 @@
     }
 
     &.bg-technology {
+      &.active,
       &:hover {
-        background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
-      }
-      &.active {
-        background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
-        clip-path: polygon(
-          50% 0%,
-          100% 0,
-          100% 90%,
-          24% 90%,
-          17% 100%,
-          10% 90%,
-          0 90%,
-          0 0
-        );
+        background: var(--bg-track-technology);
       }
     }
     &.bg-content {
-      &:hover {
-        background: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
-      }
+      &:hover,
       &.active {
-        background: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
-        clip-path: polygon(
-          50% 0%,
-          100% 0,
-          100% 90%,
-          24% 90%,
-          17% 100%,
-          10% 90%,
-          0 90%,
-          0 0
-        );
+        background: var(--bg-track-content);
       }
     }
     &.bg-economy {
-      &:hover {
-        background: linear-gradient(45deg, #4565bb 20%, #246fe6 45%, #0321b3);
-      }
+      &:hover,
       &.active {
-        background: linear-gradient(45deg, #4565bb 20%, #246fe6 45%, #0321b3);
-        clip-path: polygon(
-          50% 0%,
-          100% 0,
-          100% 90%,
-          24% 90%,
-          17% 100%,
-          10% 90%,
-          0 90%,
-          0 0
-        );
+        background: var(--bg-track-economy);
       }
     }
   }
@@ -106,23 +97,22 @@
     border: 0 !important;
     .accordion-item {
       border-radius: 0 !important;
-      border: 1px solid #fff;
+      border: 1px solid var(--c-border-color);
       border-collapse: collapse !important;
-      background-color: #00232f;
+      background-color: var(--c-section-background-color);
       box-shadow: none !important;
-      font-weight: 300;
-
       .accordion-header {
         .accordion-button {
-          font-size: 22px;
+          // font-size: calc(1.275rem + 0.3vw) !important;
+          font-size: var(--fs-3);
           border-radius: 0 !important;
           border: 0;
           text-transform: uppercase;
           box-shadow: none !important;
-          background-color: #00232f;
+          background-color: var(--c-section-background-color);
           color: #fff;
           &:not(.collapsed) {
-            font-weight: 600;
+            font-weight: bold;
             padding-bottom: 28px !important;
             &::after {
               background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='%23ffffff' id='minus'%3E%3Cpath d='M0 3v2h8V3H0z'%3E%3C/path%3E%3C/svg%3E%0A");
@@ -137,12 +127,7 @@
       .bg-technology.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: linear-gradient(
-              90deg,
-              #55cea4 15%,
-              #0babb1 50%,
-              #0783e4
-            );
+            background: var(--bg-track-technology);
             clip-path: polygon(
               50% 0%,
               100% 0,
@@ -159,7 +144,7 @@
       .bg-content.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
+            background: var(--bg-track-content);
             clip-path: polygon(
               50% 0%,
               100% 0,
@@ -177,12 +162,7 @@
       .bg-economy.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: linear-gradient(
-              45deg,
-              #4565bb 20%,
-              #246fe6 45%,
-              #0321b3
-            );
+            background: var(--bg-track-economy);
             clip-path: polygon(
               50% 0%,
               100% 0,
@@ -261,18 +241,18 @@
 }
 @media (min-width: 576px) {
   .c-accordion-title {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
-}
-
-@media (min-width: 632px) {
-  .c-accordion-title {
-    font-size: 1.3rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .c-accordion-title {
-    font-size: 1.8rem;
+  .c-accordion {
+    .c-accordion-item {
+      height: 200px;
+      &.bg-technology,
+      &.bg-content,
+      &.bg-economy {
+        &.active {
+          height: 222px;
+        }
+      }
+    }
   }
 }

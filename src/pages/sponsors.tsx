@@ -40,13 +40,13 @@ export default function Sponsors({ appData }: PageProps) {
                 >
                   UNLOCK UNMATCHED OPPORTUNITIES
                 </h1>
-                <p className={`text-white ${robotoCondensed.className} mb-4`}>
+                <h3 className={`text-white ${robotoCondensed.className} mb-4`}>
                   {`Join the world’s most influential gathering of digital content
                   creators, industry pioneers, and thought leaders. Partnering
                   with the 1 Billion Followers Summit places your brand at the
                   forefront of innovation and creativity, offering unparalleled
                   exposure and engagement opportunities.`}
-                </p>
+                </h3>
                 <Link
                   href={"https://1bfs.typeform.com/to/HR2dQTLJ"}
                   target="_blank"

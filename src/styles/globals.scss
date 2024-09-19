@@ -20,13 +20,11 @@ body,
   width: 100%;
   min-height: 100%;
   font-family: var(--font-montserrat);
-  // background: linear-gradient(
-  //   to bottom,
-  //   #2f9c11 5%,
-  //   #036a61 15%,
-  //   #151931 70%,
-  //   #000000
-  // );
+}
+
+// DEFAULT FONT WEIGHT ENTIRE PAGE
+* {
+  font-weight: 300;
 }
 
 .offcanvas {
@@ -142,7 +140,7 @@ video {
 }
 
 .btn-booking {
-  background-color: #092330 !important;
+  background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
   border: none;
   border-width: 0;
   font-size: 18px !important;
@@ -225,10 +223,6 @@ video {
 
 .fs-regular {
   font-weight: 300 !important;
-}
-
-.c--body {
-  min-height: 300px;
 }
 
 @media (max-width: 991px) {

@@ -40,12 +40,12 @@ export default function Exhibitors({ appData }: PageProps) {
                 >
                   SHOWCASE YOUR BRAND TO A GLOBAL AUDIENCE
                 </h1>
-                <p className={`text-white ${robotoCondensed.className} mb-4`}>
+                <h3 className={`text-white ${robotoCondensed.className} mb-4`}>
                   {`Join us at the 1 Billion Followers Summit and take advantage
                   of an unparalleled platform to showcase your brand, products,
                   and services to over 30,000 influencers, content creators, and
                   industry leaders from around the world.`}
-                </p>
+                </h3>
                 <Link
                   href={
                     "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"

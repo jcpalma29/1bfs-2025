@@ -41,7 +41,7 @@ const OurPartners = ({ partners }: SectionProps) => {
     <Container fluid className="px-0">
       <Row>
         <Col>
-          <Container className="p-5 my-5">
+          <Container fluid="xl" className="p-4 my-5">
             <Row>
               <Col>
                 <h1 className={`${monumentExtendedRegular.className} mb-5`}>
