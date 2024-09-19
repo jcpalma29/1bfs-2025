@@ -40,13 +40,13 @@ export default function OneBPitches({ appData }: PageProps) {
                 >
                   PITCH YOUR IDEAS TO THE WORLD
                 </h1>
-                <p className={`text-white ${robotoCondensed.className} mb-4`}>
+                <h3 className={`text-white ${robotoCondensed.className} mb-4`}>
                   The 1 Billion Pitches competition is an exciting opportunity
                   for innovators, entrepreneurs, and creators to present their
                   groundbreaking ideas to a global audience. Join us at the 2025
                   1 Billion Followers Summit and showcase your vision to top
                   influencers, industry leaders, and potential investors.
-                </p>
+                </h3>
                 <Link
                   href={
                     "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
