@@ -7,7 +7,7 @@ const AboutUs = () => {
       <Row>
         <Col
           style={{
-            minHeight: "65vh",
+            minHeight: "650px",
             overflow: "hidden",
           }}
           className="d-flex flex-column position-relative"

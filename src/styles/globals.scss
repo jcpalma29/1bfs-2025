@@ -1,3 +1,4 @@
+@import "./custom/layout";
 @import "./custom/booking";
 @import "./custom/colors";
 @import "./custom/home";
@@ -11,6 +12,8 @@
 @import "./custom/accourdion";
 @import "./custom/carousel.scss";
 @import "./custom/navbar";
+@import "./custom/category-card";
+@import "./custom/helpers";
 
 html,
 body,
@@ -84,6 +87,10 @@ a:hover {
 }
 .h-50px {
   height: 50px !important;
+}
+
+.mh-100vh {
+  min-height: 100vh;
 }
 
 .fs-40px {

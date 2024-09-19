@@ -41,15 +41,15 @@ export const NavHeader = () => {
         >
           1B Pitches
         </Nav.Link>
-        {/* <Nav.Link
+        <Nav.Link
           href="/faq"
           className={`${robotoCondensed.className}`}
           active={currentPathName === "/faq"}
         >
           FAQ
-        </Nav.Link> */}
-        {currentPathName !== "/booking" && (
-          <Nav.Link href="/booking">
+        </Nav.Link>
+        {currentPathName !== "/tickets" && (
+          <Nav.Link href="/tickets">
             <Button className="nav-booking" size="sm">
               <span className={`${robotoCondensed.className}`}>
                 BOOK YOUR TICKET
@@ -63,7 +63,7 @@ export const NavHeader = () => {
 
   return (
     <Navbar expand="lg" className="py-3 justify-content-between">
-      <Container fluid="lg">
+      <Container fluid="xl">
         <Navbar.Brand>
           <Link href="/">
             <KTSVG path={logo} />
