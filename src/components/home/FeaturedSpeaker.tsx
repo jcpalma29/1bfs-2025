@@ -79,14 +79,14 @@ const FeaturedSpeaker = ({ speakers }: SectionProps) => {
 
                     <Container className="px-0 d-flex justify-content-center">
                       <Row>
-                        <Col className="align-items-center">
+                        <Col className="mb-4 align-items-center">
                           <Link
                             href={"/speakers"}
                             className={monumentExtendedRegular.className}
                           >
                             <Button
-                              className="home-ticket-button border-0 text-white"
-                              size="lg"
+                              className="speaker-button border-0 text-white"
+                              size="sm"
                             >
                               SHOW ALL SPEAKERS
                             </Button>
