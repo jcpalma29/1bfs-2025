@@ -9,7 +9,7 @@ const montserrat = Montserrat({
 });
 
 const robotoCondensed = Roboto_Condensed({
-  weight: ["300"],
+  weight: ["300", "700"],
   subsets: ["latin"],
   variable: "--font-roboto-condensed",
 });
@@ -17,7 +17,7 @@ const robotoCondensed = Roboto_Condensed({
 const robotoCondensedBold = Roboto_Condensed({
   weight: ["700"],
   subsets: ["latin"],
-  variable: "--font-roboto-condensed",
+  variable: "--font-roboto-condensed-bold",
 });
 
 const monumentExtendedBold = localFont({
