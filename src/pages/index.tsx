@@ -23,14 +23,14 @@ import FeaturedLocation from "@/components/home/FeaturedLoction";
 import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
 import FeaturedSpeaker from "@/components/home/FeaturedSpeaker";
-import { Speaker } from "@/data/types/Speaker";
 import { GetSpeakers } from "@/data/api/Speakers";
+import { SpeakerGroup } from "@/data/types/SpeakerGroup";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   partners?: Partner[];
   locations?: Location[];
-  speakers?: Speaker[];
+  speakers?: SpeakerGroup[];
 }
 
 export const getServerSideProps = async () => {

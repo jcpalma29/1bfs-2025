@@ -1,8 +1,10 @@
 export interface Speaker {
   code: string;
-  name: string;
-  type: string;
-  description?: string;
+  firstName: string;
+  lastName: string;
+  bio: string;
+  email: string;
+  order: number;
+  tags: string;
   isFeatured: boolean;
-  slug?: string;
 }
