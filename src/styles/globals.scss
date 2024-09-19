@@ -20,13 +20,11 @@ body,
   width: 100%;
   min-height: 100%;
   font-family: var(--font-montserrat);
-  // background: linear-gradient(
-  //   to bottom,
-  //   #2f9c11 5%,
-  //   #036a61 15%,
-  //   #151931 70%,
-  //   #000000
-  // );
+}
+
+// DEFAULT FONT WEIGHT ENTIRE PAGE
+* {
+  font-weight: 300;
 }
 
 .offcanvas {
@@ -225,10 +223,6 @@ video {
 
 .fs-regular {
   font-weight: 300 !important;
-}
-
-.c--body {
-  min-height: 300px;
 }
 
 @media (max-width: 991px) {

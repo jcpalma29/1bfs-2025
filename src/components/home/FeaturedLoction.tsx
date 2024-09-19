@@ -1,11 +1,7 @@
 import { Location } from "@/data/types/Location";
-import {
-  monumentExtendedRegular,
-  robotoCondensed,
-  robotoCondensedBold,
-} from "@/utils/Fonts";
+import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import clsx from "clsx";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Accordion, Col, Collapse, Container, Row } from "react-bootstrap";
 
 interface SectionProps {
@@ -14,49 +10,35 @@ interface SectionProps {
 
 const FeaturedLocation = ({ locations }: SectionProps) => {
   const [eventKey, setEventKey] = useState<string>("technology");
-  const [mobileKey, setMobileKey] = useState<string>("");
 
-  const mobileAccordionContent = useCallback(
-    (key: string) => {
-      return locations?.map((_location, i) => {
-        return (
-          <Accordion
-            key={i}
-            className="c-accordion"
-            defaultActiveKey={"0"}
-            activeKey={key || "0"}
-            onSelect={(eventkey) => {
-              if (eventkey) {
-                setMobileKey(eventkey?.toString());
-              }
-            }}
-          >
-            <Accordion.Item eventKey={i.toString()}>
-              <Accordion.Header
-                className={` ${
-                  key
-                    ? key === i.toString()
-                      ? robotoCondensedBold.className
-                      : robotoCondensed.className
-                    : i === 0
-                    ? robotoCondensedBold.className
-                    : robotoCondensed.className
-                } bg-${_location.slug?.toLowerCase()}`}
-              >
-                {_location.name}
-              </Accordion.Header>
-              <Accordion.Body
-                className={`text-white  ${robotoCondensed.className}`}
-              >
-                {_location.description}
-              </Accordion.Body>
-            </Accordion.Item>
-          </Accordion>
-        );
-      });
-    },
-    [locations]
-  );
+  const _mobileAccordionContent = useMemo((): JSX.Element[] | null => {
+    return locations
+      ? locations?.map((_location: Location, i) => (
+          <Accordion.Item key={i} eventKey={i.toString()}>
+            <Accordion.Header
+              className={`${
+                robotoCondensed.className
+              } bg-${_location.slug?.toLowerCase()}`}
+            >
+              {_location.name}
+            </Accordion.Header>
+            <Accordion.Body
+              className={`text-white fs-4 ${robotoCondensed.className}`}
+            >
+              {_location.description}
+            </Accordion.Body>
+          </Accordion.Item>
+        ))
+      : null;
+  }, []);
+
+  const renderMobileAccordion = useMemo(() => {
+    return locations ? (
+      <Accordion className="c-accordion pb-4" defaultActiveKey={"0"}>
+        {_mobileAccordionContent}
+      </Accordion>
+    ) : null;
+  }, []);
 
   const accordionHeadings = useCallback(
     (key: string) => {
@@ -74,18 +56,12 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
               className="c-accordion-body d-flex flex-column justify-content-between px-3 py-4"
               aria-controls={`expand-key-${_location.slug?.toLowerCase()}`}
               aria-expanded={key === _location.slug?.toLowerCase()}
-              onClick={() => {
-                if (_location?.slug) {
-                  setEventKey(_location.slug.toLowerCase());
-                }
-              }}
+              onClick={() =>
+                _location.slug && setEventKey(_location?.slug.toLowerCase())
+              }
             >
               <h1
-                className={`text-white text-uppercase c-accordion-title ${
-                  key === _location?.slug?.toLowerCase()
-                    ? robotoCondensedBold.className
-                    : robotoCondensed.className
-                }`}
+                className={`text-white text-uppercase c-accordion-title ${robotoCondensed.className}`}
               >
                 {_location.name}
               </h1>
@@ -120,11 +96,11 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
     <Container fluid className="px-0 bg-track-color">
       <Row>
         <Col>
-          <Container className="p-5 my-5">
+          <Container className="p-4 my-5" fluid="xl">
             <Row>
               <Col>
                 <h1
-                  className={`text-white ${monumentExtendedRegular.className} mb-4`}
+                  className={`text-white ${monumentExtendedRegular.className} my-4`}
                 >
                   EXPLORE OUR SUMMIT TRACKS
                 </h1>
@@ -138,11 +114,11 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
               </Col>
             </Row>
             <Row className="d-block d-sm-none">
-              <Col>{mobileAccordionContent(mobileKey)}</Col>
+              <Col>{renderMobileAccordion}</Col>
             </Row>
             <Row className="d-none d-sm-block mt-5">
               <Col>
-                <Container className="px-0">
+                <Container fluid="xl">
                   <Row className="c-accordion">
                     {accordionHeadings(eventKey)}
                   </Row>
