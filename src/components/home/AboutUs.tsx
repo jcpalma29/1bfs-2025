@@ -21,7 +21,7 @@ const AboutUs = () => {
 
           <Container
             fluid="xl"
-            className="d-flex flex-grow-1 p-4 py-5 z-2 flex-column justify-content-center"
+            className="d-flex flex-grow-1 px-4 py-5 my-5 z-2 flex-column justify-content-center"
             style={{ height: "100%" }}
           >
             <Row>
