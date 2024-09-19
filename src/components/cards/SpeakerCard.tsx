@@ -1,11 +1,18 @@
+import { PUBLIC_FILE_URL } from "@/config/env";
+import { Speaker } from "@/data/types/Speaker";
 import { monumentExtendedBold, robotoCondensed } from "@/utils/Fonts";
-import React from "react";
+import React, { useMemo } from "react";
 import { Card, Col, Container, Row } from "react-bootstrap";
 interface SpeakerProps {
-  speaker?: any;
+  speaker?: Speaker;
   idx?: number;
 }
 const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
+  const imageUrl = useMemo(() => {
+    if (speaker?.photo) {
+      return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}`;
+    }
+  }, []);
   return (
     <Card
       key={idx}
@@ -24,8 +31,8 @@ const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
             <Container className="px-0 p-0 d-flex speaker-img-container">
               <Row className="px-0 d-flex flex-grow-1">
                 <Col>
-                  <Card.Img variant="top" src="/static/images/Example.png" />
-                  <div className="z-2 px-4 py-0 follower-text justify-content-end position-absolute   flex-column">
+                  <Card.Img variant="top" src={imageUrl} />
+                  {/* <div className="z-2 px-4 py-0 follower-text justify-content-end position-absolute   flex-column">
                     <h4
                       className={`py-0 mt-3 mb-0 follower-title ${monumentExtendedBold.className}`}
                     >
@@ -36,16 +43,16 @@ const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
                     >
                       Followers
                     </p>
-                  </div>
+                  </div> */}
                 </Col>
               </Row>
             </Container>
             <Card.Body className="py-2 p-3">
               <Card.Title className={`${robotoCondensed.className} mb-0 `}>
-                {speaker?.name}
+                {`${speaker?.firstName} ${speaker?.lastName}`}
               </Card.Title>
               <Card.Text className={`${robotoCondensed.className}`}>
-                {speaker?.description}
+                {speaker?.bio}
               </Card.Text>
             </Card.Body>
           </Col>

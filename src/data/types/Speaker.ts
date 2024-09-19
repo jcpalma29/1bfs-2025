@@ -1,3 +1,5 @@
+import { Photo } from "./Photo";
+
 export interface Speaker {
   code: string;
   firstName: string;
@@ -7,4 +9,5 @@ export interface Speaker {
   order: number;
   tags: string;
   isFeatured: boolean;
+  photo?: Photo;
 }

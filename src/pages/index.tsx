@@ -45,7 +45,12 @@ export const getServerSideProps = async () => {
   }
 };
 
-export default function Home({ appData, partners, locations }: PageProps) {
+export default function Home({
+  appData,
+  partners,
+  locations,
+  speakers,
+}: PageProps) {
   const { isMobile } = useBreakpoint();
   return (
     <>
@@ -102,7 +107,9 @@ export default function Home({ appData, partners, locations }: PageProps) {
 
         <StatsSection />
         <AboutUs />
-        <FeaturedSpeaker />
+        {speakers && speakers.length > 0 && (
+          <FeaturedSpeaker speakers={speakers} />
+        )}
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />
         )}

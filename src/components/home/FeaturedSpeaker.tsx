@@ -1,8 +1,4 @@
-import {
-  monumentExtendedRegular,
-  robotoCondensed,
-  robotoCondensedBold,
-} from "@/utils/Fonts";
+import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import {
   Accordion,
   Button,
@@ -14,65 +10,17 @@ import {
 } from "react-bootstrap";
 import SpeakerCard from "../cards/SpeakerCard";
 import { useBreakpoint } from "@/hooks/useBreakPoints";
-import { useMemo } from "react";
+import { useCallback } from "react";
 import Link from "next/link";
+import { SpeakerGroup } from "@/data/types/SpeakerGroup";
+import { Speaker } from "@/data/types/Speaker";
 
 interface SectionProps {
-  speakers?: [];
+  speakers?: SpeakerGroup[];
 }
 
-const FeaturedSpeaker = ({}: SectionProps) => {
+const FeaturedSpeaker = ({ speakers }: SectionProps) => {
   const { isMobile, isMedium } = useBreakpoint();
-  const speakers = [
-    {
-      id: 1,
-      name: "Khaby Lame",
-      description: "#1 Most Followed TikToker Worldwide",
-      followers: "251.9M",
-    },
-    {
-      id: 2,
-      name: "Khaby Lame",
-      description: "#1 Most Followed TikToker Worldwide",
-      followers: "251.9M",
-    },
-    {
-      id: 3,
-      name: "Khaby Lame",
-      description: "#1 Most Followed TikToker Worldwide",
-      followers: "251.9M",
-    },
-    {
-      id: 4,
-      name: "Khaby Lame",
-      description: "#1 Most Followed TikToker Worldwide",
-      followers: "251.9M",
-    },
-    {
-      id: 5,
-      name: "Khaby Lame",
-      description: "#1 Most Followed TikToker Worldwide",
-      followers: "251.9M",
-    },
-    {
-      id: 6,
-      name: "Khaby Lame",
-      description: "#1 Most Followed TikToker Worldwide",
-      followers: "251.9M",
-    },
-    {
-      id: 7,
-      name: "Khaby Lame",
-      description: "#1 Most Followed TikToker Worldwide",
-      followers: "251.9M",
-    },
-    {
-      id: 8,
-      name: "Khaby Lame",
-      description: "#1 Most Followed TikToker Worldwide",
-      followers: "251.9M",
-    },
-  ];
 
   const reduceSpeakers = (acc: any[][], cur: any, index: number) => {
     const groupIndex = Math.floor(index / (isMobile || isMedium ? 3 : 4));
@@ -81,10 +29,10 @@ const FeaturedSpeaker = ({}: SectionProps) => {
     return acc;
   };
 
-  const mobileCardContent = useMemo(() => {
-    return speakers ? (
+  const mobileCardContent = useCallback((_speakers: Speaker[]) => {
+    return _speakers ? (
       <Carousel interval={null} style={{ minHeight: "300px" }}>
-        {speakers.map((_speaker, i) => {
+        {_speakers.map((_speaker, i) => {
           return (
             <Carousel.Item key={i}>
               <Stack
@@ -102,10 +50,10 @@ const FeaturedSpeaker = ({}: SectionProps) => {
     ) : null;
   }, []);
 
-  const desktopCardContent = useMemo(() => {
-    return speakers ? (
+  const desktopCardContent = useCallback((_speakers: Speaker[]) => {
+    return _speakers ? (
       <Carousel interval={null} style={{ minHeight: "300px" }}>
-        {speakers.reduce(reduceSpeakers, []).map((item: any, i: any) => {
+        {_speakers.reduce(reduceSpeakers, []).map((item: any, i: any) => {
           return (
             <Carousel.Item
               key={i}
@@ -125,6 +73,53 @@ const FeaturedSpeaker = ({}: SectionProps) => {
         })}
       </Carousel>
     ) : null;
+  }, []);
+  const speakerGroupAccordion = useCallback(() => {
+    return speakers && speakers.length > 0
+      ? speakers.map((_speakerGroup, i) => {
+          return (
+            <Accordion.Item key={i} eventKey={i.toString()}>
+              <Accordion.Header
+                className={`${
+                  robotoCondensed.className
+                } bg-${_speakerGroup.slug?.toLowerCase()}`}
+              >
+                {_speakerGroup.name}
+              </Accordion.Header>
+              <Accordion.Body
+                className={`text-white ${robotoCondensed.className}`}
+              >
+                {_speakerGroup?.cmsSpeakers &&
+                _speakerGroup.cmsSpeakers?.length > 0 ? (
+                  <>
+                    {isMobile
+                      ? mobileCardContent(_speakerGroup.cmsSpeakers)
+                      : desktopCardContent(_speakerGroup?.cmsSpeakers)}
+
+                    <Container className="px-0 d-flex justify-content-center">
+                      <Row>
+                        <Col className="align-items-center">
+                          <Link
+                            href={"/speakers"}
+                            className={monumentExtendedRegular.className}
+                          >
+                            <Button
+                              className="home-ticket-button border-0 text-white"
+                              size="lg"
+                            >
+                              SHOW ALL SPEAKERS
+                            </Button>
+                          </Link>
+                        </Col>
+                      </Row>
+                    </Container>
+                  </>
+                ) : null}
+              </Accordion.Body>
+            </Accordion.Item>
+          );
+        })
+      : null;
   }, []);
   return (
     <Container fluid className="px-0 bg-white">
@@ -152,67 +147,7 @@ const FeaturedSpeaker = ({}: SectionProps) => {
                   className="speaker-accordion px-0"
                   defaultActiveKey="0"
                 >
-                  <Accordion.Item eventKey="0">
-                    <Accordion.Header
-                      className={`${robotoCondensed.className} bg-day1`}
-                    >
-                      DAY 1
-                    </Accordion.Header>
-                    <Accordion.Body
-                      className={`text-white ${robotoCondensed.className}`}
-                    >
-                      {isMobile ? mobileCardContent : desktopCardContent}
-                      <Container className="px-0 d-flex justify-content-center">
-                        <Row>
-                          <Col className="align-items-center">
-                            <Link
-                              href={"/speakers"}
-                              className={monumentExtendedRegular.className}
-                            >
-                              <Button
-                                className="home-ticket-button border-0 text-white"
-                                size="lg"
-                              >
-                                SHOW ALL SPEAKERS
-                              </Button>
-                            </Link>
-                          </Col>
-                        </Row>
-                      </Container>
-                    </Accordion.Body>
-                  </Accordion.Item>
-                  <Accordion.Item eventKey="1">
-                    <Accordion.Header
-                      className={`${robotoCondensed.className} bg-day2`}
-                    >
-                      Day 2
-                    </Accordion.Header>
-                    <Accordion.Body
-                      className={`text-white  ${robotoCondensed.className}`}
-                    >
-                      <Carousel>
-                        <Carousel.Item>
-                          <SpeakerCard />
-                        </Carousel.Item>
-                      </Carousel>
-                    </Accordion.Body>
-                  </Accordion.Item>
-                  <Accordion.Item eventKey="3">
-                    <Accordion.Header
-                      className={`${robotoCondensed.className} bg-day3`}
-                    >
-                      Day 3
-                    </Accordion.Header>
-                    <Accordion.Body
-                      className={`text-white  ${robotoCondensed.className}`}
-                    >
-                      <Carousel>
-                        <Carousel.Item>
-                          <SpeakerCard />
-                        </Carousel.Item>
-                      </Carousel>
-                    </Accordion.Body>
-                  </Accordion.Item>
+                  {speakerGroupAccordion()}
                 </Accordion>
               </Col>
             </Row>
