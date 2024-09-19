@@ -11,7 +11,7 @@ interface SectionProps {
 const FeaturedLocation = ({ locations }: SectionProps) => {
   const [eventKey, setEventKey] = useState<string>("technology");
 
-  const _mobileAccordionContent = useMemo((): JSX.Element[] | null => {
+  const mobileAccordionContent = useMemo((): JSX.Element[] | null => {
     return locations
       ? locations?.map((_location: Location, i) => (
           <Accordion.Item key={i} eventKey={i.toString()}>
@@ -30,15 +30,15 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
           </Accordion.Item>
         ))
       : null;
-  }, []);
+  }, [locations]);
 
   const renderMobileAccordion = useMemo(() => {
     return locations ? (
       <Accordion className="c-accordion pb-4" defaultActiveKey={"0"}>
-        {_mobileAccordionContent}
+        {mobileAccordionContent}
       </Accordion>
     ) : null;
-  }, []);
+  }, [locations, mobileAccordionContent]);
 
   const accordionHeadings = useCallback(
     (key: string) => {
