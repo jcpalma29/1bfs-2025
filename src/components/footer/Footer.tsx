@@ -77,7 +77,7 @@ const Footer = ({ appData }: FooterProps) => {
       <Row>
         <Col>
           <Container>
-            <Row className={`py-5 text-center`}>
+            <Row className={`pt-5 text-center`}>
               <Col xs={12} sm={12} lg={8} className="mb-5">
                 <Container>
                   <Row>
@@ -219,18 +219,12 @@ const Footer = ({ appData }: FooterProps) => {
         </Col>
       </Row>
       <Row>
-        <Col>
-          <Container>
-            <Row>
-              <Col>
-                <p
-                  className={`text-center d-block d-sm-none copyright pt-2 ${monumentExtendedRegular.className}`}
-                >
-                  &copy; {DateYear} - 1 BILLION FOLLOWERS SUMMIT
-                </p>
-              </Col>
-            </Row>
-          </Container>
+        <Col className="px-0">
+          <p
+            className={`text-center text-white copyright pt-3 ${monumentExtendedRegular.className}`}
+          >
+            &copy; {DateYear} - 1 BILLION FOLLOWERS SUMMIT
+          </p>
         </Col>
       </Row>
     </Container>

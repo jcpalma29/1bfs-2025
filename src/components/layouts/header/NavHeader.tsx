@@ -32,7 +32,7 @@ export const NavHeader = () => {
           className={`${robotoCondensed.className}`}
           active={currentPathName === "/speakers"}
         >
-          Apply as a Speakers
+          Apply as a Speaker
         </Nav.Link>
         <Nav.Link
           href="/1b-pitches"
