@@ -55,12 +55,12 @@ const FaqPage = ({ appData, faq }: PageProps) => {
             </Col>
           </Row>
           <Row>
-            <Col md={8} className="mx-auto">
-              <Container className="faq-page-white p-2 my-5">
+            <Col md={8} className="mx-auto my-5">
+              <Container className="faq-page-white p-2 mb-5">
                 <Row className="d-flex faq-col">
                   <Col md={4} lg={4} className="px-0 mt-5">
                     <h4
-                      className={`${monumentExtendedRegular.className} text-center`}
+                      className={`${monumentExtendedRegular.className} text-start`}
                     >
                       ANSWERS TO <br /> 1B PITCHES FAQS
                     </h4>
