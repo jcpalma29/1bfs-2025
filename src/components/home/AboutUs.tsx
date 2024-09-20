@@ -39,7 +39,7 @@ const AboutUs = () => {
                   <Row>
                     <Col md={9} lg={7} sm={8} xs={10}>
                       <h3 className={`text-white ${robotoCondensed.className}`}>
-                        {`The 1 Billion Followers Summit is an unparalleled three-days experience, converging the world's top creators and industry experts for entertainment and professional growth.`}
+                        {`The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth.`}
                       </h3>
                     </Col>
                   </Row>

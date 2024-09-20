@@ -42,7 +42,7 @@ export default function Speakers({ appData }: PageProps) {
                   SHARE YOUR VISION WITH THE WORLD
                 </h1>
                 <h3 className={`text-white ${robotoCondensed.className} mb-4`}>
-                  {`Are you a trailblazer in your field with groundbreaking ideas and insights? The 2025 1 Billion Followers Summit is your platform to influence and engage a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.`}
+                  {`Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.`}
                 </h3>
                 <Link
                   href={
