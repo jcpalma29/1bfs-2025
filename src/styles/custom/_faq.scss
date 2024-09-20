@@ -1,25 +1,24 @@
 .faq-page-white {
     background-color: #fff;
-    padding: 45px !important;
     border-radius: 7px;
-    margin-top: 30px;
-    margin-bottom: 30px;
 }
 
-.faq-header-text{
-   text-align: center;
+.faq-body-text span{
+    padding-left: 0px !important;
+    font-size: 20px !important;
 }
 
 .faq-accordion-item {
     .accordion-item{
         border-right: 0 !important;
         border-left: 0 !important;
-        border-top: 1px solid !important; 
+        border-top: 1px solid #888 !important; 
+        border-bottom: 0 !important;
         &:first-child {
             border-top: 0 !important;
           }
           &:last-child {
-            border-bottom: 1px solid !important; 
+            border-bottom: 1px solid #888 !important; 
             border-radius: 0px;
           }
         .accordion-header {               
@@ -55,5 +54,9 @@
         .accordion-button {
            padding: 15px !important;
         }
+    }
+    .faq-page-white {
+        padding-left: 0px !important;
+        padding-right: 0px !important;
     }
 }

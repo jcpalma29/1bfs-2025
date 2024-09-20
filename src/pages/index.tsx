@@ -60,7 +60,7 @@ export default function Home({ appData, partners, locations }: PageProps) {
             <Row className="mb-2">
               <Col md={8} lg={10} xl={10} sm={10} xs={12}>
                 <h1
-                  className={`mb-10 text-white ${monumentExtendedRegular.className} heading-tagline-text`}
+                  className={`mb-10 text-white ${monumentExtendedRegular.className} fs-45px`}
                 >
                   JOIN THE LARGEST CONTENT CREATOR EXPO!
                 </h1>
