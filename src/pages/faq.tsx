@@ -1,5 +1,9 @@
 import { Layout } from "@/components/Layout";
-import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
+import {
+  montserrat,
+  monumentExtendedRegular,
+  robotoCondensed,
+} from "@/utils/Fonts";
 import { NavHeader } from "@/components/layouts/header/NavHeader";
 import { Accordion, Col, Container, Row } from "react-bootstrap";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
@@ -28,9 +32,7 @@ const FaqPage = ({ appData, faq }: PageProps) => {
     return faq
       ? faq?.map((_faq: FaqModel, i) => (
           <Accordion.Item key={i} eventKey={i.toString()}>
-            <Accordion.Header
-              className={`${monumentExtendedRegular.className}`}
-            >
+            <Accordion.Header className={`${montserrat.className}`}>
               {_faq.name}
             </Accordion.Header>
             <Accordion.Body
@@ -53,29 +55,23 @@ const FaqPage = ({ appData, faq }: PageProps) => {
             </Col>
           </Row>
           <Row>
-            <Col>
-              <Container fluid="lg" className="px-0 faq-page-white">
+            <Col md={8} className="mx-auto">
+              <Container className="faq-page-white p-2 my-5">
                 <Row className="d-flex faq-col">
-                  <Col md={4} lg={4} className="px-0">
+                  <Col md={4} lg={4} className="px-0 mt-5">
                     <h4
-                      className={`${monumentExtendedRegular.className} faq-header-text`}
+                      className={`${monumentExtendedRegular.className} text-center`}
                     >
                       ANSWERS TO <br /> 1B PITCHES FAQS
                     </h4>
                   </Col>
-                  <Col md={8} lg={8}>
-                    <Container>
-                      <Row>
-                        <Col>
-                          <Accordion
-                            defaultActiveKey="0"
-                            className="faq-accordion-item"
-                          >
-                            {renderAccordionItems}
-                          </Accordion>
-                        </Col>
-                      </Row>
-                    </Container>
+                  <Col md={8} lg={8} className="my-5 px-0">
+                    <Accordion
+                      defaultActiveKey="0"
+                      className="faq-accordion-item"
+                    >
+                      {renderAccordionItems}
+                    </Accordion>
                   </Col>
                 </Row>
               </Container>
