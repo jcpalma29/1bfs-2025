@@ -13,48 +13,96 @@ import { useBreakpoint } from "@/hooks/useBreakPoints";
 import { useCallback, useMemo } from "react";
 import Link from "next/link";
 import { SpeakerGroup } from "@/data/types/SpeakerGroup";
-import { Speaker } from "@/data/types/Speaker";
 
 interface SectionProps {
   speakers?: SpeakerGroup[];
 }
 
-const FeaturedSpeaker = ({ speakers }: SectionProps) => {
+const FeaturedSpeaker = ({}: SectionProps) => {
   const { isMobile } = useBreakpoint();
+  const speakers: SpeakerGroup[] = [
+    {
+      name: "DAY 1",
+      slug: "Day1",
+      cmsSpeakers: [
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+      ],
+    },
+    {
+      name: "DAY 2",
+      slug: "Day2",
+      cmsSpeakers: [
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+      ],
+    },
+    {
+      name: "DAY 3",
+      slug: "Day3",
+      cmsSpeakers: [
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+        { firstName: "Khaby", bio: "#1 Most Followed TikToker Worldwide" },
+      ],
+    },
+  ];
 
   const reduceSpeakers = useCallback(
     (acc: any[][], cur: any, index: number) => {
-      const groupIndex = Math.floor(index / (isMobile ? 2 : 4));
+      const groupIndex = Math.floor(
+        index / (window.innerWidth < window.innerHeight ? 3 : 4)
+      );
       if (!acc[groupIndex]) acc[groupIndex] = [];
       acc[groupIndex].push(cur);
       return acc;
     },
-    [isMobile]
+    []
   );
 
-  const desktopCardContent = useCallback((_speakers: Speaker[]) => {
+  const desktopCardContent = useCallback((_speakers: any[]) => {
     return _speakers ? (
-      <Carousel interval={null} style={{ minHeight: "300px" }}>
-        {_speakers.reduce(reduceSpeakers, []).map((item: any, i: any) => {
-          return (
-            <Carousel.Item
-              key={i}
-              className="justify-content-center align-items-center"
-            >
-              <Stack
-                direction="horizontal"
-                style={{ minHeight: "300px" }}
-                gap={3}
-                className="justify-content-center align-items-center gap-md-2 gap-lg-4 gap-sm-3 gap-xs-3 gap-xl-4"
-              >
-                {item.map((_speaker: any, i: any) => {
-                  return <SpeakerCard idx={i} speaker={_speaker} />;
-                })}
-              </Stack>
-            </Carousel.Item>
-          );
-        })}
-      </Carousel>
+      <Container fluid className="px-0">
+        <Row>
+          <Col>
+            <Carousel interval={null} style={{ minHeight: "300px" }}>
+              {_speakers.reduce(reduceSpeakers, []).map((item: any, i: any) => {
+                return (
+                  <Carousel.Item
+                    key={i}
+                    className="justify-content-center align-items-center"
+                  >
+                    <Stack
+                      direction="horizontal"
+                      style={{ minHeight: "300px" }}
+                      gap={3}
+                      className="justify-content-center overflow-hidden gap-md-3 gap-sm-4 gap-xs-5 mt-4 align-items-center "
+                    >
+                      {item.map((_speaker: any, i: any) => {
+                        return <SpeakerCard key={i} speaker={_speaker} />;
+                      })}
+                    </Stack>
+                  </Carousel.Item>
+                );
+              })}
+            </Carousel>
+          </Col>
+        </Row>
+      </Container>
     ) : null;
   }, []);
   const speakerGroupAccordion = useMemo(() => {

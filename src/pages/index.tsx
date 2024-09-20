@@ -22,9 +22,9 @@ import { Partner } from "@/data/types/Partner";
 import FeaturedLocation from "@/components/home/FeaturedLoction";
 import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
-import FeaturedSpeaker from "@/components/home/FeaturedSpeaker";
 import { GetSpeakers } from "@/data/api/Speakers";
 import { SpeakerGroup } from "@/data/types/SpeakerGroup";
+import ScrollingFeaturedSpeaker from "@/components/home/ScrollingFeaturedSpeaker";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -108,7 +108,7 @@ export default function Home({
         <StatsSection />
         <AboutUs />
         {speakers && speakers.length > 0 && (
-          <FeaturedSpeaker speakers={speakers} />
+          <ScrollingFeaturedSpeaker speakers={speakers} />
         )}
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />

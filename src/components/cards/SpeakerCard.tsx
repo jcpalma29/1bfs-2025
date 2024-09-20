@@ -1,15 +1,13 @@
 import { PUBLIC_FILE_URL } from "@/config/env";
 import { Speaker } from "@/data/types/Speaker";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
-import { robotoCondensed } from "@/utils/Fonts";
+import { monumentExtendedBold, robotoCondensed } from "@/utils/Fonts";
 import React, { useMemo } from "react";
 import { Card, Col, Container, Row } from "react-bootstrap";
 interface SpeakerProps {
   speaker?: Speaker;
   idx?: number;
 }
-const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
-  const { isMobile } = useBreakpoint();
+const SpeakerCard = ({ speaker }: SpeakerProps) => {
   const imageUrl = useMemo(() => {
     if (speaker?.photo) {
       return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}`;
@@ -17,15 +15,14 @@ const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
   }, []);
   return (
     <Card
-      key={idx}
       style={{
-        minWidth: isMobile ? "9rem" : "11rem",
-        height: "210px",
-        minHeight: "210px",
+        minWidth: "280px",
+        minHeight: "250px",
         position: "relative",
         display: "inline-table",
         backgroundColor: "#bcbbc0",
         borderColor: "transparent",
+        overflow: "visible",
       }}
     >
       <Container className="mb-0 px-0">
@@ -34,28 +31,28 @@ const SpeakerCard = ({ speaker, idx }: SpeakerProps) => {
             <Container className="px-0 p-0 d-flex speaker-img-container">
               <Row className="px-0 d-flex flex-grow-1">
                 <Col>
-                  <Card.Img variant="top" src={imageUrl} />
-                  {/* <div className="z-2 px-4 py-0 follower-text justify-content-end position-absolute   flex-column">
+                  <Card.Img variant="top" src={imageUrl} height={280} />
+                  <div className="z-2 px-4 py-0 follower-text justify-content-end position-absolute   flex-column">
                     <h4
                       className={`py-0 mt-3 mb-0 follower-title ${monumentExtendedBold.className}`}
                     >
-                      {speaker?.followers}
+                      120M
                     </h4>
                     <p
                       className={`py-0 pt-0 mt-1 follower-p ${robotoCondensed.className}`}
                     >
                       Followers
                     </p>
-                  </div> */}
+                  </div>
                 </Col>
               </Row>
             </Container>
-            <Card.Body className="py-2 p-3">
+            <Card.Body className="py-2 p-3 speaker-txt-container">
               <Card.Title className={`${robotoCondensed.className} mb-0 `}>
                 {`${speaker?.firstName} ${speaker?.lastName}`}
               </Card.Title>
               <Card.Text className={`${robotoCondensed.className}`}>
-                {speaker?.bio}
+                {speaker?.designation}
               </Card.Text>
             </Card.Body>
           </Col>
