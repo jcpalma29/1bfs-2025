@@ -36,15 +36,15 @@ export default function OneBPitches({ appData }: PageProps) {
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
                 <h1
-                  className={`text-white ${monumentExtendedBold.className} mb-5`}
+                  className={`text-white ${monumentExtendedBold.className} mb-5 fs-45px`}
                 >
                   PITCH YOUR IDEAS TO THE WORLD
                 </h1>
                 <h3 className={`text-white ${robotoCondensed.className} mb-4`}>
                   The 1 Billion Pitches competition is an exciting opportunity
                   for innovators, entrepreneurs, and creators to present their
-                  groundbreaking ideas to a global audience. Join us at the 2025
-                  1 Billion Followers Summit and showcase your vision to top
+                  groundbreaking ideas to a global audience. Join us at the 1
+                  Billion Followers Summit 2025 and showcase your vision to top
                   influencers, industry leaders, and potential investors.
                 </h3>
                 <Link

@@ -11,6 +11,7 @@
 @import "./custom/accourdion";
 @import "./custom/carousel.scss";
 @import "./custom/navbar";
+@import "./custom//faq";
 
 html,
 body,
@@ -95,6 +96,9 @@ a:hover {
 }
 .fs-15px {
   font-size: 15px !important;
+}
+.fs-45px {
+  font-size: 45px !important;
 }
 
 .bg-gradient {
