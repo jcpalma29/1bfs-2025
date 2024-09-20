@@ -37,7 +37,7 @@ export default function Speakers({ appData }: PageProps) {
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
                 <h1
-                  className={`text-white ${monumentExtendedBold.className} mb-5 heading-tagline-text`}
+                  className={`text-white ${monumentExtendedBold.className} mb-5 fs-45px`}
                 >
                   SHARE YOUR VISION WITH THE WORLD
                 </h1>
