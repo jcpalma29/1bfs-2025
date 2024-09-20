@@ -64,7 +64,7 @@ const ScrollingFeaturedSpeaker = ({ speakers }: SectionProps) => {
                 _speakerGroup.cmsSpeakers?.length > 0 ? (
                   <>
                     {desktopCardContent(_speakerGroup?.cmsSpeakers)}
-
+                    {/* 
                     <Container className="px-0 d-flex justify-content-center">
                       <Row>
                         <Col className="mb-4 align-items-center">
@@ -81,7 +81,7 @@ const ScrollingFeaturedSpeaker = ({ speakers }: SectionProps) => {
                           </Link>
                         </Col>
                       </Row>
-                    </Container>
+                    </Container> */}
                   </>
                 ) : null}
               </Accordion.Body>
