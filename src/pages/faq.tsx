@@ -59,15 +59,15 @@ const FaqPage = ({ appData, faq }: PageProps) => {
             <Col md={8} className="mx-auto my-5">
               <Container className="faq-page-white p-2 mb-5">
                 <Row className="d-flex faq-col">
-                  <Col md={4} lg={4} className="px-0 mt-5">
+                  <Col md={12} lg={4} className="pe-0 mt-5">
                     <h4
-                      className={`${monumentExtendedRegular.className} text-start`}
+                      className={`${monumentExtendedRegular.className} text-start mt-3`}
                     >
                       ANSWERS TO <br /> 1B PITCHES FAQS
                     </h4>
                   </Col>
-                  <Col md={8} lg={8} className="my-5 px-0">
-                    <Accordion className="faq-accordion-item">
+                  <Col md={12} lg={8} className="my-5 px-0">
+                    <Accordion className="faq-accordion-item mb-5">
                       {renderAccordionItems}
                     </Accordion>
                   </Col>

@@ -100,6 +100,10 @@
   font-weight: bold;
 }
 
+.sponsor-text{
+  font-size: 45px !important;
+}
+
 @media (max-width: 576px) {
   .title-text {
     font-size: 24px !important;
@@ -113,6 +117,9 @@
   .heading-subtitle-text {
     font-size: 12px !important;
   }
+  .sponsor-text{
+    font-size: 28px !important;
+  }  
 }
 
 // Small devices (landscape phones, less than 768px)
