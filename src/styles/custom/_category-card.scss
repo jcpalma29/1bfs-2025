@@ -1,13 +1,18 @@
 .category-container {
   --bg-container: #fff;
   --bg-inner-details: #f4f4f4;
-  --bg-inner-border: 1px solid #333;
+  --bg-inner-border: 1px solid #aaa;
   --border-radius: 10px;
 
   background-color: var(--bg-container);
   border-radius: var(--border-radius);
   height: 100%;
 
+  .category-header-container {
+    background-color: var(--bg-inner-details);
+    border-radius: var(--border-radius);
+    border: var(--bg-inner-border);
+  }
   .category-title-container {
     min-height: 100px;
     font-weight: bold;
@@ -19,7 +24,6 @@
     border: var(--bg-inner-border);
     .product {
       height: 150px;
-      //   background-color: red;
       .single {
       }
       .multiple {

@@ -24,17 +24,10 @@ export const getServerSideProps = async () => {
 };
 
 const Tickets = ({ appData, productCategories }: PageProps) => {
-  const handleClickEvent = (data: string | undefined) => {
-    console.log("booking:", data);
-  };
-
   const renderProductCategory = useMemo(() => {
     return productCategories?.map((data, idx) => (
       <Col key={idx} lg={4} sm={6} xs={12} className="align-content-stretch">
-        <ProductCategoryCard
-          productCategory={data}
-          onClickBooking={handleClickEvent}
-        />
+        <ProductCategoryCard productCategory={data} />
       </Col>
     ));
   }, []);
@@ -58,7 +51,7 @@ const Tickets = ({ appData, productCategories }: PageProps) => {
           </Row>
           <Row>
             <Col>
-              <Container fluid="xl">
+              <Container fluid="xl" className="px-0">
                 <Row className="align-content-stretch gx-3 gy-3">
                   {renderProductCategory}
                 </Row>

@@ -6,14 +6,20 @@ import { Button, Col, Container, Form, Row, Stack } from "react-bootstrap";
 import { ProductModel } from "../models/ProductModel";
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
 interface Props {
-  productCategory?: ProductCategory;
-  onClickBooking: (data: string | undefined) => void;
+  productCategory: ProductCategory;
 }
 
-const ProductCategoryCard = ({ productCategory, onClickBooking }: Props) => {
+const ProductCategoryCard = ({ productCategory }: Props) => {
   const [total] = useState<number>(750);
+  const router = useRouter();
+
+  const bookNow = (pc: ProductCategory) => {
+    router.push(`/tickets/${pc.code}`);
+  };
+
   const renderSingleProduct = useCallback((product?: ProductModel) => {
     return product ? (
       <Container key={product?.code} fluid className="px-0">
@@ -111,22 +117,24 @@ const ProductCategoryCard = ({ productCategory, onClickBooking }: Props) => {
     <Container className="px-0 category-container d-flex flex-column">
       <Row>
         <Col>
-          <div className="category-title-container text-center py-3 mt-4">
-            <h1 className={`${monumentExtendedRegular.className} fs-5`}>
-              {productCategory?.products &&
-                productCategory?.products.length > 1 && (
-                  <>
-                    CHOOSE YOUR <br />
-                  </>
-                )}
-              {productCategory?.name}
-            </h1>
+          <div className="category-header-container m-2">
+            <div className="category-title-container text-center py-3 mt-4">
+              <h1 className={`${monumentExtendedRegular.className} fs-5`}>
+                {productCategory?.products &&
+                  productCategory?.products.length > 1 && (
+                    <>
+                      CHOOSE YOUR <br />
+                    </>
+                  )}
+                {productCategory?.name}
+              </h1>
+            </div>
           </div>
         </Col>
       </Row>
-      <Row className="d-flex flex-grow-1 mb-3">
+      <Row className="d-flex flex-grow-1 mb-2">
         <Col>
-          <Stack dir="vertical" className="category-body mx-3 h-100">
+          <Stack dir="vertical" className="category-body mx-2 h-100">
             <Col>{renderItems(productCategory?.products)}</Col>
             <Col className="p-3">
               <DraftJsRenderer>{productCategory?.instructions}</DraftJsRenderer>
@@ -150,7 +158,8 @@ const ProductCategoryCard = ({ productCategory, onClickBooking }: Props) => {
             <Col className="text-center py-3 align-content-end">
               <Button
                 type="button"
-                onClick={() => onClickBooking(productCategory?.code)}
+                onClick={() => bookNow(productCategory)}
+                className="btn-booking-ticket"
               >
                 BOOK YOUR TICKET
               </Button>
