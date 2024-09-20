@@ -11,6 +11,7 @@ import { GetFaqByEventCode } from "@/data/api/Faqs";
 import { FaqModel } from "@/data/types/Faq";
 import { useMemo } from "react";
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
+import FloatingButton from "@/components/FloatingButton/FloatingButton";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -78,6 +79,7 @@ const FaqPage = ({ appData, faq }: PageProps) => {
             </Col>
           </Row>
         </Container>
+        <FloatingButton />
       </Layout>
     </div>
   );

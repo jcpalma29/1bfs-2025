@@ -221,7 +221,7 @@ const Footer = ({ appData }: FooterProps) => {
       <Row>
         <Col className="px-0">
           <p
-            className={`text-center copyright pt-2 ${monumentExtendedRegular.className}`}
+            className={`text-center text-white copyright pt-3 ${monumentExtendedRegular.className}`}
           >
             &copy; {DateYear} - 1 BILLION FOLLOWERS SUMMIT
           </p>
