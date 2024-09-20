@@ -67,10 +67,7 @@ const FaqPage = ({ appData, faq }: PageProps) => {
                     </h4>
                   </Col>
                   <Col md={8} lg={8} className="my-5 px-0">
-                    <Accordion
-                      defaultActiveKey="0"
-                      className="faq-accordion-item"
-                    >
+                    <Accordion className="faq-accordion-item">
                       {renderAccordionItems}
                     </Accordion>
                   </Col>

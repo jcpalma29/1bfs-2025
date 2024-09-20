@@ -36,7 +36,7 @@ export default function Sponsors({ appData }: PageProps) {
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
                 <h1
-                  className={`text-white ${monumentExtendedBold.className} mb-5`}
+                  className={`text-white ${monumentExtendedBold.className} mb-5 heading-tagline-text`}
                 >
                   UNLOCK UNMATCHED OPPORTUNITIES
                 </h1>
