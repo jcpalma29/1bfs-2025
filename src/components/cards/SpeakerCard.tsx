@@ -62,7 +62,7 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
               <Card.Title className={`${robotoCondensed.className} mb-0 fs-3 `}>
                 {`${speaker?.firstName} ${speaker?.lastName}`}
               </Card.Title>
-              <Card.Text className={`${robotoCondensed.className} `}>
+              <Card.Text className={`${robotoCondensed.className} fs-15px`}>
                 {speaker?.designation}
               </Card.Text>
             </Card.Body>
