@@ -77,10 +77,6 @@ const BookingPage = ({ appData, productsBooked }: PageProps) => {
     return usePriceFormatter(price ? price?.toString() : "0");
   };
 
-  const renderItemQty = (product: CartItem) => {
-    return cartItems.find((i) => i.code === product.code)?.qty;
-  };
-
   const renderItem = useCallback((product: CartItem) => {
     return (
       <>
@@ -98,7 +94,7 @@ const BookingPage = ({ appData, productsBooked }: PageProps) => {
                 -
               </Button>
               <Button variant="outline-dark border-0 px-3 fs-5" disabled>
-                {renderItemQty(product)}
+                {product.qty}
               </Button>
               <Button
                 variant="outline-dark fs-4"
