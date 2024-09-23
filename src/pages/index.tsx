@@ -22,7 +22,7 @@ import { Partner } from "@/data/types/Partner";
 import FeaturedLocation from "@/components/home/FeaturedLoction";
 import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
-import { GetAboutUs } from "@/data/api/AboutUs";
+import { GetAboutUs } from "@/data/api/Pages";
 import { AboutUsModel } from "@/data/types/AboutUs";
 import { GetSpeakers } from "@/data/api/Speakers";
 import { SpeakerGroup } from "@/data/types/SpeakerGroup";

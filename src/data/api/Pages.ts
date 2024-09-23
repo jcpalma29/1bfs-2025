@@ -2,7 +2,6 @@ import { EVENT_CODE } from "@/config/env";
 import fetchPlus from "../middleware/FetchPlus";
 import { AboutUsModel } from "../types/AboutUs";
 
-
 const GetAboutUs = async (): Promise<AboutUsModel | null> => {
   try {
     const filters = {
@@ -19,7 +18,7 @@ const GetAboutUs = async (): Promise<AboutUsModel | null> => {
     if (_aboutUsData) {
       return Promise.resolve(_aboutUsData);
     }
-    return null
+    return null;
   } catch (error) {
     console.log("error", error);
     return Promise.reject([]);

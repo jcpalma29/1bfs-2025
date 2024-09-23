@@ -34,24 +34,11 @@ const AboutUs = ({ content }: SectionProps) => {
                 <Container fluid="xl" className="px-0">
                   <Row className="mb-4">
                     <Col md={9} lg={7} sm={8} xs={10}>
-                      {/* <h1
-                        className={`text-white text-uppercase ${monumentExtendedRegular.className}`}
-                      >
-                        What is the 1 billion followers summit? 
-                      </h1> */}
-
                       <DraftJsRenderer isAboutUs>
                         {content?.description}
                       </DraftJsRenderer>
                     </Col>
                   </Row>
-                  {/* <Row>
-                    <Col md={9} lg={7} sm={8} xs={10}>
-                       <h3 className={`text-white ${robotoCondensed.className}`}>
-                        {`The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth.`}
-                      </h3> 
-                    </Col>
-                  </Row> */}
                 </Container>
               </Col>
             </Row>
