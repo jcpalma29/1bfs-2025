@@ -3,6 +3,7 @@ export interface ProductModel {
   name: string;
   price?: number | null;
   qty?: number;
+  description?: string;
   startedAt: string;
   endedAt: string;
   isSeated: boolean;

@@ -30,7 +30,7 @@ const Tickets = ({ appData, productCategories }: PageProps) => {
         <ProductCategoryCard productCategory={data} />
       </Col>
     ));
-  }, []);
+  }, [productCategories]);
   return (
     <main className="bg-linear">
       <Layout appData={appData}>

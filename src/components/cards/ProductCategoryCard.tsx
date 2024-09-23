@@ -1,23 +1,58 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { ProductCategory } from "@/data/types/ProductCategory";
+import { ProductModel } from "@/data/types/Product";
 import { usePriceFormatter } from "@/hooks/usePriceFormatter";
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
-import { useCallback, useMemo, useState } from "react";
-import { Button, Col, Container, Form, Row, Stack } from "react-bootstrap";
-import { ProductModel } from "../models/ProductModel";
+import { useCallback, useRef, useState } from "react";
+import { Button, Col, Container, Row, Stack } from "react-bootstrap";
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
-import Link from "next/link";
 import { useRouter } from "next/router";
+import _ from "lodash";
 
 interface Props {
   productCategory: ProductCategory;
 }
 
 const ProductCategoryCard = ({ productCategory }: Props) => {
-  const [total] = useState<number>(750);
+  const [total, setTotal] = useState<number>(0);
+  const [maxTracked] = useState<number>(2);
+  const productRef = useRef(false);
+  const [trackSelected, setTrackSelected] = useState<ProductModel[]>([]);
   const router = useRouter();
 
+  const handleMultiProductSelection = useCallback(
+    (product: ProductModel) => {
+      let _selected: ProductModel[] = trackSelected;
+      if (trackSelected.includes(product)) {
+        _selected = trackSelected.filter((n) => n.code !== product.code);
+        setTrackSelected(_selected);
+      } else {
+        if (_selected.length !== maxTracked) {
+          _selected.push(product);
+          setTrackSelected(_selected);
+        }
+      }
+      const _total = _.sumBy(_selected, "price");
+      setTotal(_total);
+    },
+    [maxTracked, trackSelected]
+  );
+
   const bookNow = (pc: ProductCategory) => {
-    router.push(`/tickets/${pc.code}`);
+    let xlink = "";
+    if (pc.products && pc.products.length > 1) {
+      const linkUrl: string[] = [];
+      trackSelected.map((product) => {
+        linkUrl.push(
+          `${product.code}-${product.name.replaceAll(" ", "-").toLowerCase()}`
+        );
+      });
+      xlink = linkUrl.join(",");
+    } else {
+      const prd = pc.products[0];
+      xlink = `${prd.code}-${prd.name.replaceAll(" ", "-").toLowerCase()}`;
+    }
+    router.push(`/tickets/${xlink}`);
   };
 
   const renderSingleProduct = useCallback((product?: ProductModel) => {
@@ -50,67 +85,90 @@ const ProductCategoryCard = ({ productCategory }: Props) => {
     ) : null;
   }, []);
 
-  const renderMultipleProduct = useCallback((products?: ProductModel[]) => {
-    return (
-      <Container>
-        <Row className="product d-flex flex-column flex-grow-1">
-          {products &&
-            products?.map((product: ProductModel, idx) => {
-              return (
-                <Col key={idx} className="multiple align-content-center">
-                  <Row className="align-items-center h-100 px-3">
-                    <Col className="px-0">
-                      <h1
-                        className={`${monumentExtendedRegular.className} name mb-0`}
-                      >
-                        {product.name}
-                      </h1>
-                    </Col>
-                    <Col xs={4} className="px-0 me-1">
-                      <div className="d-flex flex-row justify-content-end align-items-baseline">
-                        <span
-                          className={`${robotoCondensed.className} currency fw-bold me-1 mb-0`}
+  const renderMultipleProduct = useCallback(
+    (products?: ProductModel[]) => {
+      return (
+        <Container>
+          <Row className="product d-flex flex-column flex-grow-1">
+            {products &&
+              products?.map((product: ProductModel, idx) => {
+                return (
+                  <Col key={idx} className="multiple align-content-center">
+                    <Row
+                      className="align-items-center h-100 px-3 cursor-pointer"
+                      onClick={() => handleMultiProductSelection(product)}
+                    >
+                      <Col className="px-0">
+                        <h1
+                          className={`${monumentExtendedRegular.className} name mb-0`}
                         >
-                          AED
-                        </span>
-                        <h5 className="mb-0">
-                          {product?.price
-                            ? usePriceFormatter(product?.price?.toString())
-                            : 0}
-                        </h5>
-                      </div>
-                    </Col>
-                    <Col xs={1} className="px-0">
-                      <div
-                        className="form-check checkbox-access p-0 d-flex justify-content-center"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <input
-                          type="checkbox"
-                          value={[product.code]}
-                          className="custom-checkbox-as-radio align-self-center"
-                          id={`product`}
-                        />
-                      </div>
-                    </Col>
-                  </Row>
-                </Col>
-              );
-            })}
-        </Row>
-      </Container>
-    );
-  }, []);
+                          {product.name}
+                        </h1>
+                      </Col>
+                      <Col xs={4} className="px-0 me-1">
+                        <div className="d-flex flex-row justify-content-end align-items-baseline">
+                          <span
+                            className={`${robotoCondensed.className} currency fw-bold me-1 mb-0`}
+                          >
+                            AED
+                          </span>
+                          <h5 className="mb-0">
+                            {product?.price
+                              ? usePriceFormatter(product?.price?.toString())
+                              : 0}
+                          </h5>
+                        </div>
+                      </Col>
+                      <Col xs={1} className="px-0">
+                        <div
+                          className="form-check checkbox-access p-0 d-flex justify-content-center"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <input
+                            type="checkbox"
+                            className="custom-checkbox-as-radio align-self-center"
+                            id={`product-${product.code}`}
+                            checked={trackSelected.includes(product)}
+                            onChange={() =>
+                              handleMultiProductSelection(product)
+                            }
+                            disabled={
+                              trackSelected.length === maxTracked &&
+                              !trackSelected.includes(product)
+                            }
+                          />
+                        </div>
+                      </Col>
+                    </Row>
+                  </Col>
+                );
+              })}
+          </Row>
+        </Container>
+      );
+    },
+    [handleMultiProductSelection, maxTracked, trackSelected]
+  );
 
   const renderItems = useCallback(
     (products?: ProductModel[]): JSX.Element[] | JSX.Element | null => {
       if (products)
-        if (products.length > 1)
+        if (products.length > 1) {
+          if (!productRef.current) {
+            handleMultiProductSelection(products[0]);
+            productRef.current = true;
+          }
+
           return renderMultipleProduct(productCategory?.products);
-        else return renderSingleProduct(products[0]);
+        } else return renderSingleProduct(products[0]);
       return null;
     },
-    []
+    [
+      renderMultipleProduct,
+      renderSingleProduct,
+      handleMultiProductSelection,
+      productCategory?.products,
+    ]
   );
 
   return (
@@ -159,7 +217,12 @@ const ProductCategoryCard = ({ productCategory }: Props) => {
               <Button
                 type="button"
                 onClick={() => bookNow(productCategory)}
-                className="btn-booking-ticket"
+                className={`btn-booking-${productCategory?.slug?.toLowerCase()} px-4 my-auto`}
+                disabled={
+                  productCategory?.products &&
+                  productCategory?.products.length > 1 &&
+                  trackSelected.length === 0
+                }
               >
                 BOOK YOUR TICKET
               </Button>
