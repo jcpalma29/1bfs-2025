@@ -13,14 +13,9 @@ const GetAboutUs = async (): Promise<AboutUsModel | null> => {
       body: JSON.stringify({ filters }),
     });
     const data = await res.json();
-    let _aboutUsData: AboutUsModel = {};
-    _aboutUsData = data?.ABOUTUS;
-    if (_aboutUsData) {
-      return Promise.resolve(_aboutUsData);
-    }
-    return Promise.resolve(null);
+    return Promise.resolve(data?.ABOUTUS || null);
   } catch (error) {
-    return Promise.reject([]);
+    return Promise.reject(null);
   }
 };
 
