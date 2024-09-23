@@ -22,11 +22,14 @@ import { Partner } from "@/data/types/Partner";
 import FeaturedLocation from "@/components/home/FeaturedLoction";
 import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
+import { GetAboutUs } from "@/data/api/AboutUs";
+import { AboutUsModel } from "@/data/types/AboutUs";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   partners?: Partner[];
   locations?: Location[];
+  aboutUs?: AboutUsModel;
 }
 
 export const getServerSideProps = async () => {
@@ -34,13 +37,14 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData();
     const partners = await GetPartners();
     const locations = await GetLocations();
-    return { props: { appData, partners, locations } };
+    const aboutUs = await GetAboutUs();
+    return { props: { appData, partners, locations, aboutUs } };
   } catch (er) {
     return {};
   }
 };
 
-export default function Home({ appData, partners, locations }: PageProps) {
+export default function Home({ appData, partners, locations, aboutUs }: PageProps) {
   const { isMobile } = useBreakpoint();
   return (
     <>
@@ -96,7 +100,9 @@ export default function Home({ appData, partners, locations }: PageProps) {
         </ContainerWrapper>
 
         <StatsSection />
-        <AboutUs />
+        {aboutUs && aboutUs.pageType?.code === "ABOUTUS" && (
+          <AboutUs content={aboutUs} />
+        )}
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />
         )}

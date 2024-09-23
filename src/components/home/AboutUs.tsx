@@ -1,7 +1,12 @@
 import { Col, Container, Row } from "react-bootstrap";
-import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
+import { AboutUsModel } from "@/data/types/AboutUs";
+import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
 
-const AboutUs = () => {
+interface SectionProps {
+  content?: AboutUsModel;
+}
+
+const AboutUs = ({ content }: SectionProps) => {
   return (
     <Container fluid className="p-0 ">
       <Row>
@@ -29,20 +34,24 @@ const AboutUs = () => {
                 <Container fluid="xl" className="px-0">
                   <Row className="mb-4">
                     <Col md={9} lg={7} sm={8} xs={10}>
-                      <h1
+                      {/* <h1
                         className={`text-white text-uppercase ${monumentExtendedRegular.className}`}
                       >
-                        What is the 1 billion followers summit?
-                      </h1>
+                        What is the 1 billion followers summit? 
+                      </h1> */}
+
+                      <DraftJsRenderer isAboutUs>
+                        {content?.description}
+                      </DraftJsRenderer>
                     </Col>
                   </Row>
-                  <Row>
+                  {/* <Row>
                     <Col md={9} lg={7} sm={8} xs={10}>
-                      <h3 className={`text-white ${robotoCondensed.className}`}>
+                       <h3 className={`text-white ${robotoCondensed.className}`}>
                         {`The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth.`}
-                      </h3>
+                      </h3> 
                     </Col>
-                  </Row>
+                  </Row> */}
                 </Container>
               </Col>
             </Row>
