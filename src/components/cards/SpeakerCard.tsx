@@ -41,9 +41,9 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
           <Col>
             <Container className="px-0 p-0 d-flex speaker-img-container">
               <Row className="px-0 d-flex flex-grow-1">
-                <Col>
+                <Col className="d-flex flex-1 justify-content-end align-items-end">
                   <Card.Img variant="top" src={imageUrl} height={280} />
-                  <div className="z-2 px-4 py-0 follower-text justify-content-end position-absolute   flex-column">
+                  <div className="z-2 px-4 py-0 follower-text justify-content-end flex-grow-1">
                     <h4
                       className={`py-0 mt-3 mb-0 follower-title ${monumentExtendedBold.className}`}
                     >

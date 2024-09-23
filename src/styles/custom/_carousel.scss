@@ -9,7 +9,7 @@
       );
     }
     .follower-text {
-      display: flex;
+      display: inline-block !important;
       bottom: 0px;
       .follower-title {
         font-size: 20px;
@@ -30,9 +30,7 @@
       font-weight: bold;
     }
   }
-  .follower-text {
-    display: none;
-  }
+
   .card-title {
     color: #b6bac0;
     font-size: 14px;
@@ -68,7 +66,9 @@
     top: -70px;
   }
 }
-
+.follower-text {
+  display: none;
+}
 .speaker-img-container {
   min-height: 180px;
   position: relative;
