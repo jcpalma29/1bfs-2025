@@ -45,12 +45,12 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
                   <Card.Img variant="top" src={imageUrl} height={280} />
                   <div className="z-2 px-4 py-0 follower-text justify-content-end flex-grow-1">
                     <h4
-                      className={`py-0 mt-3 mb-0 follower-title ${monumentExtendedBold.className}`}
+                      className={`py-0 mt-3 mb-0 text-white follower-title ${monumentExtendedBold.className}`}
                     >
                       {followersTag}
                     </h4>
                     <p
-                      className={`py-0 pt-0 mt-1 follower-p ${robotoCondensed.className}`}
+                      className={`py-0 pt-0 mt-1 text-white follower-p ${robotoCondensed.className}`}
                     >
                       Followers
                     </p>
@@ -59,10 +59,10 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
               </Row>
             </Container>
             <Card.Body className="py-2 p-3 speaker-txt-container">
-              <Card.Title className={`${robotoCondensed.className} mb-0 `}>
+              <Card.Title className={`${robotoCondensed.className} mb-0 fs-3 `}>
                 {`${speaker?.firstName} ${speaker?.lastName}`}
               </Card.Title>
-              <Card.Text className={`${robotoCondensed.className}`}>
+              <Card.Text className={`${robotoCondensed.className} fs-15px`}>
                 {speaker?.designation}
               </Card.Text>
             </Card.Body>
