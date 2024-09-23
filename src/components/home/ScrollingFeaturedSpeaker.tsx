@@ -12,7 +12,7 @@ const ScrollingFeaturedSpeaker = ({ speakers }: SectionProps) => {
   const desktopCardContent = useCallback((_speakers: any[]) => {
     return _speakers ? (
       <Container fluid className="px-0 ">
-        <Row>
+        <Row className="gx-0">
           <Col
             sm={12}
             className="px-0  justify-content-center align-items-center  "
@@ -23,7 +23,7 @@ const ScrollingFeaturedSpeaker = ({ speakers }: SectionProps) => {
                   fluid
                   className="mt-5 mb-4 row-container align-items-center justify-content-center"
                 >
-                  <Row>
+                  <Row className="gx-0">
                     <Col className="py-4 flex-row d-flex gap-4">
                       {_speakers.map((item: any, i: any) => {
                         return <SpeakerCard key={i} speaker={item} />;
