@@ -13,7 +13,7 @@ const StatsSection = () => {
             <Row className="justify-content-center">
               <Col xs={4} sm={4} md={4} lg={3} className="">
                 <h1
-                  className={`text-center title-text ${monumentExtendedRegular.className}`}
+                  className={`text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
                   7800
                 </h1>
@@ -25,7 +25,7 @@ const StatsSection = () => {
               </Col>
               <Col xs={4} md={4} sm={4} lg={3}>
                 <h1
-                  className={`text-center title-text  ${monumentExtendedRegular.className}`}
+                  className={`text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
                   3000
                   <sup
@@ -46,7 +46,7 @@ const StatsSection = () => {
               </Col>
               <Col xs={4} md={4} sm={4} lg={3}>
                 <h1
-                  className={`text-center  title-text  ${monumentExtendedRegular.className}`}
+                  className={`text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
                   195
                 </h1>

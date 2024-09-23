@@ -64,7 +64,7 @@ export default function Home({
       </Head>
       <Layout appData={appData}>
         <ContainerWrapper
-          height="85vh"
+          height="750px"
           isVideo={true}
           src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
           thumbnail={

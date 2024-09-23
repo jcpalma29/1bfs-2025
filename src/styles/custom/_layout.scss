@@ -1,0 +1,10 @@
+.bg-linear {
+  --bg-linear-page: linear-gradient(
+    to bottom,
+    #2f9c11 0%,
+    #036a61 20%,
+    #151931 70%,
+    #000000
+  );
+  background: var(--bg-linear-page);
+}

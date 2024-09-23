@@ -77,7 +77,7 @@ const Footer = ({ appData }: FooterProps) => {
       <Row>
         <Col>
           <Container>
-            <Row className={`py-5 text-center`}>
+            <Row className={`pt-5 text-center`}>
               <Col xs={12} sm={12} lg={8} className="mb-5">
                 <Container>
                   <Row>

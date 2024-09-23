@@ -63,7 +63,7 @@ export const NavHeader = () => {
 
   return (
     <Navbar expand="lg" className="py-3 justify-content-between">
-      <Container fluid="lg">
+      <Container fluid="xl">
         <Navbar.Brand>
           <Link href="/">
             <KTSVG path={logo} />
