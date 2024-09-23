@@ -111,7 +111,7 @@ export default function Home({
         </ContainerWrapper>
 
         <StatsSection />
-        {aboutUs && aboutUs.pageType?.code === "ABOUTUS" && (
+        {aboutUs && (
           <AboutUs content={aboutUs} />
         )}
         {speakers && speakers.length > 0 && (

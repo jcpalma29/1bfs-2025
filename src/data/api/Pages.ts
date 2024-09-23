@@ -18,9 +18,8 @@ const GetAboutUs = async (): Promise<AboutUsModel | null> => {
     if (_aboutUsData) {
       return Promise.resolve(_aboutUsData);
     }
-    return null;
+    return Promise.resolve(null);
   } catch (error) {
-    console.log("error", error);
     return Promise.reject([]);
   }
 };
