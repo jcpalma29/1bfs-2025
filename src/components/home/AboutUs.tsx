@@ -1,9 +1,9 @@
 import { Col, Container, Row } from "react-bootstrap";
-import { AboutUsModel } from "@/data/types/Pages";
+import { PageModel } from "@/data/types/Pages";
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
 
 interface SectionProps {
-  content?: AboutUsModel;
+  content?: PageModel;
 }
 
 const AboutUs = ({ content }: SectionProps) => {

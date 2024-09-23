@@ -1,8 +1,8 @@
 import { EVENT_CODE } from "@/config/env";
 import fetchPlus from "../middleware/FetchPlus";
-import { AboutUsModel } from "../types/Pages";
+import { PageModel } from "../types/Pages";
 
-const GetAboutUs = async (): Promise<AboutUsModel | null> => {
+const GetAboutUs = async (): Promise<PageModel | null> => {
   try {
     const filters = {
       event: EVENT_CODE,

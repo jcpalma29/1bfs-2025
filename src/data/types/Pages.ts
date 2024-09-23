@@ -1,4 +1,4 @@
-export interface AboutUsModel {
+export interface PageModel {
   code?: string;
   name?: string;
   description?: string;
