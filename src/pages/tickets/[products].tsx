@@ -7,7 +7,7 @@ import { usePriceFormatter } from "@/hooks/usePriceFormatter";
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
 import _ from "lodash";
 import { GetServerSideProps } from "next";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { Button, ButtonGroup, Col, Container, Row } from "react-bootstrap";
 
 interface PageProps {
@@ -44,13 +44,28 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (
 
 const BookingPage = ({ appData, productsBooked }: PageProps) => {
   const [total, setTotal] = useState<number>(_.sumBy(productsBooked, "price"));
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
+    const _cartItems: CartItem[] = [];
+    productsBooked.map((product) => {
+      const cartItem: CartItem = {
+        code: product.code,
+        name: product.name,
+        description: product?.description,
+        qty: 1,
+        price: product.price,
+      };
+
+      _cartItems.push(cartItem);
+    });
+
+    return _cartItems;
+  });
   const maxItem = 5;
 
   const increment = (cartItem: CartItem) => {
     const _cartItems: CartItem[] = [];
     cartItems.map((item) => {
-      if (item.code === cartItem.code && item.qty <= maxItem) {
+      if (item.code === cartItem.code && item.qty < maxItem) {
         item.qty++;
       }
       _cartItems.push(item);
@@ -74,16 +89,31 @@ const BookingPage = ({ appData, productsBooked }: PageProps) => {
   };
 
   const renderPrice = (price: number | null | undefined) => {
-    return usePriceFormatter(price ? price?.toString() : "0");
+    return price ? usePriceFormatter(price?.toString()) : null;
   };
 
   const renderItem = useCallback((product: CartItem) => {
     return (
       <>
-        <h5 className={`${robotoCondensedBold.className}`}>{product.name}</h5>
-        <p className={`${robotoCondensed.className} fs-12px`}>
-          {product?.description}
-        </p>
+        {product.qty > 0 ? (
+          <>
+            <h5 className={`${robotoCondensedBold.className}`}>
+              {product.name}
+            </h5>
+            <p className={`${robotoCondensed.className} fs-12px`}>
+              {product?.description}
+            </p>
+          </>
+        ) : (
+          <>
+            <h5 className={`${robotoCondensedBold.className}`}>
+              <del>{product.name}</del>
+            </h5>
+            <p className={`${robotoCondensed.className} fs-12px`}>
+              <del>{product?.description}</del>
+            </p>
+          </>
+        )}
         <div className="d-flex flex-row justify-content-between align-items-center">
           <div>
             <ButtonGroup className={`multi-qty`}>
@@ -112,21 +142,9 @@ const BookingPage = ({ appData, productsBooked }: PageProps) => {
     );
   }, []);
 
-  const renderCartItems = useMemo(() => {
-    return productsBooked.map((product, idx) => {
-      const cartItem: CartItem = {
-        code: product.code,
-        name: product.name,
-        description: product?.description,
-        qty: 1,
-        price: product.price,
-      };
-
-      const _cartItems = cartItems;
-      _cartItems.push(cartItem);
-      setCartItems(_cartItems);
-
-      return <Col key={idx}>{renderItem(cartItem)}</Col>;
+  const renderCartItems = useCallback(() => {
+    return cartItems.map((product: CartItem, idx: number) => {
+      return <Col key={idx}>{renderItem(product)}</Col>;
     });
   }, [productsBooked]);
 
@@ -154,7 +172,7 @@ const BookingPage = ({ appData, productsBooked }: PageProps) => {
                   </Col>
                 </Row>
                 <Row className="d-flex flex-column gy-4 pt-3">
-                  {renderCartItems}
+                  {renderCartItems()}
                 </Row>
               </Container>
             </Col>
