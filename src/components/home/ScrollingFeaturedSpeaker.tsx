@@ -38,6 +38,7 @@ const ScrollingFeaturedSpeaker = ({ speakers }: SectionProps) => {
       </Container>
     ) : null;
   }, []);
+
   const speakerGroupAccordion = useMemo(() => {
     return speakers && speakers.length > 0
       ? speakers.map((_speakerGroup, i) => {
@@ -82,7 +83,8 @@ const ScrollingFeaturedSpeaker = ({ speakers }: SectionProps) => {
           );
         })
       : null;
-  }, []);
+  }, [desktopCardContent, speakers]);
+
   return (
     <Container fluid className="px-0 bg-white">
       <Row>

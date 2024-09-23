@@ -27,19 +27,18 @@
     .card-title,
     .card-text {
       color: white;
-      font-weight: bold;
     }
   }
 
   .card-title {
     color: #b6bac0;
-    font-size: 14px;
+    font-size: 20px;
     font-weight: bold;
   }
 
   .card-text {
     color: #b6bac0;
-    font-size: 12px;
+    font-size: 15px;
     display: flex;
     flex-grow: 1;
     width: 100%;
@@ -206,7 +205,7 @@ span.carousel-control-next-icon {
     }
 
     .card-text {
-      font-size: 12px;
+      font-size: 15px;
     }
   }
 }
