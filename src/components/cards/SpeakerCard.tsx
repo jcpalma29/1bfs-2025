@@ -12,7 +12,18 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
     if (speaker?.photo) {
       return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}`;
     }
-  }, []);
+  }, [speaker?.photo]);
+
+  const followersTag = useMemo(() => {
+    if (speaker?.tags) {
+      const followers = speaker?.tags
+        .split(",")
+        .find((_item) => _item.startsWith("FOLLOWERS"))
+        ?.split(":")[1];
+      return followers;
+    }
+  }, [speaker?.tags]);
+
   return (
     <Card
       style={{
@@ -36,7 +47,7 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
                     <h4
                       className={`py-0 mt-3 mb-0 follower-title ${monumentExtendedBold.className}`}
                     >
-                      120M
+                      {followersTag}
                     </h4>
                     <p
                       className={`py-0 pt-0 mt-1 follower-p ${robotoCondensed.className}`}
