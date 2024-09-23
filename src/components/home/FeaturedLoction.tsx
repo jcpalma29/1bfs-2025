@@ -109,7 +109,7 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
             <Row className="mb-5">
               <Col>
                 <h3 className={`text-white ${robotoCondensed.className}`}>
-                  {`Explore the three distinct tracks, with the option to access one or explore all based on your preference.`}
+                  {`Explore the three distinct tracks, with the option to access one or all based on your preference.`}
                 </h3>
               </Col>
             </Row>

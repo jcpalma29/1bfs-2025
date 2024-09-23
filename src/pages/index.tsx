@@ -22,11 +22,15 @@ import { Partner } from "@/data/types/Partner";
 import FeaturedLocation from "@/components/home/FeaturedLoction";
 import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
+import { GetSpeakers } from "@/data/api/Speakers";
+import { SpeakerGroup } from "@/data/types/SpeakerGroup";
+import ScrollingFeaturedSpeaker from "@/components/home/ScrollingFeaturedSpeaker";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   partners?: Partner[];
   locations?: Location[];
+  speakers?: SpeakerGroup[];
 }
 
 export const getServerSideProps = async () => {
@@ -34,13 +38,19 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData();
     const partners = await GetPartners();
     const locations = await GetLocations();
-    return { props: { appData, partners, locations } };
+    const speakers = await GetSpeakers();
+    return { props: { appData, partners, locations, speakers } };
   } catch (er) {
     return {};
   }
 };
 
-export default function Home({ appData, partners, locations }: PageProps) {
+export default function Home({
+  appData,
+  partners,
+  locations,
+  speakers,
+}: PageProps) {
   const { isMobile } = useBreakpoint();
   return (
     <>
@@ -60,7 +70,7 @@ export default function Home({ appData, partners, locations }: PageProps) {
             <Row className="mb-2">
               <Col md={8} lg={10} xl={10} sm={10} xs={12}>
                 <h1
-                  className={`mb-10 text-white ${monumentExtendedRegular.className} heading-tagline-text`}
+                  className={`mb-10 text-white ${monumentExtendedRegular.className} fs-45px`}
                 >
                   JOIN THE LARGEST CONTENT CREATOR EXPO!
                 </h1>
@@ -97,6 +107,9 @@ export default function Home({ appData, partners, locations }: PageProps) {
 
         <StatsSection />
         <AboutUs />
+        {speakers && speakers.length > 0 && (
+          <ScrollingFeaturedSpeaker speakers={speakers} />
+        )}
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />
         )}

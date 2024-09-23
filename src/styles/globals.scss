@@ -12,6 +12,7 @@
 @import "./custom/accourdion";
 @import "./custom/carousel.scss";
 @import "./custom/navbar";
+@import "./custom//faq";
 @import "./custom/category-card";
 @import "./custom/helpers";
 @import "./custom/cart";
@@ -127,6 +128,9 @@ a:hover {
 }
 .fs-12px {
   font-size: 12px !important;
+}
+.fs-45px {
+  font-size: 45px !important;
 }
 
 .bg-gradient {

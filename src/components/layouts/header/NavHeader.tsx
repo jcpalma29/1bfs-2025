@@ -48,7 +48,7 @@ export const NavHeader = () => {
         >
           FAQ
         </Nav.Link>
-        {currentPathName !== "/tickets" && (
+        {currentPathName !== "/booking" && (
           <Nav.Link href="/booking">
             <Button className="nav-booking" size="sm">
               <span className={`${robotoCondensed.className}`}>
