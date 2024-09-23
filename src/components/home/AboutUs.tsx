@@ -1,5 +1,5 @@
 import { Col, Container, Row } from "react-bootstrap";
-import { AboutUsModel } from "@/data/types/AboutUs";
+import { AboutUsModel } from "@/data/types/Pages";
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
 
 interface SectionProps {

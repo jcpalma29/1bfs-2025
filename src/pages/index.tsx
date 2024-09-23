@@ -23,7 +23,7 @@ import FeaturedLocation from "@/components/home/FeaturedLoction";
 import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
 import { GetAboutUs } from "@/data/api/Pages";
-import { AboutUsModel } from "@/data/types/AboutUs";
+import { AboutUsModel } from "@/data/types/Pages";
 import { GetSpeakers } from "@/data/api/Speakers";
 import { SpeakerGroup } from "@/data/types/SpeakerGroup";
 import ScrollingFeaturedSpeaker from "@/components/home/ScrollingFeaturedSpeaker";
