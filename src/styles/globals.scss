@@ -1,3 +1,4 @@
+@import "./custom/layout";
 @import "./custom/booking";
 @import "./custom/colors";
 @import "./custom/home";
@@ -12,6 +13,9 @@
 @import "./custom/carousel.scss";
 @import "./custom/navbar";
 @import "./custom//faq";
+@import "./custom/category-card";
+@import "./custom/helpers";
+@import "./custom/cart";
 
 html,
 body,
@@ -27,6 +31,27 @@ body,
 // DEFAULT FONT WEIGHT ENTIRE PAGE
 * {
   font-weight: 300;
+
+  // TRACK COLORS
+  --bg-track-technology: linear-gradient(
+    45deg,
+    #55cea4 15%,
+    #0babb1 50%,
+    #0783e4
+  );
+  --bg-track-content: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
+  --bg-track-economy: linear-gradient(45deg, #4565bb 20%, #246fe6 45%, #0321b3);
+  --bg-vip: linear-gradient(90deg, #856a3d, #eebd55 35%, #a57832);
+
+  // HOVERS
+  --bg-vip-hover: linear-gradient(120deg, #856a3d, #f7a003 20%, #a57832);
+  --bg-premium-hover: linear-gradient(
+    120deg,
+    #55cea4 15%,
+    #0babb1 50%,
+    #0783e4
+  );
+  --bg-track-hover: linear-gradient(120deg, #f05a28, #b03780 35%, #4408f5);
 }
 
 h1 {
@@ -87,6 +112,10 @@ a:hover {
   height: 50px !important;
 }
 
+.mh-100vh {
+  min-height: 100vh;
+}
+
 .fs-40px {
   font-size: 40px !important;
 }
@@ -96,6 +125,9 @@ a:hover {
 }
 .fs-15px {
   font-size: 15px !important;
+}
+.fs-12px {
+  font-size: 12px !important;
 }
 .fs-45px {
   font-size: 45px !important;

@@ -5,16 +5,6 @@
   --fs-3: calc(1.3rem + 0.6vw) !important;
   --fs-4: calc(1.275rem + 0.3vw) !important;
 
-  // TRACK COLORS
-  --bg-track-technology: linear-gradient(
-    45deg,
-    #55cea4 15%,
-    #0babb1 50%,
-    #0783e4
-  );
-  --bg-track-content: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
-  --bg-track-economy: linear-gradient(45deg, #4565bb 20%, #246fe6 45%, #0321b3);
-
   --clip-path-xl: polygon(
     50% 0%,
     100% 0,
@@ -180,6 +170,81 @@
   }
 }
 
+.speaker-accordion {
+  &.accordion {
+    border: 0 !important;
+    align-items: center;
+    justify-content: center;
+    .accordion-body {
+      padding: 0px;
+    }
+    .accordion-item {
+      border-radius: 0 !important;
+      border: 1px solid #fff;
+      border-collapse: collapse !important;
+
+      box-shadow: none !important;
+      font-weight: 300;
+
+      .accordion-header {
+        .accordion-button {
+          font-size: 22px;
+          border-radius: 10px !important;
+          border: 0;
+          text-transform: uppercase;
+          box-shadow: none !important;
+          font-weight: bold;
+          color: #fff;
+          &:not(.collapsed) {
+            font-weight: 600;
+            &::after {
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='%23ffffff' id='minus'%3E%3Cpath d='M0 3v2h8V3H0z'%3E%3C/path%3E%3C/svg%3E%0A");
+            }
+          }
+          &::after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xml:space='preserve' width='512' height='512' fill='%23ffffff' id='plus'%3E%3Cpath d='M448 224H288V64h-64v160H64v64h160v160h64V288h160z'%3E%3C/path%3E%3C/svg%3E%0A");
+          }
+        }
+      }
+      .bg-day1,
+      .bg-day2,
+      .bg-day3 {
+        .accordion-button {
+          font-size: 30px;
+        }
+      }
+      .bg-day1.accordion-header {
+        h1 {
+          font-weight: bold;
+        }
+        .accordion-button {
+          background-color: #027fe3;
+          font-weight: bold;
+        }
+      }
+      .bg-day2.accordion-header {
+        h1 {
+          font-weight: bold;
+        }
+        .accordion-button {
+          background-color: #4bb4b8;
+          margin-top: 10px;
+          font-weight: bold;
+        }
+      }
+
+      .bg-day3.accordion-header {
+        .accordion-button {
+          &:not(.collapsed) {
+            background: #5fe46d;
+          }
+          background-color: #5fe46d;
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+}
 @media (max-width: 768px) {
   .c-accordion-title {
     font-size: 1.35rem;
@@ -192,6 +257,22 @@
       &.bg-economy {
         &.active {
           height: 222px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .speaker-accordion {
+    &.accordion {
+      .accordion-item {
+        .bg-day1,
+        .bg-day2,
+        .bg-day3 {
+          .accordion-button {
+            font-size: 25px;
+          }
         }
       }
     }
