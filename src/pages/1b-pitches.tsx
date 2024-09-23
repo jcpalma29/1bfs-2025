@@ -47,20 +47,29 @@ export default function OneBPitches({ appData }: PageProps) {
                   Billion Followers Summit 2025 and showcase your vision to top
                   influencers, industry leaders, and potential investors.
                 </h3>
-                <Link
-                  href={
-                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-                  }
-                  target="_blank"
-                  className={monumentExtendedRegular.className}
-                >
-                  <Button
-                    className="home-ticket-button border-0 text-white"
-                    size="lg"
+                <Container className="d-flex gap-2">
+                  <Link
+                    href={
+                      "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
+                    }
+                    target="_blank"
+                    className={monumentExtendedRegular.className}
                   >
-                    APPLY NOW
-                  </Button>
-                </Link>
+                    <Button
+                      className="pitches-ticket-button border-0 text-white"
+                      size="lg"
+                    >
+                      APPLY NOW
+                    </Button>
+                  </Link>
+                  <Link href="/faq">
+                    <Button className="faq-ticket-button" size="lg">
+                      <span className={`${monumentExtendedRegular.className}`}>
+                        FAQ
+                      </span>
+                    </Button>
+                  </Link>
+                </Container>
               </Col>
             </Row>
           </Container>
