@@ -216,7 +216,13 @@
           }
         }
       }
-
+      .bg-day1,
+      .bg-day2,
+      .bg-day3 {
+        .accordion-button {
+          font-size: 30px;
+        }
+      }
       .bg-day1.accordion-header {
         h1 {
           font-weight: bold;
@@ -261,6 +267,22 @@
       &.bg-economy {
         &.active {
           height: 222px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .speaker-accordion {
+    &.accordion {
+      .accordion-item {
+        .bg-day1,
+        .bg-day2,
+        .bg-day3 {
+          .accordion-button {
+            font-size: 25px;
+          }
         }
       }
     }
