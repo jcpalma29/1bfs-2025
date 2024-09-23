@@ -20,17 +20,11 @@ const ScrollingFeaturedSpeaker = ({ speakers }: SectionProps) => {
             <div className="overflow-scroll d-flex justify-content-center align-items-center stack-container">
               <div className="d-flex flex-grow-1 stack-row align-items-center justify-content-center flex-row">
                 <Container
-                  fluid={"xl"}
+                  fluid
                   className="mt-5 mb-4 row-container align-items-center justify-content-center"
                 >
                   <Row>
-                    <Col
-                      sm={10}
-                      xs={12}
-                      lg={6}
-                      md={8}
-                      className="py-4 flex-row d-flex gap-4 "
-                    >
+                    <Col className="py-4 flex-row d-flex gap-4">
                       {_speakers.map((item: any, i: any) => {
                         return <SpeakerCard key={i} speaker={item} />;
                       })}
