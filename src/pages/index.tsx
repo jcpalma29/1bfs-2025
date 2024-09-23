@@ -24,12 +24,16 @@ import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
 import { GetAboutUs } from "@/data/api/AboutUs";
 import { AboutUsModel } from "@/data/types/AboutUs";
+import { GetSpeakers } from "@/data/api/Speakers";
+import { SpeakerGroup } from "@/data/types/SpeakerGroup";
+import ScrollingFeaturedSpeaker from "@/components/home/ScrollingFeaturedSpeaker";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   partners?: Partner[];
   locations?: Location[];
   aboutUs?: AboutUsModel;
+  speakers?: SpeakerGroup[];
 }
 
 export const getServerSideProps = async () => {
@@ -38,13 +42,20 @@ export const getServerSideProps = async () => {
     const partners = await GetPartners();
     const locations = await GetLocations();
     const aboutUs = await GetAboutUs();
-    return { props: { appData, partners, locations, aboutUs } };
+    const speakers = await GetSpeakers();
+    return { props: { appData, partners, locations, speakers, aboutUs } };
   } catch (er) {
     return {};
   }
 };
 
-export default function Home({ appData, partners, locations, aboutUs }: PageProps) {
+export default function Home({
+  appData,
+  partners,
+  locations,
+  aboutUs,
+  speakers,
+}: PageProps) {
   const { isMobile } = useBreakpoint();
   return (
     <>
@@ -102,6 +113,9 @@ export default function Home({ appData, partners, locations, aboutUs }: PageProp
         <StatsSection />
         {aboutUs && aboutUs.pageType?.code === "ABOUTUS" && (
           <AboutUs content={aboutUs} />
+        )}
+        {speakers && speakers.length > 0 && (
+          <ScrollingFeaturedSpeaker speakers={speakers} />
         )}
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />
