@@ -16,11 +16,11 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
 
   const followersTag = useMemo(() => {
     if (speaker?.tags) {
-      const tags = speaker?.tags.split(";");
-      const followers = tags[0].split(":");
-      if (followers[0] === "FOLLOWERS") {
-        return followers[1];
-      }
+      const followers = speaker?.tags
+        .split(";")
+        .find((_item) => _item.startsWith("FOLLOWERS"))
+        ?.split(":")[1];
+      return followers;
     }
   }, [speaker?.tags]);
 
