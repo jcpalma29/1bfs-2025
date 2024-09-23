@@ -1,8 +1,7 @@
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
-import { Accordion, Button, Col, Container, Row } from "react-bootstrap";
+import { Accordion, Col, Container, Row } from "react-bootstrap";
 import SpeakerCard from "../cards/SpeakerCard";
 import { useCallback, useMemo } from "react";
-import Link from "next/link";
 import { SpeakerGroup } from "@/data/types/SpeakerGroup";
 
 interface SectionProps {
