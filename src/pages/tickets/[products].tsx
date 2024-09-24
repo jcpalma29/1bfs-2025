@@ -168,7 +168,7 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                 <Row className="gy-4">
                   <Col md={4}>
                     <div className="cart d-flex flex-grow py-3 h-100">
-                      <Container>
+                      <Container fluid="xl">
                         <Row>
                           <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total">
                             <h3 className={`${robotoCondensedBold.className}`}>
@@ -187,7 +187,7 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                     </div>
                   </Col>
                   <Col>
-                    <Container className="forms p-3">
+                    <Container fluid="xl" className="forms p-3">
                       <Row>
                         <Col>
                           <Wizard countries={countries} />
