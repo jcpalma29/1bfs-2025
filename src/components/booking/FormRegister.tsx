@@ -92,9 +92,9 @@ const FormRegister = ({
           <Container fluid className="registration-form pb-3 px-0">
             <Row>
               <Col xs={12}>
-                <h3 className={`${robotoCondensedBold.className} mb-4`}>
-                  ENTER CUSTOMER DETAILS
-                </h3>
+                <h1 className={`${robotoCondensedBold.className} mb-4`}>
+                  ENTER GUEST DETAILS
+                </h1>
               </Col>
             </Row>
             <Row className="gy-3">
