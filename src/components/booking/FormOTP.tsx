@@ -2,7 +2,7 @@ import { Button, Col } from "react-bootstrap";
 import { useCallback, useRef, useState } from "react";
 import { DigitInput } from "../inputs/DigitInput";
 import { FormikContextType, useFormik } from "formik";
-import { monumentExtendedRegular } from "@/utils/Fonts";
+import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
 import { LoadingSpinner } from "../LoadingSpinner";
 import * as yup from "yup";
 import { useAlerts } from "../alerts/useAlerts";
@@ -129,22 +129,21 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
 
   return (
     <div className="text-center">
-      <div className="text-center my-5">
-        <h2 className={`text-dark mb-5 ${monumentExtendedRegular.className}`}>
-          Enter OTP
-        </h2>
-        <div
-          className={`text-gray-400 fw-bold fs-4 ${monumentExtendedRegular.className}`}
-        >
+      <div className="text-center mt-5 mb-4">
+        <h1 className={`text-dark mb-3 ${robotoCondensedBold.className}`}>
+          ENTER ONE-TIME PASSCODE
+        </h1>
+        <div className={`text-gray-400 fs-3 ${robotoCondensed.className}`}>
           Check your email for the OTP
         </div>
       </div>
       <DigitInput
         ref={otpInputRef}
-        className="mt-5"
+        className="mb-5"
         value={formik.values.otpValue}
         onChange={handleOtpChange}
         length={6}
+        shouldAutoFocus
       />
       <Col xs={12} className="text-right pt-4">
         <Button

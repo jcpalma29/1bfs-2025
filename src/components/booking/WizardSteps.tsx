@@ -16,10 +16,9 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
       <Row className="justify-content-center">
         <div
           className={`steps text-center p-1 justify-content-center d-flex flex-column ${
-            FormStep.REGISTER === currentStep ||
-            FormStep.CONFIRM === currentStep
-              ? "active"
-              : ""
+            (FormStep.REGISTER === currentStep ||
+              FormStep.CONFIRM === currentStep) &&
+            "active"
           }`}
         >
           <div className="mb-1">
@@ -27,13 +26,14 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
           </div>
           <span className={`${robotoCondensedBold.className}`}>REGISTER</span>
         </div>
-        <div className="text-center arrow p-2" />
+        <div
+          className={`text-center arrow p-2 ${
+            FormStep.CONFIRM === currentStep && "active"
+          }`}
+        />
         <div
           className={`steps text-center p-1 justify-content-center d-flex flex-column ${
-            (FormStep.REGISTER === currentStep || FormStep.CONFIRM) ===
-            currentStep
-              ? "active"
-              : ""
+            FormStep.CONFIRM === currentStep && "active"
           }`}
         >
           <div className="mb-1">

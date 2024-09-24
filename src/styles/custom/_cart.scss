@@ -2,6 +2,7 @@
   --bg-container: #fff;
   --bg-inner-border: 1px solid #aaa;
   --border-radius: 10px;
+  --border-radius-sm: 5px;
 
   background-color: var(--bg-container);
   border-radius: var(--border-radius);
@@ -9,5 +10,21 @@
 
   .cart-total {
     border-bottom: var(--bg-inner-border);
+  }
+  .btn-group {
+    &.multi-qty {
+      .btn {
+        &:hover,
+        &:active {
+          border: var(--bg-inner-border);
+          border-radius: var(--border-radius-sm);
+          background-color: transparent;
+          color: #333;
+        }
+        &:disabled {
+          border: none;
+        }
+      }
+    }
   }
 }
