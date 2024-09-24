@@ -11,6 +11,7 @@ import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
 import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
 import logo from "../../../public/static/icons/logo.svg";
+import solaax from "../../../public/static/icons/solaax.svg";
 import { EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
@@ -79,11 +80,23 @@ const Footer = ({ appData }: FooterProps) => {
           <Container>
             <Row className={`pt-5 text-center`}>
               <Col xs={12} sm={12} lg={8} className="mb-5">
-                <Container>
-                  <Row>
-                    <Col xs={12} sm={12} md={6} className="mb-5">
-                      <Link href="/">
+                <Container className="h-100">
+                  <Row className="h-100">
+                    <Col
+                      xs={12}
+                      sm={12}
+                      md={6}
+                      className="d-flex flex-column justify-content-between"
+                    >
+                      <Link href="/" className="mb-5">
                         <KTSVG path={logo} />
+                      </Link>
+                      <Link
+                        href="https://solaax.com"
+                        target="_blank"
+                        className="d-none d-md-block"
+                      >
+                        <KTSVG path={solaax} svgClassName="w-150px" />
                       </Link>
                     </Col>
                     <Col xs={12} sm={12} md={6}>
@@ -160,6 +173,13 @@ const Footer = ({ appData }: FooterProps) => {
                           </Link>
                         )}
                       </Stack>
+                      <Link
+                        href="https://solaax.com"
+                        target="_blank"
+                        className="d-block d-md-none"
+                      >
+                        <KTSVG path={solaax} svgClassName="w-150px" />
+                      </Link>
                     </Col>
                   </Row>
                 </Container>
