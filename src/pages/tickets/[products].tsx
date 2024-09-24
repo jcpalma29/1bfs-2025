@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+
 import _ from "lodash";
 import { Layout } from "@/components/Layout";
 import { NavHeader } from "@/components/layouts/header/NavHeader";
@@ -41,7 +43,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (
 };
 
 const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
-   const [currentStep, setCurrentStep] = useState(FormStep.REGISTER);
+  const [currentStep, setCurrentStep] = useState(FormStep.REGISTER);
   const [total, setTotal] = useState<number>(_.sumBy(productsBooked, "price"));
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = [];
@@ -61,87 +63,96 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
   });
   const maxItem = 5;
 
-  const increment = useCallback((cartItem: CartItem) => {
-    const _cartItems: CartItem[] = [];
-    cartItems.map((item) => {
-      if (item.code === cartItem.code && item.qty < maxItem) {
-        item.qty++;
-      }
-      _cartItems.push(item);
-    });
+  const increment = useCallback(
+    (cartItem: CartItem) => {
+      const _cartItems: CartItem[] = [];
+      cartItems.map((item) => {
+        if (item.code === cartItem.code && item.qty < maxItem) {
+          item.qty++;
+        }
+        _cartItems.push(item);
+      });
 
-    setCartItems(_cartItems);
-    setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)));
-  },[cartItems])
+      setCartItems(_cartItems);
+      setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)));
+    },
+    [cartItems]
+  );
 
-  const decrement = useCallback((cartItem: CartItem) => {
-    const _cartItems: CartItem[] = [];
-    cartItems.map((item) => {
-      if (item.code === cartItem.code && item.qty != 0) {
-        item.qty--;
-      }
-      _cartItems.push(item);
-    });
+  const decrement = useCallback(
+    (cartItem: CartItem) => {
+      const _cartItems: CartItem[] = [];
+      cartItems.map((item) => {
+        if (item.code === cartItem.code && item.qty != 0) {
+          item.qty--;
+        }
+        _cartItems.push(item);
+      });
 
-    setCartItems(_cartItems);
-    setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)));
-  },[cartItems])
+      setCartItems(_cartItems);
+      setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)));
+    },
+    [cartItems]
+  );
 
   const renderPrice = (price: number | null | undefined) => {
     return price ? usePriceFormatter(price?.toString()) : null;
   };
 
-  const renderItem = useCallback((product: CartItem) => {
-    return (
-      <>
-        {product.qty > 0 ? (
-          <>
-            <h5 className={`${robotoCondensedBold.className}`}>
-              {product.name}
-            </h5>
-            <p className={`${robotoCondensed.className} fs-12px`}>
-              {product?.description}
-            </p>
-          </>
-        ) : (
-          <>
-            <h5 className={`${robotoCondensedBold.className}`}>
-              <del>{product.name}</del>
-            </h5>
-            <p className={`${robotoCondensed.className} fs-12px`}>
-              <del>{product?.description}</del>
-            </p>
-          </>
-        )}
-        <div className="d-flex flex-row justify-content-between align-items-center">
-          <div>
-            <ButtonGroup className={`multi-qty`}>
-              <Button
-                disabled={currentStep !== FormStep.REGISTER}
-                variant="outline-dark fs-4"
-                onClick={() => decrement(product)}
+  const renderItem = useCallback(
+    (product: CartItem) => {
+      return (
+        <>
+          {product.qty > 0 ? (
+            <>
+              <h5 className={`${robotoCondensedBold.className}`}>
+                {product.name}
+              </h5>
+              <p className={`${robotoCondensed.className} fs-12px`}>
+                {product?.description}
+              </p>
+            </>
+          ) : (
+            <>
+              <h5 className={`${robotoCondensedBold.className}`}>
+                <del>{product.name}</del>
+              </h5>
+              <p className={`${robotoCondensed.className} fs-12px`}>
+                <del>{product?.description}</del>
+              </p>
+            </>
+          )}
+          <div className="d-flex flex-row justify-content-between align-items-center">
+            <div>
+              <ButtonGroup className={`multi-qty`}>
+                <Button
+                  disabled={currentStep !== FormStep.REGISTER}
+                  variant="outline-dark fs-4"
+                  onClick={() => decrement(product)}
                 >
-                -
-              </Button>
-              <Button variant="outline-dark border-0 px-3 fs-5" disabled>
-                {product.qty}
-              </Button>
-              <Button
-                disabled={currentStep !== FormStep.REGISTER}
-                variant="outline-dark fs-4"
-                onClick={() => increment(product)}
-              >
-                +
-              </Button>
-            </ButtonGroup>
+                  -
+                </Button>
+                <Button variant="outline-dark border-0 px-3 fs-5" disabled>
+                  {product.qty}
+                </Button>
+                <Button
+                  disabled={currentStep !== FormStep.REGISTER}
+                  variant="outline-dark fs-4"
+                  onClick={() => increment(product)}
+                >
+                  +
+                </Button>
+              </ButtonGroup>
+            </div>
+            <div className={`fs-3`}>
+              {renderPrice((product?.price || 0) * product.qty)}
+            </div>
           </div>
-          <div className={`fs-3`}>
-            {renderPrice((product?.price || 0) * product.qty)}
-          </div>
-        </div>
-      </>
-    );
-  }, [currentStep, decrement, increment]);
+        </>
+      );
+    },
+    [currentStep, decrement, increment]
+  );
 
   const renderCartItems = useCallback(() => {
     return cartItems.map((product: CartItem, idx: number) => {
