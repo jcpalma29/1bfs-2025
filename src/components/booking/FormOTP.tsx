@@ -139,7 +139,7 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
       </div>
       <DigitInput
         ref={otpInputRef}
-        className="mb-5"
+        className="mb-5 mx-auto mw-500px"
         value={formik.values.otpValue}
         onChange={handleOtpChange}
         length={6}
