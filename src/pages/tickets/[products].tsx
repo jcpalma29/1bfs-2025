@@ -9,7 +9,6 @@ import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
 import { GetServerSideProps } from "next";
 import { useCallback, useState } from "react";
 import { Button, ButtonGroup, Col, Container, Row } from "react-bootstrap";
-import BookingWizardRegisterInfo from "../booking/BookingWizard.tsx/steps/BookingWizardRegisterInfo";
 import Wizard from "@/components/booking/Wizard";
 import { Country } from "@/data/types/Country";
 import { GetCountries } from "@/data/api/AppConfig";
@@ -163,27 +162,41 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
               <NavHeader />
             </Col>
           </Row>
-          <Row className="my-5 g-3">
-            <Col md={4}>
-              <Container className="cart py-3">
-                <Row>
-                  <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total">
-                    <h3 className={`${robotoCondensedBold.className}`}>
-                      TOTAL
-                    </h3>
-                    <div className="d-flex flex-row align-items-center">
-                      <span className="me-1">AED</span>
-                      <h3>{usePriceFormatter(total.toString())}</h3>
+          <Row>
+            <Col>
+              <Container fluid="xl" className="wizard py-3 my-4">
+                <Row className="gy-4">
+                  <Col md={4}>
+                    <div className="cart d-flex flex-grow py-3 h-100">
+                      <Container>
+                        <Row>
+                          <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total">
+                            <h3 className={`${robotoCondensedBold.className}`}>
+                              TOTAL
+                            </h3>
+                            <div className="d-flex flex-row align-items-center">
+                              <span className="me-1">AED</span>
+                              <h3>{usePriceFormatter(total.toString())}</h3>
+                            </div>
+                          </Col>
+                        </Row>
+                        <Row className="d-flex flex-column gy-4 pt-3">
+                          {renderCartItems()}
+                        </Row>
+                      </Container>
                     </div>
                   </Col>
-                </Row>
-                <Row className="d-flex flex-column gy-4 pt-3">
-                  {renderCartItems()}
+                  <Col>
+                    <Container className="forms p-3">
+                      <Row>
+                        <Col>
+                          <Wizard countries={countries} />
+                        </Col>
+                      </Row>
+                    </Container>
+                  </Col>
                 </Row>
               </Container>
-            </Col>
-            <Col>
-              <Wizard countries={countries} />
             </Col>
           </Row>
         </Container>

@@ -77,7 +77,7 @@ const FormRegister = ({ countries }: ComponentProps) => {
     <Container fluid className="px-0">
       <Row className="gy-3">
         <Col>
-          <Container fluid className="registration-form py-3">
+          <Container fluid className="registration-form pb-3 px-0">
             <Row>
               <Col xs={12}>
                 <h3 className={`${robotoCondensedBold.className} mb-4`}>
@@ -169,8 +169,10 @@ const FormRegister = ({ countries }: ComponentProps) => {
             </Row>
           </Container>
         </Col>
-        <Col xs={12}>
+        <Col xs={12} className="text-right">
           <Button
+            size="lg" 
+            className="btn-action px-5"
             disabled={!regformik.isValid || regformik.isSubmitting}
             onClick={handleClickRegister}
           >

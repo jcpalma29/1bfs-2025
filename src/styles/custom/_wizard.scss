@@ -1,27 +1,36 @@
 .wizard {
-  --wz-border-radius: 5px;
-  .steps {
-    width: 100px;
-    height: 80px;
-    background-color: #fff;
-    font-size: 12px;
+  --wz-border-radius: 10px;
+  --bg-inner-border: 1px solid #aaa;
+  background-color: #fff;
+  border-radius: var(--wz-border-radius);
+  .forms {
+    border: var(--bg-inner-border);
     border-radius: var(--wz-border-radius);
+  }
+  .steps {
+    width: 60px;
+    height: 60px;
+    font-size: 12px;
     &.active {
-      background: var(--bg-track-technology);
-      color: #fff;
+      color: #0783e4;
     }
   }
   .arrow {
     width: 50px !important;
-    content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+    content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23333' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
     rotate: -90deg;
     &.active {
       content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230783e4' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
     }
   }
-
-  .registration-form {
-    background-color: #fff;
-    border-radius: var(--wz-border-radius);
+  .btn-action {
+    background: var(--bg-track-technology);
+    border: 0;
+    border-radius: 25px;
+    color: #fff;
+    &:hover {
+      color: #fff;
+      background: var(--bg-premium-hover);
+    }
   }
 }
