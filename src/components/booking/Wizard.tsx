@@ -52,7 +52,7 @@ const Wizard = ({
   ]);
 
   return (
-    <Container fluid className="px-0">
+    <Container fluid="xl" className="px-0">
       <Row className="gy-3">
         <Col xs={12}>
           <WizardSteps currentStep={currentStep} />
