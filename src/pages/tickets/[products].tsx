@@ -12,19 +12,12 @@ import { Button, ButtonGroup, Col, Container, Row } from "react-bootstrap";
 import Wizard from "@/components/booking/Wizard";
 import { Country } from "@/data/types/Country";
 import { GetCountries } from "@/data/api/AppConfig";
+import { CartItem, FormStep } from "@/data/types/Booking";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   productsBooked: ProductModel[];
   countries: Country[];
-}
-
-export interface CartItem {
-  code: string;
-  name: string;
-  description?: string;
-  qty: number;
-  price: number | null | undefined;
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (
@@ -213,17 +206,5 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
     </main>
   );
 };
-
-export enum FormStep {
-  REGISTER = "REGISTER",
-  CONFIRM = "CONFIRM",
-  PAYMENT = "PAYMENT",
-}
-
-export const StepOrder = [
-  FormStep.REGISTER,
-  FormStep.CONFIRM,
-  FormStep.PAYMENT,
-];
 
 export default BookingPage;

@@ -16,7 +16,7 @@ import { useFormikTextInputHelpers } from "@/hooks/useFormikTextInputHelpers";
 import { LoadingSpinner } from "../LoadingSpinner";
 import { useAlerts } from "../alerts/useAlerts";
 import { SignUpCustomer } from "@/redux/axiosCrud";
-import { FormStep } from "@/pages/tickets/[products]";
+import { FormStep } from "@/data/types/Booking";
 
 interface ComponentProps {
   countries: Country[];

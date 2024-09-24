@@ -4,7 +4,7 @@ import { KTSVG } from "../icon/KSTVG";
 import account from "../../../public/static/icons/account.svg";
 import shieldCheck from "../../../public/static/icons/shield-check.svg";
 import money from "../../../public/static/icons/money.svg";
-import { FormStep } from "@/pages/tickets/[products]";
+import { FormStep } from "@/data/types/Booking";
 
 interface ComponentProps {
   currentStep: FormStep;

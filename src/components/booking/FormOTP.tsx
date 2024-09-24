@@ -1,6 +1,5 @@
 import { Button, Col } from "react-bootstrap";
 import { useCallback, useRef, useState } from "react";
-import { CartItem } from "@/pages/tickets/[products]";
 import { DigitInput } from "../inputs/DigitInput";
 import { FormikContextType, useFormik } from "formik";
 import { monumentExtendedRegular } from "@/utils/Fonts";
@@ -15,6 +14,7 @@ import {
 import { useDispatch } from "react-redux";
 import { actions } from "@/redux/AuthRedux";
 import { EVENT_CODE } from "@/config/env";
+import { CartItem } from "@/data/types/Booking";
 
 interface SectionProps {
   authToken?: string;
@@ -41,7 +41,6 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
           );
 
           if (data && verifiedUser) {
-            // setCurrentStep(FormStep.PAYMENT);
             handleBookTicket(verifiedUser.token);
           } else if (!data) {
             formik.setFieldValue("otpValue", "");

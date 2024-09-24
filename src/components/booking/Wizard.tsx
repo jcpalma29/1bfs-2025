@@ -3,8 +3,8 @@ import FormRegister from "./FormRegister";
 import WizardSteps from "./WizardSteps";
 import { Country } from "@/data/types/Country";
 import { SetStateAction, useMemo, useState } from "react";
-import { CartItem, FormStep } from "@/pages/tickets/[products]";
 import FormOTP from "./FormOTP";
+import { CartItem, FormStep } from "@/data/types/Booking";
 interface SectionProps {
   countries: Country[];
   productItems: number;
