@@ -8,25 +8,55 @@ import { MobileNumberParser } from "@/utils/MobileNumberParser";
 import * as yup from "yup";
 import { Country } from "@/data/types/Country";
 import { SelectInput, SelectInputItem } from "../inputs/SelectInput";
-import { useCallback, useMemo } from "react";
+import { SetStateAction, useCallback, useMemo, useState } from "react";
 import { AvatarImageInput } from "../inputs/AvatarImageInput";
 import clsx from "clsx";
 import { ImageInputValue } from "../inputs/FileInput/ImageInputValue";
+import { useFormikTextInputHelpers } from "@/hooks/useFormikTextInputHelpers";
+import { LoadingSpinner } from "../LoadingSpinner";
+import { useAlerts } from "../alerts/useAlerts";
+import { SignUpCustomer } from "@/redux/axiosCrud";
+import { FormStep } from "@/data/types/Booking";
 
 interface ComponentProps {
   countries: Country[];
+  setCurrentStep: (value: SetStateAction<FormStep>) => void;
+  currentStep: FormStep;
+  productItems: number;
+  setAuthToken: (token: string) => void;
 }
 
-const FormRegister = ({ countries }: ComponentProps) => {
+const FormRegister = ({
+  countries,
+  setCurrentStep,
+  productItems,
+  setAuthToken,
+}: ComponentProps) => {
+  const { pushError } = useAlerts();
+  const [isLoading, setIsLoading] = useState(false);
+
   const regformik = useFormik({
     initialValues: INITIAL_VALUES,
     validationSchema,
     onSubmit: async (values) => {
-      console.log(values);
+      setIsLoading(true);
+      try {
+        const payload = getPayload(values);
+        const { data } = await SignUpCustomer(payload);
+        if (data?.token) {
+          setAuthToken(data.token);
+          setCurrentStep(FormStep.CONFIRM);
+        }
+      } catch (e: any) {
+        pushError(e);
+      } finally {
+        setIsLoading(false);
+      }
     },
     validateOnMount: true,
   });
   const stringInputHelpers = useFormikStringInputHelpers(regformik);
+  const textInputHelpers = useFormikTextInputHelpers(regformik);
 
   const countryList = useMemo(() => {
     if (countries) {
@@ -51,6 +81,10 @@ const FormRegister = ({ countries }: ComponentProps) => {
     [regformik]
   );
 
+  const handleClickRegister = useCallback(() => {
+    regformik.handleSubmit();
+  }, [regformik]);
+
   return (
     <Container fluid className="px-0">
       <Row className="gy-3">
@@ -74,6 +108,7 @@ const FormRegister = ({ countries }: ComponentProps) => {
                     labelClassName={`${robotoCondensedBold.className}`}
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                     errorClassName={`${robotoCondensed.className}`}
+                    {...textInputHelpers.getProps("firstName")}
                   />
                   <TextInput
                     isRequired
@@ -83,6 +118,7 @@ const FormRegister = ({ countries }: ComponentProps) => {
                     labelClassName={`${robotoCondensedBold.className}`}
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                     errorClassName={`${robotoCondensed.className}`}
+                    {...textInputHelpers.getProps("lastName")}
                   />
                   <TextInput
                     isRequired
@@ -92,6 +128,7 @@ const FormRegister = ({ countries }: ComponentProps) => {
                     labelClassName={`${robotoCondensedBold.className}`}
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                     errorClassName={`${robotoCondensed.className}`}
+                    {...textInputHelpers.getProps("email")}
                   />
                   <MobileNumberInput
                     isRequired
@@ -145,13 +182,36 @@ const FormRegister = ({ countries }: ComponentProps) => {
           </Container>
         </Col>
         <Col xs={12} className="text-right">
-          <Button size="lg" className="btn-action px-5">
+          <Button
+            size="lg"
+            className="btn-action px-5"
+            disabled={
+              !regformik.isValid || regformik.isSubmitting || productItems === 0
+            }
+            onClick={handleClickRegister}
+          >
+            <LoadingSpinner loading={isLoading} spinnerOnly />
             REGISTER
           </Button>
         </Col>
       </Row>
     </Container>
   );
+};
+
+export const getPayload = (customer: CustomerInformation) => {
+  const formData = new FormData();
+  const photo = customer.avatar?.toApiValue();
+
+  formData.append("firstName", customer.firstName);
+  formData.append("lastName", customer.lastName);
+  formData.append("email", customer.email);
+  formData.append("mobile", customer.mobile);
+  formData.append("nationality", customer.nationality);
+  formData.append("residence", customer.residence);
+
+  photo && formData.append("avatar", photo, "photo.png");
+  return formData;
 };
 
 interface CustomerInformation {
