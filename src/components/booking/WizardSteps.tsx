@@ -22,7 +22,14 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
           }`}
         >
           <div className="mb-1">
-            <KTSVG path={account} />
+            <KTSVG
+              path={account}
+              svgClassName={`${
+                (FormStep.REGISTER === currentStep ||
+                  FormStep.CONFIRM === currentStep) &&
+                "active"
+              }`}
+            />
           </div>
           <span className={`${robotoCondensedBold.className}`}>REGISTER</span>
         </div>
@@ -37,7 +44,10 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
           }`}
         >
           <div className="mb-1">
-            <KTSVG path={shieldCheck} />
+            <KTSVG
+              path={shieldCheck}
+              svgClassName={`${FormStep.CONFIRM === currentStep && "active"}`}
+            />
           </div>
           <span className={`${robotoCondensedBold.className}`}>CONFIRM</span>
         </div>

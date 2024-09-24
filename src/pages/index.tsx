@@ -95,7 +95,7 @@ export default function Home({
             <Row>
               <Col>
                 <Link
-                  href={"/booking"}
+                  href={"/tickets"}
                   className={monumentExtendedRegular.className}
                 >
                   <Button
@@ -111,9 +111,7 @@ export default function Home({
         </ContainerWrapper>
 
         <StatsSection />
-        {aboutUs && (
-          <AboutUs content={aboutUs} />
-        )}
+        {aboutUs && <AboutUs content={aboutUs} />}
         {speakers && speakers.length > 0 && (
           <ScrollingFeaturedSpeaker speakers={speakers} />
         )}
