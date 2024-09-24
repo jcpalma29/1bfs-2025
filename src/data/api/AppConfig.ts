@@ -1,6 +1,7 @@
 import fetchPlus from "../middleware/FetchPlus";
 import { ConfigModel } from "../types/ConfigModel";
 import { ConfigData } from "../types/ConfigData";
+import { Country } from "../types/Country";
 
 const GetAppConfig = async (): Promise<ConfigData> => {
   try {
@@ -16,4 +17,15 @@ const GetAppConfig = async (): Promise<ConfigData> => {
   }
 };
 
-export { GetAppConfig };
+const GetCountries = async (): Promise<Country[]> => {
+  try {
+    const res = await fetchPlus(`/auth/country`);
+    const data: Country[] = await res.json();
+
+    return Promise.resolve(data);
+  } catch (error) {
+    return Promise.reject([]);
+  }
+};
+
+export { GetAppConfig, GetCountries };

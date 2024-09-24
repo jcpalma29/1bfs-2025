@@ -1,3 +1,4 @@
+import _ from "lodash";
 import { Layout } from "@/components/Layout";
 import { NavHeader } from "@/components/layouts/header/NavHeader";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
@@ -5,14 +6,18 @@ import { GetProductsByCodes } from "@/data/api/Products";
 import { ProductModel } from "@/data/types/Product";
 import { usePriceFormatter } from "@/hooks/usePriceFormatter";
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
-import _ from "lodash";
 import { GetServerSideProps } from "next";
 import { useCallback, useState } from "react";
 import { Button, ButtonGroup, Col, Container, Row } from "react-bootstrap";
+import BookingWizardRegisterInfo from "../booking/BookingWizard.tsx/steps/BookingWizardRegisterInfo";
+import Wizard from "@/components/booking/Wizard";
+import { Country } from "@/data/types/Country";
+import { GetCountries } from "@/data/api/AppConfig";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   productsBooked: ProductModel[];
+  countries: Country[];
 }
 
 interface CartItem {
@@ -28,6 +33,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (
 ) => {
   try {
     const appData = await DefaulLayoutData();
+    const countries = await GetCountries();
     let productsBooked: ProductModel[] = [];
     const { products } = context.query;
     if (products) {
@@ -36,13 +42,13 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (
       items.map((p) => itemCodes.push(p.split("-")[0]));
       productsBooked = await GetProductsByCodes(itemCodes);
     }
-    return { props: { appData, productsBooked } };
+    return { props: { appData, productsBooked, countries } };
   } catch (error) {
-    return { props: { productsBooked: [] } };
+    return { props: { productsBooked: [], countries: [] } };
   }
 };
 
-const BookingPage = ({ appData, productsBooked }: PageProps) => {
+const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
   const [total, setTotal] = useState<number>(_.sumBy(productsBooked, "price"));
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = [];
@@ -157,7 +163,7 @@ const BookingPage = ({ appData, productsBooked }: PageProps) => {
               <NavHeader />
             </Col>
           </Row>
-          <Row className="my-5">
+          <Row className="my-5 g-3">
             <Col md={4}>
               <Container className="cart py-3">
                 <Row>
@@ -176,7 +182,9 @@ const BookingPage = ({ appData, productsBooked }: PageProps) => {
                 </Row>
               </Container>
             </Col>
-            <Col></Col>
+            <Col>
+              <Wizard countries={countries} />
+            </Col>
           </Row>
         </Container>
       </Layout>

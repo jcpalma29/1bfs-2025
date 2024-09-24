@@ -1,0 +1,27 @@
+.wizard {
+  --wz-border-radius: 5px;
+  .steps {
+    width: 100px;
+    height: 80px;
+    background-color: #fff;
+    font-size: 12px;
+    border-radius: var(--wz-border-radius);
+    &.active {
+      background: var(--bg-track-technology);
+      color: #fff;
+    }
+  }
+  .arrow {
+    width: 50px !important;
+    content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+    rotate: -90deg;
+    &.active {
+      content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230783e4' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+    }
+  }
+
+  .registration-form {
+    background-color: #fff;
+    border-radius: var(--wz-border-radius);
+  }
+}
