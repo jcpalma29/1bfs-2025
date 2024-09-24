@@ -8,7 +8,7 @@ import { MobileNumberParser } from "@/utils/MobileNumberParser";
 import * as yup from "yup";
 import { Country } from "@/data/types/Country";
 import { SelectInput, SelectInputItem } from "../inputs/SelectInput";
-import { useCallback, useMemo, useState } from "react";
+import { SetStateAction, useCallback, useMemo, useState } from "react";
 import { AvatarImageInput } from "../inputs/AvatarImageInput";
 import clsx from "clsx";
 import { ImageInputValue } from "../inputs/FileInput/ImageInputValue";
@@ -16,14 +16,23 @@ import { useFormikTextInputHelpers } from "@/hooks/useFormikTextInputHelpers";
 import { LoadingSpinner } from "../LoadingSpinner";
 import { useAlerts } from "../alerts/useAlerts";
 import { SignUpCustomer } from "@/data/api/Auth";
+import { FormStep } from "./Wizard";
 
 interface ComponentProps {
   countries: Country[];
+  setCurrentStep: (value: SetStateAction<FormStep>) => void;
+  currentStep: FormStep;
 }
 
-const FormRegister = ({ countries }: ComponentProps) => {
+const FormRegister = ({
+  countries,
+  setCurrentStep,
+  currentStep,
+}: ComponentProps) => {
   const { pushError } = useAlerts();
   const [isLoading, setIsLoading] = useState(false);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+
   const regformik = useFormik({
     initialValues: INITIAL_VALUES,
     validationSchema,
@@ -35,6 +44,8 @@ const FormRegister = ({ countries }: ComponentProps) => {
         console.log("payload-=-==--", payload);
         const data = await SignUpCustomer(values);
         console.log("res-=-==--", data);
+        setHasSubmitted(true);
+        setCurrentStep(FormStep.CONFIRM);
       } catch (e: any) {
         pushError(e);
       } finally {
@@ -171,7 +182,7 @@ const FormRegister = ({ countries }: ComponentProps) => {
         </Col>
         <Col xs={12} className="text-right">
           <Button
-            size="lg" 
+            size="lg"
             className="btn-action px-5"
             disabled={!regformik.isValid || regformik.isSubmitting}
             onClick={handleClickRegister}
