@@ -20,7 +20,7 @@ const Cancelled = () => {
         setTimer(count);
         if (count === 0) {
           clearInterval(timerx);
-          router.push("/booking");
+          router.replace("/tickets");
         }
       }, 1000);
 
