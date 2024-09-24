@@ -9,7 +9,7 @@ interface SectionProps {
 
 const Wizard = ({ countries }: SectionProps) => {
   return (
-    <Container className="px-0 wizard">
+    <Container fluid className="px-0">
       <Row className="gy-3">
         <Col xs={12}>
           <WizardSteps />

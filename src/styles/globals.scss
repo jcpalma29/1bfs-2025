@@ -223,6 +223,10 @@ video {
   font-weight: 300 !important;
 }
 
+.text-right {
+  text-align: right;
+}
+
 @media (max-width: 991px) {
   .navbar-expand-lg .hide-data-toggle {
     display: none;
