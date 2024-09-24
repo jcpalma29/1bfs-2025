@@ -16,6 +16,7 @@
 @import "./custom/category-card";
 @import "./custom/helpers";
 @import "./custom/cart";
+@import "./custom/wizard";
 
 html,
 body,
@@ -110,6 +111,9 @@ a:hover {
 }
 .h-50px {
   height: 50px !important;
+}
+.w-150px {
+  width: 150px !important;
 }
 
 .mh-100vh {
@@ -220,6 +224,10 @@ video {
 
 .fs-regular {
   font-weight: 300 !important;
+}
+
+.text-right {
+  text-align: right;
 }
 
 @media (max-width: 991px) {
