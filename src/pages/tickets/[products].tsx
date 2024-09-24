@@ -1,3 +1,6 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+
+import _ from "lodash";
 import { Layout } from "@/components/Layout";
 import { NavHeader } from "@/components/layouts/header/NavHeader";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
@@ -5,14 +8,18 @@ import { GetProductsByCodes } from "@/data/api/Products";
 import { ProductModel } from "@/data/types/Product";
 import { usePriceFormatter } from "@/hooks/usePriceFormatter";
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
-import _ from "lodash";
 import { GetServerSideProps } from "next";
-import { useMemo, useState } from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import { useCallback, useState } from "react";
+import { Button, ButtonGroup, Col, Container, Row } from "react-bootstrap";
+import Wizard from "@/components/booking/Wizard";
+import { Country } from "@/data/types/Country";
+import { GetCountries } from "@/data/api/AppConfig";
+import { CartItem, FormStep } from "@/data/types/Booking";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   productsBooked: ProductModel[];
+  countries: Country[];
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (
@@ -20,6 +27,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (
 ) => {
   try {
     const appData = await DefaulLayoutData();
+    const countries = await GetCountries();
     let productsBooked: ProductModel[] = [];
     const { products } = context.query;
     if (products) {
@@ -28,31 +36,133 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (
       items.map((p) => itemCodes.push(p.split("-")[0]));
       productsBooked = await GetProductsByCodes(itemCodes);
     }
-    return { props: { appData, productsBooked } };
+    return { props: { appData, productsBooked, countries } };
   } catch (error) {
-    return { props: { productsBooked: [] } };
+    return { props: { productsBooked: [], countries: [] } };
   }
 };
 
-const BookingPage = ({ appData, productsBooked }: PageProps) => {
-  const [total] = useState<number>(_.sumBy(productsBooked, "price"));
+const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
+  const [currentStep, setCurrentStep] = useState(FormStep.REGISTER);
+  const [total, setTotal] = useState<number>(_.sumBy(productsBooked, "price"));
+  const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
+    const _cartItems: CartItem[] = [];
+    productsBooked.map((product) => {
+      const cartItem: CartItem = {
+        code: product.code,
+        name: product.name,
+        description: product?.description,
+        qty: 1,
+        price: product.price,
+      };
 
-  const renderCartItems = useMemo(() => {
-    return productsBooked.map((product, idx) => {
+      _cartItems.push(cartItem);
+    });
+
+    return _cartItems;
+  });
+  const maxItem = 5;
+
+  const increment = useCallback(
+    (cartItem: CartItem) => {
+      const _cartItems: CartItem[] = [];
+      cartItems.map((item) => {
+        if (item.code === cartItem.code && item.qty < maxItem) {
+          item.qty++;
+        }
+        _cartItems.push(item);
+      });
+
+      setCartItems(_cartItems);
+      setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)));
+    },
+    [cartItems]
+  );
+
+  const decrement = useCallback(
+    (cartItem: CartItem) => {
+      const _cartItems: CartItem[] = [];
+      cartItems.map((item) => {
+        if (item.code === cartItem.code && item.qty != 0) {
+          item.qty--;
+        }
+        _cartItems.push(item);
+      });
+
+      setCartItems(_cartItems);
+      setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)));
+    },
+    [cartItems]
+  );
+
+  const renderPrice = (price: number | null | undefined) => {
+    return price ? usePriceFormatter(price?.toString()) : null;
+  };
+
+  const renderItem = useCallback(
+    (product: CartItem) => {
       return (
-        <Col key={idx}>
-          <h5 className={`${robotoCondensedBold.className}`}>{product.name}</h5>
-          <p className={`${robotoCondensed.className} fs-12px`}>
-            {product?.description}
-          </p>
-          <div className="d-flex flex-row justify-content-between">
-            <div>Action</div>
-            <div>Item Price</div>
+        <>
+          {product.qty > 0 ? (
+            <>
+              <h5 className={`${robotoCondensedBold.className}`}>
+                {product.name}
+              </h5>
+              <p className={`${robotoCondensed.className} fs-12px`}>
+                {product?.description}
+              </p>
+            </>
+          ) : (
+            <>
+              <h5 className={`${robotoCondensedBold.className}`}>
+                <del>{product.name}</del>
+              </h5>
+              <p className={`${robotoCondensed.className} fs-12px`}>
+                <del>{product?.description}</del>
+              </p>
+            </>
+          )}
+          <div className="d-flex flex-row justify-content-between align-items-center">
+            <div>
+              <ButtonGroup className={`multi-qty`}>
+                <Button
+                  disabled={currentStep !== FormStep.REGISTER}
+                  variant="outline-dark fs-4"
+                  onClick={() => decrement(product)}
+                >
+                  -
+                </Button>
+                <Button variant="outline-dark border-0 px-3 fs-5" disabled>
+                  {product.qty}
+                </Button>
+                <Button
+                  disabled={currentStep !== FormStep.REGISTER}
+                  variant="outline-dark fs-4"
+                  onClick={() => increment(product)}
+                >
+                  +
+                </Button>
+              </ButtonGroup>
+            </div>
+            <div className={`fs-3`}>
+              {renderPrice((product?.price || 0) * product.qty)}
+            </div>
           </div>
+        </>
+      );
+    },
+    [currentStep, decrement, increment]
+  );
+
+  const renderCartItems = useCallback(() => {
+    return cartItems.map((product: CartItem, idx: number) => {
+      return (
+        <Col key={idx} className={`${idx === 0 && "pt-3"}`}>
+          {renderItem(product)}
         </Col>
       );
     });
-  }, [productsBooked]);
+  }, [cartItems, renderItem]);
 
   return (
     <main className="bg-linear">
@@ -63,26 +173,48 @@ const BookingPage = ({ appData, productsBooked }: PageProps) => {
               <NavHeader />
             </Col>
           </Row>
-          <Row className="my-5">
-            <Col md={4}>
-              <Container className="cart py-3">
-                <Row>
-                  <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total">
-                    <h3 className={`${robotoCondensedBold.className}`}>
-                      TOTAL
-                    </h3>
-                    <div className="d-flex flex-row align-items-center">
-                      <span className="me-1">AED</span>
-                      <h3>{usePriceFormatter(total.toString())}</h3>
+          <Row>
+            <Col>
+              <Container fluid="xl" className="wizard py-3 my-4">
+                <Row className="gy-4">
+                  <Col md={4}>
+                    <div className="cart d-flex flex-grow py-3 h-100">
+                      <Container fluid="xl">
+                        <Row>
+                          <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total">
+                            <h3 className={`${robotoCondensedBold.className}`}>
+                              TOTAL
+                            </h3>
+                            <div className="d-flex flex-row align-items-center">
+                              <span className="me-1">AED</span>
+                              <h3>{usePriceFormatter(total.toString())}</h3>
+                            </div>
+                          </Col>
+                        </Row>
+                        <Row className="d-flex flex-column gy-4 pt-3">
+                          {renderCartItems()}
+                        </Row>
+                      </Container>
                     </div>
                   </Col>
-                </Row>
-                <Row className="d-flex flex-column gy-4 pt-3">
-                  {renderCartItems}
+                  <Col>
+                    <Container fluid="xl" className="forms p-3 h-100">
+                      <Row>
+                        <Col>
+                          <Wizard
+                            countries={countries}
+                            productItems={total}
+                            cartItem={cartItems}
+                            currentStep={currentStep}
+                            setCurrentStep={setCurrentStep}
+                          />
+                        </Col>
+                      </Row>
+                    </Container>
+                  </Col>
                 </Row>
               </Container>
             </Col>
-            <Col></Col>
           </Row>
         </Container>
       </Layout>
