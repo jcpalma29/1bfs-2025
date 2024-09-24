@@ -145,6 +145,13 @@ video {
   cursor: pointer;
 }
 
+.OnhoverBounceAnimation {
+  transition: transform 0.3s;
+}
+.OnhoverBounceAnimation:hover {
+  transform: scale(1.1);
+}
+
 .btn-booking {
   background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
   border: none;

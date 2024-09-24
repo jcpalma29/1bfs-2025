@@ -147,9 +147,9 @@
 }
 
 .title-text {
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: white;
-  -webkit-text-stroke-width: 0.5px;
+  // -webkit-text-fill-color: transparent;
+  // -webkit-text-stroke: white;
+  // -webkit-text-stroke-width: 0.5px;
   font-weight: bold;
   letter-spacing: 1px;
 }
@@ -161,7 +161,7 @@
   font-weight: bold;
 }
 
-.sponsor-text{
+.sponsor-text {
   font-size: 45px !important;
 }
 
@@ -178,9 +178,9 @@
   .heading-subtitle-text {
     font-size: 12px !important;
   }
-  .sponsor-text{
+  .sponsor-text {
     font-size: 28px !important;
-  }  
+  }
 }
 
 // Small devices (landscape phones, less than 768px)

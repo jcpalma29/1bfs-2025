@@ -3,6 +3,7 @@ import { Speaker } from "@/data/types/Speaker";
 import { monumentExtendedBold, robotoCondensed } from "@/utils/Fonts";
 import React, { useMemo } from "react";
 import { Card, Col, Container, Row } from "react-bootstrap";
+
 interface SpeakerProps {
   speaker?: Speaker;
   idx?: number;
@@ -42,7 +43,12 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
             <Container className="px-0 p-0 d-flex speaker-img-container">
               <Row className="px-0 d-flex flex-grow-1">
                 <Col className="d-flex flex-1 justify-content-end align-items-end">
-                  <Card.Img variant="top" src={imageUrl} height={280} />
+                  <Card.Img
+                    className="OnhoverBounceAnimation"
+                    variant="top"
+                    src={imageUrl}
+                    height={280}
+                  />
                   <div className="z-2 px-4 py-0 follower-text justify-content-end flex-grow-1">
                     <h4
                       className={`py-0 mt-3 mb-0 text-white follower-title ${monumentExtendedBold.className}`}
