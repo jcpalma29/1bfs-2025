@@ -55,7 +55,7 @@ const Cancelled = () => {
           </p>
         </div>
         <div className="pt-4 mb-5">
-          <Link href="/booking">
+          <Link href="/tickets">
             <Button
               id="book-ticket"
               size="md"
