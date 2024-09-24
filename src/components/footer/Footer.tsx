@@ -77,7 +77,7 @@ const Footer = ({ appData }: FooterProps) => {
     <Container fluid className="footer-bg">
       <Row>
         <Col>
-          <Container>
+          <Container className="mb-3">
             <Row className={`pt-5 text-center`}>
               <Col xs={12} sm={12} lg={8} className="mb-5">
                 <Container className="h-100">
@@ -111,7 +111,7 @@ const Footer = ({ appData }: FooterProps) => {
                       <Stack
                         direction="horizontal"
                         gap={{ xs: 3, sm: 1, md: 3 }}
-                        className="justify-content-center"
+                        className="justify-content-center mb-4"
                       >
                         {appData?.config?.FACEBOOK_LINK && (
                           <Link
