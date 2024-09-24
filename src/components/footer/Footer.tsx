@@ -82,21 +82,9 @@ const Footer = ({ appData }: FooterProps) => {
               <Col xs={12} sm={12} lg={8} className="mb-5">
                 <Container className="h-100">
                   <Row className="h-100">
-                    <Col
-                      xs={12}
-                      sm={12}
-                      md={6}
-                      className="d-flex flex-column justify-content-between"
-                    >
-                      <Link href="/" className="mb-5">
+                    <Col xs={12} sm={12} md={6} className="mb-5">
+                      <Link href="/">
                         <KTSVG path={logo} />
-                      </Link>
-                      <Link
-                        href="https://solaax.com"
-                        target="_blank"
-                        className="d-none d-md-block"
-                      >
-                        <KTSVG path={solaax} svgClassName="w-150px" />
                       </Link>
                     </Col>
                     <Col xs={12} sm={12} md={6}>
@@ -176,9 +164,9 @@ const Footer = ({ appData }: FooterProps) => {
                       <Link
                         href="https://solaax.com"
                         target="_blank"
-                        className="d-block d-md-none"
+                        className="d-none"
                       >
-                        <KTSVG path={solaax} svgClassName="w-150px" />
+                        <KTSVG path={solaax} svgClassName="w-100px" />
                       </Link>
                     </Col>
                   </Row>
