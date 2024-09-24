@@ -15,23 +15,25 @@ import { ImageInputValue } from "../inputs/FileInput/ImageInputValue";
 import { useFormikTextInputHelpers } from "@/hooks/useFormikTextInputHelpers";
 import { LoadingSpinner } from "../LoadingSpinner";
 import { useAlerts } from "../alerts/useAlerts";
-import { SignUpCustomer } from "@/data/api/Auth";
-import { FormStep } from "./Wizard";
+import { SignUpCustomer } from "@/redux/axiosCrud";
+import { FormStep } from "@/pages/tickets/[products]";
 
 interface ComponentProps {
   countries: Country[];
   setCurrentStep: (value: SetStateAction<FormStep>) => void;
   currentStep: FormStep;
+  productItems: number;
+  setAuthToken: (token: string) => void;
 }
 
 const FormRegister = ({
   countries,
   setCurrentStep,
-  currentStep,
+  productItems,
+  setAuthToken,
 }: ComponentProps) => {
   const { pushError } = useAlerts();
   const [isLoading, setIsLoading] = useState(false);
-  const [hasSubmitted, setHasSubmitted] = useState(false);
 
   const regformik = useFormik({
     initialValues: INITIAL_VALUES,
@@ -39,13 +41,12 @@ const FormRegister = ({
     onSubmit: async (values) => {
       setIsLoading(true);
       try {
-        console.log("values-=-==--", values);
         const payload = getPayload(values);
-        console.log("payload-=-==--", payload);
-        const data = await SignUpCustomer(values);
-        console.log("res-=-==--", data);
-        setHasSubmitted(true);
-        setCurrentStep(FormStep.CONFIRM);
+        const { data } = await SignUpCustomer(payload);
+        if (data?.token) {
+          setAuthToken(data.token);
+          setCurrentStep(FormStep.CONFIRM);
+        }
       } catch (e: any) {
         pushError(e);
       } finally {
@@ -184,7 +185,9 @@ const FormRegister = ({
           <Button
             size="lg"
             className="btn-action px-5"
-            disabled={!regformik.isValid || regformik.isSubmitting}
+            disabled={
+              !regformik.isValid || regformik.isSubmitting || productItems === 0
+            }
             onClick={handleClickRegister}
           >
             <LoadingSpinner loading={isLoading} spinnerOnly />
@@ -208,7 +211,6 @@ export const getPayload = (customer: CustomerInformation) => {
   formData.append("residence", customer.residence);
 
   photo && formData.append("avatar", photo, "photo.png");
-
   return formData;
 };
 

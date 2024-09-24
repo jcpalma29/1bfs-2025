@@ -19,7 +19,7 @@ interface PageProps {
   countries: Country[];
 }
 
-interface CartItem {
+export interface CartItem {
   code: string;
   name: string;
   description?: string;
@@ -48,6 +48,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (
 };
 
 const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
+   const [currentStep, setCurrentStep] = useState(FormStep.REGISTER);
   const [total, setTotal] = useState<number>(_.sumBy(productsBooked, "price"));
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = [];
@@ -67,7 +68,7 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
   });
   const maxItem = 5;
 
-  const increment = (cartItem: CartItem) => {
+  const increment = useCallback((cartItem: CartItem) => {
     const _cartItems: CartItem[] = [];
     cartItems.map((item) => {
       if (item.code === cartItem.code && item.qty < maxItem) {
@@ -78,9 +79,9 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
 
     setCartItems(_cartItems);
     setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)));
-  };
+  },[cartItems])
 
-  const decrement = (cartItem: CartItem) => {
+  const decrement = useCallback((cartItem: CartItem) => {
     const _cartItems: CartItem[] = [];
     cartItems.map((item) => {
       if (item.code === cartItem.code && item.qty != 0) {
@@ -91,7 +92,7 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
 
     setCartItems(_cartItems);
     setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)));
-  };
+  },[cartItems])
 
   const renderPrice = (price: number | null | undefined) => {
     return price ? usePriceFormatter(price?.toString()) : null;
@@ -123,15 +124,17 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
           <div>
             <ButtonGroup className={`multi-qty`}>
               <Button
+                disabled={currentStep !== FormStep.REGISTER}
                 variant="outline-dark fs-4"
                 onClick={() => decrement(product)}
-              >
+                >
                 -
               </Button>
               <Button variant="outline-dark border-0 px-3 fs-5" disabled>
                 {product.qty}
               </Button>
               <Button
+                disabled={currentStep !== FormStep.REGISTER}
                 variant="outline-dark fs-4"
                 onClick={() => increment(product)}
               >
@@ -145,13 +148,13 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
         </div>
       </>
     );
-  }, []);
+  }, [currentStep, decrement, increment]);
 
   const renderCartItems = useCallback(() => {
     return cartItems.map((product: CartItem, idx: number) => {
       return <Col key={idx}>{renderItem(product)}</Col>;
     });
-  }, [productsBooked]);
+  }, [cartItems, renderItem]);
 
   return (
     <main className="bg-linear">
@@ -190,7 +193,13 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                     <Container className="forms p-3">
                       <Row>
                         <Col>
-                          <Wizard countries={countries} />
+                          <Wizard
+                            countries={countries}
+                            productItems={total}
+                            cartItem={cartItems}
+                            currentStep={currentStep}
+                            setCurrentStep={setCurrentStep}
+                          />
                         </Col>
                       </Row>
                     </Container>
@@ -204,5 +213,17 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
     </main>
   );
 };
+
+export enum FormStep {
+  REGISTER = "REGISTER",
+  CONFIRM = "CONFIRM",
+  PAYMENT = "PAYMENT",
+}
+
+export const StepOrder = [
+  FormStep.REGISTER,
+  FormStep.CONFIRM,
+  FormStep.PAYMENT,
+];
 
 export default BookingPage;
