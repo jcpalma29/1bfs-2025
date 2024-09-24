@@ -156,7 +156,11 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
 
   const renderCartItems = useCallback(() => {
     return cartItems.map((product: CartItem, idx: number) => {
-      return <Col key={idx}>{renderItem(product)}</Col>;
+      return (
+        <Col key={idx} className={`${idx === 0 && "pt-3"}`}>
+          {renderItem(product)}
+        </Col>
+      );
     });
   }, [cartItems, renderItem]);
 
@@ -194,7 +198,7 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                     </div>
                   </Col>
                   <Col>
-                    <Container fluid="xl" className="forms p-3">
+                    <Container fluid="xl" className="forms p-3 h-100">
                       <Row>
                         <Col>
                           <Wizard

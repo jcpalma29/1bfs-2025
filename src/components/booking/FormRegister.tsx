@@ -93,7 +93,7 @@ const FormRegister = ({
             <Row>
               <Col xs={12}>
                 <h3 className={`${robotoCondensedBold.className} mb-4`}>
-                  Enter Customer Details
+                  ENTER CUSTOMER DETAILS
                 </h3>
               </Col>
             </Row>
