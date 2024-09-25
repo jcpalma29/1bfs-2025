@@ -6,7 +6,6 @@ import clsx from "clsx";
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import Link from "next/link";
 import { KTSVG } from "@/components/icon/KSTVG";
-import logo from "../../public/static/icons/logo.svg";
 
 const Success = () => {
   const router = useRouter();
@@ -68,7 +67,7 @@ const Success = () => {
           </Link>
         </div>
         <Link href="/">
-          <KTSVG path={logo} />
+          <KTSVG path="/static/icons/logo.svg" />
         </Link>
       </div>
     </div>

@@ -7,8 +7,6 @@ import { Button, ButtonVariant } from "../button/Button";
 import { Validators } from "@/utils/Validators";
 import { InputLabel } from "./InputLabel";
 import { KTSVG } from "../icon/KSTVG";
-import decrease from "../../../public/static/images/icons/decrease.svg";
-import increase from "../../../public/static/images/icons/increase.svg";
 
 export interface NumberInputProps
   extends Omit<TextInputProps, "value" | "onChange"> {
@@ -142,7 +140,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               type="button"
               variant={variant}
             >
-              <KTSVG path={decrease} />
+              <KTSVG path="/static/images/icons/decrease.svg" />
             </Button>
           )}
           <TextInput
@@ -164,7 +162,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               type="button"
               variant={variant}
             >
-              <KTSVG path={increase} />
+              <KTSVG path="/static/images/icons/increase.svg" />
             </Button>
           )}
         </div>
