@@ -101,7 +101,7 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
           dispatch(actions.login(data.token));
           const verifiedUser = await VerifyCustomerBookingAuthToken(data.token);
           if (verifiedUser) {
-            dispatch(actions.fulfillUser(verifiedUser.user));
+            dispatch(actions.fulfillUser(verifiedUser.user, verifiedUser.token));
           }
           return { data, verifiedUser };
         } catch (e) {

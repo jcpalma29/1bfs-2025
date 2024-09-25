@@ -9,7 +9,7 @@ $danger: #ca4855;
 // Pagination
 
 $pagination-item-height: 2.5rem !default; // Custom variable
-$pagination-item-bg: $body-bg !default; // Custom variable
+$pagination-item-bg: $primary !default; // Custom variable
 $pagination-item-space: 0.5rem !default; // Custom variable
 $pagination-item-space-tablet-and-mobile: 0.25rem !default; // Custom variable
 $pagination-font-weight: 600 !default; // Custom variable
@@ -54,7 +54,7 @@ $badge-font-size: 11px !default;
 $badge-font-size-sm: 11px !default;
 $badge-font-size-lg: 1rem !default;
 $badge-font-weight: 600 !default;
-$badge-color: $body-bg !default;
+// $badge-color: $body-bg !default;
 $badge-padding-y: 0.5em !default;
 $badge-padding-x: 0.85em !default;
 $badge-border-radius: 10px !default;

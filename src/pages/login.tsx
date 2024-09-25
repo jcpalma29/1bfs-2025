@@ -5,7 +5,6 @@ import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
 import { FaqModel } from "@/data/types/Faq";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
-import { LoginFields } from "@/components/forms/LoginFields";
 import { FormikContextType, useFormik } from "formik";
 import { useFormikLogin } from "@/hooks/useFormikLogin";
 import { LoginHeader } from "@/components/forms/LoginHeader";
@@ -19,6 +18,7 @@ import { AuthLogin } from "@/redux/axiosCrud";
 import { useDispatch } from "react-redux";
 import { actions } from "@/redux/AuthRedux";
 import { useRouter } from "next/router";
+import { LoginFields } from "@/components/forms/LoginFields";
 
 export interface FormikProps {
   username: string;
