@@ -89,7 +89,7 @@ BookingWizardCustomerInfoProps) => {
           const verifiedUser = await VerifyCustomerBookingAuthToken(data.token);
           setToken(verifiedUser.token);
           if (verifiedUser) {
-            dispatch(actions.fulfillUser(verifiedUser.user));
+            dispatch(actions.fulfillUser(verifiedUser.user, verifiedUser.token));
           }
           return data;
         } catch (e) {

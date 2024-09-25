@@ -8,7 +8,7 @@ interface SectionProps {
   locations?: Location[];
 }
 
-const FeaturedLocation = ({ locations }: SectionProps) => {
+const FeaturedLocation = ({locations}: SectionProps) => {
   const [eventKey, setEventKey] = useState<string>("technology");
 
   const mobileAccordionContent = useMemo((): JSX.Element[] | null => {

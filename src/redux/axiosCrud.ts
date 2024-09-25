@@ -8,8 +8,12 @@ import { ORGANIZATION_CODE } from "@/config/env";
 import axios from "axios";
 import { AuthModel } from "@/components/models/AuthModel";
 import { ISOCountryModel } from "@/components/models/ISOCountryModel";
+import { GlobalSearchModel } from "@/components/models/GlobalSearchModel";
+import { TicketListModel, TicketShareModel } from "@/components/models/TicketModel";
+import { FilterModel } from "@/components/models/FilterModel";
 
 const AUTH_BASE_PATH = "/auth";
+const TICKET_PATH = "/ticket";
 
 //AUTH
 
@@ -98,6 +102,29 @@ export const getSocialMediaLinks = async () => {
 
 export const postSubcriptionEmail = async (body: EmailSubscriptionModel) => {
   return axios.post<ConfigURLModel[]>("/event-newsletter", body, {
+    headers: {
+      "x-organization": ORGANIZATION_CODE,
+    },
+  });
+};
+
+//TICKETS
+export const GetTicketList = (filters?: FilterModel) => {
+  return axios.post<GlobalSearchModel<TicketListModel>>(`${TICKET_PATH}/list`, filters, {
+    headers: {
+      "x-organization": ORGANIZATION_CODE,
+    },
+  });
+};
+export const ShareTicket = (payload: TicketShareModel) => {
+  return axios.post<TicketShareModel>(`${TICKET_PATH}/delegate`, payload, {
+    headers: {
+      "x-organization": ORGANIZATION_CODE,
+    },
+  });
+};
+export const RecallTicket = (ticketCode: string, reason: string) => {
+  return axios.post<TicketShareModel>(`${TICKET_PATH}/delegate/cancel`, {ticketCode, reason}, {
     headers: {
       "x-organization": ORGANIZATION_CODE,
     },
