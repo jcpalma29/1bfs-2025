@@ -48,6 +48,7 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
             key={i}
             sm={4}
             className={clsx(
+              "cursor-pointer",
               `c-accordion-item bg-${_location.slug?.toLowerCase()}`,
               `${key === _location.slug?.toLowerCase() && "active"}`
             )}
@@ -61,7 +62,7 @@ const FeaturedLocation = ({ locations }: SectionProps) => {
               }
             >
               <h1
-                className={`text-white text-uppercase c-accordion-title ${robotoCondensed.className}`}
+                className={`text-white text-uppercase c-accordion-title cursor-pointer ${robotoCondensed.className}`}
               >
                 {_location.name}
               </h1>
