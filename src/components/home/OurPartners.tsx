@@ -2,16 +2,23 @@ import { PUBLIC_FILE_URL } from "@/config/env";
 import { Partner } from "@/data/types/Partner";
 import { monumentExtendedRegular } from "@/utils/Fonts";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Image } from "react-bootstrap";
 import { Col, Container, Row } from "react-bootstrap";
+import gsap from "gsap";
+import clsx from "clsx";
+import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
+import ScrollTrigger from "gsap/dist/ScrollTrigger";
 
 interface SectionProps {
   partners?: Partner[];
 }
 const OurPartners = ({ partners }: SectionProps) => {
+  gsap.registerPlugin(ScrollTrigger);
+  const [partnerContainerRef, setPartnerContainerRef] =
+    useState<HTMLElement | null>(null);
   const renderPartners = useMemo(() => {
-    return partners?.map((data) => (
+    return partners?.map((data, index) => (
       <Col
         key={data.code}
         className="align-content-center align-self-center text-center"
@@ -24,6 +31,10 @@ const OurPartners = ({ partners }: SectionProps) => {
               alt={data?.name}
               src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150`}
               fluid
+              className={clsx(
+                "mask-bg",
+                `${index % 2 ? "top-bottom-logo" : "left-right-logo"}`
+              )}
             />
           </Link>
         ) : (
@@ -31,25 +42,96 @@ const OurPartners = ({ partners }: SectionProps) => {
             alt={data?.name}
             src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150`}
             fluid
+            className={clsx(
+              "mask-bg",
+              `${index % 2 ? "top-bottom-logo" : "left-right-logo"}`
+            )}
           />
         )}
       </Col>
     ));
   }, [partners]);
 
+  useIsomorphicLayoutEffect(() => {
+    if (partnerContainerRef) {
+      const timeline = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: partnerContainerRef,
+            start: "top-=20px bottom-=150px",
+            end: "top+=20px bottom-=150px",
+            scrub: true,
+          },
+        })
+        .fromTo(
+          ".partner-header",
+          {
+            x: "-2000",
+            opacity: 0,
+            transformOrigin: "right",
+            transition: "all 1s",
+            delay: 2,
+            width: "0%",
+          },
+          {
+            x: "0",
+            width: "100%",
+            opacity: 1,
+            transition: "all 1s",
+            delay: 2,
+          }
+        )
+        .fromTo(
+          ".left-right-logo",
+          {
+            x: "100",
+            opacity: 0,
+            transition: "all 2s",
+            duration: 2,
+          },
+          {
+            x: "0",
+            opacity: 1,
+            transition: "all 2s",
+            duration: 2,
+          }
+        )
+        .fromTo(
+          ".top-bottom-logo",
+          {
+            y: "100",
+            opacity: 0,
+            transition: "all 2s",
+            duration: 0.5,
+          },
+          {
+            y: "0",
+            opacity: 1,
+            transition: "all 2s",
+            duration: 0.5,
+          }
+        );
+      return () => {
+        timeline.kill();
+      };
+    }
+  }, [partnerContainerRef]);
+
   return (
-    <Container fluid className="px-0">
+    <Container fluid className="px-0" ref={setPartnerContainerRef}>
       <Row>
         <Col>
           <Container fluid="xl" className="p-4 my-5">
             <Row>
               <Col>
-                <h1 className={`${monumentExtendedRegular.className} mb-5`}>
+                <h1
+                  className={`${monumentExtendedRegular.className} mb-5 partner-header`}
+                >
                   OUR PARTNERS
                 </h1>
               </Col>
             </Row>
-            <Row className="d-flex">{renderPartners}</Row>
+            <Row className=" d-flex">{renderPartners}</Row>
           </Container>
         </Col>
       </Row>

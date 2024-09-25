@@ -6,23 +6,39 @@ import { useEffect } from "react";
 
 const StatsSection = () => {
   useEffect(() => {
+    gsap.fromTo(
+      ".section1-container",
+      {
+        y: "200",
+        opacity: 0,
+        transformOrigin: "top",
+        height: "0%",
+      },
+      {
+        y: "0",
+        height: "100%",
+        opacity: 1,
+        transition: "all 1s",
+        ease: "expo",
+      }
+    );
     gsap.to(".ctr-attendees", {
       innerText: 7800,
-      duration: 3,
+      duration: 5,
       snap: {
         innerText: 10,
       },
     });
     gsap.to(".ctr-creators", {
       innerText: 3000,
-      duration: 3,
+      duration: 5,
       snap: {
         innerText: 10,
       },
     });
     gsap.to(".speakers-test", {
       innerText: 195,
-      duration: 3,
+      duration: 5,
       snap: {
         innerText: 1,
       },
@@ -38,7 +54,7 @@ const StatsSection = () => {
         <Col>
           <Container>
             <Row className="justify-content-center">
-              <Col xs={4} sm={4} md={4} lg={3} className="test">
+              <Col xs={4} sm={4} md={4} lg={3} className="">
                 <h1
                   className={`ctr-attendees text-white text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >

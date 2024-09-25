@@ -165,6 +165,39 @@
   font-size: 45px !important;
 }
 
+.shine {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    background: linear-gradient(
+      to right,
+      fade_out(#fff, 1) 0%,
+      fade_out(#fff, 0.7) 100%
+    );
+    content: "";
+    display: block;
+    height: 100%;
+    left: -75%;
+    position: absolute;
+    top: 0;
+    transform: skewX(-25deg);
+    width: 50%;
+    z-index: 2;
+  }
+  &:hover,
+  &:focus {
+    &::before {
+      animation: shine 3s;
+    }
+  }
+  @keyframes shine {
+    100% {
+      left: 125%;
+    }
+  }
+}
+
 @media (max-width: 576px) {
   .title-text {
     font-size: 24px !important;
