@@ -4,7 +4,7 @@ import {useDispatch} from 'react-redux'
 import {useCallback, useState} from 'react'
 import {FormikContextType} from 'formik'
 import { validateMfa, VerifyCustomerBookingAuthToken } from '@/redux/axiosCrud'
-import { FormikProps } from '@/pages/login'
+import { FormikProps } from '@/components/forms/LoginFields'
 
 interface UseFormikLoginProps {
 //   setMfaLink: (value: string) => void

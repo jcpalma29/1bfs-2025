@@ -1,164 +1,40 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import { NavHeader } from "@/components/layouts/header/NavHeader"
-import { Col, Collapse, Container, Row } from "react-bootstrap"
-import { useCallback, useEffect, useState } from "react"
-import clsx from "clsx"
-import { robotoCondensed } from "@/utils/Fonts"
-import { TicketTable } from "@/components/tables/Tickets/TicketTable"
-import { FilterModel } from "@/components/models/FilterModel"
-import { TicketListModel } from "@/components/models/TicketModel"
-import { GlobalSearchModel } from "@/components/models/GlobalSearchModel"
-import { Layout } from "@/components/Layout"
-import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data"
-import { GetTicketList } from "@/redux/axiosCrud"
-import { ShareTicketTable } from "@/components/tables/ShareTable.tsx/ShareTable"
+import { Layout } from "@/components/Layout";
+import { NavHeader } from "@/components/layouts/header/NavHeader";
+import { Col, Container, Row } from "react-bootstrap";
+import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
+import { ProductCategory } from "@/data/types/ProductCategory";
+import { GetProductsGroupByCategory } from "@/data/api/Products";
+import { monumentExtendedBold } from "@/utils/Fonts";
+import ProductCategoryCard from "@/components/cards/ProductCategoryCard";
+import { useMemo } from "react";
 
 interface PageProps {
-  appData?: DefaulLayoutDataProps
+  appData?: DefaulLayoutDataProps;
+  productCategories?: ProductCategory[];
 }
 
-// For Footer Icons
 export const getServerSideProps = async () => {
   try {
-    const appData = await DefaulLayoutData()
-    return { props: { appData } }
+    const appData = await DefaulLayoutData();
+    const productCategories = await GetProductsGroupByCategory();
+    return { props: { appData, productCategories } };
   } catch (er) {
-    return {}
+    return {};
   }
-}
+};
 
-const TicketPage = ({ appData }: PageProps) => {
-  const [eventKey, setEventKey] = useState<string>("tickets")
-  const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>()
-  const [currentTableKey, setTableKey] = useState("001")
-
-  const INITIAL_FILTERS: FilterModel = {
-    filters: {
-      search: "",
-      status: [],
-    },
-  }
-
-  const [filter, setFilter] = useState<FilterModel>(INITIAL_FILTERS)
-
-  const onRefresh = useCallback(
-    async (overrideFilter?: FilterModel) => {
-      const appliedFilter = {
-        ...overrideFilter,
-        filters: {
-          ...overrideFilter?.filters,
-          status: overrideFilter?.filters?.status || [],
-        },
-      }
-
-      if (currentTableKey === "001") {
-        appliedFilter.filters.status = ["active"]
-      } else if (currentTableKey === "002") {
-        appliedFilter.filters.status = ["sent", "shared"]
-      }
-
-      const { data } = await GetTicketList(appliedFilter)
-      setTickets(data)
-    },
-    [currentTableKey]
-  )
-
-  useEffect(() => {
-    const appliedFilter = {
-      ...filter,
-      filters: {
-        ...filter.filters,
-        status: filter.filters?.status || [], 
-      },
-    }
-
-    if (currentTableKey === "001") {
-      appliedFilter.filters.status = ["active"]
-    } else if (currentTableKey === "002") {
-      appliedFilter.filters.status = ["sent", "shared"]
-    }
-
-    onRefresh(appliedFilter)
- }, [currentTableKey, onRefresh])
-
-  const onFilterHandler = useCallback(
-    (filters: FilterModel) => {
-      const newFilters = {
-        ...filters,
-        filters: {
-          ...filters.filters,
-          status: currentTableKey === "001" ? ["active"] : ["sent", "shared"],
-        },
-      }
-
-      setFilter(newFilters)
-      onRefresh(newFilters)
-    },
-    [currentTableKey, onRefresh]
-  )
-
-  const handleTableClick = (slug: string, code: string) => {
-    setEventKey(slug)
-    setTableKey(code)
-  }
-
-  const renderAccordionHeadings = () => {
-    return tables?.map((_table, i) => (
-      <Col
-        key={i}
-        sm={4}
-        className={clsx(
-          `c-accordion-item-ticket bg-${_table.slug?.toLowerCase()}`,
-          `${eventKey === _table.slug?.toLowerCase() && "active"}`
-        )}
-      >
-        <div
-          className="c-accordion-body d-flex flex-column justify-content-between px-3 py-4"
-          aria-controls={`expand-key-${_table.slug?.toLowerCase()}`}
-          aria-expanded={eventKey === _table.slug?.toLowerCase()}
-          onClick={() => handleTableClick(_table.slug.toLowerCase(), _table.code)}
-        >
-          <h1
-            className={`text-white text-uppercase c-accordion-title ${robotoCondensed.className}`}
-          >
-            {_table.name}
-          </h1>
-        </div>
+const Tickets = ({ appData, productCategories }: PageProps) => {
+  const renderProductCategory = useMemo(() => {
+    return productCategories?.map((data, idx) => (
+      <Col key={idx} lg={4} sm={6} xs={12} className="align-content-stretch">
+        <ProductCategoryCard productCategory={data} />
       </Col>
-    ))
-  }
-
-  const renderTables = () => {
-    return (
-      <Collapse in={true}>
-        <div className={`mt-5 mx-2 fs-regular fs-3 text-white ${robotoCondensed.className}`}>
-          {currentTableKey === "001" ? (
-            <TicketTable data={tickets} onFilter={onFilterHandler} onRefresh={onRefresh} />
-          ) : (
-            <ShareTicketTable data={tickets} onFilter={onFilterHandler} onRefresh={onRefresh} />
-          )}
-        </div>
-      </Collapse>
-    )
-  }
-
-  const tables = [
-    {
-      code: "001",
-      slug: "tickets",
-      name: "Tickets",
-    },
-    {
-      code: "002",
-      slug: "share",
-      name: "Share",
-    },
-  ]
-
+    ));
+  }, [productCategories]);
   return (
-    <div className="booking-background-wrapper">
+    <main className="bg-linear">
       <Layout appData={appData}>
-        <Container fluid="xl">
+        <Container fluid="xl" className="mb-5 pb-5">
           <Row>
             <Col>
               <NavHeader />
@@ -166,18 +42,26 @@ const TicketPage = ({ appData }: PageProps) => {
           </Row>
           <Row>
             <Col>
-              <Container className="p-4 my-5" fluid="xl">
-                <Row className="c-accordion">{renderAccordionHeadings()}</Row>
-                <Row>
-                  <Col className="table-card">{renderTables()}</Col>
+              <h1
+                className={`text-white text-center ls-3 p-3 my-5 ${monumentExtendedBold.className}`}
+              >
+                CHOOSE YOUR TICKET
+              </h1>
+            </Col>
+          </Row>
+          <Row>
+            <Col>
+              <Container fluid="xl" className="px-0">
+                <Row className="align-content-stretch gx-3 gy-3">
+                  {renderProductCategory}
                 </Row>
               </Container>
             </Col>
           </Row>
         </Container>
       </Layout>
-    </div>
-  )
-}
+    </main>
+  );
+};
 
-export default TicketPage
+export default Tickets;

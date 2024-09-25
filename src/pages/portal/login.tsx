@@ -76,7 +76,7 @@ const LoginPage = ({ appData }: PageProps) => {
             authToken
           );
           if (isOtpValid) {
-            router.push("/tickets");
+            router.push("/portal/tickets");
           } else if (!isOtpValid) {
             formik.setFieldValue("otpValue", "");
             formik.setStatus("Invalid OTP!");

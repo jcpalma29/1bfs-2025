@@ -18,7 +18,7 @@ export const NavHeader = () => {
 
   const handleLogout = useCallback(() => {
     dispatch(actions.logout());
-    router.push("/login");
+    router.push("/portal/login");
   }, [dispatch, router]);
 
   const menuItems = useMemo(() => {
@@ -61,7 +61,7 @@ export const NavHeader = () => {
         </Nav.Link>
         {!auth?.token ? (
           <Nav.Link
-            href="/login"
+            href="/portal/login"
             className={`${robotoCondensed.className}`}
             active={currentPathName === "/login"}
           >
@@ -76,8 +76,8 @@ export const NavHeader = () => {
             Logout
           </Nav.Link>
         )}
-        {currentPathName !== "/booking" && (
-          <Nav.Link href="/booking">
+        {currentPathName !== "/tickets" && (
+          <Nav.Link href="/tickets">
             <Button className="nav-booking" size="sm">
               <span className={`${robotoCondensed.className}`}>
                 BOOK YOUR TICKET
