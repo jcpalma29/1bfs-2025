@@ -4,7 +4,6 @@ import { TableColumnBadge, TableColumnBadgeVariant } from "./TableColumnBadge"
 import { useColumnStyle } from "./useColumnStyle"
 import { DateTimeFormatter } from "@/utils/formatter/DateTimeFormatter"
 import { DateFormatter } from "@/utils/formatter/DateFormatter"
-import check from "../../../public/static/images/icons/check.svg"
 import clsx from "clsx"
 import { KTSVG } from "../icon/KSTVG"
 
@@ -57,7 +56,7 @@ export const TableColumnField = <T,>({
     }
     if (value) {
       return (
-        <KTSVG path={check} />
+        <KTSVG path='/static/images/icons/check.svg'/>
       )
     }
     return null

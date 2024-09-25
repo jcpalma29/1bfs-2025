@@ -1,11 +1,7 @@
 import {BaseSyntheticEvent, SetStateAction, useState, useEffect, useMemo} from 'react'
 import {forEach, chunk} from 'lodash'
 import {INITIAL_TABLE_PAGE_SIZE} from '../tables/FilterTable'
-import right from '../../../public/static/images/icons/angle-double-right.svg'
 import { KTSVG } from '../icon/KSTVG'
-import left from "../../../public/static/images/icons/angle-double-left.svg"
-import next from "../../../public/static/images/icons/previous.svg"
-import previous from "../../../public/static/images/icons/next.svg"
 const GetPageCount = (total?: number, pageSize?: number): number => {
   return total && pageSize ? Math.ceil(total / pageSize) : 0
 }
@@ -172,42 +168,57 @@ const PaginationHelper = ({
   return (
     <>
       {pageCount && (
-        <div className='d-flex flex-stack flex-wrap justify-content-center' style={{fontSize: '14px'}}>
-          <div className='align-middle text-muted flex-grow-1 py-2 mb-sm-0 me-5 me-sm-0'>
+        <div
+          className="d-flex flex-stack flex-wrap justify-content-center"
+          style={{ fontSize: "14px" }}
+        >
+          <div className="align-middle text-muted flex-grow-1 py-2 mb-sm-0 me-5 me-sm-0">
             Showing {showingCount} of {total}
           </div>
           <div className={`d-flex mb-5 mb-sm-0 me-1 me-sm-0}`}>
-            <div className='align-middle w-70px py-2 text-muted'>Page Size:</div>
-            <div className='ms-2 w-70px'>
+            <div className="align-middle w-70px py-2 text-muted">
+              Page Size:
+            </div>
+            <div className="ms-2 w-70px">
               <select
                 value={currentPageSize}
-                className='form-select mt-1 form-select-solid form-select-sm select2-hidden-accessible'
+                className="form-select mt-1 form-select-solid form-select-sm select2-hidden-accessible"
                 onChange={handleChangePageSize}
               >
                 {sizes &&
                   sizes.length > 0 &&
                   sizes.map((item, idx) => {
-                    return <option key={idx + item} value={`${item}`}>{`${item}`}</option>
+                    return (
+                      <option
+                        key={idx + item}
+                        value={`${item}`}
+                      >{`${item}`}</option>
+                    );
                   })}
               </select>
             </div>
           </div>
-          <div className='d-flex flex-sm-grow-0 justify-content-between mb-5 mb-sm-0'>
+          <div className="d-flex flex-sm-grow-0 justify-content-between mb-5 mb-sm-0">
             {pageCount > 1 && (
-              <ul className='pagination'>
+              <ul className="pagination">
                 {currentPageNumber && currentPageNumber !== 1 && (
                   <>
-                    <li className='page-item previous'>
-                      <button className='page-link' onClick={() => handleChangeChunk(1)}>
-                        <KTSVG path={left} />
+                    <li className="page-item previous">
+                      <button
+                        className="page-link"
+                        onClick={() => handleChangeChunk(1)}
+                      >
+                        <KTSVG path="/static/images/icons/angle-double-left.svg" />
                       </button>
                     </li>
-                    <li className='page-item previous'>
+                    <li className="page-item previous">
                       <button
-                        className='page-link'
-                        onClick={() => handleChangePageNumber(currentPageNumber - 1)}
+                        className="page-link"
+                        onClick={() =>
+                          handleChangePageNumber(currentPageNumber - 1)
+                        }
                       >
-                       <KTSVG path={previous} />
+                        <KTSVG path="/static/images/icons/next.svg" />
                       </button>
                     </li>
                   </>
@@ -224,35 +235,39 @@ const PaginationHelper = ({
                           (pagesChunk[currentChunk][
                             pagesChunk[currentChunk].indexOf(currentPageNumber)
                           ] || 1)
-                            ? 'active'
-                            : ''
+                            ? "active"
+                            : ""
                         }`}
                         key={page}
                       >
                         <button
-                          className='p-xs-1 p-auto page-link'
+                          className="p-xs-1 p-auto page-link"
                           onClick={() => handleChangePageNumber(page)}
                         >
                           {page}
                         </button>
                       </li>
-                    )
+                    );
                   })}
 
                 {pageCount && currentPageNumber !== pageCount && (
                   <>
-                    <li className='page-item next'>
+                    <li className="page-item next">
                       <button
-                        className='page-link'
-                        onClick={() => handleChangePageNumber((currentPageNumber || 1) + 1)}
+                        className="page-link"
+                        onClick={() =>
+                          handleChangePageNumber((currentPageNumber || 1) + 1)
+                        }
                       >
-                                        <KTSVG path={next} />
-
+                        <KTSVG path="/static/images/icons/previous.svg" />
                       </button>
                     </li>
-                    <li className='page-item previous'>
-                      <button className='page-link' onClick={() => handleChangeChunk(pageCount)}>
-                      <KTSVG path={right} />
+                    <li className="page-item previous">
+                      <button
+                        className="page-link"
+                        onClick={() => handleChangeChunk(pageCount)}
+                      >
+                        <KTSVG path="/static/images/icons/angle-double-right.svg" />
                       </button>
                     </li>
                   </>
@@ -263,7 +278,7 @@ const PaginationHelper = ({
         </div>
       )}
     </>
-  )
+  );
 }
 
 export default PaginationHelper

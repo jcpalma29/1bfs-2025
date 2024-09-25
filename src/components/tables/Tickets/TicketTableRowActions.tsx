@@ -1,6 +1,5 @@
 import { TicketListModel } from "@/components/models/TicketModel";
 import { useMemo } from "react";
-import share from "../../../../public/static/images/icons/share.svg";
 import { KTSVG } from "@/components/icon/KSTVG";
 import { Button } from "react-bootstrap";
 
@@ -23,7 +22,7 @@ export const TicketTableRowActions = ({
         onClick={() => onShare?.(data)}
         disabled={loading}
       >
-        <KTSVG path={share} />
+        <KTSVG path="/static/images/icons/share.svg" />
       </Button>
     );
   }, [data, loading, onShare]);

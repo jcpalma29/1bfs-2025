@@ -13,7 +13,6 @@ import { PopupFilterButton } from "./ControlledFilterTable/PopupFilterButton/Pop
 import PaginationHelper from "./PaginationHelper";
 import { useSafeStateUpdate } from "@/hooks/useSateStateUpdate";
 import { KTSVG } from "../icon/KSTVG";
-import stop from "../../../public/static/images/icons/stop.svg";
 
 export type FilterToolbar = ReactNode;
 
@@ -140,7 +139,10 @@ export const FilterTable = <T extends Record<string, any>>({
           {leftToolbar}
           {hasFilters && (
             <div className="filter-table-clear">
-              <KTSVG path={stop} onClick={clearFilters} />
+              <KTSVG
+                path="/static/images/icons/stop.svg"
+                onClick={clearFilters}
+              />
             </div>
           )}
         </div>

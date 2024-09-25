@@ -2,8 +2,6 @@
 import clsx from "clsx";
 import { ReactNode } from "react";
 import { KTSVG } from "../icon/KSTVG";
-import arrowUp from '../../../public/static/images/icons/arrow-up.svg'
-import arrowDown from '../../../public/static/images/icons/arrow-down.svg'
 
 export interface TableColumnIconProps {
   onClick: () => void;
@@ -24,19 +22,16 @@ export const TableColumnIcon = ({
   return (
     <>
       <span
-        className={clsx(
-          "text-dark text-uppercase p-0 w-auto",
-          className
-        )}
+        className={clsx("text-dark text-uppercase p-0 w-auto", className)}
         onClick={onClick}
         role="button"
       >
         {label}
-        
+
         {iconName === "Arrow-up" ? (
-          <KTSVG path={arrowUp} />
+          <KTSVG path="/static/images/icons/arrow-up.svg" />
         ) : (
-          <KTSVG path={arrowDown} />
+          <KTSVG path="/static/images/icons/arrow-down.svg" />
         )}
       </span>
     </>
