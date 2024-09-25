@@ -1,0 +1,233 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+import { ProductCategory } from "@/data/types/ProductCategory";
+import { ProductModel } from "@/data/types/Product";
+import { usePriceFormatter } from "@/hooks/usePriceFormatter";
+import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
+import { useCallback, useRef, useState } from "react";
+import { Button, Col, Container, Row, Stack } from "react-bootstrap";
+import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
+import { useRouter } from "next/router";
+import _ from "lodash";
+
+interface Props {
+  productCategory: ProductCategory;
+}
+
+const ProductCategoryCard = ({ productCategory }: Props) => {
+  const [total, setTotal] = useState<number>(0);
+  const [maxTracked] = useState<number>(2);
+  const productRef = useRef(false);
+  const [trackSelected, setTrackSelected] = useState<ProductModel[]>([]);
+  const router = useRouter();
+
+  const renderPrice = (price: number | null | undefined) => {
+    return usePriceFormatter(price ? price?.toString() : "0");
+  };
+
+  const handleMultiProductSelection = useCallback(
+    (product: ProductModel) => {
+      let _selected: ProductModel[] = trackSelected;
+      if (trackSelected.includes(product)) {
+        _selected = trackSelected.filter((n) => n.code !== product.code);
+        setTrackSelected(_selected);
+      } else {
+        if (_selected.length !== maxTracked) {
+          _selected.push(product);
+          setTrackSelected(_selected);
+        }
+      }
+      const _total = _.sumBy(_selected, "price");
+      setTotal(_total);
+    },
+    [maxTracked, trackSelected]
+  );
+
+  const bookNow = (pc: ProductCategory) => {
+    let xlink = "";
+    if (pc.products && pc.products.length > 1) {
+      const linkUrl: string[] = [];
+      trackSelected.map((product) => {
+        linkUrl.push(
+          `${product.code}-${product.name.replaceAll(" ", "-").toLowerCase()}`
+        );
+      });
+      xlink = linkUrl.join(",");
+    } else {
+      const prd = pc.products[0];
+      xlink = `${prd.code}-${prd.name.replaceAll(" ", "-").toLowerCase()}`;
+    }
+    router.push(`/tickets/${xlink}`);
+  };
+
+  const renderSingleProduct = useCallback((product?: ProductModel) => {
+    return product ? (
+      <Container key={product?.code} fluid className="px-0">
+        <Row className="product align-content-center">
+          <Col>
+            <div className="single">
+              <h5
+                className={`${monumentExtendedRegular.className} text-center mb-3`}
+              >
+                {product?.name}
+              </h5>
+              <div className="d-flex flex-row justify-content-center align-items-baseline">
+                <h5
+                  className={`${robotoCondensed.className} currency fw-bold me-1`}
+                >
+                  AED
+                </h5>
+                <h1 className="mb-0">{renderPrice(product?.price)}</h1>
+              </div>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    ) : null;
+  }, []);
+
+  const renderMultipleProduct = useCallback(
+    (products?: ProductModel[]) => {
+      return (
+        <Container>
+          <Row className="product d-flex flex-column flex-grow-1">
+            {products &&
+              products?.map((product: ProductModel, idx) => {
+                return (
+                  <Col key={idx} className="multiple align-content-center">
+                    <Row
+                      className="align-items-center h-100 px-3 cursor-pointer"
+                      onClick={() => handleMultiProductSelection(product)}
+                    >
+                      <Col className="px-0">
+                        <h1
+                          className={`${monumentExtendedRegular.className} name mb-0`}
+                        >
+                          {product.name}
+                        </h1>
+                      </Col>
+                      <Col xs={4} className="px-0 me-1">
+                        <div className="d-flex flex-row justify-content-end align-items-baseline">
+                          <span
+                            className={`${robotoCondensed.className} currency fw-bold me-1 mb-0`}
+                          >
+                            AED
+                          </span>
+                          <h5 className="mb-0">
+                            {renderPrice(product?.price)}
+                          </h5>
+                        </div>
+                      </Col>
+                      <Col xs={1} className="px-0">
+                        <div
+                          className="form-check checkbox-access p-0 d-flex justify-content-center"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <input
+                            type="checkbox"
+                            className="custom-checkbox-as-radio align-self-center"
+                            id={`product-${product.code}`}
+                            checked={trackSelected.includes(product)}
+                            onChange={() =>
+                              handleMultiProductSelection(product)
+                            }
+                            disabled={
+                              trackSelected.length === maxTracked &&
+                              !trackSelected.includes(product)
+                            }
+                          />
+                        </div>
+                      </Col>
+                    </Row>
+                  </Col>
+                );
+              })}
+          </Row>
+        </Container>
+      );
+    },
+    [handleMultiProductSelection, maxTracked, trackSelected]
+  );
+
+  const renderItems = useCallback(
+    (products?: ProductModel[]): JSX.Element[] | JSX.Element | null => {
+      if (products)
+        if (products.length > 1) {
+          if (!productRef.current) {
+            handleMultiProductSelection(products[0]);
+            productRef.current = true;
+          }
+
+          return renderMultipleProduct(productCategory?.products);
+        } else return renderSingleProduct(products[0]);
+      return null;
+    },
+    [
+      renderMultipleProduct,
+      renderSingleProduct,
+      handleMultiProductSelection,
+      productCategory?.products,
+    ]
+  );
+
+  return (
+    <Container className="px-0 category-container d-flex flex-column">
+      <Row>
+        <Col>
+          <div className="category-header-container m-2">
+            <div className="category-title-container text-center py-3 mt-4">
+              <h1 className={`${monumentExtendedRegular.className} fs-5`}>
+                {productCategory?.products &&
+                  productCategory?.products.length > 1 && (
+                    <>
+                      CHOOSE YOUR <br />
+                    </>
+                  )}
+                {productCategory?.name}
+              </h1>
+            </div>
+          </div>
+        </Col>
+      </Row>
+      <Row className="d-flex flex-grow-1 mb-2">
+        <Col>
+          <Stack dir="vertical" className="category-body mx-2 h-100">
+            <Col>{renderItems(productCategory?.products)}</Col>
+            <Col className="p-3">
+              <DraftJsRenderer>{productCategory?.instructions}</DraftJsRenderer>
+            </Col>
+            {productCategory?.products &&
+              productCategory?.products.length > 1 &&
+              total > 0 && (
+                <Col>
+                  <div className="d-flex flex-row justify-content-center align-items-baseline">
+                    <span
+                      className={`${robotoCondensed.className} currency fw-bold me-1 mb-0`}
+                    >
+                      AED
+                    </span>
+                    <h1 className="mb-0">{renderPrice(total)}</h1>
+                  </div>
+                </Col>
+              )}
+            <Col className="text-center py-3 align-content-end">
+              <Button
+                type="button"
+                onClick={() => bookNow(productCategory)}
+                className={`btn-booking-${productCategory?.slug?.toLowerCase()} px-4 my-auto h-50px`}
+                disabled={
+                  productCategory?.products &&
+                  productCategory?.products.length > 1 &&
+                  trackSelected.length === 0
+                }
+              >
+                BOOK YOUR TICKET
+              </Button>
+            </Col>
+          </Stack>
+        </Col>
+      </Row>
+    </Container>
+  );
+};
+
+export default ProductCategoryCard;

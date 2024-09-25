@@ -22,11 +22,18 @@ import { Partner } from "@/data/types/Partner";
 import FeaturedLocation from "@/components/home/FeaturedLoction";
 import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
+import { GetAboutUs } from "@/data/api/Pages";
+import { PageModel } from "@/data/types/Pages";
+import { GetSpeakers } from "@/data/api/Speakers";
+import { SpeakerGroup } from "@/data/types/SpeakerGroup";
+import ScrollingFeaturedSpeaker from "@/components/home/ScrollingFeaturedSpeaker";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   partners?: Partner[];
   locations?: Location[];
+  aboutUs?: PageModel;
+  speakers?: SpeakerGroup[];
 }
 
 export const getServerSideProps = async () => {
@@ -34,13 +41,21 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData();
     const partners = await GetPartners();
     const locations = await GetLocations();
-    return { props: { appData, partners, locations } };
+    const aboutUs = await GetAboutUs();
+    const speakers = await GetSpeakers();
+    return { props: { appData, partners, locations, speakers, aboutUs } };
   } catch (er) {
     return {};
   }
 };
 
-export default function Home({ appData, partners, locations }: PageProps) {
+export default function Home({
+  appData,
+  partners,
+  locations,
+  aboutUs,
+  speakers,
+}: PageProps) {
   const { isMobile } = useBreakpoint();
   return (
     <>
@@ -49,7 +64,7 @@ export default function Home({ appData, partners, locations }: PageProps) {
       </Head>
       <Layout appData={appData}>
         <ContainerWrapper
-          height="85vh"
+          height="750px"
           isVideo={true}
           src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
           thumbnail={
@@ -60,7 +75,7 @@ export default function Home({ appData, partners, locations }: PageProps) {
             <Row className="mb-2">
               <Col md={8} lg={10} xl={10} sm={10} xs={12}>
                 <h1
-                  className={`mb-10 text-white ${monumentExtendedRegular.className} fs-45px`}
+                  className={`mb-10 text-white ${monumentExtendedRegular.className} fs-h-45px`}
                 >
                   JOIN THE LARGEST CONTENT CREATOR EXPO!
                 </h1>
@@ -80,11 +95,11 @@ export default function Home({ appData, partners, locations }: PageProps) {
             <Row>
               <Col>
                 <Link
-                  href={"/booking"}
+                  href={"/tickets"}
                   className={monumentExtendedRegular.className}
                 >
                   <Button
-                    className="home-ticket-button border-0 text-white"
+                    className="header-button border-0 text-white"
                     size="lg"
                   >
                     BOOK YOUR TICKET
@@ -96,7 +111,10 @@ export default function Home({ appData, partners, locations }: PageProps) {
         </ContainerWrapper>
 
         <StatsSection />
-        <AboutUs />
+        {aboutUs && <AboutUs content={aboutUs} />}
+        {speakers && speakers.length > 0 && (
+          <ScrollingFeaturedSpeaker speakers={speakers} />
+        )}
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />
         )}

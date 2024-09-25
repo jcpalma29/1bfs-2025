@@ -1,0 +1,69 @@
+.category-container {
+  --bg-container: #fff;
+  --bg-inner-details: #f4f4f4;
+  --bg-inner-border: 1px solid #aaa;
+  --bg-inner-border-active: 1px solid #a7f432;
+  --border-radius: 10px;
+
+  background-color: var(--bg-container);
+  border-radius: var(--border-radius);
+  height: 100%;
+
+  .category-header-container {
+    background-color: var(--bg-inner-details);
+    border-radius: var(--border-radius);
+    border: var(--bg-inner-border);
+  }
+  .category-title-container {
+    min-height: 100px;
+    font-weight: bold;
+  }
+
+  .category-body {
+    background-color: var(--bg-inner-details);
+    border-radius: var(--border-radius);
+    border: var(--bg-inner-border);
+    .product {
+      height: 150px;
+      .multiple {
+        border-bottom: var(--bg-inner-border);
+        .name {
+          font-size: 13px !important;
+        }
+        .currency {
+          font-size: 12px;
+        }
+      }
+    }
+    .btn-booking-premium,
+    .btn-booking-track,
+    .btn-booking-vip {
+      &:active {
+        color: #fff;
+        border: var(--bg-inner-border-active);
+      }
+      border: var(--bg-inner-border);
+      border-radius: 30px;
+      color: #fff;
+      transition: background 0.3s ease-in-out;
+    }
+    .btn-booking-premium {
+      background: var(--bg-track-technology);
+      &:hover {
+        background: var(--bg-premium-hover);
+      }
+    }
+    .btn-booking-track {
+      background: var(--bg-track-content);
+      &:hover {
+        background: var(--bg-track-hover);
+      }
+    }
+    .btn-booking-vip {
+      background: var(--bg-vip);
+      &:hover {
+        background: var(--bg-vip-hover);
+      }
+    }
+  }
+}

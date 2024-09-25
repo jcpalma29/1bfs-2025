@@ -7,7 +7,6 @@ import { useScroll } from "../hooks/useScroll";
 // import { useBreakpoint } from "../hooks/useBreakPoints"
 // import {AlertContainer} from './alerts/AlertContainer'
 import axios from "axios";
-import { MetaCustomHead } from "./MetaHead";
 import { LayoutProvider } from "@/hooks/useLayoutContext";
 import Footer from "./footer/Footer";
 import { Container } from "react-bootstrap";
@@ -48,13 +47,12 @@ export const Layout = ({ children, className, appData }: LayoutProps) => {
       <Container fluid className="gx-0 my-0 overflow-x-hidden">
         <div
           className={clsx(
-            "d-flex flex-column justify-content-between",
+            "d-flex flex-column justify-content-between mh-100vh",
             className,
             montserrat.className
           )}
         >
-          <MetaCustomHead />
-          {children}
+          <main>{children}</main>
           <Footer appData={appData} />
         </div>
       </Container>

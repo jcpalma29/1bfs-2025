@@ -3,7 +3,6 @@ import logo from "@/../public/static/icons/logo.svg";
 import logoBlue from "@/../public/static/icons/logo-blue.svg";
 import React, { useCallback, useMemo } from "react";
 import { Button, Container, Nav, Navbar, Offcanvas } from "react-bootstrap";
-import Link from "next/link";
 import { robotoCondensed } from "@/utils/Fonts";
 import { usePathname, useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
@@ -92,11 +91,11 @@ export const NavHeader = () => {
 
   return (
     <Navbar expand="lg" className="py-3 justify-content-between">
-      <Container fluid="lg">
+      <Container fluid="xl">
         <Navbar.Brand>
-          <Link href="/">
+          <Nav.Link href="/">
             <KTSVG path={logo} />
-          </Link>
+          </Nav.Link>
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="offcanvas-navbar-expand"

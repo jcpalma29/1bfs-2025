@@ -36,7 +36,7 @@ export default function Exhibitors({ appData }: PageProps) {
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
                 <h1
-                  className={`text-white ${monumentExtendedBold.className} mb-5 fs-45px`}
+                  className={`text-white ${monumentExtendedBold.className} mb-5 fs-45px fs-m-23px`}
                 >
                   SHOWCASE YOUR BRAND TO A GLOBAL AUDIENCE
                 </h1>
@@ -54,7 +54,7 @@ export default function Exhibitors({ appData }: PageProps) {
                   className={monumentExtendedRegular.className}
                 >
                   <Button
-                    className="home-ticket-button border-0 text-white"
+                    className="header-button border-0 text-white"
                     size="lg"
                   >
                     APPLY NOW

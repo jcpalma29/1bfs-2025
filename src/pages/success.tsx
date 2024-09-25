@@ -20,7 +20,7 @@ const Success = () => {
         setTimer(count);
         if (count === 0) {
           clearInterval(timerx);
-          router.push("/");
+          router.replace("/");
         }
       }, 1000);
 
