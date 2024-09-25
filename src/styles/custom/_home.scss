@@ -54,7 +54,7 @@
   border-radius: 25px !important;
   border-width: 0;
   border-color: transparent;
-  min-width: 200px;
+  min-width: 185px;
   justify-content: center;
   align-items: center;
   height: 50px;
@@ -161,13 +161,13 @@
   font-weight: bold;
 }
 
-.sponsor-text{
+.sponsor-text {
   font-size: 45px !important;
 }
 
 @media (max-width: 576px) {
   .title-text {
-    font-size: 24px !important;
+    font-size: 22px !important;
   }
   .date-text {
     font-size: 40px !important;
@@ -178,9 +178,9 @@
   .heading-subtitle-text {
     font-size: 12px !important;
   }
-  .sponsor-text{
-    font-size: 28px !important;
-  }  
+  .sponsor-text {
+    font-size: 26px !important;
+  }
 }
 
 // Small devices (landscape phones, less than 768px)

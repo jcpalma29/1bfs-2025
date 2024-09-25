@@ -144,6 +144,9 @@ a:hover {
 .fs-45px {
   font-size: 45px !important;
 }
+.fs-h-45px {
+  font-size: 45px !important;
+}
 
 .bg-gradient {
   background-color: var(--gradient-bg);
@@ -240,10 +243,22 @@ video {
 .text-right {
   text-align: right;
 }
+.text-decoration-none {
+  text-decoration: none !important;
+}
 
 @media (max-width: 991px) {
   .navbar-expand-lg .hide-data-toggle {
     display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .fs-45px {
+    font-size: 26px !important;
+  }
+  .fs-h-45px {
+    font-size: 38px !important;
   }
 }
 

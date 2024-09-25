@@ -93,13 +93,16 @@ const Footer = ({ appData }: FooterProps) => {
                       >
                         CONTACT & FOLLOW
                       </h5>
-                      <p className={`text-white ${robotoCondensed.className}`}>
+                      <Link
+                        href="mailto:Hello@1billionsummit.com"
+                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                      >
                         Hello@1billionsummit.com
-                      </p>
+                      </Link>
                       <Stack
                         direction="horizontal"
                         gap={{ xs: 3, sm: 1, md: 3 }}
-                        className="justify-content-center mb-4"
+                        className="justify-content-center mb-2"
                       >
                         {appData?.config?.FACEBOOK_LINK && (
                           <Link
@@ -164,7 +167,7 @@ const Footer = ({ appData }: FooterProps) => {
                       <Link
                         href="https://solaax.com"
                         target="_blank"
-                        className="d-none"
+                        className="d-block"
                       >
                         <KTSVG path={solaax} svgClassName="w-100px" />
                       </Link>
