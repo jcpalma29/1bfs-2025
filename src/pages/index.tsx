@@ -27,6 +27,8 @@ import { PageModel } from "@/data/types/Pages";
 import { GetSpeakers } from "@/data/api/Speakers";
 import { SpeakerGroup } from "@/data/types/SpeakerGroup";
 import ScrollingFeaturedSpeaker from "@/components/home/ScrollingFeaturedSpeaker";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -57,6 +59,7 @@ export default function Home({
   speakers,
 }: PageProps) {
   const { isMobile } = useBreakpoint();
+  gsap.registerPlugin(ScrollTrigger);
   return (
     <>
       <Head>
@@ -111,9 +114,7 @@ export default function Home({
         </ContainerWrapper>
 
         <StatsSection />
-        {aboutUs && (
-          <AboutUs content={aboutUs} />
-        )}
+        {aboutUs && <AboutUs content={aboutUs} />}
         {speakers && speakers.length > 0 && (
           <ScrollingFeaturedSpeaker speakers={speakers} />
         )}

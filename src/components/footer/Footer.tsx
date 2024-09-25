@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 import { postSubcriptionEmail } from "@/redux/axiosCrud";
-
+import gsap from "gsap";
 import { KTSVG } from "../icon/KSTVG";
 import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
 import instagram from "../../../public/static/images/icons/socialMedia/instagram.svg";
@@ -17,19 +17,72 @@ import { TextInput } from "../textInput/TextInput";
 import { Col, Container, Row, Spinner, Stack, Button } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 import { DefaulLayoutDataProps } from "@/data";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 
 interface FooterProps {
   appData?: DefaulLayoutDataProps;
 }
 
 const Footer = ({ appData }: FooterProps) => {
+  gsap.registerPlugin(ScrollTrigger);
   const { push } = useAlerts();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
+  const [footerContainerRef, setFooterContainerRef] =
+    useState<HTMLElement | null>(null);
   const DateYear = useMemo((): string => {
     return new Date().getFullYear().toString();
   }, []);
+
+  useIsomorphicLayoutEffect(() => {
+    const timeline = gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: footerContainerRef,
+          start: "top-=10px bottom-=10px",
+          end: "top+=10px bottom-=10px",
+          // end: "bottom bottom",
+          scrub: true,
+        },
+      })
+      .fromTo(
+        ".footer-bg",
+        {
+          y: "-100",
+          opacity: 0,
+          transition: "all 1s",
+          delay: 2,
+        },
+        {
+          y: "0",
+          opacity: 1,
+          transition: "all 1s",
+          delay: 2,
+        }
+      )
+      .fromTo(
+        ".footer-container",
+        {
+          y: "100",
+          opacity: 0,
+          transition: "all 2s",
+          duration: 2,
+          // autoAlpha: 0,
+        },
+        {
+          y: "0",
+          opacity: 1,
+          // autoAlpha: 1,
+          transition: "all 2s",
+          duration: 2,
+        }
+      );
+
+    return () => {
+      timeline.kill();
+    };
+  }, [footerContainerRef]);
 
   const onPressSubscribe = async () => {
     try {
@@ -70,13 +123,12 @@ const Footer = ({ appData }: FooterProps) => {
     }
     return true;
   }, [email]);
-  const IsEmpty = email.length > 0;
 
   return (
-    <Container fluid className="footer-bg">
+    <Container fluid className="footer-bg" ref={setFooterContainerRef}>
       <Row>
         <Col>
-          <Container>
+          <Container className="footer-container">
             <Row className={`pt-5 text-center`}>
               <Col xs={12} sm={12} lg={8} className="mb-5">
                 <Container>
@@ -203,7 +255,7 @@ const Footer = ({ appData }: FooterProps) => {
                     }}
                     className={`${monumentExtendedRegular.className} text-white`}
                     onClick={onPressSubscribe}
-                    disabled={!IsEmpty || validateEmail}
+                    disabled={validateEmail}
                   >
                     {isLoading && (
                       <span className="pe-1">
