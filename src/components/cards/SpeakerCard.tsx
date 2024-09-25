@@ -44,7 +44,7 @@ const SpeakerCard = ({ speaker }: SpeakerProps) => {
               <Row className="px-0 d-flex flex-grow-1">
                 <Col className="d-flex flex-1 justify-content-end align-items-end">
                   <Card.Img
-                    className="OnhoverBounceAnimation"
+                    className="on-hover-bounce"
                     variant="top"
                     src={imageUrl}
                     height={280}

@@ -160,10 +160,10 @@ video {
   cursor: pointer;
 }
 
-.OnhoverBounceAnimation {
+.on-hover-bounce {
   transition: transform 0.3s;
 }
-.OnhoverBounceAnimation:hover {
+.on-hover-bounce:hover {
   transform: scale(1.1);
 }
 
