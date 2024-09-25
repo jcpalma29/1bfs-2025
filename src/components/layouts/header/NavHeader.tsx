@@ -1,6 +1,3 @@
-import { KTSVG } from "@/components/icon/KSTVG";
-import logo from "@/../public/static/icons/logo.svg";
-import logoBlue from "@/../public/static/icons/logo-blue.svg";
 import React, { useCallback, useMemo } from "react";
 import { Button, Container, Nav, Navbar, Offcanvas } from "react-bootstrap";
 import { robotoCondensed } from "@/utils/Fonts";
@@ -9,6 +6,7 @@ import { useDispatch } from "react-redux";
 import { RootState } from "@/setup/redux/RootReducer";
 import { useSelector } from "react-redux";
 import { actions } from "@/redux/AuthRedux";
+import { KTSVG } from "@/components/icon/KSTVG";
 
 export const NavHeader = () => {
   const currentPathName = usePathname();
@@ -93,8 +91,8 @@ export const NavHeader = () => {
     <Navbar expand="lg" className="py-3 justify-content-between">
       <Container fluid="xl">
         <Navbar.Brand>
-          <Nav.Link href="/">
-            <KTSVG path={logo} />
+          <Nav.Link href="/" className="w-150px">
+            <KTSVG path="/static/icons/logo.svg" />
           </Nav.Link>
         </Navbar.Brand>
         <Navbar.Toggle
@@ -108,7 +106,7 @@ export const NavHeader = () => {
         >
           <Offcanvas.Header closeButton>
             <Offcanvas.Title>
-              <KTSVG path={logoBlue} />
+              <KTSVG path="/static/icons/logo-blue.svg" />
             </Offcanvas.Title>
           </Offcanvas.Header>
           <Offcanvas.Body className="align-self-end">

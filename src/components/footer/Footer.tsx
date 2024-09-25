@@ -4,14 +4,6 @@ import { EVENT_CODE } from "@/config/env";
 import { postSubcriptionEmail } from "@/redux/axiosCrud";
 
 import { KTSVG } from "../icon/KSTVG";
-import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
-import instagram from "../../../public/static/images/icons/socialMedia/instagram.svg";
-import twitter from "../../../public/static/images/icons/socialMedia/twitter.svg";
-import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
-import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
-import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
-import logo from "../../../public/static/icons/logo.svg";
-import solaax from "../../../public/static/icons/solaax.svg";
 import { EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
@@ -84,7 +76,10 @@ const Footer = ({ appData }: FooterProps) => {
                   <Row className="h-100">
                     <Col xs={12} sm={12} md={6} className="mb-5">
                       <Link href="/">
-                        <KTSVG path={logo} />
+                        <KTSVG
+                          path="/static/icons/logo.svg"
+                          svgClassName="h-50 w-50"
+                        />
                       </Link>
                     </Col>
                     <Col xs={12} sm={12} md={6}>
@@ -110,7 +105,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={fb} />
+                            <KTSVG path="/static/images/icons/socialMedia/fb.svg" />
                           </Link>
                         )}
 
@@ -120,7 +115,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={instagram} />
+                            <KTSVG path="/static/images/icons/socialMedia/instagram.svg" />
                           </Link>
                         )}
 
@@ -130,7 +125,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={twitter} />
+                            <KTSVG path="/static/images/icons/socialMedia/twitter.svg" />
                           </Link>
                         )}
 
@@ -140,7 +135,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={tiktok} />
+                            <KTSVG path="/static/images/icons/socialMedia/tiktok.svg" />
                           </Link>
                         )}
 
@@ -150,7 +145,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={linkedIn} />
+                            <KTSVG path="/static/images/icons/socialMedia/linkedIn.svg" />
                           </Link>
                         )}
 
@@ -160,7 +155,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={youtube} />
+                            <KTSVG path="/static/images/icons/socialMedia/youtube.svg" />
                           </Link>
                         )}
                       </Stack>
@@ -169,7 +164,10 @@ const Footer = ({ appData }: FooterProps) => {
                         target="_blank"
                         className="d-block"
                       >
-                        <KTSVG path={solaax} svgClassName="w-100px" />
+                        <KTSVG
+                          path="/static/icons/solaax.svg"
+                          svgClassName="w-100px"
+                        />
                       </Link>
                     </Col>
                   </Row>

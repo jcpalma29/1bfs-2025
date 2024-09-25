@@ -4,7 +4,6 @@ import { BaseFileInputValue } from "../BaseFileInputValue";
 import { FileInputValueCollection } from "../FileInputValueCollection";
 import { DragDropFileInputDragAreaThumbnail } from "./DragDropFileInputDropAreaThumbnail";
 import { KTSVG } from "@/components/icon/KSTVG";
-import files from "../../../../../public/static/images/icons/files.svg";
 
 export interface DragDropFileInputDropAreaProps<T extends BaseFileInputValue> {
   id: string;
@@ -58,7 +57,7 @@ export const DragDropFileInputDropArea = <T extends BaseFileInputValue>({
       return (
         <>
           <div className="mb-2">
-            <KTSVG path={files} />
+            <KTSVG path="/static/images/icons/files.svg" />
           </div>
           <span className="text-center">{placeholderText}</span>
         </>

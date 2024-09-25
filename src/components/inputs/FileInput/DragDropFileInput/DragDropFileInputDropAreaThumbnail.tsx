@@ -2,8 +2,6 @@
 import { useCallback, useMemo } from "react";
 import { BaseFileInputValue } from "../BaseFileInputValue";
 import { ImageInputValue } from "../ImageInputValue";
-import files from "../../../../../public/static/images/icons/files.svg";
-import close from "../../../../../public/static/images/icons/Close.svg";
 import { Button } from "@/components/button/Button";
 import { KTSVG } from "@/components/icon/KSTVG";
 
@@ -37,7 +35,7 @@ export const DragDropFileInputDragAreaThumbnail = ({
     return (
       <div className="h-100 d-flex flex-column justify-content-center">
         <Button size="lg">
-          <KTSVG path={files} />
+          <KTSVG path="/static/images/icons/files.svg" />
         </Button>
         <span className="fs-8 lh-1 overflow-hidden">{file.filename}</span>
       </div>
@@ -52,7 +50,7 @@ export const DragDropFileInputDragAreaThumbnail = ({
         onClick={handleClose}
         size="sm"
       >
-        <KTSVG path={close} />
+        <KTSVG path="/static/images/icons/Close.svg" />
       </Button>
 
       {thumbnail}
