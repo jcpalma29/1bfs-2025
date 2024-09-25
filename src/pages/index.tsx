@@ -75,7 +75,7 @@ export default function Home({
             <Row className="mb-2">
               <Col md={8} lg={10} xl={10} sm={10} xs={12}>
                 <h1
-                  className={`mb-10 text-white ${monumentExtendedRegular.className} fs-45px`}
+                  className={`mb-10 text-white ${monumentExtendedRegular.className} fs-h-45px`}
                 >
                   JOIN THE LARGEST CONTENT CREATOR EXPO!
                 </h1>
@@ -95,11 +95,11 @@ export default function Home({
             <Row>
               <Col>
                 <Link
-                  href={"/booking"}
+                  href={"/tickets"}
                   className={monumentExtendedRegular.className}
                 >
                   <Button
-                    className="home-ticket-button border-0 text-white"
+                    className="header-button border-0 text-white"
                     size="lg"
                   >
                     BOOK YOUR TICKET
@@ -111,9 +111,7 @@ export default function Home({
         </ContainerWrapper>
 
         <StatsSection />
-        {aboutUs && (
-          <AboutUs content={aboutUs} />
-        )}
+        {aboutUs && <AboutUs content={aboutUs} />}
         {speakers && speakers.length > 0 && (
           <ScrollingFeaturedSpeaker speakers={speakers} />
         )}

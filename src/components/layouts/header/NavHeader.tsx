@@ -3,7 +3,6 @@ import logo from "@/../public/static/icons/logo.svg";
 import logoBlue from "@/../public/static/icons/logo-blue.svg";
 import React, { useMemo } from "react";
 import { Button, Container, Nav, Navbar, Offcanvas } from "react-bootstrap";
-import Link from "next/link";
 import { robotoCondensed } from "@/utils/Fonts";
 import { usePathname } from "next/navigation";
 
@@ -48,8 +47,8 @@ export const NavHeader = () => {
         >
           FAQ
         </Nav.Link>
-        {currentPathName !== "/booking" && (
-          <Nav.Link href="/booking">
+        {currentPathName !== "/tickets" && (
+          <Nav.Link href="/tickets">
             <Button className="nav-booking" size="sm">
               <span className={`${robotoCondensed.className}`}>
                 BOOK YOUR TICKET
@@ -65,9 +64,9 @@ export const NavHeader = () => {
     <Navbar expand="lg" className="py-3 justify-content-between">
       <Container fluid="xl">
         <Navbar.Brand>
-          <Link href="/">
+          <Nav.Link href="/">
             <KTSVG path={logo} />
-          </Link>
+          </Nav.Link>
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="offcanvas-navbar-expand"

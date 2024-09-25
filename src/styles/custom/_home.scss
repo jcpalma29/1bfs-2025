@@ -21,7 +21,7 @@
   border: none;
 }
 
-.home-ticket-button {
+.header-button {
   background-image: linear-gradient(
     to right,
     #55cea4 15%,
@@ -54,7 +54,7 @@
   border-radius: 25px !important;
   border-width: 0;
   border-color: transparent;
-  min-width: 200px;
+  min-width: 185px;
   justify-content: center;
   align-items: center;
   height: 50px;
@@ -117,7 +117,7 @@
   display: inline-block;
 }
 
-.section1-container {
+.stats-container {
   background-image: linear-gradient(
     to right,
     #3b8cd8b7 25%,
@@ -200,7 +200,7 @@
 
 @media (max-width: 576px) {
   .title-text {
-    font-size: 24px !important;
+    font-size: 22px !important;
   }
   .date-text {
     font-size: 40px !important;
@@ -212,7 +212,7 @@
     font-size: 12px !important;
   }
   .sponsor-text {
-    font-size: 28px !important;
+    font-size: 26px !important;
   }
 }
 

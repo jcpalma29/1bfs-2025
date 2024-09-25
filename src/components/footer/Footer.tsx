@@ -11,6 +11,7 @@ import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
 import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
 import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
 import logo from "../../../public/static/icons/logo.svg";
+import solaax from "../../../public/static/icons/solaax.svg";
 import { EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
@@ -76,11 +77,11 @@ const Footer = ({ appData }: FooterProps) => {
     <Container fluid className="footer-bg">
       <Row>
         <Col>
-          <Container>
+          <Container className="mb-3">
             <Row className={`pt-5 text-center`}>
               <Col xs={12} sm={12} lg={8} className="mb-5">
-                <Container>
-                  <Row>
+                <Container className="h-100">
+                  <Row className="h-100">
                     <Col xs={12} sm={12} md={6} className="mb-5">
                       <Link href="/">
                         <KTSVG path={logo} />
@@ -92,13 +93,16 @@ const Footer = ({ appData }: FooterProps) => {
                       >
                         CONTACT & FOLLOW
                       </h5>
-                      <p className={`text-white ${robotoCondensed.className}`}>
+                      <Link
+                        href="mailto:Hello@1billionsummit.com"
+                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                      >
                         Hello@1billionsummit.com
-                      </p>
+                      </Link>
                       <Stack
                         direction="horizontal"
                         gap={{ xs: 3, sm: 1, md: 3 }}
-                        className="justify-content-center"
+                        className="justify-content-center mb-2"
                       >
                         {appData?.config?.FACEBOOK_LINK && (
                           <Link
@@ -160,6 +164,13 @@ const Footer = ({ appData }: FooterProps) => {
                           </Link>
                         )}
                       </Stack>
+                      <Link
+                        href="https://solaax.com"
+                        target="_blank"
+                        className="d-block"
+                      >
+                        <KTSVG path={solaax} svgClassName="w-100px" />
+                      </Link>
                     </Col>
                   </Row>
                 </Container>

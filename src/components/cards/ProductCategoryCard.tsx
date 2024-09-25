@@ -20,6 +20,10 @@ const ProductCategoryCard = ({ productCategory }: Props) => {
   const [trackSelected, setTrackSelected] = useState<ProductModel[]>([]);
   const router = useRouter();
 
+  const renderPrice = (price: number | null | undefined) => {
+    return usePriceFormatter(price ? price?.toString() : "0");
+  };
+
   const handleMultiProductSelection = useCallback(
     (product: ProductModel) => {
       let _selected: ProductModel[] = trackSelected;
@@ -72,11 +76,7 @@ const ProductCategoryCard = ({ productCategory }: Props) => {
                 >
                   AED
                 </h5>
-                <h1 className="mb-0">
-                  {product?.price
-                    ? usePriceFormatter(product?.price.toString())
-                    : 0}
-                </h1>
+                <h1 className="mb-0">{renderPrice(product?.price)}</h1>
               </div>
             </div>
           </Col>
@@ -113,9 +113,7 @@ const ProductCategoryCard = ({ productCategory }: Props) => {
                             AED
                           </span>
                           <h5 className="mb-0">
-                            {product?.price
-                              ? usePriceFormatter(product?.price?.toString())
-                              : 0}
+                            {renderPrice(product?.price)}
                           </h5>
                         </div>
                       </Col>
@@ -207,9 +205,7 @@ const ProductCategoryCard = ({ productCategory }: Props) => {
                     >
                       AED
                     </span>
-                    <h1 className="mb-0">
-                      {usePriceFormatter(total.toString())}
-                    </h1>
+                    <h1 className="mb-0">{renderPrice(total)}</h1>
                   </div>
                 </Col>
               )}
@@ -217,7 +213,7 @@ const ProductCategoryCard = ({ productCategory }: Props) => {
               <Button
                 type="button"
                 onClick={() => bookNow(productCategory)}
-                className={`btn-booking-${productCategory?.slug?.toLowerCase()} px-4 my-auto`}
+                className={`btn-booking-${productCategory?.slug?.toLowerCase()} px-4 my-auto h-50px`}
                 disabled={
                   productCategory?.products &&
                   productCategory?.products.length > 1 &&

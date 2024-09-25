@@ -183,7 +183,11 @@ export const AvatarImageInput = ({
 
   return (
     <>
-      {label && <InputLabel className={clsx('mb-0',labelClassName)}>{label}</InputLabel>}
+      {label && (
+        <InputLabel className={clsx("mb-0", labelClassName)}>
+          {label}
+        </InputLabel>
+      )}
       <div className={className}>
         <DragDropFileInputDropArea
           id={id.current}
@@ -233,6 +237,7 @@ export const AvatarImageInput = ({
                   justifyContent: "center",
                   alignItems: "center",
                 }}
+                className="mt-5"
                 ref={setAvatarContainerEl}
               >
                 <AvatarEditor
@@ -271,7 +276,7 @@ export const AvatarImageInput = ({
                 )}
               </>
               <label className="form-label mt-4">
-                Scale
+                SCALE
                 <input
                   type="range"
                   min={1}
@@ -286,9 +291,9 @@ export const AvatarImageInput = ({
           )}
           <Button
             variant="text"
-            size="sm"
+            size="lg"
             className={clsx(
-              "text-white px-3 mb-1 ms-1 rounded-pill border-0",
+              "text-white px-5 mb-1 ms-1 rounded-pill border-0",
               "booking-btn"
             )}
             onClick={handleSubmit}
