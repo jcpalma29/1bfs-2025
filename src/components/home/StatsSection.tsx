@@ -5,7 +5,7 @@ const StatsSection = () => {
   return (
     <Container
       fluid
-      className="section1-container px-0 d-flex flex-grow-1 justify-content-center py-5"
+      className="stats-container px-0 d-flex flex-grow-1 justify-content-center py-5"
     >
       <Row className="justify-content-center flex-grow-1 align-items-center">
         <Col>

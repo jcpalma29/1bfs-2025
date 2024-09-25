@@ -54,7 +54,7 @@ export default function Exhibitors({ appData }: PageProps) {
                   className={monumentExtendedRegular.className}
                 >
                   <Button
-                    className="home-ticket-button border-0 text-white"
+                    className="header-button border-0 text-white"
                     size="lg"
                   >
                     APPLY NOW

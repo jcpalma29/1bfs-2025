@@ -66,19 +66,19 @@
     &.bg-technology {
       &.active,
       &:hover {
-        background: var(--bg-track-technology);
+        background: var(--linear-techonology-45);
       }
     }
     &.bg-content {
       &:hover,
       &.active {
-        background: var(--bg-track-content);
+        background: var(--linear-content-45);
       }
     }
     &.bg-economy {
       &:hover,
       &.active {
-        background: var(--bg-track-economy);
+        background: var(--linear-economy-45);
       }
     }
   }
@@ -117,7 +117,7 @@
       .bg-technology.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: var(--bg-track-technology);
+            background: var(--linear-techonology-45);
             clip-path: polygon(
               50% 0%,
               100% 0,
@@ -134,7 +134,7 @@
       .bg-content.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: var(--bg-track-content);
+            background: var(--linear-content-45);
             clip-path: polygon(
               50% 0%,
               100% 0,
@@ -152,7 +152,7 @@
       .bg-economy.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: var(--bg-track-economy);
+            background: var(--linear-economy-45);
             clip-path: polygon(
               50% 0%,
               100% 0,

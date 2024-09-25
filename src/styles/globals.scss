@@ -1,3 +1,4 @@
+@import "./custom/variable";
 @import "./custom/layout";
 @import "./custom/booking";
 @import "./custom/colors";
@@ -6,7 +7,6 @@
 @import "./custom/or-divider";
 @import "./custom/digit-input";
 @import "./custom/footer";
-@import "./custom/variable";
 @import "./custom/success";
 @import "./custom/drag-drop-file-input";
 @import "./custom/accourdion";
@@ -161,12 +161,12 @@ video {
 }
 
 .btn-booking {
-  background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
+  background: var(--linear-1b-270);
   border: none;
   border-width: 0;
   font-size: 18px !important;
-  border-radius: 30px 0 0 30px !important;
-  height: 60px;
+  border-radius: 25px 0 0 25px !important;
+  height: 50px;
   cursor: pointer;
 }
 

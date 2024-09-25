@@ -47,7 +47,7 @@ const FaqPage = ({ appData, faq }: PageProps) => {
   }, [faq]);
 
   return (
-    <div className="booking-background-wrapper">
+    <div className="bg-linear">
       <Layout appData={appData}>
         <Container fluid="xl">
           <Row>
