@@ -202,6 +202,17 @@
   padding: 10px;
 }
 
+.gray-btn {
+  background:  rgba(94, 92, 92, 0.88);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+  transition: background 0.3s ease-in-out;
+  padding: 10px;
+}
+
 .booking-btn:hover {
   background: linear-gradient(90deg, #22d3ee, #38bdf8, #a7f432);
 }

@@ -17,6 +17,7 @@ export type ColorVariant =
   | 'dark'
   | 'white'
   | 'blue'
+  | 'gray'
 
 export type ButtonVariant = 'default' | 'link' | 'text' | ColorVariant
 

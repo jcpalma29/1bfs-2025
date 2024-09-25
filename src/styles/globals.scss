@@ -13,6 +13,14 @@
 @import "./custom/carousel.scss";
 @import "./custom/navbar";
 @import "./custom//faq";
+@import "./custom/popup-filter-button";
+@import "./custom/table";
+@import "./custom/pagination";
+@import "./custom/card";
+@import "./custom/badge";
+
+@import "./mixins/svg-bg-icon";
+
 @import "./custom/category-card";
 @import "./custom/helpers";
 @import "./custom/cart";
@@ -118,6 +126,9 @@ a:hover {
 }
 .w-100px {
   width: 100px !important;
+}
+.w-150px {
+  width: 150px !important;
 }
 
 .mh-100vh {
