@@ -1,14 +1,73 @@
 import { Col, Container, Row } from "react-bootstrap";
 import { PageModel } from "@/data/types/Pages";
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
+import { gsap } from "gsap";
+import { useState } from "react";
+import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 interface SectionProps {
   content?: PageModel;
 }
 
 const AboutUs = ({ content }: SectionProps) => {
+  gsap.registerPlugin(ScrollTrigger);
+  const [aboutUsContainerRef, setAboutUsContainerRef] =
+    useState<HTMLElement | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const timeline = gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: aboutUsContainerRef,
+          start: "top-=20px bottom-=100px",
+          end: "top+=20px bottom-=200px",
+          scrub: true,
+        },
+      })
+      .fromTo(
+        ".about-us-trigger",
+        {
+          x: "2500",
+          opacity: 0,
+          transformOrigin: "right",
+          transition: "all 0.5s",
+          delay: 2,
+          width: "0%",
+        },
+        {
+          x: "0",
+          width: "100%",
+          opacity: 1,
+          transition: "all 0.5s",
+          delay: 2,
+        }
+      )
+      .fromTo(
+        ".text-item",
+        {
+          x: "-1500",
+          opacity: 0,
+          transformOrigin: "right",
+          transition: "all 1s",
+          duration: 2,
+        },
+        {
+          x: "0",
+          width: "100%",
+          opacity: 1,
+          transition: "all 1s",
+          duration: 2,
+        }
+      );
+
+    return () => {
+      timeline.kill();
+    };
+  }, [aboutUsContainerRef]);
+
   return (
-    <Container fluid className="p-0 ">
+    <Container fluid className="p-0 ttt" ref={setAboutUsContainerRef}>
       <Row>
         <Col
           style={{
@@ -21,15 +80,15 @@ const AboutUs = ({ content }: SectionProps) => {
             style={{
               backgroundImage: "url(/static/images/bg-about-us.png)",
             }}
-            className="img-bg-container"
+            className="img-bg-container about-us-trigger"
           />
 
           <Container
             fluid="xl"
-            className="d-flex flex-grow-1 px-4 py-5 my-5 z-2 flex-column justify-content-center"
+            className="d-flex flex-grow-1 px-4 py-5 my-5 z-2 flex-column justify-content-center text-item"
             style={{ height: "100%" }}
           >
-            <Row>
+            <Row className="">
               <Col className="flex-column">
                 <Container fluid="xl" className="px-0">
                   <Row className="mb-4">

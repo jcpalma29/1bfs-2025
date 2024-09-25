@@ -1,16 +1,18 @@
 import { Location } from "@/data/types/Location";
+import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import clsx from "clsx";
 import { useCallback, useMemo, useState } from "react";
 import { Accordion, Col, Collapse, Container, Row } from "react-bootstrap";
-
+import { gsap } from "gsap";
 interface SectionProps {
   locations?: Location[];
 }
 
 const FeaturedLocation = ({locations}: SectionProps) => {
   const [eventKey, setEventKey] = useState<string>("technology");
-
+  const [exploreContainerRef, setExploreContainerRef] =
+    useState<HTMLElement | null>(null);
   const mobileAccordionContent = useMemo((): JSX.Element[] | null => {
     return locations
       ? locations?.map((_location: Location, i) => (
@@ -93,13 +95,71 @@ const FeaturedLocation = ({locations}: SectionProps) => {
     [locations]
   );
 
+  useIsomorphicLayoutEffect(() => {
+    const timeline = gsap
+      .timeline({
+        defaults: {
+          duration: 1,
+        },
+        scrollTrigger: {
+          trigger: exploreContainerRef,
+          start: "top-=20px bottom-=200px",
+          end: "top+=20px bottom-=200px",
+          scrub: true,
+        },
+      })
+      .fromTo(
+        ".feat-trigger",
+        {
+          x: "-2000",
+          opacity: 0,
+          transformOrigin: "left",
+          transition: "all 0.5s",
+          duration: 2,
+          width: "0%",
+        },
+        {
+          x: "0",
+          width: "100%",
+          opacity: 1,
+          transition: "all 0.5s",
+          duration: 2,
+        }
+      )
+      .fromTo(
+        ".right-to-left",
+        {
+          x: "2000",
+          opacity: 0,
+          transformOrigin: "right",
+          transition: "all 1s",
+          duration: 2,
+        },
+        {
+          x: "0",
+          width: "100%",
+          opacity: 1,
+          transition: "all 1s",
+          duration: 2,
+        }
+      );
+
+    return () => {
+      timeline.kill();
+    };
+  }, [exploreContainerRef]);
+
   return (
-    <Container fluid className="px-0 bg-track-color">
-      <Row>
+    <Container
+      fluid
+      className="feat-trigger px-0 bg-track-color"
+      ref={setExploreContainerRef}
+    >
+      <Row className="right-to-left">
         <Col>
           <Container className="p-4 my-5" fluid="xl">
             <Row>
-              <Col>
+              <Col className="position-relative">
                 <h1
                   className={`text-white ${monumentExtendedRegular.className} my-4`}
                 >
@@ -120,11 +180,11 @@ const FeaturedLocation = ({locations}: SectionProps) => {
             <Row className="d-none d-sm-block mt-5">
               <Col>
                 <Container fluid="xl">
-                  <Row className="c-accordion">
+                  <Row className="c-accordion ">
                     {accordionHeadings(eventKey)}
                   </Row>
                   <Row>
-                    <Col className="c--body">
+                    <Col className="c--body ">
                       {collapsedDescription(eventKey)}
                     </Col>
                   </Row>
