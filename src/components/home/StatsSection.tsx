@@ -1,7 +1,50 @@
 import { Col, Container, Row } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
+import gsap from "gsap";
+import { useEffect } from "react";
+
 const StatsSection = () => {
+  useEffect(() => {
+    gsap.fromTo(
+      ".stats-container",
+      {
+        y: "200",
+        opacity: 0,
+        transformOrigin: "top",
+        height: "0%",
+      },
+      {
+        y: "0",
+        height: "100%",
+        opacity: 1,
+        transition: "all 1s",
+        ease: "expo",
+      }
+    );
+    gsap.to(".ctr-attendees", {
+      innerText: 7800,
+      duration: 3,
+      snap: {
+        innerText: 10,
+      },
+    });
+    gsap.to(".ctr-creators", {
+      innerText: 3000,
+      duration: 3,
+      snap: {
+        innerText: 10,
+      },
+    });
+    gsap.to(".speakers-test", {
+      innerText: 195,
+      duration: 3,
+      snap: {
+        innerText: 1,
+      },
+    });
+  }, []);
+
   return (
     <Container
       fluid
@@ -13,9 +56,9 @@ const StatsSection = () => {
             <Row className="justify-content-center">
               <Col xs={4} sm={4} md={4} lg={3} className="">
                 <h1
-                  className={`text-center title-text ls-3 ${monumentExtendedRegular.className}`}
+                  className={`ctr-attendees text-white text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
-                  7800
+                  0
                 </h1>
                 <p
                   className={`text-center text-white section-p mb-0 ${robotoCondensed.className}`}
@@ -25,9 +68,9 @@ const StatsSection = () => {
               </Col>
               <Col xs={4} md={4} sm={4} lg={3}>
                 <h1
-                  className={`text-center title-text ls-3 ${monumentExtendedRegular.className}`}
+                  className={`text-center text-white title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
-                  3000
+                  <span className="ctr-creators title-text ls-3">0</span>
                   <sup
                     style={{
                       verticalAlign: "super",
@@ -46,9 +89,9 @@ const StatsSection = () => {
               </Col>
               <Col xs={4} md={4} sm={4} lg={3}>
                 <h1
-                  className={`text-center title-text ls-3 ${monumentExtendedRegular.className}`}
+                  className={`speakers-test text-white text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
-                  195
+                  0
                 </h1>
                 <p
                   className={`text-center text-white section-p mb-0 ${robotoCondensed.className}`}
