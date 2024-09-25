@@ -6,8 +6,6 @@ import { ImageInputValue } from "../inputs/FileInput/ImageInputValue";
 import { TableActionModalProps } from "@/hooks/useTableActionModal";
 import { BlobUtils } from "@/utils/BlobUtils";
 import { SweetAlert } from "./SweetAlert";
-import trash from "../../../public/static/images/icons/trash.svg";
-import check from "../../../public/static/images/icons/check.svg";
 import { KTSVG } from "../icon/KSTVG";
 
 export interface CustomerTakePhotoModalProps extends TableActionModalProps {
@@ -86,7 +84,7 @@ export const CustomerTakePhotoModal = ({
             className="mx-3"
             onClick={handleRetake}
           >
-            <KTSVG path={trash} />
+            <KTSVG path="/static/images/icons/trash.svg" />
           </Button>
 
           <Button
@@ -103,9 +101,8 @@ export const CustomerTakePhotoModal = ({
             className="ms-3"
             onClick={handleSubmit}
           >
-            <KTSVG path={check} />
+            <KTSVG path="/static/images/icons/check.svg" />
           </Button>
-  
         </div>
       </div>
     </SweetAlert>
