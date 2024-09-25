@@ -7,6 +7,74 @@ import { useEffect } from "react";
 const StatsSection = () => {
   useEffect(() => {
     gsap.fromTo(
+      ".all-ctr",
+      {
+        y: "-600",
+        opacity: 0,
+        transformOrigin: "top",
+        height: "0%",
+      },
+      {
+        y: "0",
+        height: "64%",
+        opacity: 1,
+        transition: "all 1s",
+        ease: "expo",
+      }
+    );
+
+    gsap.fromTo(
+      ".speakers-test",
+      {
+        y: "-600",
+        opacity: 0,
+        transformOrigin: "top",
+        height: "0%",
+      },
+      {
+        y: "0",
+        height: "64%",
+        opacity: 1,
+        transition: "all 1s",
+        ease: "expo",
+      }
+    );
+
+    gsap.fromTo(
+      ".ctr-creators",
+      {
+        y: "200",
+        opacity: 0,
+        transformOrigin: "top",
+        height: "0%",
+      },
+      {
+        y: "0",
+        height: "100%",
+        opacity: 1,
+        transition: "all 1s",
+        ease: "expo",
+      }
+    );
+
+    gsap.fromTo(
+      ".ctr-attendees",
+      {
+        y: "-600",
+        opacity: 0,
+        transformOrigin: "top",
+        height: "0%",
+      },
+      {
+        y: "0",
+        height: "64%",
+        opacity: 1,
+        transition: "all 1s",
+        ease: "expo",
+      }
+    );
+
+    gsap.fromTo(
       ".stats-container",
       {
         y: "200",
@@ -22,6 +90,7 @@ const StatsSection = () => {
         ease: "expo",
       }
     );
+
     gsap.to(".ctr-attendees", {
       innerText: 7800,
       duration: 3,
@@ -61,14 +130,14 @@ const StatsSection = () => {
                   0
                 </h1>
                 <p
-                  className={`text-center text-white section-p mb-0 ${robotoCondensed.className}`}
+                  className={`all-ctr text-center text-white section-p mb-0 ${robotoCondensed.className}`}
                 >
                   ATTENDEES
                 </p>
               </Col>
               <Col xs={4} md={4} sm={4} lg={3}>
                 <h1
-                  className={`text-center text-white title-text ls-3 ${monumentExtendedRegular.className}`}
+                  className={`all-ctr text-center text-white title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
                   <span className="ctr-creators title-text ls-3">0</span>
                   <sup
@@ -82,7 +151,7 @@ const StatsSection = () => {
                   </sup>
                 </h1>
                 <p
-                  className={`text-center text-white section-p mb-0 ${robotoCondensed.className}`}
+                  className={`all-ctr text-center text-white section-p mb-0 ${robotoCondensed.className}`}
                 >
                   CONTENT CREATORS
                 </p>
@@ -94,7 +163,7 @@ const StatsSection = () => {
                   0
                 </h1>
                 <p
-                  className={`text-center text-white section-p mb-0 ${robotoCondensed.className}`}
+                  className={`all-ctr text-center text-white section-p mb-0 ${robotoCondensed.className}`}
                 >
                   SPEAKERS
                 </p>

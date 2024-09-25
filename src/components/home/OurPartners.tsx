@@ -51,72 +51,74 @@ const OurPartners = ({ partners }: SectionProps) => {
   }, [partners]);
 
   useIsomorphicLayoutEffect(() => {
-    if (partnerContainerRef) {
-      const timeline = gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: partnerContainerRef,
-            start: "top-=20px bottom-=150px",
-            end: "top+=20px bottom-=150px",
-            scrub: true,
-          },
-        })
-        .fromTo(
-          ".partner-header",
-          {
-            x: "-2000",
-            opacity: 0,
-            transformOrigin: "right",
-            transition: "all 1s",
-            delay: 2,
-            width: "0%",
-          },
-          {
-            x: "0",
-            width: "100%",
-            opacity: 1,
-            transition: "all 1s",
-            delay: 2,
-          }
-        )
-        .fromTo(
-          ".left-right-logo",
-          {
-            x: "100",
-            opacity: 0,
-            transition: "all 2s",
-            duration: 2,
-          },
-          {
-            x: "0",
-            opacity: 1,
-            transition: "all 2s",
-            duration: 2,
-          }
-        )
-        .fromTo(
-          ".top-bottom-logo",
-          {
-            y: "100",
-            opacity: 0,
-            transition: "all 2s",
-            duration: 0.5,
-          },
-          {
-            y: "0",
-            opacity: 1,
-            transition: "all 2s",
-            duration: 0.5,
-          }
-        );
-      return () => {
-        timeline.kill();
-      };
-    }
+    const timeline = gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: ".partner-animation",
+          start: "top-=20px bottom-=150px",
+          end: "top+=20px bottom-=150px",
+          scrub: true,
+        },
+      })
+      .fromTo(
+        ".partner-header",
+        {
+          x: "-2000",
+          opacity: 0,
+          transformOrigin: "right",
+          transition: "all 1s",
+          delay: 2,
+          width: "0%",
+        },
+        {
+          x: "0",
+          width: "100%",
+          opacity: 1,
+          transition: "all 1s",
+          delay: 2,
+        }
+      )
+      .fromTo(
+        ".left-right-logo",
+        {
+          x: "100",
+          opacity: 0,
+          transition: "all 2s",
+          duration: 2,
+        },
+        {
+          x: "0",
+          opacity: 1,
+          transition: "all 2s",
+          duration: 2,
+        }
+      )
+      .fromTo(
+        ".top-bottom-logo",
+        {
+          y: "100",
+          opacity: 0,
+          transition: "all 2s",
+          duration: 0.5,
+        },
+        {
+          y: "0",
+          opacity: 1,
+          transition: "all 2s",
+          duration: 0.5,
+        }
+      );
+    return () => {
+      timeline.kill();
+    };
   }, [partnerContainerRef]);
 
   return (
-    <Container fluid className="px-0" ref={setPartnerContainerRef}>
+    <Container
+      fluid
+      className="partner-animation px-0"
+      ref={setPartnerContainerRef}
+    >
       <Row>
         <Col>
           <Container fluid="xl" className="p-4 my-5">
