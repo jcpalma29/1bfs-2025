@@ -32,7 +32,6 @@ const OurPartners = ({ partners }: SectionProps) => {
               src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150`}
               fluid
               className={clsx(
-                "mask-bg",
                 `${index % 2 ? "top-bottom-logo" : "left-right-logo"}`
               )}
             />
@@ -43,7 +42,6 @@ const OurPartners = ({ partners }: SectionProps) => {
             src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150`}
             fluid
             className={clsx(
-              "mask-bg",
               `${index % 2 ? "top-bottom-logo" : "left-right-logo"}`
             )}
           />
