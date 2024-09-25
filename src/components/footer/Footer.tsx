@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 import { postSubcriptionEmail } from "@/redux/axiosCrud";
@@ -33,9 +33,10 @@ const Footer = ({ appData }: FooterProps) => {
       .timeline({
         scrollTrigger: {
           trigger: footerContainerRef,
-          start: "top-=10px bottom-=10px",
-          end: "top+=10px bottom-=10px",
-          // end: "bottom bottom",
+          // start: "top-=10px bottom-=100px",
+          // end: "top+=10px bottom-=100px",
+          start: "top bottom-=300px",
+          end: "center bottom",
           scrub: true,
         },
       })
