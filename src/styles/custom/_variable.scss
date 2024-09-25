@@ -1,8 +1,127 @@
 $primary: #69bc45;
 $light-primary: lighten($primary, 30%);
 $secondary: #387abe;
+$dark: #333;
+$info: #d6be1e;
+$gray: #989899;
+$danger: #ca4855;
+
+// Pagination
+
+$pagination-item-height: 2.5rem !default; // Custom variable
+$pagination-item-bg: $primary !default; // Custom variable
+$pagination-item-space: 0.5rem !default; // Custom variable
+$pagination-item-space-tablet-and-mobile: 0.25rem !default; // Custom variable
+$pagination-font-weight: 600 !default; // Custom variable
+$pagination-icon-font-size: 0.85rem !default; // Custom variable
+$pagination-icon-height: $pagination-item-height * 0.35 !default; // Custom variable
+
+$pagination-padding-y: 0.375rem !default;
+$pagination-padding-x: 0.75rem !default;
+$pagination-padding-y-sm: 0.25rem !default;
+$pagination-padding-x-sm: 0.5rem !default;
+$pagination-padding-y-lg: 0.75rem !default;
+$pagination-padding-x-lg: 1.5rem !default;
+
+$pagination-color: $gray !default;
+$pagination-bg: transparent !default;
+$pagination-border-width: 0 !default;
+$pagination-border-radius: 10px !default;
+$pagination-margin-left: 0 !default;
+$pagination-border-color: transparent !default;
+
+$pagination-focus-color: #333 !default;
+$pagination-focus-bg: $primary !default;
+$pagination-focus-box-shadow: none !default;
+$pagination-focus-outline: 0 !default;
+
+$pagination-hover-color: #333 !default;
+$pagination-hover-bg: $primary !default;
+$pagination-hover-border-color: transparent !default;
+
+$pagination-active-color: #333 !default;
+$pagination-active-bg: $primary !default;
+$pagination-active-border-color: transparent !default;
+
+$pagination-disabled-color: $gray !default;
+$pagination-disabled-bg: transparent !default;
+$pagination-disabled-border-color: transparent !default;
+
+$pagination-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !default;
+
+$badge-font-size: 11px !default;
+$badge-font-size-sm: 11px !default;
+$badge-font-size-lg: 1rem !default;
+$badge-font-weight: 600 !default;
+// $badge-color: $body-bg !default;
+$badge-padding-y: 0.5em !default;
+$badge-padding-x: 0.85em !default;
+$badge-border-radius: 10px !default;
+$badge-size: 1.75rem !default; // Custom variable
+$badge-size-sm: 1.5rem !default; // Custom variable
+$badge-size-lg: 2rem !default; // Custom variable
+
 
 $theme-colors: (
   "primary": $primary,
   "secondary": $secondary,
 );
+
+:root {
+  --linear-1b-45: linear-gradient(
+    45deg,
+    #12f92e,
+    #00d3a4 17.18%,
+    #01a9c5 59.06%,
+    #017fe6
+  );
+  --linear-1b-90: linear-gradient(
+    90deg,
+    #12f92e,
+    #00d3a4 17.18%,
+    #01a9c5 59.06%,
+    #017fe6
+  );
+  --linear-1b-180: linear-gradient(
+    180deg,
+    #12f92e,
+    #00d3a4 17.18%,
+    #01a9c5 59.06%,
+    #017fe6
+  );
+  --linear-1b-270: linear-gradient(
+    270deg,
+    #12f92e,
+    #00d3a4 17.18%,
+    #01a9c5 59.06%,
+    #017fe6
+  );
+
+  --linear-techonology-45: linear-gradient(
+    45deg,
+    #01a9c5,
+    #8a2be2 60%,
+    #6f267a
+  );
+  --linear-techonology-90: linear-gradient(
+    90deg,
+    #01a9c5,
+    #8a2be2 60%,
+    #6f267a
+  );
+  --linear-techonology-180: linear-gradient(
+    180deg,
+    #01a9c5,
+    #8a2be2 60%,
+    #6f267a
+  );
+
+  --linear-content-45: linear-gradient(45deg, #f8a71b, #f04f59 50%, #ed1968);
+  --linear-content-90: linear-gradient(90deg, #f8a71b, #f04f59 50%, #ed1968);
+  --linear-content-180: linear-gradient(180deg, #f8a71b, #f04f59 50%, #ed1968);
+
+  --linear-economy-45: linear-gradient(45deg, #f8a71b, #73f041 60%, #73f041);
+  --linear-economy-90: linear-gradient(90deg, #f8a71b, #73f041 60%, #73f041);
+  --linear-economy-180: linear-gradient(180deg, #f8a71b, #73f041 60%, #73f041);
+}

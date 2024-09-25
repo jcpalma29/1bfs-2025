@@ -62,13 +62,40 @@
         }
       }
     }
+    &.bg-tickets,
+    &.bg-share {
+      &:hover {
+        h1 {
+          font-weight: bold;
+        }
+      }
+      &.active {
+        height: 178px;
+        border-bottom: 0 !important;
+        clip-path: var(--clip-path-xl);
+        .c-accordion-body {
+          height: 90%;
+          h1 {
+            font-weight: bold;
+          }
+          .c-accordion-caret {
+            content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='%23ffffff' id='minus'%3E%3Cpath d='M0 3v2h8V3H0z'%3E%3C/path%3E%3C/svg%3E%0A");
+            transform: rotate(-180deg);
+            transition: transform 0.2s ease-in-out;
+          }
+        }
+      }
+    }
 
+    &.bg-tickets,
     &.bg-technology {
       &.active,
       &:hover {
         background: var(--bg-track-technology);
       }
     }
+
+    &.bg-share,
     &.bg-content {
       &:hover,
       &.active {
@@ -79,6 +106,100 @@
       &:hover,
       &.active {
         background: var(--bg-track-economy);
+      }
+    }
+
+
+  }
+  .c-accordion-item-ticket {
+    height: 100px;
+    background-color: var(--c-section-background-color);
+    border: 1px solid var(--c-border-color);
+    border-collapse: collapse !important;
+    box-shadow: none !important;
+    text-align: left;
+    &:first-child {
+      border-right: 0 !important;
+    }
+    &:last-child {
+      border-left: 0 !important;
+    }
+    .c-accordion-body {
+      height: 100%;
+      .c-accordion-caret {
+        content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xml:space='preserve' width='512' height='512' fill='%23ffffff' id='plus'%3E%3Cpath d='M448 224H288V64h-64v160H64v64h160v160h64V288h160z'%3E%3C/path%3E%3C/svg%3E%0A");
+        width: 30px;
+        height: 30px;
+      }
+    }
+    &.bg-technology,
+    &.bg-content,
+    &.bg-economy {
+      &:hover {
+        h1 {
+          font-weight: bold;
+        }
+      }
+      &.active {
+        height: 278px;
+        border-bottom: 0 !important;
+        clip-path: var(--clip-path-xl);
+        .c-accordion-body {
+          height: 90%;
+          h1 {
+            font-weight: bold;
+          }
+          .c-accordion-caret {
+            content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='%23ffffff' id='minus'%3E%3Cpath d='M0 3v2h8V3H0z'%3E%3C/path%3E%3C/svg%3E%0A");
+            transform: rotate(-180deg);
+            transition: transform 0.2s ease-in-out;
+          }
+        }
+      }
+    }
+    &.bg-tickets,
+    &.bg-share {
+      &:hover {
+        h1 {
+          font-weight: bold;
+        }
+      }
+      &.active {
+        height: 110px;
+        border-bottom: 0 !important;
+        clip-path: var(--clip-path-xl);
+        .c-accordion-body {
+          height: 90%;
+          h1 {
+            font-weight: bold;
+          }
+          .c-accordion-caret {
+            content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' fill='%23ffffff' id='minus'%3E%3Cpath d='M0 3v2h8V3H0z'%3E%3C/path%3E%3C/svg%3E%0A");
+            transform: rotate(-180deg);
+            transition: transform 0.2s ease-in-out;
+          }
+        }
+      }
+    }
+
+    &.bg-tickets,
+    &.bg-technology {
+      &.active,
+      &:hover {
+        background: var(--linear-techonology-45);
+      }
+    }
+    &.bg-share,
+    &.bg-content {
+      &:hover,
+      &.active {
+        background: var(--linear-content-45);
+      }
+    }
+    &.bg-economy {
+      &:hover,
+      &.active {
+        background: var(--linear-economy-45);
       }
     }
   }
@@ -114,10 +235,11 @@
         }
       }
 
+      .bg-tickets.accordion-header 
       .bg-technology.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: var(--bg-track-technology);
+            background: var(--linear-techonology-45);
             clip-path: polygon(
               50% 0%,
               100% 0,
@@ -131,10 +253,11 @@
           }
         }
       }
+      .bg-share.accordion-header 
       .bg-content.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: var(--bg-track-content);
+            background: var(--linear-content-45);
             clip-path: polygon(
               50% 0%,
               100% 0,
@@ -152,7 +275,7 @@
       .bg-economy.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: var(--bg-track-economy);
+            background: var(--linear-economy-45);
             clip-path: polygon(
               50% 0%,
               100% 0,
@@ -252,6 +375,8 @@
   .c-accordion {
     .c-accordion-item {
       height: 200px;
+      &.bg-tickets,
+      &.bg-share,
       &.bg-technology,
       &.bg-content,
       &.bg-economy {

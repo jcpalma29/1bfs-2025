@@ -1,14 +1,23 @@
-import { KTSVG } from "@/components/icon/KSTVG";
-import logo from "@/../public/static/icons/logo.svg";
-import logoBlue from "@/../public/static/icons/logo-blue.svg";
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 import { Button, Container, Nav, Navbar, Offcanvas } from "react-bootstrap";
-import Link from "next/link";
 import { robotoCondensed } from "@/utils/Fonts";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { RootState } from "@/setup/redux/RootReducer";
+import { useSelector } from "react-redux";
+import { actions } from "@/redux/AuthRedux";
+import { KTSVG } from "@/components/icon/KSTVG";
 
 export const NavHeader = () => {
   const currentPathName = usePathname();
+  const router = useRouter();
+  const dispatch = useDispatch();
+  const auth = useSelector((state: RootState) => state.auth.auth);
+
+  const handleLogout = useCallback(() => {
+    dispatch(actions.logout());
+    router.push("/portal/login");
+  }, [dispatch, router]);
 
   const menuItems = useMemo(() => {
     return (
@@ -48,8 +57,25 @@ export const NavHeader = () => {
         >
           FAQ
         </Nav.Link>
-        {currentPathName !== "/booking" && (
-          <Nav.Link href="/booking">
+        {!auth?.token ? (
+          <Nav.Link
+            href="/portal/login"
+            className={`${robotoCondensed.className}`}
+            active={currentPathName === "/login"}
+          >
+            Login
+          </Nav.Link>
+        ) : (
+          <Nav.Link
+            href="#"
+            className={`${robotoCondensed.className}`}
+            onClick={handleLogout}
+          >
+            Logout
+          </Nav.Link>
+        )}
+        {currentPathName !== "/tickets" && (
+          <Nav.Link href="/tickets">
             <Button className="nav-booking" size="sm">
               <span className={`${robotoCondensed.className}`}>
                 BOOK YOUR TICKET
@@ -59,15 +85,15 @@ export const NavHeader = () => {
         )}
       </Nav>
     );
-  }, [currentPathName]);
+  }, [auth?.token, currentPathName, handleLogout]);
 
   return (
     <Navbar expand="lg" className="py-3 justify-content-between">
       <Container fluid="xl">
         <Navbar.Brand>
-          <Link href="/">
-            <KTSVG path={logo} />
-          </Link>
+          <Nav.Link href="/" className="w-150px">
+            <KTSVG path="/static/icons/logo.svg" />
+          </Nav.Link>
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="offcanvas-navbar-expand"
@@ -80,7 +106,7 @@ export const NavHeader = () => {
         >
           <Offcanvas.Header closeButton>
             <Offcanvas.Title>
-              <KTSVG path={logoBlue} />
+              <KTSVG path="/static/icons/logo-blue.svg" />
             </Offcanvas.Title>
           </Offcanvas.Header>
           <Offcanvas.Body className="align-self-end">

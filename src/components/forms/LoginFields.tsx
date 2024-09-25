@@ -1,25 +1,30 @@
-import { useAuthStepperState } from "@/hooks/useAuthStepperState";
-import { FormikProps } from "@/pages/booking/BookingWizard.tsx/steps/BookingWizardCustomerInfo";
-import { OrDivider } from "@/utils/OrDivider";
+
+// import { OrDivider } from "@/utils/OrDivider";
 import clsx from "clsx";
 import { FormikContextType } from "formik";
 import { useMemo } from "react";
-import { Button } from "react-bootstrap";
+// import { Button } from "react-bootstrap";
 
 interface LoginFieldsProps {
   formik: FormikContextType<FormikProps>;
 }
+
+export interface FormikProps {
+    username: string;
+    otpValue: string;
+  }
+  
 export const LoginFields = ({ formik }: LoginFieldsProps) => {
-  const { registerSubmit, setClickedRegister } = useAuthStepperState();
+  // const { registerSubmit, setClickedRegister } = useAuthStepperState();
   return useMemo(() => {
     return (
       <>
         <div className="fv-row mb-10">
           <label className="form-label fs-6 fw-bolder text-dark">
-            Username
+            Email
           </label>
           <input
-            placeholder="Email or Mobile"
+            placeholder="Enter Email"
             {...formik.getFieldProps("username")}
             className={clsx(
               "form-control form-control-lg form-control-solid",
@@ -43,7 +48,7 @@ export const LoginFields = ({ formik }: LoginFieldsProps) => {
           )}
         </div>
 
-        {!registerSubmit && (
+        {/* {!registerSubmit && (
           <>
             <OrDivider className="my-10" />
             <div className="d-flex flex-wrap justify-content-center register-btn">
@@ -62,8 +67,8 @@ export const LoginFields = ({ formik }: LoginFieldsProps) => {
               </Button>
             </div>
           </>
-        )}
+        )} */}
       </>
     );
-  }, [formik, registerSubmit, setClickedRegister]);
+  }, [formik]);
 };

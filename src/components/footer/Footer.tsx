@@ -4,13 +4,6 @@ import { EVENT_CODE } from "@/config/env";
 import { postSubcriptionEmail } from "@/redux/axiosCrud";
 import gsap from "gsap";
 import { KTSVG } from "../icon/KSTVG";
-import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
-import instagram from "../../../public/static/images/icons/socialMedia/instagram.svg";
-import twitter from "../../../public/static/images/icons/socialMedia/twitter.svg";
-import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
-import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
-import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
-import logo from "../../../public/static/icons/logo.svg";
 import { EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
@@ -128,14 +121,17 @@ const Footer = ({ appData }: FooterProps) => {
     <Container fluid className="footer-bg" ref={setFooterContainerRef}>
       <Row>
         <Col>
-          <Container className="footer-container">
+          <Container className="mb-3 footer-container">
             <Row className={`pt-5 text-center`}>
               <Col xs={12} sm={12} lg={8} className="mb-5">
-                <Container>
-                  <Row>
+                <Container className="h-100">
+                  <Row className="h-100">
                     <Col xs={12} sm={12} md={6} className="mb-5">
                       <Link href="/">
-                        <KTSVG path={logo} />
+                        <KTSVG
+                          path="/static/icons/logo.svg"
+                          svgClassName="h-50 w-50"
+                        />
                       </Link>
                     </Col>
                     <Col xs={12} sm={12} md={6}>
@@ -144,13 +140,16 @@ const Footer = ({ appData }: FooterProps) => {
                       >
                         CONTACT & FOLLOW
                       </h5>
-                      <p className={`text-white ${robotoCondensed.className}`}>
+                      <Link
+                        href="mailto:Hello@1billionsummit.com"
+                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                      >
                         Hello@1billionsummit.com
-                      </p>
+                      </Link>
                       <Stack
                         direction="horizontal"
                         gap={{ xs: 3, sm: 1, md: 3 }}
-                        className="justify-content-center"
+                        className="justify-content-center mb-2"
                       >
                         {appData?.config?.FACEBOOK_LINK && (
                           <Link
@@ -158,7 +157,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={fb} />
+                            <KTSVG path="/static/images/icons/socialMedia/fb.svg" />
                           </Link>
                         )}
 
@@ -168,7 +167,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={instagram} />
+                            <KTSVG path="/static/images/icons/socialMedia/instagram.svg" />
                           </Link>
                         )}
 
@@ -178,7 +177,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={twitter} />
+                            <KTSVG path="/static/images/icons/socialMedia/twitter.svg" />
                           </Link>
                         )}
 
@@ -188,7 +187,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={tiktok} />
+                            <KTSVG path="/static/images/icons/socialMedia/tiktok.svg" />
                           </Link>
                         )}
 
@@ -198,7 +197,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={linkedIn} />
+                            <KTSVG path="/static/images/icons/socialMedia/linkedIn.svg" />
                           </Link>
                         )}
 
@@ -208,10 +207,20 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={youtube} />
+                            <KTSVG path="/static/images/icons/socialMedia/youtube.svg" />
                           </Link>
                         )}
                       </Stack>
+                      <Link
+                        href="https://solaax.com"
+                        target="_blank"
+                        className="d-block"
+                      >
+                        <KTSVG
+                          path="/static/icons/solaax.svg"
+                          svgClassName="w-100px"
+                        />
+                      </Link>
                     </Col>
                   </Row>
                 </Container>

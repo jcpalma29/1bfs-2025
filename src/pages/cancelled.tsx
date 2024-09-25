@@ -6,7 +6,6 @@ import clsx from "clsx";
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import Link from "next/link";
 import { KTSVG } from "@/components/icon/KSTVG";
-import logo from "../../public/static/icons/logo.svg";
 
 const Cancelled = () => {
   const router = useRouter();
@@ -20,7 +19,7 @@ const Cancelled = () => {
         setTimer(count);
         if (count === 0) {
           clearInterval(timerx);
-          router.push("/booking");
+          router.replace("/tickets");
         }
       }, 1000);
 
@@ -55,7 +54,7 @@ const Cancelled = () => {
           </p>
         </div>
         <div className="pt-4 mb-5">
-          <Link href="/booking">
+          <Link href="/tickets">
             <Button
               id="book-ticket"
               size="md"
@@ -68,7 +67,7 @@ const Cancelled = () => {
           </Link>
         </div>
         <Link href="/">
-          <KTSVG path={logo} />
+          <KTSVG path="/static/icons/logo.svg" />
         </Link>
       </div>
     </div>
