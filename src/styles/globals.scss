@@ -29,6 +29,10 @@ body,
   font-family: var(--font-montserrat);
 }
 
+:root {
+  color-scheme: only light;
+}
+
 // DEFAULT FONT WEIGHT ENTIRE PAGE
 * {
   font-weight: 300;
@@ -189,6 +193,9 @@ video {
   object-fit: cover;
   object-position: center;
   background-size: cover;
+  margin-top: -2px;
+  top: 0;
+  right: 0;
 }
 
 .video-thumbnail {
