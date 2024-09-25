@@ -28,7 +28,7 @@ export const LoginHeader = ({
       return (
         <div className="text-center mb-10">
           <h1 className="text-dark mb-3">Sign In</h1>
-          <div className="text-gray-400 fw-bold fs-4">Enter email</div>
+          {/* <div className="text-gray-400 fw-bold fs-4">Enter email</div> */}
         </div>
       );
     }
