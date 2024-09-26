@@ -162,7 +162,14 @@ const LoginPage = ({ appData }: PageProps) => {
     <div className="booking-background-wrapper d-flex align-items-center justify-content-center vh-100">
       <Container>
         <Row className="justify-content-center">
-          <Col md={4} sm={6} xs={12}>
+          <Col xs={12} sm={8} md={6} className="mb-5">
+            <Link href="/" className="d-block text-center pt-3">
+              <KTSVG path="/static/icons/logo.svg" svgClassName="h-50 w-50" />
+            </Link>
+          </Col>
+        </Row>
+        <Row className="justify-content-center">
+          <Col md={6} sm={8} xs={12}>
             <Container className="faq-page-white p-4">
               <form
                 className="form w-100"
@@ -195,15 +202,17 @@ const LoginPage = ({ appData }: PageProps) => {
                   <Row className="py-4">
                     <Col xs={12} className="text-center">
                       <Button
-                        className={`w-100 ${monumentExtendedRegular.className}`}
+                        className="nav-booking"
+                        size="sm"
                         variant="white"
                         style={{ border: "none" }}
                         type="submit"
                         disabled={
-                          formikSubmit.isLoading || 
-                          !formik.isValid || 
+                          formikSubmit.isLoading ||
+                          !formik.isValid ||
                           loading ||
-                          (Boolean(authToken) && !Boolean(formik.values.otpValue))
+                          (Boolean(authToken) &&
+                            !Boolean(formik.values.otpValue))
                         }
                       >
                         <LoadingSpinner
@@ -211,7 +220,7 @@ const LoginPage = ({ appData }: PageProps) => {
                           spinnerOnly
                         />
                         <span
-                          className={`ps-2 ${monumentExtendedRegular.className}`}
+                          className={`${robotoCondensed.className}`}
                         >
                           {!authToken ? "Continue" : "Validate"}
                         </span>
@@ -224,7 +233,18 @@ const LoginPage = ({ appData }: PageProps) => {
           </Col>
         </Row>
         <Row className="justify-content-center mt-5">
-          <Col>
+          <Col className="text-center">
+            <h5
+              className={`text-white fs-18px ${monumentExtendedRegular.className}`}
+            >
+              CONTACT & FOLLOW
+            </h5>
+            <Link
+              href="mailto:Hello@1billionsummit.com"
+              className={`text-white text-decoration-none ${robotoCondensed.className}`}
+            >
+              Hello@1billionsummit.com
+            </Link>
             <Stack
               direction="horizontal"
               gap={{ xs: 3, sm: 1, md: 3 }}
@@ -307,7 +327,7 @@ const LoginPage = ({ appData }: PageProps) => {
             >
               <KTSVG path="/static/images/icons/back.svg" />
               <span className={`ps-2 ${monumentExtendedRegular.className}`}>
-                HOME
+                RETURN TO SITE
               </span>
             </Link>
           </Col>
