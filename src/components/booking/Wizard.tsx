@@ -5,6 +5,7 @@ import { Country } from "@/data/types/Country";
 import { SetStateAction, useMemo, useState } from "react";
 import FormOTP from "./FormOTP";
 import { CartItem, FormStep } from "@/data/types/Booking";
+import FormEntry from "./FormEntry";
 interface SectionProps {
   countries: Country[];
   productItems: number;
@@ -26,10 +27,9 @@ const Wizard = ({
     switch (currentStep) {
       case FormStep.REGISTER: {
         return (
-          <FormRegister
+          <FormEntry
             countries={countries}
             setCurrentStep={setCurrentStep}
-            currentStep={currentStep}
             productItems={productItems}
             setAuthToken={setAuthToken}
           />

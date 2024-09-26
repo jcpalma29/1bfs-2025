@@ -178,10 +178,14 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
               <Container fluid="xl" className="wizard py-3 my-4">
                 <Row className="gy-4">
                   <Col md={4}>
-                    <div className="cart d-flex flex-grow py-3 h-100">
-                      <Container fluid="xl">
-                        <Row>
-                          <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total">
+                    <div className="cart d-flex flex-grow pt-3 h-100">
+                      <Container
+                        fluid="xl"
+                        className="d-flex flex-column justify-content-between"
+                      >
+                        <Row className="gy-4">{renderCartItems()}</Row>
+                        <Row className="d-flex flex-column">
+                          <Col className="d-flex flex-row justify-content-between cart-total pt-2">
                             <h3 className={`${robotoCondensedBold.className}`}>
                               TOTAL
                             </h3>
@@ -190,9 +194,6 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                               <h3>{usePriceFormatter(total.toString())}</h3>
                             </div>
                           </Col>
-                        </Row>
-                        <Row className="d-flex flex-column gy-4 pt-3">
-                          {renderCartItems()}
                         </Row>
                       </Container>
                     </div>
