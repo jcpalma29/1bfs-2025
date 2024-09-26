@@ -30,11 +30,11 @@ export const useShareTicketTableActions = (onRefresh?: () => void) => {
           }
         },
         {
-          titleText: "Cancel Ticket",
+          titleText: "Revoke Share",
           text: "Are you sure?",
           confirmButtonText: "Yes",
           icon: "question",
-          cancelButtonText: "Don't Cancel!",
+          cancelButtonText: "No",
         }
       );
     },

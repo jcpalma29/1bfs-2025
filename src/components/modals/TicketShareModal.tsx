@@ -71,7 +71,7 @@ export const TicketShareModal = ({
       <div className="text-start">
         <div>
           <h3 className={clsx(`${robotoCondensedBold.className} py-2`)}>
-            Share Ticket
+            SHARE TICKET
           </h3>
           <HorizontalDivider />
           <div className="pt-3">
