@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 import { postSubcriptionEmail } from "@/redux/axiosCrud";
-import gsap from "gsap";
+// import gsap from "gsap";
 import { KTSVG } from "../icon/KSTVG";
 import { EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
@@ -10,73 +10,73 @@ import { TextInput } from "../textInput/TextInput";
 import { Col, Container, Row, Spinner, Stack, Button } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 import { DefaulLayoutDataProps } from "@/data";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
+// import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+// import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 
 interface FooterProps {
   appData?: DefaulLayoutDataProps;
 }
 
 const Footer = ({ appData }: FooterProps) => {
-  gsap.registerPlugin(ScrollTrigger);
+  // gsap.registerPlugin(ScrollTrigger);
   const { push } = useAlerts();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [footerContainerRef, setFooterContainerRef] =
-    useState<HTMLElement | null>(null);
+  // const [footerContainerRef, setFooterContainerRef] =
+  //   useState<HTMLElement | null>(null);
   const DateYear = useMemo((): string => {
     return new Date().getFullYear().toString();
   }, []);
 
-  useIsomorphicLayoutEffect(() => {
-    const timeline = gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: footerContainerRef,
-          // start: "top-=10px bottom-=100px",
-          // end: "top+=10px bottom-=100px",
-          start: "top bottom-=300px",
-          end: "center bottom",
-          scrub: true,
-        },
-      })
-      .fromTo(
-        ".footer-bg",
-        {
-          y: "-100",
-          opacity: 0,
-          transition: "all 1s",
-          delay: 2,
-        },
-        {
-          y: "0",
-          opacity: 1,
-          transition: "all 1s",
-          delay: 2,
-        }
-      )
-      .fromTo(
-        ".footer-container",
-        {
-          y: "100",
-          opacity: 0,
-          transition: "all 2s",
-          duration: 2,
-          // autoAlpha: 0,
-        },
-        {
-          y: "0",
-          opacity: 1,
-          // autoAlpha: 1,
-          transition: "all 2s",
-          duration: 2,
-        }
-      );
+  // useIsomorphicLayoutEffect(() => {
+  //   const timeline = gsap
+  //     .timeline({
+  //       scrollTrigger: {
+  //         trigger: footerContainerRef,
+  //         // start: "top-=10px bottom-=100px",
+  //         // end: "top+=10px bottom-=100px",
+  //         start: "top bottom-=300px",
+  //         end: "center bottom",
+  //         scrub: true,
+  //       },
+  //     })
+  //     .fromTo(
+  //       ".footer-bg",
+  //       {
+  //         y: "-100",
+  //         opacity: 0,
+  //         transition: "all 1s",
+  //         delay: 2,
+  //       },
+  //       {
+  //         y: "0",
+  //         opacity: 1,
+  //         transition: "all 1s",
+  //         delay: 2,
+  //       }
+  //     )
+  //     .fromTo(
+  //       ".footer-container",
+  //       {
+  //         y: "100",
+  //         opacity: 0,
+  //         transition: "all 2s",
+  //         duration: 2,
+  //         // autoAlpha: 0,
+  //       },
+  //       {
+  //         y: "0",
+  //         opacity: 1,
+  //         // autoAlpha: 1,
+  //         transition: "all 2s",
+  //         duration: 2,
+  //       }
+  //     );
 
-    return () => {
-      timeline.kill();
-    };
-  }, [footerContainerRef]);
+  //   return () => {
+  //     timeline.kill();
+  //   };
+  // }, [footerContainerRef]);
 
   const onPressSubscribe = async () => {
     try {
@@ -119,7 +119,7 @@ const Footer = ({ appData }: FooterProps) => {
   }, [email]);
 
   return (
-    <Container fluid className="footer-bg" ref={setFooterContainerRef}>
+    <Container fluid className="footer-bg">
       <Row>
         <Col>
           <Container className="mb-3 footer-container">

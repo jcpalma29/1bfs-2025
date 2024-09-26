@@ -1,118 +1,118 @@
 import { Col, Container, Row } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 
-import gsap from "gsap";
-import { useEffect } from "react";
+// import gsap from "gsap";
+// import { useEffect } from "react";
 
 const StatsSection = () => {
-  useEffect(() => {
-    gsap.fromTo(
-      ".all-ctr",
-      {
-        y: "-600",
-        opacity: 0,
-        transformOrigin: "top",
-        height: "0%",
-      },
-      {
-        y: "0",
-        height: "64%",
-        opacity: 1,
-        transition: "all 1s",
-        ease: "expo",
-      }
-    );
+  // useEffect(() => {
+  //   gsap.fromTo(
+  //     ".all-ctr",
+  //     {
+  //       y: "-600",
+  //       opacity: 0,
+  //       transformOrigin: "top",
+  //       height: "0%",
+  //     },
+  //     {
+  //       y: "0",
+  //       height: "64%",
+  //       opacity: 1,
+  //       transition: "all 1s",
+  //       ease: "expo",
+  //     }
+  //   );
 
-    gsap.fromTo(
-      ".speakers-test",
-      {
-        y: "-600",
-        opacity: 0,
-        transformOrigin: "top",
-        height: "0%",
-      },
-      {
-        y: "0",
-        height: "64%",
-        opacity: 1,
-        transition: "all 1s",
-        ease: "expo",
-      }
-    );
+  //   gsap.fromTo(
+  //     ".speakers-test",
+  //     {
+  //       y: "-600",
+  //       opacity: 0,
+  //       transformOrigin: "top",
+  //       height: "0%",
+  //     },
+  //     {
+  //       y: "0",
+  //       height: "64%",
+  //       opacity: 1,
+  //       transition: "all 1s",
+  //       ease: "expo",
+  //     }
+  //   );
 
-    gsap.fromTo(
-      ".ctr-creators",
-      {
-        y: "200",
-        opacity: 0,
-        transformOrigin: "top",
-        height: "0%",
-      },
-      {
-        y: "0",
-        height: "100%",
-        opacity: 1,
-        transition: "all 1s",
-        ease: "expo",
-      }
-    );
+  //   gsap.fromTo(
+  //     ".ctr-creators",
+  //     {
+  //       y: "200",
+  //       opacity: 0,
+  //       transformOrigin: "top",
+  //       height: "0%",
+  //     },
+  //     {
+  //       y: "0",
+  //       height: "100%",
+  //       opacity: 1,
+  //       transition: "all 1s",
+  //       ease: "expo",
+  //     }
+  //   );
 
-    gsap.fromTo(
-      ".ctr-attendees",
-      {
-        y: "-600",
-        opacity: 0,
-        transformOrigin: "top",
-        height: "0%",
-      },
-      {
-        y: "0",
-        height: "64%",
-        opacity: 1,
-        transition: "all 1s",
-        ease: "expo",
-      }
-    );
+  //   gsap.fromTo(
+  //     ".ctr-attendees",
+  //     {
+  //       y: "-600",
+  //       opacity: 0,
+  //       transformOrigin: "top",
+  //       height: "0%",
+  //     },
+  //     {
+  //       y: "0",
+  //       height: "64%",
+  //       opacity: 1,
+  //       transition: "all 1s",
+  //       ease: "expo",
+  //     }
+  //   );
 
-    gsap.fromTo(
-      ".stats-container",
-      {
-        y: "200",
-        opacity: 0,
-        transformOrigin: "top",
-        height: "0%",
-      },
-      {
-        y: "0",
-        height: "100%",
-        opacity: 1,
-        transition: "all 1s",
-        ease: "expo",
-      }
-    );
+  //   gsap.fromTo(
+  //     ".stats-container",
+  //     {
+  //       y: "200",
+  //       opacity: 0,
+  //       transformOrigin: "top",
+  //       height: "0%",
+  //     },
+  //     {
+  //       y: "0",
+  //       height: "100%",
+  //       opacity: 1,
+  //       transition: "all 1s",
+  //       ease: "expo",
+  //     }
+  //   );
 
-    gsap.to(".ctr-attendees", {
-      innerText: 7800,
-      duration: 3,
-      snap: {
-        innerText: 10,
-      },
-    });
-    gsap.to(".ctr-creators", {
-      innerText: 3000,
-      duration: 3,
-      snap: {
-        innerText: 10,
-      },
-    });
-    gsap.to(".speakers-test", {
-      innerText: 195,
-      duration: 3,
-      snap: {
-        innerText: 1,
-      },
-    });
-  }, []);
+  //   gsap.to(".ctr-attendees", {
+  //     innerText: 7800,
+  //     duration: 3,
+  //     snap: {
+  //       innerText: 10,
+  //     },
+  //   });
+  //   gsap.to(".ctr-creators", {
+  //     innerText: 3000,
+  //     duration: 3,
+  //     snap: {
+  //       innerText: 10,
+  //     },
+  //   });
+  //   gsap.to(".speakers-test", {
+  //     innerText: 195,
+  //     duration: 3,
+  //     snap: {
+  //       innerText: 1,
+  //     },
+  //   });
+  // }, []);
 
   return (
     <Container
@@ -127,7 +127,7 @@ const StatsSection = () => {
                 <h1
                   className={`ctr-attendees text-white text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
-                  0
+                  7800
                 </h1>
                 <p
                   className={`all-ctr text-center text-white section-p mb-0 ${robotoCondensed.className}`}
@@ -139,7 +139,7 @@ const StatsSection = () => {
                 <h1
                   className={`all-ctr text-center text-white title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
-                  <span className="ctr-creators title-text ls-3">0</span>
+                  <span className="ctr-creators title-text ls-3">3000</span>
                   <sup
                     style={{
                       verticalAlign: "super",
@@ -160,7 +160,7 @@ const StatsSection = () => {
                 <h1
                   className={`speakers-test text-white text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
-                  0
+                  195
                 </h1>
                 <p
                   className={`all-ctr text-center text-white section-p mb-0 ${robotoCondensed.className}`}
