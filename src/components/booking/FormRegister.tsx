@@ -21,7 +21,6 @@ import { FormStep } from "@/data/types/Booking";
 interface ComponentProps {
   countries: Country[];
   setCurrentStep: (value: SetStateAction<FormStep>) => void;
-  currentStep: FormStep;
   productItems: number;
   setAuthToken: (token: string) => void;
 }
