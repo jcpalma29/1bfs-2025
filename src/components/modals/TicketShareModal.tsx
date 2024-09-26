@@ -1,15 +1,15 @@
-import { TableActionModalProps } from "@/hooks/useTableActionModal"
-import { ChangeEvent, useCallback, useMemo, useState } from "react"
-import { useOnChange } from "@/hooks/useOnChange"
-import { SweetAlert } from "./SweetAlert"
-import { HorizontalDivider } from "../utils/formatter/HorizontalDivider"
-import { Button } from "react-bootstrap"
-import { TextInput } from "../textInput/TextInput"
-import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts"
-import clsx from "clsx"
+import { TableActionModalProps } from "@/hooks/useTableActionModal";
+import { ChangeEvent, useCallback, useMemo, useState } from "react";
+import { useOnChange } from "@/hooks/useOnChange";
+import { SweetAlert } from "./SweetAlert";
+import { HorizontalDivider } from "../utils/formatter/HorizontalDivider";
+import { TextInput } from "../textInput/TextInput";
+import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
+import clsx from "clsx";
+import { Button } from "react-bootstrap";
 
 export interface TicketShareModalProps extends TableActionModalProps {
-  onSubmit: (firstName: string, lastName: string, email: string) => void
+  onSubmit: (firstName: string, lastName: string, email: string) => void;
 }
 
 export const TicketShareModal = ({
@@ -17,48 +17,49 @@ export const TicketShareModal = ({
   onClose,
   onSubmit,
 }: TicketShareModalProps) => {
-  const [firstName, setFirstName] = useState("")
-  const [lastName, setLastName] = useState("")
-  const [email, setEmail] = useState("")
-  const [emailError, setEmailError] = useState<string | null>(null)
-
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
 
   const handleSubmit = useCallback(() => {
     if (firstName && lastName && email) {
-      onSubmit(firstName, lastName, email)
+      onSubmit(firstName, lastName, email);
     }
-  }, [onSubmit, firstName, lastName, email])
+  }, [onSubmit, firstName, lastName, email]);
 
   const handleFirstName = useCallback((value: string) => {
-    setFirstName(value)
-  }, [])
+    setFirstName(value);
+  }, []);
   const handleLastName = useCallback((value: string) => {
-    setLastName(value)
-  }, [])
+    setLastName(value);
+  }, []);
 
   const handleEmailValidation = (value: string) => {
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(value)) {
-      setEmailError("Please enter a valid email address")
+      setEmailError("Please enter a valid email address");
     } else {
-      setEmailError(null)
+      setEmailError(null);
     }
-  }
+  };
   const handleEmail = useCallback((value: string) => {
-    setEmail(value)
-    handleEmailValidation(value)
-  }, [])
+    setEmail(value);
+    handleEmailValidation(value);
+  }, []);
 
   useOnChange(isOpen, () => {
     if (!isOpen) {
-      setFirstName("")
-      setLastName("")
-      setEmail("")
+      setFirstName("");
+      setLastName("");
+      setEmail("");
     }
-  })
+  });
   const isValid = useMemo(() => {
-    return Boolean(firstName) && Boolean(lastName) && Boolean(email) && !emailError
-  }, [email, emailError, firstName, lastName])
+    return (
+      Boolean(firstName) && Boolean(lastName) && Boolean(email) && !emailError
+    );
+  }, [email, emailError, firstName, lastName]);
 
   return (
     <SweetAlert
@@ -69,8 +70,8 @@ export const TicketShareModal = ({
     >
       <div className="text-start">
         <div>
-          <h3 className={clsx(`${monumentExtendedRegular.className}`)}>
-            Share Ticket
+          <h3 className={clsx(`${robotoCondensedBold.className} py-2`)}>
+            SHARE TICKET
           </h3>
           <HorizontalDivider />
           <div className="pt-3">
@@ -79,7 +80,7 @@ export const TicketShareModal = ({
               noMargin
               placeholder="Enter First Name"
               label="First Name"
-              labelClassName={`${monumentExtendedRegular.className}`}
+              labelClassName={`${robotoCondensedBold.className}`}
               inputClassName={`border border-primary ${robotoCondensed.className} h-50px `}
               errorClassName={`${robotoCondensed.className}`}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -94,7 +95,7 @@ export const TicketShareModal = ({
               placeholder="Enter Last Name"
               label="Last Name"
               noMargin
-              labelClassName={`${monumentExtendedRegular.className}`}
+              labelClassName={`${robotoCondensedBold.className}`}
               inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
               errorClassName={`${robotoCondensed.className}`}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -109,7 +110,7 @@ export const TicketShareModal = ({
               placeholder="Enter a valid Email"
               label="Email"
               noMargin
-              labelClassName={`${monumentExtendedRegular.className}`}
+              labelClassName={`${robotoCondensedBold.className}`}
               inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
               errorClassName={`${robotoCondensed.className}`}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
@@ -119,31 +120,35 @@ export const TicketShareModal = ({
             />
           </div>
         </div>
-        <div className="d-flex justify-content-end my-4">
+        <div className="d-flex justify-content-end mt-4">
           <Button
-            className={clsx(
-              "border-0 text-white px-3 mb-1 ms-1 rounded-pill",
-              "gray-btn"
-            )}
+            className={
+              (clsx(
+                `border-0 text-white text-uppercase px-3  ms-1 rounded-pill cancel-btn ${robotoCondensed.className}`
+              ),
+              "cancel-btn")
+            }
+            variant="default"
             onClick={onClose}
-            size="sm"
+            size="lg"
           >
-            Back
+            <span className={`${robotoCondensed.className}`}>Cancel</span>
           </Button>
           <Button
             disabled={!isValid}
             className={clsx(
-              "border-0 text-white px-3 mb-1 ms-1 rounded-pill",
-              "booking-btn"
+              "border-0 text-white px-5  py-2 ms-1 rounded-pill",
+              "booking-btn",
+              robotoCondensed.className
             )}
             variant="primary"
-            size="sm"
+            size="lg"
             onClick={handleSubmit}
           >
-            Share
+            <span className={`${robotoCondensed.className}`}>Share</span>
           </Button>
         </div>
       </div>
     </SweetAlert>
-  )
-}
+  );
+};
