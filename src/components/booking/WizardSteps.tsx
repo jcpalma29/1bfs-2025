@@ -28,7 +28,9 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
               }`}
             />
           </div>
-          <span className={`${robotoCondensedBold.className}`}>REGISTER</span>
+          <span className={`${robotoCondensedBold.className}`}>
+            LOGIN / REGISTER
+          </span>
         </div>
         <div
           className={`text-center arrow p-2 ${
