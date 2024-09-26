@@ -130,6 +130,16 @@ a:hover {
 .w-150px {
   width: 150px !important;
 }
+.w-100vw {
+  width: 100vw !important;
+}
+
+.avatar-img {
+  height: 60px !important;
+  width: 60px !important;
+  border: 2px solid var(--bs-body-color);
+  padding: 2px;
+}
 
 .mh-100vh {
   min-height: 100vh;
@@ -265,9 +275,15 @@ video {
   text-decoration: none !important;
 }
 
+.avatar-img-container {
+  display: none;
+}
 @media (max-width: 991px) {
   .navbar-expand-lg .hide-data-toggle {
     display: none;
+  }
+  .avatar-img-container {
+    display: block;
   }
 }
 
