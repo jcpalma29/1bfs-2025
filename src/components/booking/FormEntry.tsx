@@ -41,7 +41,6 @@ const FormEntry = ({
       setIsLoading(true);
       try {
         const { data, status } = await AuthLogin(values.email);
-        console.log("status", status);
         if (status === 202) {
           setCurrentStep(FormStep.CONFIRM);
           setAuthToken(data.token);
@@ -65,7 +64,7 @@ const FormEntry = ({
 
   const textInputHelpers = useFormikTextInputHelpers(regformik);
 
-  const handleClickRegister = useCallback(() => {
+  const handleClickLogin = useCallback(() => {
     regformik.handleSubmit();
   }, [regformik]);
 
@@ -104,7 +103,7 @@ const FormEntry = ({
             disabled={
               !regformik.isValid || regformik.isSubmitting || productItems === 0
             }
-            onClick={handleClickRegister}
+            onClick={handleClickLogin}
           >
             <LoadingSpinner loading={isLoading} spinnerOnly />
             LOGIN

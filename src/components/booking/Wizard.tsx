@@ -1,11 +1,13 @@
 import { Col, Container, Row } from "react-bootstrap";
-import FormRegister from "./FormRegister";
 import WizardSteps from "./WizardSteps";
 import { Country } from "@/data/types/Country";
 import { SetStateAction, useMemo, useState } from "react";
 import FormOTP from "./FormOTP";
 import { CartItem, FormStep } from "@/data/types/Booking";
 import FormEntry from "./FormEntry";
+import { RootState } from "@/setup/redux/RootReducer";
+import { useSelector } from "react-redux";
+import UserDetail from "./UserDetail";
 interface SectionProps {
   countries: Country[];
   productItems: number;
@@ -22,27 +24,50 @@ const Wizard = ({
   cartItem,
 }: SectionProps) => {
   const [authToken, setAuthToken] = useState<string | undefined>();
+  const auth = useSelector((state: RootState) => state.auth.auth);
 
   const stepForm = useMemo(() => {
-    switch (currentStep) {
-      case FormStep.REGISTER: {
-        return (
-          <FormEntry
-            countries={countries}
-            setCurrentStep={setCurrentStep}
-            productItems={productItems}
-            setAuthToken={setAuthToken}
-          />
-        );
+    if (auth) {
+      switch (currentStep) {
+        case FormStep.REGISTER: {
+          return (
+            <UserDetail
+              auth={auth}
+              setCurrentStep={setCurrentStep}
+              productItems={productItems}
+              setAuthToken={setAuthToken}
+            />
+          );
+        }
+        case FormStep.CONFIRM: {
+          return <FormOTP authToken={authToken} cartItem={cartItem} />;
+        }
+        case FormStep.PAYMENT: {
+          return <></>;
+        }
       }
-      case FormStep.CONFIRM: {
-        return <FormOTP authToken={authToken} cartItem={cartItem} />;
-      }
-      case FormStep.PAYMENT: {
-        return <></>;
+    }else {
+      switch (currentStep) {
+        case FormStep.REGISTER: {
+          return (
+            <FormEntry
+              countries={countries}
+              setCurrentStep={setCurrentStep}
+              productItems={productItems}
+              setAuthToken={setAuthToken}
+            />
+          );
+        }
+        case FormStep.CONFIRM: {
+          return <FormOTP authToken={authToken} cartItem={cartItem} />;
+        }
+        case FormStep.PAYMENT: {
+          return <></>;
+        }
       }
     }
   }, [
+    auth,
     countries,
     currentStep,
     productItems,
