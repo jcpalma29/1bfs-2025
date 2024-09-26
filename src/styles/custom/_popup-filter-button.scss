@@ -1,0 +1,24 @@
+.popup-menu {
+    width: 100%;
+    max-width: 800px;
+  }
+  
+  .popup-arrow {
+    visibility: hidden;
+    top: -4px;
+  
+    &,
+    &::before {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: inherit;
+    }
+  
+    &::before {
+      visibility: visible;
+      content: '';
+      transform: rotate(45deg);
+    }
+  }
+  

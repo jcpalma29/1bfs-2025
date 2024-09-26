@@ -13,10 +13,20 @@
 @import "./custom/carousel.scss";
 @import "./custom/navbar";
 @import "./custom//faq";
+@import "./custom/popup-filter-button";
+@import "./custom/table";
+@import "./custom/pagination";
+@import "./custom/card";
+@import "./custom/badge";
+
+@import "./mixins/svg-bg-icon";
+
 @import "./custom/category-card";
 @import "./custom/helpers";
 @import "./custom/cart";
 @import "./custom/wizard";
+@import "./custom/loader";
+@import "./custom/swal";
 
 html,
 body,
@@ -119,11 +129,20 @@ a:hover {
 .w-100px {
   width: 100px !important;
 }
+.w-150px {
+  width: 150px !important;
+}
+.w-100vw {
+  width: 100vw !important;
+}
 
 .mh-100vh {
   min-height: 100vh;
 }
 
+.mw-220px {
+  min-width: 220px !important;
+}
 .mw-500px {
   max-width: 500px !important;
 }
@@ -158,6 +177,13 @@ video {
 
 .cursor-pointer {
   cursor: pointer;
+}
+
+.on-hover-bounce {
+  transition: transform 0.3s;
+}
+.on-hover-bounce:hover {
+  transform: scale(1.1);
 }
 
 .btn-booking {
@@ -247,9 +273,65 @@ video {
   text-decoration: none !important;
 }
 
+.avatar-img {
+  height: 70px !important;
+  width: 70px !important;
+  border: 2px solid var(--bs-body-color);
+  padding: 2px;
+  &.wh-40px {
+    height: 40px !important;
+    width: 40px !important;
+  }
+}
+
+.avatar-code {
+  height: 70px !important;
+  width: 70px !important;
+  border: 2px solid var(--bs-body-color);
+  padding: 2px;
+  background: var(--linear-content-45);
+  color: #fff;
+  font-size: 36px;
+  line-height: 60px;
+  &.wh-40px {
+    height: 40px !important;
+    width: 40px !important;
+    font-size: 16px !important;
+    line-height: 30px;
+  }
+}
+
+.avatar-img-container,
+.offcanvas-user-link {
+  display: none !important;
+}
+
+.page-white {
+  --linear-1b-fade-180: linear-gradient(
+    360deg,
+    #12f92e,
+    #00d3a4 17.18%,
+    #01a9c5 59.06%,
+    #017fe6
+  );
+
+  background-color: #fff;
+  border-radius: 10px;
+  background: var(--linear-economy-45);
+}
+
 @media (max-width: 991px) {
   .navbar-expand-lg .hide-data-toggle {
     display: none;
+  }
+  .avatar-img-container {
+    display: block !important;
+  }
+  .offcanvas-login-user {
+    display: none !important;
+  }
+  .offcanvas-user-link {
+    display: block !important;
   }
 }
 

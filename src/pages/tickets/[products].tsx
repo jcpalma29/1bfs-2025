@@ -175,13 +175,33 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
           </Row>
           <Row>
             <Col>
-              <Container fluid="xl" className="wizard py-3 my-4">
+              <Container fluid className="wizard py-3 my-4">
                 <Row className="gy-4">
                   <Col md={4}>
-                    <div className="cart d-flex flex-grow py-3 h-100">
-                      <Container fluid="xl">
+                    <div className="cart d-flex flex-grow pt-2 h-100">
+                      <Container
+                        fluid
+                        className="d-flex justify-content-between flex-column"
+                      >
+                        <Row className="d-flex flex-column mb-4">
+                          <Col>
+                            <h3
+                              className={`${robotoCondensedBold.className} mt-2`}
+                            >
+                              TICKET SUMMARY
+                            </h3>
+                          </Col>
+                          <Col>
+                            <Container fluid className="px-0">
+                              <Row className="gy-3 d-flex flex-column">
+                                {renderCartItems()}
+                              </Row>
+                            </Container>
+                          </Col>
+                        </Row>
+
                         <Row>
-                          <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total">
+                          <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total pt-3">
                             <h3 className={`${robotoCondensedBold.className}`}>
                               TOTAL
                             </h3>
@@ -190,9 +210,6 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                               <h3>{usePriceFormatter(total.toString())}</h3>
                             </div>
                           </Col>
-                        </Row>
-                        <Row className="d-flex flex-column gy-4 pt-3">
-                          {renderCartItems()}
                         </Row>
                       </Container>
                     </div>

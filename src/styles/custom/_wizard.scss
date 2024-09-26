@@ -12,7 +12,7 @@
     height: 60px;
     font-size: 12px;
     &.active {
-      color: #0783e4;
+      color: #69bc45;
     }
   }
   .arrow {
@@ -20,7 +20,7 @@
     content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23333' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
     rotate: -90deg;
     &.active {
-      content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230783e4' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+      content: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2369bc45' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
     }
   }
   .btn-action {
@@ -31,6 +31,13 @@
     &:hover {
       color: #fff;
       background: var(--bg-premium-hover);
+    }
+  }
+  .svg-icon {
+    .active {
+      path {
+        fill: #69bc45;
+      }
     }
   }
 }

@@ -1,12 +1,15 @@
 .digit-input {
-  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
 
   .digit-input-label {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
 
     .digit-input-item {
-      min-width: 3.5rem;
+      min-width: 4.5rem;
       text-align: center;
 
       .digit-input-item__value {
@@ -42,8 +45,44 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 999px) {
   .digit-input {
+    margin-top: 0px;
+    .digit-input-label {
+      .digit-input-item {
+        min-width: 3.3rem;
+        padding: 3px 5px;
+      }
+    }
+  }
+}
+@media (max-width: 1025px) {
+  .digit-input {
+    margin-top: 0px;
+    .digit-input-label {
+      .digit-input-item {
+        min-width: 3.5rem;
+        padding: 3px 5px;
+      }
+    }
+  }
+}
+
+@media (max-width: 435px) {
+  .digit-input {
+    margin-top: 0px;
+    .digit-input-label {
+      .digit-input-item {
+        min-width: 2.9rem;
+        padding: 3px 5px;
+      }
+    }
+  }
+}
+
+@media (max-width: 375px) {
+  .digit-input {
+    margin-top: 0px;
     .digit-input-label {
       .digit-input-item {
         min-width: 2.2rem;

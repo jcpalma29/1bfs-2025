@@ -1,9 +1,6 @@
 import { robotoCondensedBold } from "@/utils/Fonts";
 import { Container, Row } from "react-bootstrap";
 import { KTSVG } from "../icon/KSTVG";
-import account from "../../../public/static/icons/account.svg";
-import shieldCheck from "../../../public/static/icons/shield-check.svg";
-import money from "../../../public/static/icons/money.svg";
 import { FormStep } from "@/data/types/Booking";
 
 interface ComponentProps {
@@ -23,7 +20,7 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
         >
           <div className="mb-1">
             <KTSVG
-              path={account}
+              path="/static/icons/account.svg"
               svgClassName={`${
                 (FormStep.REGISTER === currentStep ||
                   FormStep.CONFIRM === currentStep) &&
@@ -31,7 +28,7 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
               }`}
             />
           </div>
-          <span className={`${robotoCondensedBold.className}`}>REGISTER</span>
+          <span className={`${robotoCondensedBold.className}`}>IDENTITY</span>
         </div>
         <div
           className={`text-center arrow p-2 ${
@@ -45,7 +42,7 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
         >
           <div className="mb-1">
             <KTSVG
-              path={shieldCheck}
+              path="/static/icons/shield-check.svg"
               svgClassName={`${FormStep.CONFIRM === currentStep && "active"}`}
             />
           </div>
@@ -58,7 +55,7 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
           }`}
         >
           <div className="mb-1">
-            <KTSVG path={money} />
+            <KTSVG path="/static/icons/money.svg" />
           </div>
           <span className={`${robotoCondensedBold.className}`}>PAY</span>
         </div>

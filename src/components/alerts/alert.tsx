@@ -3,7 +3,6 @@ import { useOnMount } from "../../hooks/useOnMount";
 import Markdown from "markdown-to-jsx";
 import { MetronicIconButton } from "../icon/MetronicIconButton";
 import React from "react";
-import close from "../../../public/static/images/icons/Close.svg";
 import { robotoCondensed } from "@/utils/Fonts";
 
 export interface AlertCreateOptions {
@@ -67,7 +66,7 @@ export const Alert = ({
     >
       <MetronicIconButton
         variant="text"
-        path={close}
+        path={"/static/images/icons/Close.svg"}
         size="sm"
         classes={{
           icon: "svg-icon-gray-700",

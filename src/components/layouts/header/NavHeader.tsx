@@ -1,17 +1,97 @@
+import React, { useCallback, useMemo, useState } from "react";
+import {
+  Button,
+  Container,
+  Nav,
+  Navbar,
+  Offcanvas,
+  Row,
+  Stack,
+  Col,
+  Image,
+} from "react-bootstrap";
+import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
+import { usePathname, useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { RootState } from "@/setup/redux/RootReducer";
+import { useSelector } from "react-redux";
+import { actions } from "@/redux/AuthRedux";
 import { KTSVG } from "@/components/icon/KSTVG";
-import logo from "@/../public/static/icons/logo.svg";
-import logoBlue from "@/../public/static/icons/logo-blue.svg";
-import React, { useMemo } from "react";
-import { Button, Container, Nav, Navbar, Offcanvas } from "react-bootstrap";
-import { robotoCondensed } from "@/utils/Fonts";
-import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { User } from "@/data/types/User";
+import clsx from "clsx";
+import { PUBLIC_FILE_URL } from "@/config/env";
 
 export const NavHeader = () => {
   const currentPathName = usePathname();
+  const router = useRouter();
+  const dispatch = useDispatch();
+  const token = useSelector((state: RootState) => state.auth?.auth?.token);
+  const user: User = useSelector((state: RootState) => state.auth?.auth?.user);
+
+  const [loginCanvas, setLoginCanvas] = useState<boolean>(false);
+  const handleShowCanvas = () => setLoginCanvas(true);
+  const handleHideCanvas = () => setLoginCanvas(false);
+
+  const handleLogout = useCallback(() => {
+    handleHideCanvas();
+    dispatch(actions.logout());
+    router.replace("/");
+  }, [dispatch, router]);
+
+  const renderAvatar = useMemo(() => {
+    if (user) {
+      return (
+        <Stack direction="horizontal" gap={3} className="px-3 mb-3">
+          {user?.photo ? (
+            <Image
+              alt={user?.name}
+              src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=80&h=80`}
+              fluid
+              roundedCircle
+              className="avatar-img"
+            />
+          ) : (
+            <div
+              className={`avatar-code align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
+            >
+              <span>{user?.avatarCode}</span>
+            </div>
+          )}
+          <div>
+            {user?.name && (
+              <h3 className={`${robotoCondensedBold.className} mb-1`}>
+                {user.name}
+              </h3>
+            )}
+            {user?.email && (
+              <p className={`m-0 ${robotoCondensed.className}`}>{user.email}</p>
+            )}
+            {user?.mobile && (
+              <p className={`m-0 ${robotoCondensed.className}`}>
+                {user.mobile}
+              </p>
+            )}
+          </div>
+        </Stack>
+      );
+    }
+    return null;
+  }, [user]);
 
   const menuItems = useMemo(() => {
     return (
       <Nav className="align-items-center">
+        <div className="avatar-img-container">{renderAvatar}</div>
+        {token && (
+          <Nav.Link
+            href={"/portal/tickets"}
+            className={`${robotoCondensed.className} offcanvas-user-link`}
+            active={currentPathName === "/portal/tickets"}
+          >
+            MY TICKETS
+          </Nav.Link>
+        )}
         <Nav.Link
           href="/sponsors"
           className={`${robotoCondensed.className}`}
@@ -47,46 +127,132 @@ export const NavHeader = () => {
         >
           FAQ
         </Nav.Link>
+        {!token && (
+          <Nav.Link
+            href="/portal/login"
+            className={`${robotoCondensed.className}`}
+            active={currentPathName === "/portal/login"}
+          >
+            Login
+          </Nav.Link>
+        )}
         {currentPathName !== "/tickets" && (
           <Nav.Link href="/tickets">
-            <Button className="nav-booking" size="sm">
+            <Button className="nav-booking" size="lg">
               <span className={`${robotoCondensed.className}`}>
                 BOOK YOUR TICKET
               </span>
             </Button>
           </Nav.Link>
         )}
+        {token && (
+          <>
+            <Nav.Link
+              href="#"
+              className={`${robotoCondensed.className} offcanvas-login-user`}
+              onClick={handleShowCanvas}
+              aria-controls="offcanvas-login-user"
+            >
+              {user?.photo ? (
+                <Image
+                  alt={user?.name}
+                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40`}
+                  fluid
+                  roundedCircle
+                  className="avatar-img wh-40px"
+                />
+              ) : (
+                <div
+                  className={`avatar-code wh-40px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
+                >
+                  <span>{user?.avatarCode}</span>
+                </div>
+              )}
+            </Nav.Link>
+            <Nav.Link
+              href={"/"}
+              onClick={handleLogout}
+              className={`${robotoCondensed.className} mt-5 pt-5 offcanvas-user-link`}
+            >
+              LOGOUT
+            </Nav.Link>
+          </>
+        )}
       </Nav>
     );
-  }, [currentPathName]);
+  }, [token, renderAvatar, user, currentPathName, handleLogout]);
 
   return (
-    <Navbar expand="lg" className="py-3 justify-content-between">
-      <Container fluid="xl">
-        <Navbar.Brand>
-          <Nav.Link href="/">
-            <KTSVG path={logo} />
-          </Nav.Link>
-        </Navbar.Brand>
-        <Navbar.Toggle
-          aria-controls="offcanvas-navbar-expand"
-          className="border-0"
-        />
-        <Navbar.Offcanvas
-          placement="end"
-          aria-labelledby="offcanvas-navbar-expand"
-          id="offcanvas-navbar-expand"
-        >
-          <Offcanvas.Header closeButton>
-            <Offcanvas.Title>
-              <KTSVG path={logoBlue} />
-            </Offcanvas.Title>
-          </Offcanvas.Header>
-          <Offcanvas.Body className="align-self-end">
-            {menuItems}
-          </Offcanvas.Body>
-        </Navbar.Offcanvas>
-      </Container>
-    </Navbar>
+    <>
+      <Offcanvas placement="end" show={loginCanvas} onHide={handleHideCanvas}>
+        <Offcanvas.Header closeButton>
+          <Offcanvas.Title>
+            <Image alt={user?.name} src="/static/icons/logo-blue.png" fluid />
+          </Offcanvas.Title>
+        </Offcanvas.Header>
+        <Offcanvas.Body className="align-self-end">
+          <Container className="h-100">
+            <Row className="d-flex flex-column justify-content-between h-100">
+              <Col>
+                <Stack
+                  direction="vertical"
+                  gap={3}
+                  className="align-items-center"
+                >
+                  <div className="mb-3">{renderAvatar}</div>
+                  <Link
+                    href={"/portal/tickets"}
+                    onClick={handleHideCanvas}
+                    className={clsx(
+                      "fs-3 text-decoration-none nav-link mb-2",
+                      currentPathName === "/portal/tickets" && "active"
+                    )}
+                  >
+                    MY TICKETS
+                  </Link>
+                </Stack>
+              </Col>
+              <Col className="align-content-end text-center">
+                <Link
+                  href={"/"}
+                  onClick={handleLogout}
+                  className={clsx("fs-3 text-decoration-none nav-link my-4")}
+                >
+                  LOGOUT
+                </Link>
+              </Col>
+            </Row>
+          </Container>
+        </Offcanvas.Body>
+      </Offcanvas>
+      <Navbar expand="lg" className="py-3 justify-content-between">
+        <Container fluid="xl">
+          <Navbar.Brand>
+            <Nav.Link href="/" className="w-150px">
+              <KTSVG path="/static/icons/logo.svg" />
+            </Nav.Link>
+          </Navbar.Brand>
+          <Navbar.Toggle
+            aria-controls="offcanvas-navbar-expand"
+            className="border-0"
+          />
+          <Navbar.Offcanvas
+            placement="end"
+            aria-labelledby="offcanvas-navbar-expand"
+            id="offcanvas-navbar-expand"
+            className="w-100vw"
+          >
+            <Offcanvas.Header closeButton>
+              <Offcanvas.Title>
+                <KTSVG path="/static/icons/logo-blue.svg" />
+              </Offcanvas.Title>
+            </Offcanvas.Header>
+            <Offcanvas.Body className="align-self-end">
+              {menuItems}
+            </Offcanvas.Body>
+          </Navbar.Offcanvas>
+        </Container>
+      </Navbar>
+    </>
   );
 };

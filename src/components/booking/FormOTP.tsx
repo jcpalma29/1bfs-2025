@@ -1,9 +1,8 @@
-import { Button, Col } from "react-bootstrap";
-import { useCallback, useRef, useState } from "react";
+import { Button, Col, Spinner } from "react-bootstrap";
+import { SetStateAction, useCallback, useRef, useState } from "react";
 import { DigitInput } from "../inputs/DigitInput";
 import { FormikContextType, useFormik } from "formik";
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
-import { LoadingSpinner } from "../LoadingSpinner";
 import * as yup from "yup";
 import { useAlerts } from "../alerts/useAlerts";
 import {
@@ -14,14 +13,15 @@ import {
 import { useDispatch } from "react-redux";
 import { actions } from "@/redux/AuthRedux";
 import { EVENT_CODE } from "@/config/env";
-import { CartItem } from "@/data/types/Booking";
+import { CartItem, FormStep } from "@/data/types/Booking";
 
 interface SectionProps {
   authToken?: string;
   cartItem: CartItem[];
+  setCurrentStep: (value: SetStateAction<FormStep>) => void;
 }
 
-const FormOTP = ({ authToken, cartItem }: SectionProps) => {
+const FormOTP = ({ authToken, cartItem, setCurrentStep }: SectionProps) => {
   const { pushError } = useAlerts();
   const dispatch = useDispatch();
   const otpInputRef = useRef<HTMLInputElement | null>(null);
@@ -74,7 +74,6 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
             setIsLoading(false);
             window.location.href = response.data.sessionUrl;
           } else {
-            console.error("Session URL is not available");
             setIsLoading(false);
           }
           formik.resetForm();
@@ -101,14 +100,16 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
           dispatch(actions.login(data.token));
           const verifiedUser = await VerifyCustomerBookingAuthToken(data.token);
           if (verifiedUser) {
-            dispatch(actions.fulfillUser(verifiedUser.user));
+            dispatch(
+              actions.fulfillUser(verifiedUser.user, verifiedUser.token)
+            );
           }
           return { data, verifiedUser };
         } catch (e) {
           formik.setFieldValue("otpValue", "");
           formik.setStatus("Invalid OTP");
-          return { data: undefined };
           setIsLoading(false);
+          return { data: undefined };
         }
       }
       return { data: undefined };
@@ -145,10 +146,18 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
         length={6}
         shouldAutoFocus
       />
-      <Col xs={12} className="text-right pt-4">
+      <Col xs={12} className="text-center pt-4">
         <Button
           size="lg"
-          className="btn-action px-5"
+          variant="default"
+          className="me-3 d-none"
+          onClick={() => setCurrentStep(FormStep.REGISTER)}
+        >
+          <span className={`${robotoCondensed.className}`}>CANCEL</span>
+        </Button>
+        <Button
+          size="lg"
+          className="nav-booking mw-220px px-5"
           disabled={
             !formik.isValid ||
             formik.isSubmitting ||
@@ -157,8 +166,17 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
           }
           onClick={handleClickVerify}
         >
-          <LoadingSpinner loading={isLoading} spinnerOnly />
-          VERIFY
+          {isLoading && (
+            <Spinner
+              className="me-2"
+              animation="grow"
+              size="sm"
+              variant="primary"
+            />
+          )}
+          <span className={`${robotoCondensedBold.className} fs-5`}>
+            VERIFY
+          </span>
         </Button>
       </Col>
     </div>

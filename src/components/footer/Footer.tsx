@@ -2,35 +2,81 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { EVENT_CODE } from "@/config/env";
 import { postSubcriptionEmail } from "@/redux/axiosCrud";
-
+// import gsap from "gsap";
 import { KTSVG } from "../icon/KSTVG";
-import fb from "../../../public/static/images/icons/socialMedia/fb.svg";
-import instagram from "../../../public/static/images/icons/socialMedia/instagram.svg";
-import twitter from "../../../public/static/images/icons/socialMedia/twitter.svg";
-import tiktok from "../../../public/static/images/icons/socialMedia/tiktok.svg";
-import linkedIn from "../../../public/static/images/icons/socialMedia/linkedIn.svg";
-import youtube from "../../../public/static/images/icons/socialMedia/youtube.svg";
-import logo from "../../../public/static/icons/logo.svg";
-import solaax from "../../../public/static/icons/solaax.svg";
 import { EmailSubscriptionModel } from "../models/FooterModel";
 import { useAlerts } from "../alerts/useAlerts";
 import { TextInput } from "../textInput/TextInput";
 import { Col, Container, Row, Spinner, Stack, Button } from "react-bootstrap";
 import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
 import { DefaulLayoutDataProps } from "@/data";
+// import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+// import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 
 interface FooterProps {
   appData?: DefaulLayoutDataProps;
 }
 
 const Footer = ({ appData }: FooterProps) => {
+  // gsap.registerPlugin(ScrollTrigger);
   const { push } = useAlerts();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
+  // const [footerContainerRef, setFooterContainerRef] =
+  //   useState<HTMLElement | null>(null);
   const DateYear = useMemo((): string => {
     return new Date().getFullYear().toString();
   }, []);
+
+  // useIsomorphicLayoutEffect(() => {
+  //   const timeline = gsap
+  //     .timeline({
+  //       scrollTrigger: {
+  //         trigger: footerContainerRef,
+  //         // start: "top-=10px bottom-=100px",
+  //         // end: "top+=10px bottom-=100px",
+  //         start: "top bottom-=300px",
+  //         end: "center bottom",
+  //         scrub: true,
+  //       },
+  //     })
+  //     .fromTo(
+  //       ".footer-bg",
+  //       {
+  //         y: "-100",
+  //         opacity: 0,
+  //         transition: "all 1s",
+  //         delay: 2,
+  //       },
+  //       {
+  //         y: "0",
+  //         opacity: 1,
+  //         transition: "all 1s",
+  //         delay: 2,
+  //       }
+  //     )
+  //     .fromTo(
+  //       ".footer-container",
+  //       {
+  //         y: "100",
+  //         opacity: 0,
+  //         transition: "all 2s",
+  //         duration: 2,
+  //         // autoAlpha: 0,
+  //       },
+  //       {
+  //         y: "0",
+  //         opacity: 1,
+  //         // autoAlpha: 1,
+  //         transition: "all 2s",
+  //         duration: 2,
+  //       }
+  //     );
+
+  //   return () => {
+  //     timeline.kill();
+  //   };
+  // }, [footerContainerRef]);
 
   const onPressSubscribe = async () => {
     try {
@@ -71,20 +117,22 @@ const Footer = ({ appData }: FooterProps) => {
     }
     return true;
   }, [email]);
-  const IsEmpty = email.length > 0;
 
   return (
     <Container fluid className="footer-bg">
       <Row>
         <Col>
-          <Container className="mb-3">
+          <Container className="mb-3 footer-container">
             <Row className={`pt-5 text-center`}>
               <Col xs={12} sm={12} lg={8} className="mb-5">
                 <Container className="h-100">
                   <Row className="h-100">
                     <Col xs={12} sm={12} md={6} className="mb-5">
                       <Link href="/">
-                        <KTSVG path={logo} />
+                        <KTSVG
+                          path="/static/icons/logo.svg"
+                          svgClassName="w-150px"
+                        />
                       </Link>
                     </Col>
                     <Col xs={12} sm={12} md={6}>
@@ -93,16 +141,18 @@ const Footer = ({ appData }: FooterProps) => {
                       >
                         CONTACT & FOLLOW
                       </h5>
-                      <Link
-                        href="mailto:Hello@1billionsummit.com"
-                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      >
-                        Hello@1billionsummit.com
-                      </Link>
+                      <div>
+                        <Link
+                          href="mailto:Hello@1billionsummit.com"
+                          className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                        >
+                          Hello@1billionsummit.com
+                        </Link>
+                      </div>
                       <Stack
                         direction="horizontal"
-                        gap={{ xs: 3, sm: 1, md: 3 }}
-                        className="justify-content-center mb-2"
+                        gap={3}
+                        className="justify-content-center my-3"
                       >
                         {appData?.config?.FACEBOOK_LINK && (
                           <Link
@@ -110,7 +160,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={fb} />
+                            <KTSVG path="/static/images/icons/socialMedia/fb.svg" />
                           </Link>
                         )}
 
@@ -120,7 +170,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={instagram} />
+                            <KTSVG path="/static/images/icons/socialMedia/instagram.svg" />
                           </Link>
                         )}
 
@@ -130,7 +180,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={twitter} />
+                            <KTSVG path="/static/images/icons/socialMedia/twitter.svg" />
                           </Link>
                         )}
 
@@ -140,7 +190,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={tiktok} />
+                            <KTSVG path="/static/images/icons/socialMedia/tiktok.svg" />
                           </Link>
                         )}
 
@@ -150,7 +200,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={linkedIn} />
+                            <KTSVG path="/static/images/icons/socialMedia/linkedIn.svg" />
                           </Link>
                         )}
 
@@ -160,7 +210,7 @@ const Footer = ({ appData }: FooterProps) => {
                             rel="noopener noreferrer"
                             target="_blank"
                           >
-                            <KTSVG path={youtube} />
+                            <KTSVG path="/static/images/icons/socialMedia/youtube.svg" />
                           </Link>
                         )}
                       </Stack>
@@ -169,7 +219,10 @@ const Footer = ({ appData }: FooterProps) => {
                         target="_blank"
                         className="d-block"
                       >
-                        <KTSVG path={solaax} svgClassName="w-100px" />
+                        <KTSVG
+                          path="/static/icons/solaax.svg"
+                          svgClassName="w-100px"
+                        />
                       </Link>
                     </Col>
                   </Row>
@@ -214,7 +267,7 @@ const Footer = ({ appData }: FooterProps) => {
                     }}
                     className={`${monumentExtendedRegular.className} text-white`}
                     onClick={onPressSubscribe}
-                    disabled={!IsEmpty || validateEmail}
+                    disabled={validateEmail}
                   >
                     {isLoading && (
                       <span className="pe-1">

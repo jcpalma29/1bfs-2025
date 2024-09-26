@@ -1,0 +1,159 @@
+//
+// Pagination
+//
+@import "./variable";
+@import "../mixins/svg-bg-icon";
+@import "../mixins/svg-icon";
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0px;
+    padding-bottom: 10px;
+  }
+  
+  .page-item {
+    margin-right: $pagination-item-space;
+  
+    &:last-child {
+      margin-right: 0;
+    }
+  
+    .page-link {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+      height: $pagination-item-height;
+      min-width: $pagination-item-height;
+      font-weight: $pagination-font-weight;
+      font-size: 14px;
+  
+      i {
+        font-size: $pagination-icon-font-size;
+      }
+  
+      .previous,
+      .next {
+        display: block;
+        height: $pagination-icon-height;
+        width: $pagination-icon-height;
+      }
+    }
+  
+    &.next:not(:hover):not(:focus):not(.disabled),
+    &.previous:not(:hover):not(:focus):not(.disabled) {
+      .page-link {
+        background-color: $pagination-item-bg;
+  
+        i {
+          color: $gray;
+        }
+  
+        .svg-icon {
+          color: $gray;
+        }
+  
+        .previous {
+          @include svg-bg-icon(arrow-start, $gray);
+        }
+  
+        .next {
+          @include svg-bg-icon(arrow-end, $gray);
+        }
+      }
+    }
+  
+    &:focus:not(.disabled) {
+      .page-link {
+        i {
+          color: $pagination-focus-color;
+        }
+  
+        .svg-icon {
+          @include svg-icon-color($pagination-focus-color);
+        }
+  
+        .previous {
+          @include svg-bg-icon(arrow-start, $pagination-focus-color);
+        }
+  
+        .next {
+          @include svg-bg-icon(arrow-end, $pagination-focus-color);
+        }
+      }
+    }
+  
+    &:hover:not(.disabled) {
+      .page-link {
+        i {
+          color: $pagination-hover-color;
+        }
+  
+        .svg-icon {
+          @include svg-icon-color($pagination-hover-color);
+        }
+  
+        .previous {
+          @include svg-bg-icon(arrow-start, $pagination-hover-color);
+        }
+  
+        .next {
+          @include svg-bg-icon(arrow-end, $pagination-hover-color);
+        }
+      }
+    }
+  
+    &.active {
+      .page-link {
+        i {
+          color: $gray;
+        }
+  
+        .svg-icon {
+          @include svg-icon-color($gray);
+        }
+  
+        .previous {
+          @include svg-bg-icon(arrow-start, $gray);
+        }
+  
+        .next {
+          @include svg-bg-icon(arrow-end, $gray);
+        }
+      }
+    }
+  
+    &.disabled {
+      .page-link {
+        i {
+          color: $pagination-disabled-color;
+        }
+  
+        .svg-icon {
+          @include svg-icon-color($pagination-disabled-color);
+        }
+  
+        .previous {
+          @include svg-bg-icon(arrow-start, $pagination-disabled-color);
+        }
+  
+        .next {
+          @include svg-bg-icon(arrow-end, $pagination-disabled-color);
+        }
+      }
+    }
+  }
+  
+  // Tablet & mobile modes
+  // @include media-breakpoint-down(lg) {
+  //   .page-item {
+  //     margin-right: $pagination-item-space-tablet-and-mobile;
+  
+  //     &:last-child {
+  //       margin-right: 0;
+  //     }
+  //   }
+  // }
+  
