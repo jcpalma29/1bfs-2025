@@ -91,7 +91,7 @@
     &.bg-technology {
       &.active,
       &:hover {
-        background: var(--bg-track-technology);
+        background: var(--linear-techonology-45);
       }
     }
 
@@ -99,17 +99,15 @@
     &.bg-content {
       &:hover,
       &.active {
-        background: var(--bg-track-content);
+        background: var(--linear-content-45);
       }
     }
     &.bg-economy {
       &:hover,
       &.active {
-        background: var(--bg-track-economy);
+        background: var(--linear-economy-45);
       }
     }
-
-
   }
   .c-accordion-item-ticket {
     height: 100px;
@@ -235,7 +233,7 @@
         }
       }
 
-      .bg-tickets.accordion-header 
+      .bg-tickets.accordion-header,
       .bg-technology.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
@@ -253,7 +251,7 @@
           }
         }
       }
-      .bg-share.accordion-header 
+      .bg-share.accordion-header,
       .bg-content.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
