@@ -43,7 +43,7 @@ export const NavHeader = () => {
     if (user) {
       return (
         <Stack direction="horizontal" gap={3} className="px-3 mb-3">
-          {user?.photo && (
+          {user?.photo ? (
             <Image
               alt={user?.name}
               src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=60&h=60`}
@@ -51,6 +51,12 @@ export const NavHeader = () => {
               roundedCircle
               className="mb-3 avatar-img"
             />
+          ) : (
+            <div
+              className={`avatar-code align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
+            >
+              {user.avatarCode}
+            </div>
           )}
           <div>
             {user?.name && (
@@ -145,7 +151,7 @@ export const NavHeader = () => {
               onClick={handleShowCanvas}
               aria-controls="offcanvas-login-user"
             >
-              {user?.photo && (
+              {user?.photo ? (
                 <Image
                   alt={user?.name}
                   src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40`}
@@ -153,6 +159,12 @@ export const NavHeader = () => {
                   roundedCircle
                   className="avatar-img wh-40px"
                 />
+              ) : (
+                <div
+                  className={`avatar-code wh-40px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
+                >
+                  {user.avatarCode}
+                </div>
               )}
             </Nav.Link>
             <Nav.Link
