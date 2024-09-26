@@ -96,7 +96,7 @@ const FormEntry = ({
             </Row>
           </Container>
         </Col>
-        <Col xs={12} className="text-right">
+        <Col xs={12} className="text-center">
           <Button
             size="lg"
             className="btn-action px-5"
@@ -115,12 +115,12 @@ const FormEntry = ({
           <Container fluid>
             <Row>
               <Col>
-                <Row className="align-items-baseline">
-                  <hr className="col-5 text-left border-3 border-dark "></hr>
+                <Row className="align-items-baseline justify-content-center">
+                  <hr className="col-4 text-left border-3 border-dark"></hr>
                   <Col className="col-2 text-center">
                     <span>OR</span>
                   </Col>
-                  <hr className="col-5 text-right border-3 border-dark"></hr>
+                  <hr className="col-4 text-right border-3 border-dark"></hr>
                 </Row>
               </Col>
             </Row>

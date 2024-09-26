@@ -145,7 +145,7 @@ const FormOTP = ({ authToken, cartItem }: SectionProps) => {
         length={6}
         shouldAutoFocus
       />
-      <Col xs={12} className="text-right pt-4">
+      <Col xs={12} className="text-center pt-4">
         <Button
           size="lg"
           className="btn-action px-5"
