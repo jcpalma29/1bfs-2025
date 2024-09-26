@@ -4,7 +4,7 @@ import {
   ConfigURLModel,
   EmailSubscriptionModel,
 } from "@/components/models/FooterModel";
-import { ORGANIZATION_CODE } from "@/config/env";
+import { API_URL, ORGANIZATION_CODE } from "@/config/env";
 import axios from "axios";
 import { AuthModel } from "@/components/models/AuthModel";
 import { ISOCountryModel } from "@/components/models/ISOCountryModel";
@@ -14,6 +14,8 @@ import { FilterModel } from "@/components/models/FilterModel";
 
 const AUTH_BASE_PATH = "/auth";
 const TICKET_PATH = "/ticket";
+
+const apiBaseUrl = API_URL
 
 //AUTH
 
@@ -27,7 +29,7 @@ export const SignUpCustomer = (data: FormData) =>
 
 export const AuthLogin = (username: string) =>
   axios.post<AuthModel>(
-    `${AUTH_BASE_PATH}/login`,
+    `${apiBaseUrl}/${AUTH_BASE_PATH}/login`,
     { username },
     {
       headers: {
@@ -38,7 +40,7 @@ export const AuthLogin = (username: string) =>
 
 export const validateMfa = (mfa: string, authToken: string) =>
   axios.post(
-    `${AUTH_BASE_PATH}/validate-mfa`,
+    `${apiBaseUrl}/${AUTH_BASE_PATH}/validate-mfa`,
     { mfa },
     {
       headers: {
@@ -51,7 +53,7 @@ export const validateMfa = (mfa: string, authToken: string) =>
 export const VerifyCustomerBookingAuthToken = async (authToken: string) => {
   try {
     const response = await axios.get<AuthModel>(
-      `${AUTH_BASE_PATH}/verify-token`,
+      `${apiBaseUrl}/${AUTH_BASE_PATH}/verify-token`,
       {
         headers: {
           Authorization: `Bearer ${authToken}`,
