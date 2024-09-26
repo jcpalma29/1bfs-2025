@@ -70,7 +70,6 @@ export const columns: TableColumnOptions<TicketListModel>[] = [
   {
     field: "batchId",
     label: "ID",
-    sortable: true,
     hideable: true,
     cellStyle: ColumnStyle.NAME,
   },

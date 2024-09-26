@@ -156,14 +156,14 @@ export const NavHeader = () => {
               {user?.photo ? (
                 <Image
                   alt={user?.name}
-                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40`}
+                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=34&h=34`}
                   fluid
                   roundedCircle
-                  className="avatar-img wh-40px"
+                  className="avatar-img wh-34px"
                 />
               ) : (
                 <div
-                  className={`avatar-code wh-40px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
+                  className={`avatar-code wh-34px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
                 >
                   {user?.avatarCode}
                 </div>
