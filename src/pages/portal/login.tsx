@@ -162,8 +162,8 @@ const LoginPage = ({ appData }: PageProps) => {
     <div className="booking-background-wrapper d-flex align-items-center justify-content-center vh-100">
       <Container>
         <Row className="justify-content-center">
-          <Col xs={12} sm={8} md={6} className="mb-5">
-            <Link href="/" className="d-block text-center pt-3">
+          <Col xs={12} sm={8} md={6} className="mb-5 pt-3">
+            <Link href="/" className="d-block text-center">
               <KTSVG path="/static/icons/logo.svg" svgClassName="h-50 w-50" />
             </Link>
           </Col>
@@ -195,12 +195,13 @@ const LoginPage = ({ appData }: PageProps) => {
 
                   <Col>{loginFields}</Col>
 
-                  <Col xs={12} md={6} className="text-center">
+                  <Col xs={12} sm={8} md={6}  className="text-center">
                     {otpFields}
                   </Col>
 
-                  <Row className="py-4">
+                  <Row className="py-3">
                     <Col xs={12} className="text-center">
+                 
                       <Button
                         className="nav-booking"
                         size="lg"
