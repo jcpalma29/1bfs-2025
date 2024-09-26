@@ -159,8 +159,8 @@ const LoginPage = ({ appData }: PageProps) => {
   }, [authToken]);
 
   return (
-    <div className="booking-background-wrapper d-flex align-items-center justify-content-center vh-100">
-      <Container>
+    <div className="booking-background-wrapper d-flex align-items-center justify-content-center">
+      <Container className="my-5">
         <Row className="justify-content-center">
           <Col xs={12} sm={10} md={8} className="mb-5 pt-3">
             <Link href="/" className="d-block text-center">
