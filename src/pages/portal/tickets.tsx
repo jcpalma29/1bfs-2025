@@ -12,6 +12,10 @@ import { Layout } from "@/components/Layout"
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data"
 import { GetTicketList } from "@/redux/axiosCrud"
 import { ShareTicketTable } from "@/components/tables/ShareTable.tsx/ShareTable"
+import { useRouter } from "next/navigation"
+import { useSelector } from "react-redux"
+import { RootState } from "@/setup/redux/RootReducer"
+import { useAlerts } from "@/components/alerts/useAlerts"
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -31,6 +35,9 @@ const TicketPage = ({ appData }: PageProps) => {
   const [eventKey, setEventKey] = useState<string>("tickets")
   const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>()
   const [currentTableKey, setTableKey] = useState("001")
+  const router = useRouter()
+  const auth = useSelector((state: RootState) => state.auth.auth)
+  const {pushError} = useAlerts()
 
   const INITIAL_FILTERS: FilterModel = {
     filters: {
@@ -57,13 +64,22 @@ const TicketPage = ({ appData }: PageProps) => {
         appliedFilter.filters.status = ["sent", "shared"]
       }
 
-      const { data } = await GetTicketList(appliedFilter)
-      setTickets(data)
+      try {
+        const { data } = await GetTicketList(appliedFilter)
+        setTickets(data)
+      } catch (e: any) {
+        pushError(e)
+      }
     },
     [currentTableKey]
   )
 
   useEffect(() => {
+    if (!auth?.token) {
+      router.push('/portal/login')
+      return
+    }
+
     const appliedFilter = {
       ...filter,
       filters: {
@@ -79,7 +95,7 @@ const TicketPage = ({ appData }: PageProps) => {
     }
 
     onRefresh(appliedFilter)
- }, [currentTableKey, onRefresh])
+  }, [auth, currentTableKey, onRefresh])
 
   const onFilterHandler = useCallback(
     (filters: FilterModel) => {
