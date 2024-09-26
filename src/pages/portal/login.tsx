@@ -1,14 +1,10 @@
-import { Layout } from "@/components/Layout";
-import { NavHeader } from "@/components/layouts/header/NavHeader";
-import { Button, Col, Container, Row } from "react-bootstrap";
+import { Button, Col, Container, Row, Stack } from "react-bootstrap";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
-import { FaqModel } from "@/data/types/Faq";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import FloatingButton from "@/components/FloatingButton/FloatingButton";
 import { FormikContextType, useFormik } from "formik";
 import { useFormikLogin } from "@/hooks/useFormikLogin";
 import { LoginHeader } from "@/components/forms/LoginHeader";
-import { monumentExtendedRegular } from "@/utils/Fonts";
+import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import * as Yup from "yup";
 import clsx from "clsx";
@@ -19,20 +15,16 @@ import { useDispatch } from "react-redux";
 import { actions } from "@/redux/AuthRedux";
 import { useRouter } from "next/router";
 import { LoginFields } from "@/components/forms/LoginFields";
+import Link from "next/link";
+import { KTSVG } from "@/components/icon/KSTVG";
 
 export interface FormikProps {
   username: string;
   otpValue: string;
 }
 
-export const loginInitialValues: FormikProps = {
-  username: "",
-  otpValue: "",
-};
-
 interface PageProps {
   appData?: DefaulLayoutDataProps;
-  faq?: FaqModel[];
 }
 
 export const getServerSideProps = async () => {
@@ -62,9 +54,33 @@ const LoginPage = ({ appData }: PageProps) => {
     setAuthToken,
   });
 
+  const loginInitialValues: FormikProps = {
+    username: "",
+    otpValue: "",
+  };
+
+  const validate = (values: FormikProps) => {
+    const errors: Partial<FormikProps> = {};
+
+    if (!values.username) {
+      errors.username = "Email is required";
+    } else if (
+      !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.username)
+    ) {
+      errors.username = "Email must be valid";
+    }
+
+    if (authToken && !values.otpValue) {
+      errors.otpValue = "OTP is required";
+    }
+
+    return errors;
+  };
+
   const formik: FormikContextType<FormikProps> = useFormik({
     initialValues: loginInitialValues,
     validationSchema: loginSchema,
+    validate,
     onSubmit: async (values, { setStatus }) => {
       setStatus("");
       setLoading(true);
@@ -115,11 +131,6 @@ const LoginPage = ({ appData }: PageProps) => {
     [formik]
   );
 
-  const handlePreviousClick = useCallback(() => {
-    setAuthToken("");
-    formik.resetForm();
-  }, [formik]);
-
   const loginFields = useMemo(() => {
     if (!authToken) {
       return <LoginFields formik={formik} />;
@@ -146,88 +157,162 @@ const LoginPage = ({ appData }: PageProps) => {
       otpInputRef.current?.focus();
     }
   }, [authToken]);
-  return (
-    <div className="booking-background-wrapper">
-      <Layout appData={appData}>
-        <Container fluid="xl">
-          <Row>
-            <Col>
-              <NavHeader />
-            </Col>
-          </Row>
-          <Row>
-            <Col md={8} className="mx-auto my-5">
-              <Container className="faq-page-white p-2 mb-5">
-                <form
-                  className="form w-100"
-                  onSubmit={formik.handleSubmit}
-                  noValidate
-                  id="kt_login_signin_form"
-                >
-                  <Row className="d-flex faq-col">
-                    <div className="pt-3">
-                      <LoginHeader authToken={authToken} />
-                    </div>
-                    {formik.status && (
-                      <div className="my-3 text-danger">
-                        <div className="alert-text font-weight-bold">
-                          {formik.status}
-                        </div>
-                      </div>
-                    )}
-                    {loginFields}
-                    {otpFields}
 
-                    <Row className="py-4">
-                      <Col md={6}>
-                        {authToken && (
-                          <Button
-                            className="w-100"
-                            variant="info"
-                            type="button"
-                            onClick={handlePreviousClick}
-                            disabled={formikSubmit.isLoading || loading}
-                          >
-                            <span
-                              className={`ps-2  ${monumentExtendedRegular.className}`}
-                            >
-                              Previous
-                            </span>
-                          </Button>
-                        )}
-                      </Col>
-                      <Col md={6}>
-                        <Button
-                          className={`w-100  ${monumentExtendedRegular.className}`}
-                          variant="white"
-                          style={{
-                            border: "none",
-                          }}
-                          type="submit"
-                          disabled={
-                            formikSubmit.isLoading || !formik.isValid || loading
-                          }
+  return (
+    <div className="booking-background-wrapper d-flex align-items-center justify-content-center vh-100">
+      <Container>
+        <Row className="justify-content-center">
+          <Col md={4} sm={6} xs={12}>
+            <Container className="faq-page-white p-4">
+              <form
+                className="form w-100"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  formik.handleSubmit(e);
+                }}
+                noValidate
+                id="kt_login_signin_form"
+              >
+                <Row className="d-flex flex-column align-items-center justify-content-center">
+                  <LoginHeader authToken={authToken} />
+
+                  {formik.status && (
+                    <div
+                      className={`my-3 text-danger ${robotoCondensed.className}`}
+                    >
+                      <div className="alert-text font-weight-bold">
+                        {formik.status}
+                      </div>
+                    </div>
+                  )}
+
+                  <Col>{loginFields}</Col>
+
+                  <Col xs={12} md={6} className="text-center">
+                    {otpFields}
+                  </Col>
+
+                  <Row className="py-4">
+                    <Col xs={12} className="text-center">
+                      <Button
+                        className={`w-100 ${monumentExtendedRegular.className}`}
+                        variant="white"
+                        style={{ border: "none" }}
+                        type="submit"
+                        disabled={
+                          formikSubmit.isLoading || 
+                          !formik.isValid || 
+                          loading ||
+                          (Boolean(authToken) && !Boolean(formik.values.otpValue))
+                        }
+                      >
+                        <LoadingSpinner
+                          loading={formikSubmit.isLoading}
+                          spinnerOnly
+                        />
+                        <span
+                          className={`ps-2 ${monumentExtendedRegular.className}`}
                         >
-                          <LoadingSpinner
-                            loading={formikSubmit.isLoading}
-                            spinnerOnly
-                          />
-                          <span
-                            className={`ps-2 ${monumentExtendedRegular.className}`}
-                          >
-                            {!authToken ? "Next" : "Submit"}
-                          </span>
-                        </Button>
-                      </Col>
-                    </Row>
+                          {!authToken ? "Continue" : "Validate"}
+                        </span>
+                      </Button>
+                    </Col>
                   </Row>
-                </form>
-              </Container>
-            </Col>
-          </Row>
-        </Container>
-        <FloatingButton />
-      </Layout>
+                </Row>
+              </form>
+            </Container>
+          </Col>
+        </Row>
+        <Row className="justify-content-center mt-5">
+          <Col>
+            <Stack
+              direction="horizontal"
+              gap={{ xs: 3, sm: 1, md: 3 }}
+              className="justify-content-center mb-2"
+            >
+              {appData?.config?.FACEBOOK_LINK && (
+                <Link
+                  href={appData?.config.FACEBOOK_LINK}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <KTSVG path="/static/images/icons/socialMedia/fb.svg" />
+                </Link>
+              )}
+
+              {appData?.config?.INSTAGRAM_LINK && (
+                <Link
+                  href={appData?.config.INSTAGRAM_LINK}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <KTSVG path="/static/images/icons/socialMedia/instagram.svg" />
+                </Link>
+              )}
+
+              {appData?.config?.TWITTER_LINK && (
+                <Link
+                  href={appData?.config.TWITTER_LINK}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <KTSVG path="/static/images/icons/socialMedia/twitter.svg" />
+                </Link>
+              )}
+
+              {appData?.config?.TIKTOK_LINK && (
+                <Link
+                  href={appData?.config.TIKTOK_LINK}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <KTSVG path="/static/images/icons/socialMedia/tiktok.svg" />
+                </Link>
+              )}
+
+              {appData?.config?.LINKEDIN_LINK && (
+                <Link
+                  href={appData?.config.LINKEDIN_LINK}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <KTSVG path="/static/images/icons/socialMedia/linkedIn.svg" />
+                </Link>
+              )}
+
+              {appData?.config?.YOUTUBE_LINK && (
+                <Link
+                  href={appData?.config.YOUTUBE_LINK}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <KTSVG path="/static/images/icons/socialMedia/youtube.svg" />
+                </Link>
+              )}
+            </Stack>
+            <Link
+              href="https://solaax.com"
+              target="_blank"
+              className="d-block text-center"
+            >
+              <KTSVG
+                path="/static/icons/solaax.svg"
+                svgClassName="w-100px mx-auto"
+              />
+            </Link>
+            <Link
+              href="/"
+              className="d-block text-center pt-3"
+              style={{ textDecoration: "none" }}
+            >
+              <KTSVG path="/static/images/icons/back.svg" />
+              <span className={`ps-2 ${monumentExtendedRegular.className}`}>
+                HOME
+              </span>
+            </Link>
+          </Col>
+        </Row>
+      </Container>
     </div>
   );
 };
