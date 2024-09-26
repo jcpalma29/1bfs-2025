@@ -72,7 +72,7 @@ export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
         digitNodes.push(
           <span
             className={
-              "form-control form-control-solid mx-1 fs-1 fw-bolder digit-input-item text-uppercase"
+              "form-control form-control-solid mx-1 fs-1 fw-bolder digit-input-item text-uppercase mt-3"
             }
             key={i}
           >
@@ -120,7 +120,8 @@ export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
         className={clsx(
           "digit-input",
           className,
-          `${montserrat.className}`
+          `${montserrat.className}`,
+      
         )}
       >
         <label className="digit-input-label">

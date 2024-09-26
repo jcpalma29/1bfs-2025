@@ -193,13 +193,9 @@ const LoginPage = ({ appData }: PageProps) => {
                     </div>
                   )}
 
-                  <Col>{loginFields}</Col>
+                  {loginFields}
 
-                  <Col xs={12} sm={8} md={6} className="text-center">
-                  <Container>
-                    {otpFields}
-                    </Container>
-                  </Col>
+                  <Container>{otpFields}</Container>
 
                   <Row className="py-3">
                     <Col xs={12} className="text-center">

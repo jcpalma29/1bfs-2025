@@ -15,7 +15,7 @@ export const LoginHeader = ({
     if (authToken) {
       return (
         
-        <div className={`mb-10 ${robotoCondensedBold.className}`}>
+        <div className={` ${robotoCondensedBold.className}`}>
           <h1 className={clsx('text-dark mb-3',)}>
           ENTER ONE-TIME PASSCODE
           </h1>
