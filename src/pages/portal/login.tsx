@@ -172,7 +172,7 @@ const LoginPage = ({ appData }: PageProps) => {
           <Col md={8} sm={10} xs={12}>
             <Container className="faq-page-white p-4">
               <form
-                className="form w-100"
+                className="form w-100 my-3"
                 onSubmit={(e) => {
                   e.preventDefault();
                   formik.handleSubmit(e);
