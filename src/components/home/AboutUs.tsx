@@ -1,73 +1,73 @@
 import { Col, Container, Row } from "react-bootstrap";
 import { PageModel } from "@/data/types/Pages";
 import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
-import { gsap } from "gsap";
-import { useState } from "react";
-import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+// import { gsap } from "gsap";
+// import { useState } from "react";
+// import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
+// import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 interface SectionProps {
   content?: PageModel;
 }
 
 const AboutUs = ({ content }: SectionProps) => {
-  gsap.registerPlugin(ScrollTrigger);
-  const [aboutUsContainerRef, setAboutUsContainerRef] =
-    useState<HTMLElement | null>(null);
+  // gsap.registerPlugin(ScrollTrigger);
+  // const [aboutUsContainerRef, setAboutUsContainerRef] =
+  //   useState<HTMLElement | null>(null);
 
-  useIsomorphicLayoutEffect(() => {
-    const timeline = gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: aboutUsContainerRef,
-          start: "top-=20px bottom-=100px",
-          end: "top+=20px bottom-=200px",
-          scrub: true,
-        },
-      })
-      .fromTo(
-        ".about-us-trigger",
-        {
-          x: "2500",
-          opacity: 0,
-          transformOrigin: "right",
-          transition: "all 0.5s",
-          delay: 2,
-          width: "0%",
-        },
-        {
-          x: "0",
-          width: "100%",
-          opacity: 1,
-          transition: "all 0.5s",
-          delay: 2,
-        }
-      )
-      .fromTo(
-        ".text-item",
-        {
-          x: "-1500",
-          opacity: 0,
-          transformOrigin: "right",
-          transition: "all 1s",
-          duration: 2,
-        },
-        {
-          x: "0",
-          width: "100%",
-          opacity: 1,
-          transition: "all 1s",
-          duration: 2,
-        }
-      );
+  // useIsomorphicLayoutEffect(() => {
+  //   const timeline = gsap
+  //     .timeline({
+  //       scrollTrigger: {
+  //         trigger: aboutUsContainerRef,
+  //         start: "top-=20px bottom-=100px",
+  //         end: "top+=20px bottom-=200px",
+  //         scrub: true,
+  //       },
+  //     })
+  //     .fromTo(
+  //       ".about-us-trigger",
+  //       {
+  //         x: "2500",
+  //         opacity: 0,
+  //         transformOrigin: "right",
+  //         transition: "all 0.5s",
+  //         delay: 2,
+  //         width: "0%",
+  //       },
+  //       {
+  //         x: "0",
+  //         width: "100%",
+  //         opacity: 1,
+  //         transition: "all 0.5s",
+  //         delay: 2,
+  //       }
+  //     )
+  //     .fromTo(
+  //       ".text-item",
+  //       {
+  //         x: "-1500",
+  //         opacity: 0,
+  //         transformOrigin: "right",
+  //         transition: "all 1s",
+  //         duration: 2,
+  //       },
+  //       {
+  //         x: "0",
+  //         width: "100%",
+  //         opacity: 1,
+  //         transition: "all 1s",
+  //         duration: 2,
+  //       }
+  //     );
 
-    return () => {
-      timeline.kill();
-    };
-  }, [aboutUsContainerRef]);
+  //   return () => {
+  //     timeline.kill();
+  //   };
+  // }, [aboutUsContainerRef]);
 
   return (
-    <Container fluid className="p-0 ttt" ref={setAboutUsContainerRef}>
+    <Container fluid className="p-0 ttt">
       <Row>
         <Col
           style={{

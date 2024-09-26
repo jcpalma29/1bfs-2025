@@ -2,21 +2,21 @@ import { PUBLIC_FILE_URL } from "@/config/env";
 import { Partner } from "@/data/types/Partner";
 import { monumentExtendedRegular } from "@/utils/Fonts";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Image } from "react-bootstrap";
 import { Col, Container, Row } from "react-bootstrap";
-import gsap from "gsap";
+// import gsap from "gsap";
 import clsx from "clsx";
-import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
-import ScrollTrigger from "gsap/dist/ScrollTrigger";
+// import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
+// import ScrollTrigger from "gsap/dist/ScrollTrigger";
 
 interface SectionProps {
   partners?: Partner[];
 }
 const OurPartners = ({ partners }: SectionProps) => {
-  gsap.registerPlugin(ScrollTrigger);
-  const [partnerContainerRef, setPartnerContainerRef] =
-    useState<HTMLElement | null>(null);
+  // gsap.registerPlugin(ScrollTrigger);
+  // const [partnerContainerRef, setPartnerContainerRef] =
+  //   useState<HTMLElement | null>(null);
   const renderPartners = useMemo(() => {
     return partners?.map((data, index) => (
       <Col
@@ -50,74 +50,74 @@ const OurPartners = ({ partners }: SectionProps) => {
     ));
   }, [partners]);
 
-  useIsomorphicLayoutEffect(() => {
-    const timeline = gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: ".partner-animation",
-          start: "top-=20px bottom-=150px",
-          end: "top+=20px bottom-=150px",
-          scrub: true,
-        },
-      })
-      .fromTo(
-        ".partner-header",
-        {
-          x: "-2000",
-          opacity: 0,
-          transformOrigin: "right",
-          transition: "all 1s",
-          delay: 2,
-          width: "0%",
-        },
-        {
-          x: "0",
-          width: "100%",
-          opacity: 1,
-          transition: "all 1s",
-          delay: 2,
-        }
-      )
-      .fromTo(
-        ".left-right-logo",
-        {
-          x: "100",
-          opacity: 0,
-          transition: "all 2s",
-          duration: 2,
-        },
-        {
-          x: "0",
-          opacity: 1,
-          transition: "all 2s",
-          duration: 2,
-        }
-      )
-      .fromTo(
-        ".top-bottom-logo",
-        {
-          y: "100",
-          opacity: 0,
-          transition: "all 2s",
-          duration: 0.5,
-        },
-        {
-          y: "0",
-          opacity: 1,
-          transition: "all 2s",
-          duration: 0.5,
-        }
-      );
-    return () => {
-      timeline.kill();
-    };
-  }, [partnerContainerRef]);
+  // useIsomorphicLayoutEffect(() => {
+  //   const timeline = gsap
+  //     .timeline({
+  //       scrollTrigger: {
+  //         trigger: ".partner-animation",
+  //         start: "top-=20px bottom-=150px",
+  //         end: "top+=20px bottom-=150px",
+  //         scrub: true,
+  //       },
+  //     })
+  //     .fromTo(
+  //       ".partner-header",
+  //       {
+  //         x: "-2000",
+  //         opacity: 0,
+  //         transformOrigin: "right",
+  //         transition: "all 1s",
+  //         delay: 2,
+  //         width: "0%",
+  //       },
+  //       {
+  //         x: "0",
+  //         width: "100%",
+  //         opacity: 1,
+  //         transition: "all 1s",
+  //         delay: 2,
+  //       }
+  //     )
+  //     .fromTo(
+  //       ".left-right-logo",
+  //       {
+  //         x: "100",
+  //         opacity: 0,
+  //         transition: "all 2s",
+  //         duration: 2,
+  //       },
+  //       {
+  //         x: "0",
+  //         opacity: 1,
+  //         transition: "all 2s",
+  //         duration: 2,
+  //       }
+  //     )
+  //     .fromTo(
+  //       ".top-bottom-logo",
+  //       {
+  //         y: "100",
+  //         opacity: 0,
+  //         transition: "all 2s",
+  //         duration: 0.5,
+  //       },
+  //       {
+  //         y: "0",
+  //         opacity: 1,
+  //         transition: "all 2s",
+  //         duration: 0.5,
+  //       }
+  //     );
+  //   return () => {
+  //     timeline.kill();
+  //   };
+  // }, [partnerContainerRef]);
 
   return (
     <Container
       fluid
       className="partner-animation px-0"
-      ref={setPartnerContainerRef}
+      // ref={setPartnerContainerRef}
     >
       <Row>
         <Col>
