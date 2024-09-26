@@ -167,7 +167,7 @@ const TicketPage = ({ appData }: PageProps) => {
     {
       code: "002",
       slug: "share",
-      name: "Share",
+      name: "Shared",
     },
   ]
 
