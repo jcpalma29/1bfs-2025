@@ -9,10 +9,6 @@ import { useLoadingState } from "@/hooks/useLoadingState";
 import { TicketTableRowActions } from "./TicketTableRowActions";
 import { TableColumnOptions } from "../TableColumn";
 import { ColumnStyle } from "../constants/ColumnStyle";
-import { ProductTicketTypeColumn } from "./ProductTicketTypeColumn";
-import { TicketDisplayStatusColumn } from "./TicketDisplayStatusColumn";
-import { TicketStatusColumn } from "./TicketStatusColumn";
-import { DateFormatter } from "@/utils/formatter/DateFormatter";
 import { TicketShareModal } from "@/components/modals/TicketShareModal";
 import { useAlerts } from "@/components/alerts/useAlerts";
 import { useModalState } from "@/components/modals/useModalState";
@@ -21,14 +17,18 @@ import { ShareTicket } from "@/redux/axiosCrud";
 export interface TicketTableProps {
   onFilter: (filter: FilterModel) => void;
   data?: GlobalSearchModel<TicketListModel>;
-  onRefresh?: () => void
+  onRefresh?: () => void;
 }
 
-export const TicketTable = ({ onFilter, data, onRefresh }: TicketTableProps) => {
+export const TicketTable = ({
+  onFilter,
+  data,
+  onRefresh,
+}: TicketTableProps) => {
   const [selected, setSelected] = useState<TableRowId[]>([]);
   const { isKeyLoading } = useLoadingState();
-  const {pushError, push} = useAlerts()
-  const [ticketCode, setTicketCode] = useState('')
+  const { pushError, push } = useAlerts();
+  const [ticketCode, setTicketCode] = useState("");
 
   const {
     isOpen: isModalOpen,
@@ -43,36 +43,39 @@ export const TicketTable = ({ onFilter, data, onRefresh }: TicketTableProps) => 
     [isKeyLoading]
   );
 
-  const handleShareTicket = useCallback((ticket: TicketListModel) => {
-    setTicketCode(ticket.code)
-    openModal()
-  }, [openModal]);
+  const handleShareTicket = useCallback(
+    (ticket: TicketListModel) => {
+      setTicketCode(ticket.code);
+      openModal();
+    },
+    [openModal]
+  );
 
-
-  const onShareTicket = useCallback (async(firstName: string, lastName: string, email: string) => {
-    if(ticketCode){
-      try {
-        const payload ={
-          firstName,
-          lastName,
-          email,
-          ticketCode
+  const onShareTicket = useCallback(
+    async (firstName: string, lastName: string, email: string) => {
+      if (ticketCode) {
+        try {
+          const payload = {
+            firstName,
+            lastName,
+            email,
+            ticketCode,
+          };
+          await ShareTicket(payload);
+          hideModal();
+          push({
+            message: `Successfully shared the ticket`,
+            variant: "success",
+            timeout: 3000,
+          });
+          onRefresh?.();
+        } catch (e: any) {
+          pushError(e);
         }
-        await ShareTicket(payload)
-        hideModal()
-        push({
-          message: `Successfully shared the ticket`,
-          variant: "success",
-          timeout: 3000,
-        });
-        onRefresh?.()
-      } catch (e: any) {
-        pushError(e);
       }
-  
-    }
-  }, [hideModal, onRefresh, push, pushError, ticketCode])
-
+    },
+    [hideModal, onRefresh, push, pushError, ticketCode]
+  );
 
   const rowActions = useCallback(
     (data: TicketListModel) => (
@@ -102,8 +105,11 @@ export const TicketTable = ({ onFilter, data, onRefresh }: TicketTableProps) => 
         selection={selected}
         onSelectionChange={setSelected}
       />
-      <TicketShareModal isOpen={isModalOpen} onClose={hideModal} onSubmit={onShareTicket}/>
-
+      <TicketShareModal
+        isOpen={isModalOpen}
+        onClose={hideModal}
+        onSubmit={onShareTicket}
+      />
     </>
   );
 };
@@ -136,16 +142,15 @@ export const columns: TableColumnOptions<TicketListModel>[] = [
     hideable: true,
     // sortable: true,
     cellStyle: ColumnStyle.NAME,
-  
   },
-  {
-    field: "customerEmail",
-    label: "Customer Email",
-    hideable: true,
-    // sortable: true,
-    cellStyle: ColumnStyle.NAME,
-    render: ({data}) => <div>{data.customerEmail.toLocaleLowerCase()} </div>,
-  },
+  // {
+  //   field: "customerEmail",
+  //   label: "Customer Email",
+  //   hideable: true,
+  //   // sortable: true,
+  //   cellStyle: ColumnStyle.NAME,
+  //   render: ({data}) => <div>{data.customerEmail.toLocaleLowerCase()} </div>,
+  // },
   {
     field: "productCategoryName",
     label: "Product Category",
@@ -160,64 +165,64 @@ export const columns: TableColumnOptions<TicketListModel>[] = [
     // sortable: true,
     cellStyle: ColumnStyle.NAME,
   },
-  {
-    field: "status",
-    label: "Status",
-    hideable: true,
-    // sortable: true,
-    render: ({data}) => <TicketStatusColumn data={{status: data.status}} uppercase />,
-  },
-  {
-    field: "statusPortal",
-    label: "Portal Status",
-    hideable: true,
-    // sortable: true,
-    render: ({data}) => (
-      <TicketDisplayStatusColumn data={{displayStatus: data.displayStatus}} uppercase />
-    ),
-  },
-  {
-    field: "startAt",
-    label: "Start Date",
-    sortable: true,
-    hideable: true,
-    type: 'date',
-    render: ({data}) => (
-      <DateFormatter
-        className='text-uppercase text-nowrap'
-      >
-        {data.startedAt}
-      </DateFormatter>
-    ),
-    cellStyle: ColumnStyle.DATE,
-  },
-  {
-    field: "endedAt",
-    label: "End Date",
-    hideable: true,
-    sortable: true,
-    type: 'date',
-    render: ({data}) => (
-      <DateFormatter
-        className='text-uppercase text-nowrap'
-      >
-        {data.endedAt}
-      </DateFormatter>
-    ),
-    cellStyle: ColumnStyle.DATE,
-  },
-  {
-    label: 'Type',
-    field: 'type',
-    hideable: true,
-    // sortable: true,
-    render: ({data}) => <ProductTicketTypeColumn data={{type: data.type}} />,
-  },
-  {
-    field: "qty",
-    label: "QTY",
-    hideable: true,
-    // sortable: true,
-    cellStyle: ColumnStyle.NAME,
-  },
+  // {
+  //   field: "status",
+  //   label: "Status",
+  //   hideable: true,
+  //   // sortable: true,
+  //   render: ({data}) => <TicketStatusColumn data={{status: data.status}} uppercase />,
+  // },
+  // {
+  //   field: "statusPortal",
+  //   label: "Portal Status",
+  //   hideable: true,
+  //   // sortable: true,
+  //   render: ({data}) => (
+  //     <TicketDisplayStatusColumn data={{displayStatus: data.displayStatus}} uppercase />
+  //   ),
+  // },
+  // {
+  //   field: "startAt",
+  //   label: "Start Date",
+  //   sortable: true,
+  //   hideable: true,
+  //   type: 'date',
+  //   render: ({data}) => (
+  //     <DateFormatter
+  //       className='text-uppercase text-nowrap'
+  //     >
+  //       {data.startedAt}
+  //     </DateFormatter>
+  //   ),
+  //   cellStyle: ColumnStyle.DATE,
+  // },
+  // {
+  //   field: "endedAt",
+  //   label: "End Date",
+  //   hideable: true,
+  //   sortable: true,
+  //   type: 'date',
+  //   render: ({data}) => (
+  //     <DateFormatter
+  //       className='text-uppercase text-nowrap'
+  //     >
+  //       {data.endedAt}
+  //     </DateFormatter>
+  //   ),
+  //   cellStyle: ColumnStyle.DATE,
+  // },
+  // {
+  //   label: 'Type',
+  //   field: 'type',
+  //   hideable: true,
+  //   // sortable: true,
+  //   render: ({data}) => <ProductTicketTypeColumn data={{type: data.type}} />,
+  // },
+  // {
+  //   field: "qty",
+  //   label: "QTY",
+  //   hideable: true,
+  //   // sortable: true,
+  //   cellStyle: ColumnStyle.NAME,
+  // },
 ];
