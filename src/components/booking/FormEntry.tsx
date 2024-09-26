@@ -134,7 +134,7 @@ const FormEntry = ({
               <Col className=" text-center">
                 <Button
                   size="lg"
-                  className="btn-action px-5 w-50"
+                  className="btn-action px-5"
                   disabled={productItems === 0}
                   onClick={() => setRegistration(true)}
                 >

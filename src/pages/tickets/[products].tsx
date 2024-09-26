@@ -178,14 +178,24 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
               <Container fluid="xl" className="wizard py-3 my-4">
                 <Row className="gy-4">
                   <Col md={4}>
-                    <div className="cart d-flex flex-grow pt-3 h-100">
+                    <div className="cart d-flex flex-grow pt-2 h-100">
                       <Container
                         fluid="xl"
-                        className="d-flex flex-column justify-content-between"
+                        className="d-flex justify-content-between flex-column"
                       >
-                        <Row className="gy-4">{renderCartItems()}</Row>
                         <Row className="d-flex flex-column">
-                          <Col className="d-flex flex-row justify-content-between cart-total pt-2">
+                          <Row>
+                            <h3 className={`${robotoCondensedBold.className}`}>
+                              TICKET SUMMERY
+                            </h3>
+                          </Row>
+                          <Row className="d-flex flex-column gt-2">
+                            {renderCartItems()}
+                          </Row>
+                        </Row>
+
+                        <Row>
+                          <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total pt-3">
                             <h3 className={`${robotoCondensedBold.className}`}>
                               TOTAL
                             </h3>
