@@ -202,7 +202,7 @@ const LoginPage = ({ appData }: PageProps) => {
                   <Row className="py-4">
                     <Col xs={12} className="text-center">
                       <Button
-                        className="nav-booking"
+                        className="nav-booking btn-lg"
                         size="sm"
                         variant="white"
                         style={{ border: "none" }}
@@ -212,16 +212,15 @@ const LoginPage = ({ appData }: PageProps) => {
                           !formik.isValid ||
                           loading ||
                           (Boolean(authToken) &&
-                            !Boolean(formik.values.otpValue))
+                            !Boolean(formik.values.otpValue)) ||
+                          !Boolean(formik.values.username)
                         }
                       >
                         <LoadingSpinner
                           loading={formikSubmit.isLoading}
                           spinnerOnly
                         />
-                        <span
-                          className={`${robotoCondensed.className}`}
-                        >
+                        <span className={`${robotoCondensed.className}`}>
                           {!authToken ? "Continue" : "Validate"}
                         </span>
                       </Button>
@@ -323,9 +322,14 @@ const LoginPage = ({ appData }: PageProps) => {
             <Link
               href="/"
               className="d-block text-center pt-3"
-              style={{ textDecoration: "none" }}
+              style={{
+                textDecoration: "none",
+              }}
             >
-              <KTSVG path="/static/images/icons/back.svg" />
+              <KTSVG
+                path="/static/images/icons/back.svg"
+                svgClassName="svg-middle"
+              />
               <span className={`ps-2 ${monumentExtendedRegular.className}`}>
                 RETURN TO SITE
               </span>

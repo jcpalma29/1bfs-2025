@@ -15,7 +15,7 @@ export const LoginHeader = ({
     if (authToken) {
       return (
         
-        <div className={`text-center mb-10 ${monumentExtendedRegular.className}`}>
+        <div className={`mb-10 ${monumentExtendedRegular.className}`}>
           <h2 className={clsx('text-dark mb-3',)}>
             Enter OTP
           </h2>
@@ -28,8 +28,8 @@ export const LoginHeader = ({
       )
     } else {
       return (
-        <div className={`text-center mb-10 ${robotoCondensedBold.className}`}>
-          <h1 className="text-dark mb-3">Sign In</h1>
+        <div className={`mb-10 ${robotoCondensedBold.className}`}>
+          <h1 className="text-dark mb-3">SIGN IN</h1>
           {/* <div className="text-gray-400 fw-bold fs-4">Enter email</div> */}
         </div>
       )
