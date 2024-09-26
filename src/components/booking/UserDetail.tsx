@@ -58,7 +58,7 @@ const UserDetail = ({
               <Col
                 xs={12}
                 sm={8}
-                className="offset-xs-4 offset-md-2 text-center py-5"
+                className="offset-xs-4 offset-sm-2 text-center py-5"
               >
                 {user?.photo ? (
                   <Image
@@ -77,7 +77,7 @@ const UserDetail = ({
               <Col
                 xs={12}
                 sm={8}
-                className="offset-xs-4 offset-md-2 text-center pb-3"
+                className="offset-xs-4 offset-sm-2 text-center pb-3"
               >
                 <h4 className={`${robotoCondensedBold.className}`}>
                   {`${user?.firstName} ${user?.lastName}`}
@@ -88,7 +88,7 @@ const UserDetail = ({
               <Col
                 xs={12}
                 sm={8}
-                className="offset-xs-4 offset-md-2 text-center"
+                className="offset-xs-4 offset-sm-2 text-center"
               >
                 <Button
                   size="lg"
