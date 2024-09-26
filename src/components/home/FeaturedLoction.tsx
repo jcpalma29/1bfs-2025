@@ -1,18 +1,18 @@
 import { Location } from "@/data/types/Location";
-import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
+// import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
 import clsx from "clsx";
 import { useCallback, useMemo, useState } from "react";
 import { Accordion, Col, Collapse, Container, Row } from "react-bootstrap";
-import { gsap } from "gsap";
+// import { gsap } from "gsap";
 interface SectionProps {
   locations?: Location[];
 }
 
-const FeaturedLocation = ({locations}: SectionProps) => {
+const FeaturedLocation = ({ locations }: SectionProps) => {
   const [eventKey, setEventKey] = useState<string>("technology");
-  const [exploreContainerRef, setExploreContainerRef] =
-    useState<HTMLElement | null>(null);
+  // const [exploreContainerRef, setExploreContainerRef] =
+  //   useState<HTMLElement | null>(null);
   const mobileAccordionContent = useMemo((): JSX.Element[] | null => {
     return locations
       ? locations?.map((_location: Location, i) => (
@@ -95,65 +95,65 @@ const FeaturedLocation = ({locations}: SectionProps) => {
     [locations]
   );
 
-  useIsomorphicLayoutEffect(() => {
-    const timeline = gsap
-      .timeline({
-        defaults: {
-          duration: 1,
-        },
-        scrollTrigger: {
-          trigger: exploreContainerRef,
-          start: "top-=20px bottom-=200px",
-          end: "top+=20px bottom-=200px",
-          scrub: true,
-        },
-      })
-      .fromTo(
-        ".feat-trigger",
-        {
-          x: "-2000",
-          opacity: 0,
-          transformOrigin: "left",
-          transition: "all 0.5s",
-          duration: 2,
-          width: "0%",
-        },
-        {
-          x: "0",
-          width: "100%",
-          opacity: 1,
-          transition: "all 0.5s",
-          duration: 2,
-        }
-      )
-      .fromTo(
-        ".right-to-left",
-        {
-          x: "2000",
-          opacity: 0,
-          transformOrigin: "right",
-          transition: "all 1s",
-          duration: 2,
-        },
-        {
-          x: "0",
-          width: "100%",
-          opacity: 1,
-          transition: "all 1s",
-          duration: 2,
-        }
-      );
+  // useIsomorphicLayoutEffect(() => {
+  //   const timeline = gsap
+  //     .timeline({
+  //       defaults: {
+  //         duration: 1,
+  //       },
+  //       scrollTrigger: {
+  //         trigger: exploreContainerRef,
+  //         start: "top-=20px bottom-=200px",
+  //         end: "top+=20px bottom-=200px",
+  //         scrub: true,
+  //       },
+  //     })
+  //     .fromTo(
+  //       ".feat-trigger",
+  //       {
+  //         x: "-2000",
+  //         opacity: 0,
+  //         transformOrigin: "left",
+  //         transition: "all 0.5s",
+  //         duration: 2,
+  //         width: "0%",
+  //       },
+  //       {
+  //         x: "0",
+  //         width: "100%",
+  //         opacity: 1,
+  //         transition: "all 0.5s",
+  //         duration: 2,
+  //       }
+  //     )
+  //     .fromTo(
+  //       ".right-to-left",
+  //       {
+  //         x: "2000",
+  //         opacity: 0,
+  //         transformOrigin: "right",
+  //         transition: "all 1s",
+  //         duration: 2,
+  //       },
+  //       {
+  //         x: "0",
+  //         width: "100%",
+  //         opacity: 1,
+  //         transition: "all 1s",
+  //         duration: 2,
+  //       }
+  //     );
 
-    return () => {
-      timeline.kill();
-    };
-  }, [exploreContainerRef]);
+  //   return () => {
+  //     timeline.kill();
+  //   };
+  // }, [exploreContainerRef]);
 
   return (
     <Container
       fluid
       className="feat-trigger px-0 bg-track-color"
-      ref={setExploreContainerRef}
+      // ref={setExploreContainerRef}
     >
       <Row className="right-to-left">
         <Col>
