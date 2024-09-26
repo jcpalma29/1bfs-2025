@@ -3,7 +3,6 @@
   --fs-4: calc(0.7rem + 0.5vw) !important;
   --fs-5: calc(0.55rem + 0.6vw) !important;
   &.show {
-    width: 100vw !important;
     background-image: url("../../../public/static/images/offcanvas-bg.png");
     object-fit: contain;
     background-repeat: no-repeat;
