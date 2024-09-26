@@ -143,7 +143,7 @@ const LoginPage = ({ appData }: PageProps) => {
       <div className={clsx({ "d-none": !isShown })}>
         <DigitInput
           ref={otpInputRef}
-          className="mt-5"
+          className="mx-auto mw-500px"
           value={formik.values.otpValue}
           onChange={handleOtpChange}
           length={OTP_LENGTH}
@@ -202,8 +202,8 @@ const LoginPage = ({ appData }: PageProps) => {
                   <Row className="py-4">
                     <Col xs={12} className="text-center">
                       <Button
-                        className="nav-booking btn-lg"
-                        size="sm"
+                        className="nav-booking"
+                        size="lg"
                         variant="white"
                         style={{ border: "none" }}
                         type="submit"
@@ -221,7 +221,7 @@ const LoginPage = ({ appData }: PageProps) => {
                           spinnerOnly
                         />
                         <span className={`${robotoCondensed.className}`}>
-                          {!authToken ? "Continue" : "Validate"}
+                          {!authToken ? "CONTINUE" : "VALIDATE"}
                         </span>
                       </Button>
                     </Col>
@@ -238,12 +238,14 @@ const LoginPage = ({ appData }: PageProps) => {
             >
               CONTACT & FOLLOW
             </h5>
-            <Link
-              href="mailto:Hello@1billionsummit.com"
-              className={`text-white text-decoration-none ${robotoCondensed.className}`}
-            >
-              Hello@1billionsummit.com
-            </Link>
+            <div className="mb-3">
+              <Link
+                href="mailto:Hello@1billionsummit.com"
+                className={`text-white text-decoration-none ${robotoCondensed.className}`}
+              >
+                Hello@1billionsummit.com
+              </Link>
+            </div>
             <Stack
               direction="horizontal"
               gap={{ xs: 3, sm: 1, md: 3 }}

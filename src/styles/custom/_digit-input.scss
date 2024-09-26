@@ -6,12 +6,11 @@
 
   .digit-input-label {
     display: flex;
-    justify-content: center;
+    justify-content: space-around;
 
     .digit-input-item {
-      min-width: 3.5rem;
+      min-width: 4rem;
       text-align: center;
-      font-size: 1.5rem;
 
       .digit-input-item__value {
         &--focused {

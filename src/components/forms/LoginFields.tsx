@@ -42,7 +42,7 @@ export const LoginFields = ({ formik }: LoginFieldsProps) => {
             autoComplete="off"
           />
           {formik.touched.username && formik.errors.username && (
-            <div className={`fv-plugins-message-container ${robotoCondensed.className}`}>
+            <div className={`fv-plugins-message-container text-danger ${robotoCondensed.className}`}>
               <div className="fv-help-block">
                 <span role="alert">{formik.errors.username}</span>
               </div>

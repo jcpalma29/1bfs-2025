@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { monumentExtendedRegular, robotoCondensedBold } from "@/utils/Fonts"
+import { monumentExtendedRegular, robotoCondensed, robotoCondensedBold } from "@/utils/Fonts"
 import clsx from "clsx"
 
 interface LoginHeaderProps {
@@ -15,12 +15,12 @@ export const LoginHeader = ({
     if (authToken) {
       return (
         
-        <div className={`mb-10 ${monumentExtendedRegular.className}`}>
+        <div className={`mb-10 ${robotoCondensedBold.className}`}>
           <h2 className={clsx('text-dark mb-3',)}>
-            Enter OTP
+            ENTER OTP
           </h2>
           <div
-            className={`text-gray-400 fw-bold fs-6 ${monumentExtendedRegular.className}`}
+            className={`text-gray-400 fs-3 ${robotoCondensed.className}`}
           >
             Check your email for the OTP
           </div>

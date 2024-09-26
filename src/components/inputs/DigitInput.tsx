@@ -6,20 +6,21 @@ import {
   useCallback,
   useEffect,
   useMemo,
-} from "react"
-import clsx from "clsx"
-import { useBooleanState } from "@/hooks/useBooleanState"
-import { PASSWORD_DOT } from "./PinInput"
-import { Validators } from "@/utils/Validators"
+} from "react";
+import clsx from "clsx";
+import { useBooleanState } from "@/hooks/useBooleanState";
+import { PASSWORD_DOT } from "./PinInput";
+import { Validators } from "@/utils/Validators";
+import { robotoCondensedBold } from "@/utils/Fonts";
 
 export interface DigitInputProps {
-  length: number
-  value: string
-  onChange: (value: string) => void
-  disabled?: boolean
-  className?: string
-  isAlphaNumeric?: boolean
-  shouldAutoFocus?: boolean
+  length: number;
+  value: string;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+  className?: string;
+  isAlphaNumeric?: boolean;
+  shouldAutoFocus?: boolean;
 }
 
 export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
@@ -39,35 +40,35 @@ export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
       enableState: onFocus,
       disableState: onBlur,
       state: isFocused,
-    } = useBooleanState(false)
+    } = useBooleanState(false);
 
     const isItemFocused = useCallback(
       (index: number) => {
-        const isItemFocused = value.length === index && isFocused
-        return isItemFocused
+        const isItemFocused = value.length === index && isFocused;
+        return isItemFocused;
       },
       [isFocused, value.length]
-    )
+    );
 
     const getValue = useCallback(
       (index: number, isItemFocused: boolean) => {
-        const itemValue = value[index]
+        const itemValue = value[index];
         if (itemValue) {
-          return itemValue
+          return itemValue;
         } else if (isItemFocused) {
-          return "-"
+          return "-";
         } else {
-          return PASSWORD_DOT
+          return PASSWORD_DOT;
         }
       },
       [value]
     );
 
     const digits = useMemo(() => {
-      const digitNodes: ReactNode[] = []
+      const digitNodes: ReactNode[] = [];
 
       for (let i = 0; i < length; i++) {
-        const isFocused = isItemFocused(i)
+        const isFocused = isItemFocused(i);
         digitNodes.push(
           <span
             className={
@@ -83,39 +84,45 @@ export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
               {getValue(i, isFocused)}
             </span>
           </span>
-        )
+        );
       }
 
-      return digitNodes
-    }, [getValue, isItemFocused, length])
+      return digitNodes;
+    }, [getValue, isItemFocused, length]);
 
     const handleChange = useCallback(
       (e: ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value
+        const value = e.target.value;
         if (isAlphaNumeric) {
           if (value.length <= length) {
-            onChange(value)
+            onChange(value);
           }
         } else {
           if (
             Validators.WHOLE_NUMBER_REGEX.test(value) &&
             value.length <= length
           ) {
-            onChange(value)
+            onChange(value);
           }
         }
       },
       [isAlphaNumeric, length, onChange]
-    )
+    );
 
     useEffect(() => {
       if (shouldAutoFocus && ref && typeof ref === "object" && ref.current) {
-        ref.current.focus()
+        ref.current.focus();
       }
-    }, [shouldAutoFocus, ref])
+    }, [shouldAutoFocus, ref]);
 
     return (
-      <div className={clsx("digit-input", className)}>
+      <div
+        className={clsx(
+          "digit-input",
+          className,
+          `${robotoCondensedBold.className}`
+        )}
+      >
         <label className="digit-input-label">
           {digits}
           <input
@@ -123,13 +130,13 @@ export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
             onFocus={onFocus}
             onBlur={onBlur}
             disabled={disabled}
-            className={clsx('digit-hidden-input', 'form-control-custom')}
+            className={clsx("digit-hidden-input", "form-control-custom")}
             type={isAlphaNumeric ? "string" : "number"}
             onChange={handleChange}
             value={value}
           />
         </label>
       </div>
-    )
+    );
   }
-)
+);
