@@ -138,7 +138,7 @@ export const NavHeader = () => {
         )}
         {currentPathName !== "/tickets" && (
           <Nav.Link href="/tickets">
-            <Button className="nav-booking" size="sm">
+            <Button className="nav-booking" size="lg">
               <span className={`${robotoCondensed.className}`}>
                 BOOK YOUR TICKET
               </span>
@@ -156,14 +156,14 @@ export const NavHeader = () => {
               {user?.photo ? (
                 <Image
                   alt={user?.name}
-                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=34&h=34`}
+                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40`}
                   fluid
                   roundedCircle
-                  className="avatar-img wh-34px"
+                  className="avatar-img wh-40px"
                 />
               ) : (
                 <div
-                  className={`avatar-code wh-34px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
+                  className={`avatar-code wh-40px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
                 >
                   {user?.avatarCode}
                 </div>
