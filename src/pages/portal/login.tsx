@@ -197,7 +197,7 @@ const LoginPage = ({ appData }: PageProps) => {
 
                   <Container>{otpFields}</Container>
 
-                  <Row className="py-3">
+                  <Row className="py-3 mt-4">
                     <Col xs={12} className="text-center">
                       <Button
                         className="nav-booking"
