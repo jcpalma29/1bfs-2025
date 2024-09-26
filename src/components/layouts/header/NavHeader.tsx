@@ -61,7 +61,7 @@ export const NavHeader = () => {
           <Nav.Link
             href="/portal/login"
             className={`${robotoCondensed.className}`}
-            active={currentPathName === "/login"}
+            active={currentPathName === "/portal/login"}
           >
             Login
           </Nav.Link>
