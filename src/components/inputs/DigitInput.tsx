@@ -11,7 +11,7 @@ import clsx from "clsx";
 import { useBooleanState } from "@/hooks/useBooleanState";
 import { PASSWORD_DOT } from "./PinInput";
 import { Validators } from "@/utils/Validators";
-import { robotoCondensedBold } from "@/utils/Fonts";
+import {  montserrat} from "@/utils/Fonts";
 
 export interface DigitInputProps {
   length: number;
@@ -120,7 +120,7 @@ export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
         className={clsx(
           "digit-input",
           className,
-          `${robotoCondensedBold.className}`
+          `${montserrat.className}`
         )}
       >
         <label className="digit-input-label">
