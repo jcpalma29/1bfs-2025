@@ -16,9 +16,9 @@ export const LoginHeader = ({
       return (
         
         <div className={`mb-10 ${robotoCondensedBold.className}`}>
-          <h2 className={clsx('text-dark mb-3',)}>
+          <h1 className={clsx('text-dark mb-3',)}>
             ENTER OTP
-          </h2>
+          </h1>
           <div
             className={`text-gray-400 fs-3 ${robotoCondensed.className}`}
           >
