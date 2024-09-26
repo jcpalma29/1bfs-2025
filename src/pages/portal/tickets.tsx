@@ -36,8 +36,9 @@ const TicketPage = ({ appData }: PageProps) => {
   const [eventKey, setEventKey] = useState<string>("tickets");
   const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>();
   const [currentTableKey, setTableKey] = useState("001");
+  const [pageLoad, setPageLoad] = useState<boolean>(true);
   const router = useRouter();
-  const auth = useSelector((state: RootState) => state.auth.auth);
+  const auth = useSelector((state: RootState) => state.auth?.auth);
   const { pushError } = useAlerts();
 
   const INITIAL_FILTERS: FilterModel = {
@@ -77,9 +78,9 @@ const TicketPage = ({ appData }: PageProps) => {
 
   useEffect(() => {
     if (!auth?.token) {
-      router.push("/portal/login");
+      router.push("/");
       return;
-    }
+    } else setPageLoad(false);
 
     const appliedFilter = {
       ...filter,
@@ -129,11 +130,11 @@ const TicketPage = ({ appData }: PageProps) => {
           `c-accordion-item-ticket bg-${_table.slug?.toLowerCase()}`,
           `${
             eventKey === _table.slug?.toLowerCase() && "active"
-          } p-0 align-items-center justify-content-center`
+          } px-0 align-items-center justify-content-center`
         )}
       >
         <div
-          className="c-accordion-body d-flex flex-column justify-content-center px-3"
+          className="c-accordion-body d-flex flex-column justify-content-center"
           aria-controls={`expand-key-${_table.slug?.toLowerCase()}`}
           aria-expanded={eventKey === _table.slug?.toLowerCase()}
           onClick={() =>
@@ -143,20 +144,21 @@ const TicketPage = ({ appData }: PageProps) => {
           <h1
             className={`text-white text-uppercase ${
               eventKey === _table.slug.toLowerCase() ? "d-block" : "d-none"
-            } mb-0 d-lg-block d-md-block d-sm-block d-xl-block  ${
+            } mb-0 d-lg-block d-md-block d-sm-block d-xl-block px-3 ${
               robotoCondensed.className
             }`}
           >
             {_table.name}
           </h1>
-
-          <KTSVG
-            path={`/static/icons/${_table.slug.toLowerCase()}.svg`}
-            svgClassName="h-40 w-40  text-white text-center align-items-center justify-content-center d-flex mx-3"
-            className={`${
-              eventKey === _table.slug.toLowerCase() ? "d-none" : "d-block"
-            } d-lg-none d-md-none d-sm-none`}
-          />
+          <div className="d-flex flex-row justify-content-center w-100">
+            <KTSVG
+              path={`/static/icons/${_table.slug.toLowerCase()}.svg`}
+              svgClassName="h-40 w-40  text-white text-center align-items-center justify-content-center d-flex mx-3"
+              className={`${
+                eventKey === _table.slug.toLowerCase() ? "d-none" : "d-block"
+              } d-lg-none d-md-none d-sm-none`}
+            />
+          </div>
         </div>
       </Col>
     ));
@@ -210,12 +212,25 @@ const TicketPage = ({ appData }: PageProps) => {
           </Row>
           <Row>
             <Col>
-              <Container className="p-4 my-5" fluid="xl">
-                <Row className="c-accordion">{renderAccordionHeadings()}</Row>
-                <Row>
-                  <Col className="table-card">{renderTables()}</Col>
-                </Row>
-              </Container>
+              {pageLoad ? (
+                <Container
+                  fluid="xl"
+                  className="justify-content-center align-items-center flex-grow-1 d-flex mb-5 h-50px"
+                >
+                  <Row>
+                    <Col>
+                      <h1 className="circle-loader" />
+                    </Col>
+                  </Row>
+                </Container>
+              ) : (
+                <Container className="my-5" fluid="xl">
+                  <Row className="c-accordion">{renderAccordionHeadings()}</Row>
+                  <Row>
+                    <Col className="table-card mx-0">{renderTables()}</Col>
+                  </Row>
+                </Container>
+              )}
             </Col>
           </Row>
         </Container>

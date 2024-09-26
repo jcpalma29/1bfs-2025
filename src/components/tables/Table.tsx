@@ -261,62 +261,6 @@ export const Table = <T extends Record<string, any>>({
     return null;
   }, [selectionAllState]);
 
-  const isGroupSelected = useCallback(
-    (group: GroupedTableData<T>) => {
-      if (selection && group.data.length) {
-        let allSelected = true;
-        let someSelected = false;
-
-        group.data.forEach((item, index) => {
-          const id = idExtractor(item, index);
-          const selected = selection.includes(id);
-          if (selected) {
-            someSelected = true;
-          } else {
-            allSelected = false;
-          }
-        });
-
-        if (allSelected) {
-          return true;
-        }
-        if (someSelected) {
-          return null;
-        }
-      }
-      return false;
-    },
-    [idExtractor, selection]
-  );
-
-  const getGroupSelectHandler = useCallback(
-    (group: GroupedTableData<T>) => {
-      if (selection && onSelectionChange) {
-        return () => {
-          const ids = group.data.map((item, index) => idExtractor(item, index));
-          if (isGroupSelected(group)) {
-            onSelectionChange(selection.filter((item) => !ids.includes(item)));
-          } else {
-            const newIds = ids.reduce(
-              (acc, id) => {
-                const isSelected = acc.some(
-                  (selectedItem) => selectedItem === id
-                );
-                if (!isSelected) {
-                  acc.push(id);
-                }
-                return acc;
-              },
-              [...selection]
-            );
-            onSelectionChange(newIds);
-          }
-        };
-      }
-    },
-    [selection, onSelectionChange, isGroupSelected, idExtractor]
-  );
-
   const emptyRow = useMemo(() => {
     let colSpan = columns.length;
     if (actions) {
@@ -534,8 +478,6 @@ export const Table = <T extends Record<string, any>>({
     isRowChecked,
     isAllCheckBoxDisabled,
     selection,
-    isGroupSelected,
-    getGroupSelectHandler,
     groupDataHasData,
     isColumnHidden,
     getGroupedRowColumn,

@@ -1,11 +1,14 @@
-import { Button, Col, Container, Row, Stack } from "react-bootstrap";
+import { Button, Col, Container, Row, Spinner, Stack } from "react-bootstrap";
 import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FormikContextType, useFormik } from "formik";
 import { useFormikLogin } from "@/hooks/useFormikLogin";
 import { LoginHeader } from "@/components/forms/LoginHeader";
-import { monumentExtendedRegular, robotoCondensed } from "@/utils/Fonts";
-import { LoadingSpinner } from "@/components/LoadingSpinner";
+import {
+  monumentExtendedRegular,
+  robotoCondensed,
+  robotoCondensedBold,
+} from "@/utils/Fonts";
 import * as Yup from "yup";
 import clsx from "clsx";
 import { DigitInput } from "@/components/inputs/DigitInput";
@@ -164,13 +167,13 @@ const LoginPage = ({ appData }: PageProps) => {
         <Row className="justify-content-center">
           <Col xs={12} sm={10} md={8} className="mb-5 pt-3">
             <Link href="/" className="d-block text-center">
-              <KTSVG path="/static/icons/logo.svg" svgClassName="h-50 w-50" />
+              <KTSVG path="/static/icons/logo.svg" svgClassName="w-150px" />
             </Link>
           </Col>
         </Row>
         <Row className="justify-content-center">
           <Col md={8} sm={10} xs={12}>
-            <Container className="page-white p-4">
+            <Container className="page-white p-4 mw-500px">
               <form
                 className="form w-100 my-3"
                 onSubmit={(e) => {
@@ -200,7 +203,7 @@ const LoginPage = ({ appData }: PageProps) => {
                   <Row className="py-3 mt-4">
                     <Col xs={12} className="text-center">
                       <Button
-                        className="nav-booking"
+                        className="nav-booking mw-220px"
                         size="lg"
                         variant="white"
                         style={{ border: "none" }}
@@ -214,11 +217,17 @@ const LoginPage = ({ appData }: PageProps) => {
                           !Boolean(formik.values.username)
                         }
                       >
-                        <LoadingSpinner
-                          loading={formikSubmit.isLoading}
-                          spinnerOnly
-                        />
-                        <span className={`${robotoCondensed.className}`}>
+                        {loading && (
+                          <Spinner
+                            className="me-2"
+                            animation="grow"
+                            size="sm"
+                            variant="primary"
+                          />
+                        )}
+                        <span
+                          className={`${robotoCondensedBold.className} fs-5`}
+                        >
                           {!authToken ? "CONTINUE" : "VALIDATE"}
                         </span>
                       </Button>
@@ -246,7 +255,7 @@ const LoginPage = ({ appData }: PageProps) => {
             </div>
             <Stack
               direction="horizontal"
-              gap={{ xs: 3, sm: 1, md: 3 }}
+              gap={3}
               className="justify-content-center mb-2"
             >
               {appData?.config?.FACEBOOK_LINK && (
@@ -309,31 +318,35 @@ const LoginPage = ({ appData }: PageProps) => {
                 </Link>
               )}
             </Stack>
-            <Link
-              href="https://solaax.com"
-              target="_blank"
-              className="d-block text-center"
-            >
-              <KTSVG
-                path="/static/icons/solaax.svg"
-                svgClassName="w-100px mx-auto"
-              />
-            </Link>
-            <Link
-              href="/"
-              className="d-block text-center pt-3"
-              style={{
-                textDecoration: "none",
-              }}
-            >
-              <KTSVG
-                path="/static/images/icons/back.svg"
-                svgClassName="svg-middle"
-              />
-              <span className={`ps-2 ${monumentExtendedRegular.className}`}>
-                RETURN TO SITE
-              </span>
-            </Link>
+            <div className="mb-5">
+              <Link
+                href="https://solaax.com"
+                target="_blank"
+                className="text-center"
+              >
+                <KTSVG
+                  path="/static/icons/solaax.svg"
+                  svgClassName="w-100px mx-auto"
+                />
+              </Link>
+            </div>
+            <div className="pt-5">
+              <Link
+                href="/"
+                className="text-center pt-3 mt-5"
+                style={{
+                  textDecoration: "none",
+                }}
+              >
+                <KTSVG
+                  path="/static/images/icons/back.svg"
+                  svgClassName="svg-middle"
+                />
+                <span className={`ps-2 ${monumentExtendedRegular.className}`}>
+                  GO BACK
+                </span>
+              </Link>
+            </div>
           </Col>
         </Row>
       </Container>

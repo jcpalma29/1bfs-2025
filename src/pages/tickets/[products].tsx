@@ -185,7 +185,9 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                       >
                         <Row className="d-flex flex-column mb-4">
                           <Col>
-                            <h3 className={`${robotoCondensedBold.className}`}>
+                            <h3
+                              className={`${robotoCondensedBold.className} mt-2`}
+                            >
                               TICKET SUMMARY
                             </h3>
                           </Col>

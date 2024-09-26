@@ -1,4 +1,4 @@
-import { Button, Col, Container, Row, Stack } from "react-bootstrap";
+import { Button, Col, Container, Row, Spinner, Stack } from "react-bootstrap";
 import { TextInput } from "../textInput/TextInput";
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
 import { MobileNumberInput } from "../inputs/MobileNumberInput";
@@ -13,7 +13,6 @@ import { AvatarImageInput } from "../inputs/AvatarImageInput";
 import clsx from "clsx";
 import { ImageInputValue } from "../inputs/FileInput/ImageInputValue";
 import { useFormikTextInputHelpers } from "@/hooks/useFormikTextInputHelpers";
-import { LoadingSpinner } from "../LoadingSpinner";
 import { useAlerts } from "../alerts/useAlerts";
 import { SignUpCustomer } from "@/redux/axiosCrud";
 import { FormStep } from "@/data/types/Booking";
@@ -23,6 +22,7 @@ interface ComponentProps {
   setCurrentStep: (value: SetStateAction<FormStep>) => void;
   productItems: number;
   setAuthToken: (token: string) => void;
+  backToLogin: (value: boolean) => void;
 }
 
 const FormRegister = ({
@@ -30,6 +30,7 @@ const FormRegister = ({
   setCurrentStep,
   productItems,
   setAuthToken,
+  backToLogin,
 }: ComponentProps) => {
   const { pushError } = useAlerts();
   const [isLoading, setIsLoading] = useState(false);
@@ -180,17 +181,34 @@ const FormRegister = ({
             </Row>
           </Container>
         </Col>
-        <Col xs={12} className="text-right">
+        <Col xs={12} className="text-right mt-5">
           <Button
             size="lg"
-            className="btn-action px-5"
+            variant="default"
+            className="me-3 d-none"
+            onClick={() => backToLogin(false)}
+          >
+            <span className={`${robotoCondensed.className}`}>CANCEL</span>
+          </Button>
+          <Button
+            size="lg"
+            className="nav-booking px-5 mw-220px"
             disabled={
               !regformik.isValid || regformik.isSubmitting || productItems === 0
             }
             onClick={handleClickRegister}
           >
-            <LoadingSpinner loading={isLoading} spinnerOnly />
-            REGISTER
+            {isLoading && (
+              <Spinner
+                className="me-2"
+                animation="grow"
+                size="sm"
+                variant="primary"
+              />
+            )}
+            <span className={`${robotoCondensedBold.className} fs-5`}>
+              REGISTER
+            </span>
           </Button>
         </Col>
       </Row>
