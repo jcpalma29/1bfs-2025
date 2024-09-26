@@ -157,7 +157,7 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
   const renderCartItems = useCallback(() => {
     return cartItems.map((product: CartItem, idx: number) => {
       return (
-        <Col key={idx} className={`${idx === 0 && "pt-3"}`}>
+        <Col key={idx} className={`${idx === 0 && "pt-3"} pe-0`}>
           {renderItem(product)}
         </Col>
       );
@@ -189,7 +189,7 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                               TICKET SUMMARY
                             </h3>
                           </Row>
-                          <Row className="d-flex flex-column gt-2">
+                          <Row className="d-flex flex-column gt-2 pe-0">
                             {renderCartItems()}
                           </Row>
                         </Row>
