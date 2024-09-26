@@ -25,6 +25,7 @@
 @import "./custom/helpers";
 @import "./custom/cart";
 @import "./custom/wizard";
+@import "./custom/loader";
 
 html,
 body,
@@ -138,6 +139,9 @@ a:hover {
   min-height: 100vh;
 }
 
+.mw-220px {
+  min-width: 220px !important;
+}
 .mw-500px {
   max-width: 500px !important;
 }
@@ -269,8 +273,8 @@ video {
 }
 
 .avatar-img {
-  height: 60px !important;
-  width: 60px !important;
+  height: 70px !important;
+  width: 70px !important;
   border: 2px solid var(--bs-body-color);
   padding: 2px;
   &.wh-40px {
@@ -280,13 +284,13 @@ video {
 }
 
 .avatar-code {
-  height: 60px !important;
-  width: 60px !important;
+  height: 70px !important;
+  width: 70px !important;
   border: 2px solid var(--bs-body-color);
   padding: 2px;
   background: var(--linear-content-45);
   color: #fff;
-  font-size: 24px;
+  font-size: 28px;
   &.wh-40px {
     height: 40px !important;
     width: 40px !important;
@@ -298,6 +302,21 @@ video {
 .offcanvas-user-link {
   display: none !important;
 }
+
+.page-white {
+  --linear-1b-fade-180: linear-gradient(
+    360deg,
+    #12f92e,
+    #00d3a4 17.18%,
+    #01a9c5 59.06%,
+    #017fe6
+  );
+
+  background-color: #fff;
+  border-radius: 10px;
+  background: var(--linear-economy-45);
+}
+
 @media (max-width: 991px) {
   .navbar-expand-lg .hide-data-toggle {
     display: none;

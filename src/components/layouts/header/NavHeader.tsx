@@ -36,7 +36,7 @@ export const NavHeader = () => {
   const handleLogout = useCallback(() => {
     handleHideCanvas();
     dispatch(actions.logout());
-    router.push("/portal/login");
+    router.replace("/");
   }, [dispatch, router]);
 
   const renderAvatar = useMemo(() => {
@@ -46,16 +46,16 @@ export const NavHeader = () => {
           {user?.photo ? (
             <Image
               alt={user?.name}
-              src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=60&h=60`}
+              src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=80&h=80`}
               fluid
               roundedCircle
-              className="mb-3 avatar-img"
+              className="avatar-img"
             />
           ) : (
             <div
               className={`avatar-code align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
             >
-              {user.avatarCode}
+              {user?.avatarCode}
             </div>
           )}
           <div>
@@ -83,13 +83,15 @@ export const NavHeader = () => {
     return (
       <Nav className="align-items-center">
         <div className="avatar-img-container">{renderAvatar}</div>
-        <Nav.Link
-          href={"/portal/tickets"}
-          className={`${robotoCondensed.className} offcanvas-user-link`}
-          active={currentPathName === "/portal/tickets"}
-        >
-          MY TICKETS
-        </Nav.Link>
+        {token && (
+          <Nav.Link
+            href={"/portal/tickets"}
+            className={`${robotoCondensed.className} offcanvas-user-link`}
+            active={currentPathName === "/portal/tickets"}
+          >
+            MY TICKETS
+          </Nav.Link>
+        )}
         <Nav.Link
           href="/sponsors"
           className={`${robotoCondensed.className}`}
@@ -163,7 +165,7 @@ export const NavHeader = () => {
                 <div
                   className={`avatar-code wh-40px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
                 >
-                  {user.avatarCode}
+                  {user?.avatarCode}
                 </div>
               )}
             </Nav.Link>
@@ -178,7 +180,7 @@ export const NavHeader = () => {
         )}
       </Nav>
     );
-  }, [token, currentPathName, handleLogout]);
+  }, [token, renderAvatar, user, currentPathName, handleLogout]);
 
   return (
     <>

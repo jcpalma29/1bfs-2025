@@ -1,4 +1,3 @@
-
 // import { OrDivider } from "@/utils/OrDivider";
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
 import clsx from "clsx";
@@ -11,17 +10,19 @@ interface LoginFieldsProps {
 }
 
 export interface FormikProps {
-    username: string;
-    otpValue: string;
-  }
-  
+  username: string;
+  otpValue: string;
+}
+
 export const LoginFields = ({ formik }: LoginFieldsProps) => {
   // const { registerSubmit, setClickedRegister } = useAuthStepperState();
   return useMemo(() => {
     return (
       <>
         <div className="fv-row mb-10">
-          <label className={`form-label fs-6 fw-bolder text-dark ${robotoCondensedBold.className}`}>
+          <label
+            className={`form-label fs-5 text-dark ${robotoCondensedBold.className}`}
+          >
             Email
           </label>
           <input
@@ -35,14 +36,16 @@ export const LoginFields = ({ formik }: LoginFieldsProps) => {
               {
                 "is-valid": formik.touched.username && !formik.errors.username,
               },
-             ` ${robotoCondensed.className}`
+              ` ${robotoCondensed.className}`
             )}
             type="text"
             name="username"
             autoComplete="off"
           />
           {formik.touched.username && formik.errors.username && (
-            <div className={`fv-plugins-message-container text-danger ${robotoCondensed.className}`}>
+            <div
+              className={`fv-plugins-message-container text-danger ${robotoCondensed.className}`}
+            >
               <div className="fv-help-block">
                 <span role="alert">{formik.errors.username}</span>
               </div>

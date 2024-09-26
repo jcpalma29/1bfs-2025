@@ -1,10 +1,14 @@
-import { useMemo } from "react"
-import { monumentExtendedRegular, robotoCondensed, robotoCondensedBold } from "@/utils/Fonts"
-import clsx from "clsx"
+import { useMemo } from "react";
+import {
+  monumentExtendedRegular,
+  robotoCondensed,
+  robotoCondensedBold,
+} from "@/utils/Fonts";
+import clsx from "clsx";
 
 interface LoginHeaderProps {
-  authToken: string | undefined
-  isSignup?: boolean
+  authToken: string | undefined;
+  isSignup?: boolean;
 }
 
 export const LoginHeader = ({
@@ -14,27 +18,22 @@ export const LoginHeader = ({
   const heading = useMemo(() => {
     if (authToken) {
       return (
-        
         <div className={` ${robotoCondensedBold.className}`}>
-          <h1 className={clsx('text-dark mb-3',)}>
-          ENTER ONE-TIME PASSCODE
-          </h1>
-          <div
-            className={`text-gray-400 fs-3 ${robotoCondensed.className}`}
-          >
+          <h1 className={clsx("text-dark mb-3")}>ENTER ONE-TIME PASSCODE</h1>
+          <div className={`text-gray-400 fs-3 ${robotoCondensed.className}`}>
             Check your email for the OTP
           </div>
         </div>
-      )
+      );
     } else {
       return (
-        <div className={`mb-10 ${robotoCondensedBold.className}`}>
+        <div className={`mb-3 ${robotoCondensedBold.className}`}>
           <h1 className="text-dark mb-3">SIGN IN</h1>
           {/* <div className="text-gray-400 fw-bold fs-4">Enter email</div> */}
         </div>
-      )
+      );
     }
-  }, [authToken]) 
+  }, [authToken]);
 
   if (isSignup) {
     return (
@@ -46,8 +45,8 @@ export const LoginHeader = ({
           {/* Enter details to register */}
         </div>
       </div>
-    )
+    );
   }
 
-  return heading
-}
+  return heading;
+};

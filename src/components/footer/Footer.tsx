@@ -131,7 +131,7 @@ const Footer = ({ appData }: FooterProps) => {
                       <Link href="/">
                         <KTSVG
                           path="/static/icons/logo.svg"
-                          svgClassName="h-50 w-50"
+                          svgClassName="w-150px"
                         />
                       </Link>
                     </Col>
@@ -141,16 +141,18 @@ const Footer = ({ appData }: FooterProps) => {
                       >
                         CONTACT & FOLLOW
                       </h5>
-                      <Link
-                        href="mailto:Hello@1billionsummit.com"
-                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      >
-                        Hello@1billionsummit.com
-                      </Link>
+                      <div>
+                        <Link
+                          href="mailto:Hello@1billionsummit.com"
+                          className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                        >
+                          Hello@1billionsummit.com
+                        </Link>
+                      </div>
                       <Stack
                         direction="horizontal"
-                        gap={{ xs: 3, sm: 1, md: 3 }}
-                        className="justify-content-center mb-2"
+                        gap={3}
+                        className="justify-content-center my-3"
                       >
                         {appData?.config?.FACEBOOK_LINK && (
                           <Link
