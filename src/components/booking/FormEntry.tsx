@@ -116,11 +116,11 @@ const FormEntry = ({
             <Row>
               <Col>
                 <Row className="align-items-baseline justify-content-center">
-                  <hr className="col-4 text-left border-3 border-dark"></hr>
-                  <Col className="col-2 text-center">
+                  <hr className="col-2 text-left border-3 border-dark"></hr>
+                  <Col className="col-1 text-center">
                     <span>OR</span>
                   </Col>
-                  <hr className="col-4 text-right border-3 border-dark"></hr>
+                  <hr className="col-2 text-right border-3 border-dark"></hr>
                 </Row>
               </Col>
             </Row>

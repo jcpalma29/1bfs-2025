@@ -183,7 +183,7 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                         fluid="xl"
                         className="d-flex justify-content-between flex-column"
                       >
-                        <Row className="d-flex flex-column">
+                        <Row className="d-flex flex-column mb-2">
                           <Row>
                             <h3 className={`${robotoCondensedBold.className}`}>
                               TICKET SUMMARY
