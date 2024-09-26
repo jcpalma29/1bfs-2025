@@ -170,7 +170,7 @@ const LoginPage = ({ appData }: PageProps) => {
         </Row>
         <Row className="justify-content-center">
           <Col md={8} sm={10} xs={12}>
-            <Container className="faq-page-white p-4">
+            <Container className="page-white p-4">
               <form
                 className="form w-100 my-3"
                 onSubmit={(e) => {
