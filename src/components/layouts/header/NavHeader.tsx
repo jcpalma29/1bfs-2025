@@ -55,7 +55,7 @@ export const NavHeader = () => {
             <div
               className={`avatar-code align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
             >
-              {user?.avatarCode}
+              <span>{user?.avatarCode}</span>
             </div>
           )}
           <div>
@@ -165,7 +165,7 @@ export const NavHeader = () => {
                 <div
                   className={`avatar-code wh-40px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
                 >
-                  {user?.avatarCode}
+                  <span>{user?.avatarCode}</span>
                 </div>
               )}
             </Nav.Link>
