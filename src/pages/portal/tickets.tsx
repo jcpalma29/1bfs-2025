@@ -122,7 +122,9 @@ const TicketPage = ({ appData }: PageProps) => {
     return tables?.map((_table, i) => (
       <Col
         key={i}
-        sm={4}
+        xs={6}
+        md={4}
+        lg={4}
         className={clsx(
           `c-accordion-item-ticket bg-${_table.slug?.toLowerCase()}`,
           `${eventKey === _table.slug?.toLowerCase() && "active"}`
