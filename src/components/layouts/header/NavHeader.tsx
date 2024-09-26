@@ -34,9 +34,9 @@ export const NavHeader = () => {
   const handleHideCanvas = () => setLoginCanvas(false);
 
   const handleLogout = useCallback(() => {
-    // dispatch(actions.logout());
-    // router.push("/portal/login");
-    console.log("auth:", user);
+    handleHideCanvas();
+    dispatch(actions.logout());
+    router.push("/portal/login");
   }, [dispatch, router]);
 
   const renderAvatar = useMemo(() => {
@@ -78,6 +78,13 @@ export const NavHeader = () => {
       <Nav className="align-items-center">
         <div className="avatar-img-container">{renderAvatar}</div>
         <Nav.Link
+          href={"/portal/tickets"}
+          className={`${robotoCondensed.className} offcanvas-user-link`}
+          active={currentPathName === "/portal/tickets"}
+        >
+          MY TICKETS
+        </Nav.Link>
+        <Nav.Link
           href="/sponsors"
           className={`${robotoCondensed.className}`}
           active={currentPathName === "/sponsors"}
@@ -112,25 +119,13 @@ export const NavHeader = () => {
         >
           FAQ
         </Nav.Link>
-        {!token ? (
+        {!token && (
           <Nav.Link
             href="/portal/login"
             className={`${robotoCondensed.className}`}
             active={currentPathName === "/portal/login"}
           >
             Login
-          </Nav.Link>
-        ) : (
-          <Nav.Link
-            href="#"
-            className={`${robotoCondensed.className}`}
-            onClick={() => {
-              handleShowCanvas();
-              handleLogout();
-            }}
-            aria-controls="offcanvas-login-user"
-          >
-            Logout
           </Nav.Link>
         )}
         {currentPathName !== "/tickets" && (
@@ -142,6 +137,33 @@ export const NavHeader = () => {
             </Button>
           </Nav.Link>
         )}
+        {token && (
+          <>
+            <Nav.Link
+              href="#"
+              className={`${robotoCondensed.className} offcanvas-login-user`}
+              onClick={handleShowCanvas}
+              aria-controls="offcanvas-login-user"
+            >
+              {user?.photo && (
+                <Image
+                  alt={user?.name}
+                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40`}
+                  fluid
+                  roundedCircle
+                  className="avatar-img wh-40px"
+                />
+              )}
+            </Nav.Link>
+            <Nav.Link
+              href={"/"}
+              onClick={handleLogout}
+              className={`${robotoCondensed.className} mt-5 pt-5 offcanvas-user-link`}
+            >
+              LOGOUT
+            </Nav.Link>
+          </>
+        )}
       </Nav>
     );
   }, [token, currentPathName, handleLogout]);
@@ -151,30 +173,42 @@ export const NavHeader = () => {
       <Offcanvas placement="end" show={loginCanvas} onHide={handleHideCanvas}>
         <Offcanvas.Header closeButton>
           <Offcanvas.Title>
-            <KTSVG path="/static/icons/logo-blue.svg" />
+            <Image alt={user?.name} src="/static/icons/logo-blue.png" fluid />
           </Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body className="align-self-end">
-          <Stack direction="vertical" gap={3} className="align-items-center">
-            <div className="mb-3">{renderAvatar}</div>
-            <Link
-              href={"/portal/tickets"}
-              onClick={handleHideCanvas}
-              className={clsx(
-                "fs-3 text-decoration-none nav-link mb-2",
-                currentPathName === "/portal/tickets" && "active"
-              )}
-            >
-              MY TICKETS
-            </Link>
-            <Link
-              href={"/"}
-              onClick={handleLogout}
-              className={clsx("fs-3 text-decoration-none nav-link mb-2")}
-            >
-              LOGOUT
-            </Link>
-          </Stack>
+          <Container className="h-100">
+            <Row className="d-flex flex-column justify-content-between h-100">
+              <Col>
+                <Stack
+                  direction="vertical"
+                  gap={3}
+                  className="align-items-center"
+                >
+                  <div className="mb-3">{renderAvatar}</div>
+                  <Link
+                    href={"/portal/tickets"}
+                    onClick={handleHideCanvas}
+                    className={clsx(
+                      "fs-3 text-decoration-none nav-link mb-2",
+                      currentPathName === "/portal/tickets" && "active"
+                    )}
+                  >
+                    MY TICKETS
+                  </Link>
+                </Stack>
+              </Col>
+              <Col className="align-content-end text-center">
+                <Link
+                  href={"/"}
+                  onClick={handleLogout}
+                  className={clsx("fs-3 text-decoration-none nav-link my-4")}
+                >
+                  LOGOUT
+                </Link>
+              </Col>
+            </Row>
+          </Container>
         </Offcanvas.Body>
       </Offcanvas>
       <Navbar expand="lg" className="py-3 justify-content-between">
