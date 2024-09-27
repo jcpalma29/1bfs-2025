@@ -19,8 +19,6 @@
 @import "./custom/card";
 @import "./custom/badge";
 
-@import "./mixins/svg-bg-icon";
-
 @import "./custom/category-card";
 @import "./custom/helpers";
 @import "./custom/cart";
@@ -201,7 +199,7 @@ video {
 }
 
 .fs-18px {
-  font-size: 18px;
+  font-size: 18px !important;
 }
 
 .required:after {

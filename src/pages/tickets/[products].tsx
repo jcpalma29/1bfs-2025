@@ -105,19 +105,19 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
         <>
           {product.qty > 0 ? (
             <>
-              <h5 className={`${robotoCondensedBold.className}`}>
+              <h3 className={`${robotoCondensedBold.className}`}>
                 {product.name}
-              </h5>
-              <p className={`${robotoCondensed.className} fs-12px`}>
+              </h3>
+              <p className={`${robotoCondensed.className} fs-18px`}>
                 {product?.description}
               </p>
             </>
           ) : (
             <>
-              <h5 className={`${robotoCondensedBold.className}`}>
+              <h3 className={`${robotoCondensedBold.className}`}>
                 <del>{product.name}</del>
-              </h5>
-              <p className={`${robotoCondensed.className} fs-12px`}>
+              </h3>
+              <p className={`${robotoCondensed.className} fs-18px`}>
                 <del>{product?.description}</del>
               </p>
             </>
@@ -185,11 +185,11 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
                       >
                         <Row className="d-flex flex-column mb-4">
                           <Col>
-                            <h3
+                            <h1
                               className={`${robotoCondensedBold.className} mt-2`}
                             >
                               TICKET SUMMARY
-                            </h3>
+                            </h1>
                           </Col>
                           <Col>
                             <Container fluid className="px-0">
@@ -202,12 +202,12 @@ const BookingPage = ({ appData, productsBooked, countries }: PageProps) => {
 
                         <Row>
                           <Col className="d-flex flex-row justify-content-between align-content-baseline cart-total pt-3">
-                            <h3 className={`${robotoCondensedBold.className}`}>
+                            <h1 className={`${robotoCondensedBold.className}`}>
                               TOTAL
-                            </h3>
+                            </h1>
                             <div className="d-flex flex-row align-items-center">
                               <span className="me-1">AED</span>
-                              <h3>{usePriceFormatter(total.toString())}</h3>
+                              <h1>{usePriceFormatter(total.toString())}</h1>
                             </div>
                           </Col>
                         </Row>

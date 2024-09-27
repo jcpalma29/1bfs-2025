@@ -187,7 +187,7 @@ export const NavHeader = () => {
       <Offcanvas placement="end" show={loginCanvas} onHide={handleHideCanvas}>
         <Offcanvas.Header closeButton>
           <Offcanvas.Title>
-            <Image alt={user?.name} src="/static/icons/logo-blue.png" fluid />
+            <Image alt={user?.name} src="/static/icons/logo-blue.svg" fluid />
           </Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body className="align-self-end">
