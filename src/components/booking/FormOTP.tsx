@@ -146,11 +146,14 @@ const FormOTP = ({ authToken, cartItem, setCurrentStep }: SectionProps) => {
         length={6}
         shouldAutoFocus
       />
-      <Col xs={12} className="text-center pt-4">
+      <Col
+        xs={12}
+        className="pt-4 d-flex justify-content-center flex-column-reverse flex-sm-row flex-md-row flex-lg-row"
+      >
         <Button
           size="lg"
           variant="default"
-          className="me-3 d-none"
+          className="me-3"
           onClick={() => setCurrentStep(FormStep.REGISTER)}
         >
           <span className={`${robotoCondensed.className}`}>CANCEL</span>
