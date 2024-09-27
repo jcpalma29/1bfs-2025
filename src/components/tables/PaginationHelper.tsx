@@ -184,10 +184,10 @@ const PaginationHelper = ({
             <div className="align-middle w-70px py-2 text-muted page-size">
               Page Size:
             </div>
-            <div className="ms-2 w-70px">
+            <div className="ms-2 page-size">
               <select
                 value={currentPageSize}
-                className="form-select mt-1 form-select-solid form-select-sm select2-hidden-accessible"
+                className="form-select form-select-solid form-select-sm select2-hidden-accessible"
                 onChange={handleChangePageSize}
               >
                 {sizes &&

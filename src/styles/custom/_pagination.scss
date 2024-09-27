@@ -57,6 +57,14 @@
   }
 }
 
-.page-size{
+.page-size {
   font-size: 17px !important;
+
+  select {
+    height: 40px; 
+    padding: 0 10px;
+    border-radius: 5px; 
+    font-size: 14px;
+    width: 80px;
+  }
 }
