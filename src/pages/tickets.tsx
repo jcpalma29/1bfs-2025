@@ -1,40 +1,42 @@
-import { Layout } from "@/components/Layout";
-import { NavHeader } from "@/components/layouts/header/NavHeader";
-import { Col, Container, Row } from "react-bootstrap";
-import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
-import { ProductCategory } from "@/data/types/ProductCategory";
-import { GetProductsGroupByCategory } from "@/data/api/Products";
-import { monumentExtendedBold } from "@/utils/Fonts";
-import ProductCategoryCard from "@/components/cards/ProductCategoryCard";
-import { useMemo } from "react";
+import {Layout} from '@/components/Layout'
+import {NavHeader} from '@/components/layouts/header/NavHeader'
+import {Col, Container, Row} from 'react-bootstrap'
+import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import {ProductCategory} from '@/data/types/ProductCategory'
+import {GetProductsGroupByCategory} from '@/data/api/Products'
+import {monumentExtendedBold} from '@/utils/Fonts'
+import ProductCategoryCard from '@/components/cards/ProductCategoryCard'
+import {useMemo, useState} from 'react'
 
 interface PageProps {
-  appData?: DefaulLayoutDataProps;
-  productCategories?: ProductCategory[];
+  appData?: DefaulLayoutDataProps
+  productCategories?: ProductCategory[]
 }
 
 export const getServerSideProps = async () => {
   try {
-    const appData = await DefaulLayoutData();
-    const productCategories = await GetProductsGroupByCategory();
-    return { props: { appData, productCategories } };
+    const appData = await DefaulLayoutData()
+    const productCategories = await GetProductsGroupByCategory()
+    return {props: {appData, productCategories}}
   } catch (er) {
-    return {};
+    return {}
   }
-};
+}
 
-const Tickets = ({ appData, productCategories }: PageProps) => {
+const Tickets = ({appData, productCategories}: PageProps) => {
+  const [loading, setLoading] = useState(false)
+
   const renderProductCategory = useMemo(() => {
     return productCategories?.map((data, idx) => (
-      <Col key={idx} lg={4} sm={6} xs={12} className="align-content-stretch">
-        <ProductCategoryCard productCategory={data} />
+      <Col key={idx} lg={4} sm={6} xs={12} className='align-content-stretch'>
+        <ProductCategoryCard productCategory={data} loading={loading} setLoading={setLoading} />
       </Col>
-    ));
-  }, [productCategories]);
+    ))
+  }, [loading, productCategories])
   return (
-    <main className="bg-linear">
+    <main className='bg-linear'>
       <Layout appData={appData}>
-        <Container fluid="xl" className="mb-5 pb-5">
+        <Container fluid='xl' className='mb-5 pb-5'>
           <Row>
             <Col>
               <NavHeader />
@@ -51,17 +53,15 @@ const Tickets = ({ appData, productCategories }: PageProps) => {
           </Row>
           <Row>
             <Col>
-              <Container fluid="xl" className="px-0">
-                <Row className="align-content-stretch gx-3 gy-3">
-                  {renderProductCategory}
-                </Row>
+              <Container fluid='xl' className='px-0'>
+                <Row className='align-content-stretch gx-3 gy-3'>{renderProductCategory}</Row>
               </Container>
             </Col>
           </Row>
         </Container>
       </Layout>
     </main>
-  );
-};
+  )
+}
 
-export default Tickets;
+export default Tickets
