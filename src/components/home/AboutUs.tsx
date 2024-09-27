@@ -67,12 +67,13 @@ const AboutUs = ({ content }: SectionProps) => {
   // }, [aboutUsContainerRef]);
 
   return (
-    <Container fluid className="p-0 ttt">
+    <Container fluid className="p-0">
       <Row>
         <Col
           style={{
             minHeight: "650px",
             overflow: "hidden",
+            marginBottom: "-2px",
           }}
           className="d-flex flex-column position-relative"
         >
