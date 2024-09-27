@@ -223,7 +223,7 @@ const PaginationHelper = ({
                           handleChangePageNumber(currentPageNumber - 1)
                         }
                       >
-                        <KTSVG path="/static/images/icons/next.svg" />
+                        <KTSVG path="/static/images/icons/previous.svg" />
                       </button>
                     </li>
                   </>
@@ -264,10 +264,10 @@ const PaginationHelper = ({
                           handleChangePageNumber((currentPageNumber || 1) + 1)
                         }
                       >
-                        <KTSVG path="/static/images/icons/previous.svg" />
+                        <KTSVG path="/static/images/icons/next.svg" />
                       </button>
                     </li>
-                    <li className="page-item previous">
+                    <li className="page-item next">
                       <button
                         className="page-link"
                         onClick={() => handleChangeChunk(pageCount)}
