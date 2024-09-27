@@ -1,11 +1,10 @@
-import { Button, Col, Container, Row } from "react-bootstrap";
+import { Button, Col, Container, Row, Spinner } from "react-bootstrap";
 import { TextInput } from "../textInput/TextInput";
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import { SetStateAction, useCallback, useState } from "react";
 import { useFormikTextInputHelpers } from "@/hooks/useFormikTextInputHelpers";
-import { LoadingSpinner } from "../LoadingSpinner";
 import { useAlerts } from "../alerts/useAlerts";
 import { AuthLogin } from "@/redux/axiosCrud";
 import { actions } from "@/redux/AuthRedux";
@@ -74,16 +73,21 @@ const FormEntry = ({
       setCurrentStep={setCurrentStep}
       productItems={productItems}
       setAuthToken={setAuthToken}
+      backToLogin={setRegistration}
     />
   ) : (
-    <Container fluid className="px-0">
+    <Container fluid className="px-0 mt-3">
       <Row className="gy-3">
-        <Col>
-          <Container fluid className="registration-form pb-3 px-0">
+        <Col xs={12}>
+          <Container fluid className="pb-3 px-0">
             <Row>
-              <Col xs={12} sm={8} className="offset-xs-4 offset-md-2">
+              <Col xs={12} sm={8} className="mx-auto">
+                <h1 className={`mb-4 ${robotoCondensedBold.className}`}>
+                  LOGIN
+                </h1>
+              </Col>
+              <Col xs={12} sm={8} className="mx-auto">
                 <TextInput
-                  isRequired
                   placeholder="Enter a valid Email"
                   label="Email"
                   noMargin
@@ -99,47 +103,55 @@ const FormEntry = ({
         <Col xs={12} className="text-center">
           <Button
             size="lg"
-            className="btn-action px-5"
+            className="nav-booking px-5 mw-220px"
             disabled={
               !regformik.isValid || regformik.isSubmitting || productItems === 0
             }
             onClick={handleClickLogin}
           >
-            <LoadingSpinner loading={isLoading} spinnerOnly />
-            LOGIN
+            {isLoading && (
+              <Spinner
+                className="me-2"
+                animation="grow"
+                size="sm"
+                variant="primary"
+              />
+            )}
+            <span className={`${robotoCondensedBold.className} fs-5`}>
+              LOGIN
+            </span>
           </Button>
         </Col>
-      </Row>
-      <Row className="gy-3 py-3">
-        <Col>
-          <Container fluid>
+        <Col xs={12}>
+          <Container fluid className="my-3">
             <Row>
               <Col>
-                <Row className="align-items-baseline justify-content-center">
-                  <hr className="col-4 text-left border-3 border-dark"></hr>
-                  <Col className="col-2 text-center">
-                    <span>OR</span>
+                <Row className="align-items-center justify-content-center">
+                  <hr className="col-2 text-left border-1 border-dark m-0"></hr>
+                  <Col className="col-1 text-center px-0">
+                    <span className={`fs-6 ${robotoCondensed.className}`}>
+                      OR
+                    </span>
                   </Col>
-                  <hr className="col-4 text-right border-3 border-dark"></hr>
+                  <hr className="col-2 text-right border-1 border-dark m-0"></hr>
                 </Row>
               </Col>
             </Row>
           </Container>
         </Col>
-      </Row>
-      <Row className="gy-3 py-3">
-        <Col>
+        <Col xs={12}>
           <Container fluid>
             <Row>
               <Col className=" text-center">
                 <Button
                   size="lg"
-                  className="btn-action px-5"
-                  disabled={productItems === 0}
+                  className={`nav-booking mb-5 px-5 mw-220px`}
+                  disabled={productItems === 0 || isLoading}
                   onClick={() => setRegistration(true)}
                 >
-                  <LoadingSpinner loading={isLoading} spinnerOnly />
-                  REGISTER
+                  <span className={`${robotoCondensedBold.className} fs-5`}>
+                    REGISTER
+                  </span>
                 </Button>
               </Col>
             </Row>

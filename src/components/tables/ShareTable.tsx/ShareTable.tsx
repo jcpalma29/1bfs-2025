@@ -68,45 +68,27 @@ export const ShareTicketTable = ({
 
 export const columns: TableColumnOptions<TicketListModel>[] = [
   {
-    field: "code",
-    label: "Code",
-    // sortable: true,
-    cellStyle: ColumnStyle.CODE,
-  },
-  {
     field: "batchId",
-    label: "Ticket ID",
-    sortable: true,
+    label: "ID",
     hideable: true,
-    cellStyle: ColumnStyle.NAME,
-  },
-
-  {
-    field: "bookingCode",
-    label: "Booking",
-    hideable: true,
-    sortable: true,
-    cellStyle: ColumnStyle.NAME,
-  },
-  {
-    field: "customerName",
-    label: "Customer",
-    hideable: true,
-    // sortable: true,
-    cellStyle: ColumnStyle.NAME,
-  },
-  {
-    field: "productCategoryName",
-    label: "Product Category",
-    hideable: true,
-    // sortable: true,
     cellStyle: ColumnStyle.NAME,
   },
   {
     field: "productName",
-    label: "Product",
+    label: "Ticket",
     hideable: true,
-    // sortable: true,
+    cellStyle: ColumnStyle.NAME,
+  },
+  {
+    field: "childCustomerName",
+    label: "Recipient Name",
+    hideable: true,
+    cellStyle: ColumnStyle.NAME,
+  },
+  {
+    field: "childCustomerEmail",
+    label: "Recipient Email",
+    hideable: true,
     cellStyle: ColumnStyle.NAME,
   },
 ];

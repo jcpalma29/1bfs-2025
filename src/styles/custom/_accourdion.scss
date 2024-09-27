@@ -91,7 +91,7 @@
     &.bg-technology {
       &.active,
       &:hover {
-        background: var(--linear-techonology-45);
+        background: var(--linear-technology-45);
       }
     }
 
@@ -112,7 +112,7 @@
   .c-accordion-item-ticket {
     height: 100px;
     background-color: var(--c-section-background-color);
-    border: 1px solid var(--c-border-color);
+    // border: 1px solid var(--c-border-color);
     border-collapse: collapse !important;
     box-shadow: none !important;
     text-align: left;
@@ -185,7 +185,7 @@
     &.bg-technology {
       &.active,
       &:hover {
-        background: var(--linear-techonology-45);
+        background: var(--linear-technology-45);
       }
     }
     &.bg-share,
@@ -238,7 +238,7 @@
       .bg-technology.accordion-header {
         .accordion-button {
           &:not(.collapsed) {
-            background: var(--linear-techonology-45);
+            background: var(--linear-technology-45);
             clip-path: polygon(
               50% 0%,
               100% 0,

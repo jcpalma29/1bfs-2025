@@ -40,13 +40,19 @@ const Wizard = ({
           );
         }
         case FormStep.CONFIRM: {
-          return <FormOTP authToken={authToken} cartItem={cartItem} />;
+          return (
+            <FormOTP
+              authToken={authToken}
+              cartItem={cartItem}
+              setCurrentStep={setCurrentStep}
+            />
+          );
         }
         case FormStep.PAYMENT: {
           return <></>;
         }
       }
-    }else {
+    } else {
       switch (currentStep) {
         case FormStep.REGISTER: {
           return (
@@ -59,7 +65,13 @@ const Wizard = ({
           );
         }
         case FormStep.CONFIRM: {
-          return <FormOTP authToken={authToken} cartItem={cartItem} />;
+          return (
+            <FormOTP
+              authToken={authToken}
+              cartItem={cartItem}
+              setCurrentStep={setCurrentStep}
+            />
+          );
         }
         case FormStep.PAYMENT: {
           return <></>;

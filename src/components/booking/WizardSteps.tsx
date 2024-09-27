@@ -24,13 +24,11 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
               svgClassName={`${
                 (FormStep.REGISTER === currentStep ||
                   FormStep.CONFIRM === currentStep) &&
-                "wizard-icon-active"
+                "active"
               }`}
             />
           </div>
-          <span className={`${robotoCondensedBold.className}`}>
-            LOGIN / REGISTER
-          </span>
+          <span className={`${robotoCondensedBold.className}`}>IDENTITY</span>
         </div>
         <div
           className={`text-center arrow p-2 ${
@@ -45,9 +43,7 @@ const WizardSteps = ({ currentStep }: ComponentProps) => {
           <div className="mb-1">
             <KTSVG
               path="/static/icons/shield-check.svg"
-              svgClassName={`${
-                FormStep.CONFIRM === currentStep && "wizard-icon-active"
-              }`}
+              svgClassName={`${FormStep.CONFIRM === currentStep && "active"}`}
             />
           </div>
           <span className={`${robotoCondensedBold.className}`}>CONFIRM</span>

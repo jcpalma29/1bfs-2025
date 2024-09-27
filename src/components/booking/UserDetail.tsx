@@ -1,11 +1,10 @@
-import { Button, Col, Container, Row } from "react-bootstrap";
-import { SetStateAction, useState } from "react";
+import { Button, Col, Container, Row, Spinner } from "react-bootstrap";
+import { SetStateAction, useCallback, useState } from "react";
 import { FormStep } from "@/data/types/Booking";
 import { Image } from "react-bootstrap";
 import { PUBLIC_FILE_URL } from "@/config/env";
 import { AuthModel } from "../models/AuthModel";
-import { robotoCondensedBold } from "@/utils/Fonts";
-import { LoadingSpinner } from "../LoadingSpinner";
+import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
 import { useAlerts } from "../alerts/useAlerts";
 import { actions } from "@/redux/AuthRedux";
 import { useDispatch } from "react-redux";
@@ -29,9 +28,11 @@ const UserDetail = ({
   const dispatch = useDispatch();
   const { token, user } = auth;
   const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingSignOut] = useState(false);
 
   const onPressContinue = async () => {
     try {
+      setIsLoading(true);
       const { data, status } = await AuthLogin(user.email);
       if (status === 202) {
         setCurrentStep(FormStep.CONFIRM);
@@ -39,69 +40,77 @@ const UserDetail = ({
       } else {
         dispatch(actions.login(data.token));
       }
+      setIsLoading(false);
     } catch (e: any) {
       const responseError: AxiosError<unknown> = e;
       if (responseError.response?.status) {
         pushError(e);
       }
+      setIsLoading(false);
     } finally {
       setIsLoading(false);
     }
   };
 
+  const handleLogout = useCallback(() => {
+    dispatch(actions.logout());
+  }, [dispatch]);
+
   return (
-    <Container fluid className="px-0">
-      <Row className="gy-3">
-        <Col>
-          <Container fluid className="pb-3">
-            <Row>
-              <Col
-                xs={12}
-                sm={8}
-                className="offset-xs-4 offset-md-2 text-center py-5"
-              >
-                {user?.photo ? (
-                  <Image
-                    alt={user.firstName}
-                    src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}`}
-                    className="user-profile-pic"
-                  />
-                ) : (
-                  <Col className="user-profile-pic d-inline-grid">
-                    <h1>{user?.avatarCode}</h1>
-                  </Col>
-                )}
-              </Col>
-            </Row>
-            <Row>
-              <Col
-                xs={12}
-                sm={8}
-                className="offset-xs-4 offset-md-2 text-center pb-3"
-              >
-                <h4 className={`${robotoCondensedBold.className}`}>
-                  {`${user?.firstName} ${user?.lastName}`}
-                </h4>
-              </Col>
-            </Row>
-            <Row>
-              <Col
-                xs={12}
-                sm={8}
-                className="offset-xs-4 offset-md-2 text-center"
-              >
-                <Button
-                  size="lg"
-                  className="btn-action px-5"
-                  disabled={productItems === 0}
-                  onClick={onPressContinue}
-                >
-                  <LoadingSpinner loading={isLoading} spinnerOnly />
-                  Continue
-                </Button>
-              </Col>
-            </Row>
-          </Container>
+    <Container fluid className="pb-3">
+      <Row className="gy-4 pt-4">
+        <Col xs={12} sm={8} className="mx-auto text-center">
+          {user?.photo ? (
+            <Image
+              alt={user.firstName}
+              src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}`}
+              className="user-profile-pic"
+            />
+          ) : (
+            <Col className="user-profile-pic d-inline-grid">
+              <h1>{user?.avatarCode}</h1>
+            </Col>
+          )}
+        </Col>
+        <Col xs={12} sm={8} className="mx-auto text-center">
+          <h4 className={`${robotoCondensedBold.className}`}>
+            {`${user?.firstName} ${user?.lastName}`}
+          </h4>
+        </Col>
+      </Row>
+      <Row className="py-5">
+        <Col xs={12} sm={8} className="mx-auto text-center">
+          <Button
+            size="lg"
+            className="nav-booking mw-220px px-5"
+            disabled={productItems === 0 || isLoading || isLoadingSignOut}
+            onClick={onPressContinue}
+          >
+            {isLoading && (
+              <Spinner
+                className="me-2"
+                animation="grow"
+                size="sm"
+                variant="primary"
+              />
+            )}
+            <span className={`${robotoCondensedBold.className} fs-5`}>
+              CONTINUE
+            </span>
+          </Button>
+        </Col>
+      </Row>
+      <Row>
+        <Col className="text-center">
+          <h4 className={`${robotoCondensed.className}`}>
+            NOT YOU?
+            <span
+              className={`ms-2 cursor-pointer justirfy-content-center ${robotoCondensedBold.className}`}
+              onClick={handleLogout}
+            >
+              SIGN OUT
+            </span>
+          </h4>
         </Col>
       </Row>
     </Container>
