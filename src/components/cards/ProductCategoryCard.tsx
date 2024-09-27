@@ -70,6 +70,11 @@ const ProductCategoryCard = ({ productCategory }: Props) => {
               >
                 {product?.name}
               </h5>
+              <h4
+                className={`${robotoCondensed.className} text-center mb-0 text-danger`}
+              >
+                <del>{product?.slug}</del>
+              </h4>
               <div className="d-flex flex-row justify-content-center align-items-baseline">
                 <h5
                   className={`${robotoCondensed.className} currency fw-bold me-1`}
