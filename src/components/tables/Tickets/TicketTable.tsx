@@ -13,7 +13,6 @@ import { TicketShareModal } from "@/components/modals/TicketShareModal";
 import { useAlerts } from "@/components/alerts/useAlerts";
 import { useModalState } from "@/components/modals/useModalState";
 import { ShareTicket } from "@/redux/axiosCrud";
-import { TicketStatusColumn } from "./TicketStatusColumn";
 
 export interface TicketTableProps {
   onFilter: (filter: FilterModel) => void;
@@ -136,11 +135,5 @@ export const columns: TableColumnOptions<TicketListModel>[] = [
     sortable: false,
     cellStyle: ColumnStyle.NAME,
   },
-    {
-    field: "status",
-    label: "Status",
-    hideable: true,
-    // sortable: true,
-    render: ({data}) => <TicketStatusColumn data={{status: data.status}} uppercase />,
-  },
+
 ];

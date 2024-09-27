@@ -10,6 +10,7 @@ import { TableColumnOptions } from "../TableColumn";
 import { ColumnStyle } from "../constants/ColumnStyle";
 import { ShareTicketTableRowActions } from "./ShareTicketTableRowActions";
 import { useShareTicketTableActions } from "./useShareTicketTableActions";
+import { TicketStatusColumn } from "../Tickets/TicketStatusColumn";
 
 export interface ShareTicketTableProps {
   onFilter: (filter: FilterModel) => void;
@@ -90,5 +91,12 @@ export const columns: TableColumnOptions<TicketListModel>[] = [
     label: "Recipient Email",
     hideable: true,
     cellStyle: ColumnStyle.NAME,
+  },
+  {
+    field: "status",
+    label: "Status",
+    hideable: true,
+    // sortable: true,
+    render: ({data}) => <TicketStatusColumn data={{status: data.status}} uppercase />,
   },
 ];
