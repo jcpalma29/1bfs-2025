@@ -17,7 +17,10 @@ export const TicketTableRowActions = ({data, onShare, loading}: TicketTableActio
   const user: User = useSelector((state: RootState) => state.auth?.auth?.user)
 
   const canBeShared = (data: TicketListModel) => {
-    return data.mainCustomerCode === user.code
+    if (user && user.code) {
+      return data.mainCustomerCode === user.code
+    }
+    return false
   }
   const shareButton = useMemo(() => {
     if (canBeShared(data)) {

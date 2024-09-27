@@ -135,4 +135,5 @@ export const columns: TableColumnOptions<TicketListModel>[] = [
     sortable: false,
     cellStyle: ColumnStyle.NAME,
   },
+
 ];

@@ -177,17 +177,17 @@ const PaginationHelper = ({
           className="d-flex flex-stack flex-wrap justify-content-center mb-1"
           style={{ fontSize: "14px" }}
         >
-          <div className="align-middle text-muted flex-grow-1 py-2  mb-2 me-5 me-sm-0">
+          <div className="align-middle text-muted flex-grow-1 py-2  mb-2 me-5 me-sm-0 page-size">
             Showing {showingCount} of {total}
           </div>
           <div className={`d-flex mb-5 mb-sm-0 me-1 me-sm-0}`}>
-            <div className="align-middle w-70px py-2 text-muted">
+            <div className="align-middle w-70px py-2 text-muted page-size">
               Page Size:
             </div>
-            <div className="ms-2 w-70px">
+            <div className="ms-2 page-size">
               <select
                 value={currentPageSize}
-                className="form-select mt-1 form-select-solid form-select-sm select2-hidden-accessible"
+                className="form-select form-select-solid form-select-sm select2-hidden-accessible"
                 onChange={handleChangePageSize}
               >
                 {sizes &&
