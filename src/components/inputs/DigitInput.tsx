@@ -2,7 +2,7 @@
 import {ChangeEvent, forwardRef, ReactNode, useCallback, useEffect, useMemo} from 'react'
 import clsx from 'clsx'
 import {useBooleanState} from '@/hooks/useBooleanState'
-import {PASSWORD_DOT} from './PinInput'
+// import {PASSWORD_DOT} from './PinInput'
 import {Validators} from '@/utils/Validators'
 import {montserrat} from '@/utils/Fonts'
 
@@ -59,7 +59,7 @@ export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
 
       for (let i = 0; i < length; i++) {
         const isFocused = isItemFocused(i)
-        const isDot = getValue(i, isFocused) === PASSWORD_DOT
+        // const isDot = getValue(i, isFocused) === PASSWORD_DOT
         digitNodes.push(
           <span
             className={
