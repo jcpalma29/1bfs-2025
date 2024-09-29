@@ -47,7 +47,6 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
     setLoading(true)
     let xlink = ''
     if (pc.products && pc.products.length > 1) {
-
       const linkUrl: string[] = []
       trackSelected.map((product) => {
         linkUrl.push(`${product.code}-${product.name.replaceAll(' ', '-').toLowerCase()}`)
@@ -62,6 +61,12 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
   }
 
   const renderSingleProduct = useCallback((product?: ProductModel) => {
+    const lastPrice = product?.customFieldValues.find(
+      (values) => values.customFieldCode === LAST_PRICE_CODE
+    )?.value
+    const lastPriceDate = product?.customFieldValues.find(
+      (values) => values.customFieldCode === LAST_PRICE_DATE_CODE
+    )?.value
     return product ? (
       <Container key={product?.code} fluid className='px-0'>
         <Row className='product align-content-center'>
@@ -70,9 +75,20 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
               <h5 className={`${monumentExtendedRegular.className} text-center mb-3`}>
                 {product?.name}
               </h5>
-              <h4 className={`${robotoCondensed.className} text-center mb-0 text-danger`}>
-                <del>{product?.slug}</del>
-              </h4>
+              <div className='d-flex flex-column justify-content-center'>
+                <h4 className={`${robotoCondensed.className} text-center mb-0 text-danger`}>
+                  <del>{lastPrice}</del>
+                </h4>
+                <div className='text-center'>
+                  <span
+                    style={{background: '#4daf20'}}
+                    className={`badge badge-bg-success text-uppercase flex-shrink-1 `}
+                  >
+                    {lastPriceDate}
+                  </span>
+                </div>
+              </div>
+
               <div className='d-flex flex-row justify-content-center align-items-baseline'>
                 <h5 className={`${robotoCondensed.className} currency fw-bold me-1`}>AED</h5>
                 <h1 className='mb-0'>{renderPrice(product?.price)}</h1>
@@ -203,10 +219,10 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
                 onClick={() => bookNow(productCategory)}
                 className={`btn-booking-${productCategory?.slug?.toLowerCase()} px-4 my-auto h-50px`}
                 disabled={
-                  productCategory?.products &&
-                  productCategory?.products.length > 1 &&
-                  trackSelected.length === 0
-                   || loading
+                  (productCategory?.products &&
+                    productCategory?.products.length > 1 &&
+                    trackSelected.length === 0) ||
+                  loading
                 }
               >
                 {loading && (
@@ -223,3 +239,6 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
 }
 
 export default ProductCategoryCard
+
+export const LAST_PRICE_CODE = 'LASTPRICE'
+export const LAST_PRICE_DATE_CODE = 'LASTPRICEDATE'
