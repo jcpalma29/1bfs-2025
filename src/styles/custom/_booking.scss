@@ -308,6 +308,14 @@
 input[type="checkbox" i]:disabled {
   background-color: #9b9797 !important;
 }
+.checkbox-container .form-check .form-check-input{
+  margin-left:0px; 
+}
+
+.checkbox-container input[type="checkbox" i] {
+  transform: scale(1.5);
+}
+
 
 .user-profile-pic {
   border-radius: 65px;

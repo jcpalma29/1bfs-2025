@@ -88,7 +88,6 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
                   </span>
                 </div>
               </div>
-
               <div className='d-flex flex-row justify-content-center align-items-baseline'>
                 <h5 className={`${robotoCondensed.className} currency fw-bold me-1`}>AED</h5>
                 <h1 className='mb-0'>{renderPrice(product?.price)}</h1>
@@ -128,14 +127,15 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
                           <h5 className='mb-0'>{renderPrice(product?.price)}</h5>
                         </div>
                       </Col>
-                      <Col xs={1} className='px-0'>
+                      <Col xs={1} className='checkbox-container px-0'>
                         <div
                           className='form-check checkbox-access p-0 d-flex justify-content-center'
                           onClick={(e) => e.stopPropagation()}
                         >
                           <input
                             type='checkbox'
-                            className='custom-checkbox-as-radio align-self-center'
+                            // className='custom-checkbox-as-radio align-self-center'
+                            className='form-check-input align-self-center'
                             id={`product-${product.code}`}
                             checked={trackSelected.includes(product)}
                             onChange={() => handleMultiProductSelection(product)}
