@@ -76,17 +76,21 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
                 {product?.name}
               </h5>
               <div className='d-flex flex-column justify-content-center'>
-                <h4 className={`${robotoCondensed.className} text-center mb-0 text-danger`}>
-                  <del>{lastPrice}</del>
-                </h4>
-                <div className='text-center'>
-                  <span
-                    style={{background: '#4daf20'}}
-                    className={`badge badge-bg-success text-uppercase flex-shrink-1 `}
-                  >
-                    {lastPriceDate}
-                  </span>
-                </div>
+                {lastPrice && (
+                  <h6 className={`${robotoCondensed.className} text-center mb-0 text-danger`}>
+                    <del>{lastPrice}</del>
+                  </h6>
+                )}
+                {lastPriceDate && (
+                  <div className='text-center'>
+                    <span
+                      style={{background: '#fff'}}
+                      className={`badge text-black text-uppercase flex-shrink-1 fs-10px`}
+                    >
+                      {lastPriceDate}
+                    </span>
+                  </div>
+                )}
               </div>
               <div className='d-flex flex-row justify-content-center align-items-baseline'>
                 <h5 className={`${robotoCondensed.className} currency fw-bold me-1`}>AED</h5>
