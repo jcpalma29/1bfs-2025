@@ -17,6 +17,7 @@ import {useSelector} from 'react-redux'
 import {RootState} from '@/setup/redux/RootReducer'
 import {useAlerts} from '@/components/alerts/useAlerts'
 import {KTSVG} from '@/components/icon/KSTVG'
+import {EVENT_CODE} from '@/config/env'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -58,6 +59,7 @@ const TicketPage = ({appData}: PageProps) => {
         filters: {
           ...overrideFilter?.filters,
           status: overrideFilter?.filters?.status || [],
+          event: EVENT_CODE,
         },
       }
 
@@ -113,6 +115,7 @@ const TicketPage = ({appData}: PageProps) => {
           ...filters.filters,
           status:
             currentTableKey === '001' ? ['active', 'confirmed', 'printed'] : ['sent', 'shared'],
+          event: EVENT_CODE,
         },
       }
 
