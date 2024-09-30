@@ -2,10 +2,14 @@
   --fs-3: calc(1.5rem + 0.6vw) !important;
   --fs-4: calc(0.7rem + 0.5vw) !important;
   --fs-5: calc(0.55rem + 0.6vw) !important;
+
   &.show {
     background-image: url("../../../public/static/images/offcanvas-bg.png");
     object-fit: contain;
     background-repeat: no-repeat;
+    &.offcanvas-bottom {
+      min-height: 58vh;
+    }
     .offcanvas-body {
       align-self: center !important;
       width: 100%;
@@ -71,4 +75,14 @@
 
 .navbar-toggler-icon {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+@media (max-width: 576px) {
+  .offcanvas {
+    &.show {
+      &.offcanvas-bottom {
+        height: 80vh;
+      }
+    }
+  }
 }

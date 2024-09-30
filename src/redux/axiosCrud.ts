@@ -9,13 +9,16 @@ import axios from "axios";
 import { AuthModel } from "@/components/models/AuthModel";
 import { ISOCountryModel } from "@/components/models/ISOCountryModel";
 import { GlobalSearchModel } from "@/components/models/GlobalSearchModel";
-import { TicketListModel, TicketShareModel } from "@/components/models/TicketModel";
+import {
+  TicketListModel,
+  TicketShareModel,
+} from "@/components/models/TicketModel";
 import { FilterModel } from "@/components/models/FilterModel";
 
 const AUTH_BASE_PATH = "/auth";
 const TICKET_PATH = "/ticket";
 
-const apiBaseUrl = API_URL
+const apiBaseUrl = API_URL;
 
 //AUTH
 
@@ -23,7 +26,7 @@ export const SignUpCustomer = (data: FormData) =>
   axios.post<AuthModel>(`${AUTH_BASE_PATH}/sign-up-profile`, data, {
     headers: {
       "x-organization": ORGANIZATION_CODE,
-      'Content-Type': 'multipart/form-data',
+      "Content-Type": "multipart/form-data",
     },
   });
 
@@ -76,14 +79,16 @@ export const GetProductCategories = (eventCode: string) => {
     },
   });
 };
-export const CreateBooking = (data?: BookingModelCreateParams, authToken?: string) =>
+export const CreateBooking = (
+  data?: BookingModelCreateParams,
+  authToken?: string
+) =>
   axios.post(`/booking`, data, {
     headers: {
       Authorization: `Bearer ${authToken}`,
       "x-organization": ORGANIZATION_CODE,
     },
   });
-
 
 //REGISTRATION
 export const GetCountries = () => {
@@ -112,11 +117,15 @@ export const postSubcriptionEmail = async (body: EmailSubscriptionModel) => {
 
 //TICKETS
 export const GetTicketList = (filters?: FilterModel) => {
-  return axios.post<GlobalSearchModel<TicketListModel>>(`${TICKET_PATH}/list`, filters, {
-    headers: {
-      "x-organization": ORGANIZATION_CODE,
-    },
-  });
+  return axios.post<GlobalSearchModel<TicketListModel>>(
+    `${TICKET_PATH}/list`,
+    filters,
+    {
+      headers: {
+        "x-organization": ORGANIZATION_CODE,
+      },
+    }
+  );
 };
 export const ShareTicket = (payload: TicketShareModel) => {
   return axios.post<TicketShareModel>(`${TICKET_PATH}/delegate`, payload, {
@@ -125,8 +134,20 @@ export const ShareTicket = (payload: TicketShareModel) => {
     },
   });
 };
-export const RecallTicket = (ticketCode: string, reason: string) => {
-  return axios.post<TicketShareModel>(`${TICKET_PATH}/delegate/cancel`, {ticketCode, reason}, {
+export const RecallTicket = (ticketCode: string, reason?: string) => {
+  return axios.post<TicketShareModel>(
+    `${TICKET_PATH}/delegate/cancel`,
+    { ticketCode, reason },
+    {
+      headers: {
+        "x-organization": ORGANIZATION_CODE,
+      },
+    }
+  );
+};
+
+export const GetTicketByDetail = (code: string) => {
+  return axios.get<TicketListModel>(`${TICKET_PATH}/${code}`, {
     headers: {
       "x-organization": ORGANIZATION_CODE,
     },

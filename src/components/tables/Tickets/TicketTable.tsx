@@ -105,11 +105,6 @@ export const TicketTable = ({
         selection={selected}
         onSelectionChange={setSelected}
       />
-      <TicketShareModal
-        isOpen={isModalOpen}
-        onClose={hideModal}
-        onSubmit={onShareTicket}
-      />
     </>
   );
 };

@@ -73,6 +73,12 @@ h1 {
   font-family: var(--font-montserrat);
 }
 
+.customer-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+}
+
 .bg-image {
   width: 100%;
   position: absolute;
@@ -122,6 +128,12 @@ a:hover {
 
 .h-250px {
   height: 250px !important;
+}
+.h-75px {
+  height: 75px !important;
+}
+.h-100px {
+  height: 100px !important;
 }
 .h-50px {
   height: 50px !important;
@@ -184,6 +196,20 @@ video {
 }
 .on-hover-bounce:hover {
   transform: scale(1.1);
+}
+
+.cancel-share-btn {
+  --bg-btn-color: #00232f;
+  background-color: var(--bg-btn-color) !important;
+  color: white;
+  padding: 2px 20px !important;
+  border-radius: 20px !important;
+  cursor: pointer;
+}
+
+.ticket-share-title {
+  --webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .btn-booking {

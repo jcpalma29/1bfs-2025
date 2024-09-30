@@ -10,6 +10,9 @@ import { TableColumnOptions } from "../TableColumn";
 import { ColumnStyle } from "../constants/ColumnStyle";
 import { ShareTicketTableRowActions } from "./ShareTicketTableRowActions";
 import { useShareTicketTableActions } from "./useShareTicketTableActions";
+import TicketCard from "@/components/cards/TicketCard";
+import { TicketCancelModal } from "@/components/modals/CancelTicketModal";
+import { GetTicketByDetail } from "@/redux/axiosCrud";
 
 export interface ShareTicketTableProps {
   onFilter: (filter: FilterModel) => void;
@@ -24,7 +27,8 @@ export const ShareTicketTable = ({
 }: ShareTicketTableProps) => {
   const [selected, setSelected] = useState<TableRowId[]>([]);
   const { isKeyLoading } = useLoadingState();
-
+  const [ticket, setSelectedTicket] = useState<TicketListModel | null>();
+  const [isCancelOpen, setIsCancelOpen] = useState<boolean>(false);
   const isTicketLoading = useCallback(
     (ticket: TicketListModel) => {
       return isKeyLoading(ticket.code);
@@ -32,7 +36,20 @@ export const ShareTicketTable = ({
     [isKeyLoading]
   );
 
-  const { cancelSingle } = useShareTicketTableActions(onRefresh);
+  const cancelSingle = useCallback(async (_ticket: TicketListModel) => {
+    try {
+      const { data } = await GetTicketByDetail(_ticket.code);
+      if (data) {
+        setSelectedTicket(data);
+        setIsCancelOpen(true);
+      }
+    } catch (err) {}
+  }, []);
+
+  const onCloseModal = useCallback(() => {
+    setIsCancelOpen(false);
+    setSelectedTicket(null);
+  }, []);
 
   const rowActions = useCallback(
     (data: TicketListModel) => (
@@ -51,17 +68,23 @@ export const ShareTicketTable = ({
 
   return (
     <>
-      <FilterTable
+      <TicketCard
+        tickets={tableItems}
+        isSharedTab={true}
+        handleShareTicket={cancelSingle}
         onFilter={onFilter}
-        idExtractor={idExtractor}
-        data={tableItems}
+        totalItems={data?.total}
         currentPageNumber={data?.page}
-        columns={columns}
-        totalItems={data?.total || 0}
-        actions={rowActions}
-        selection={selected}
-        onSelectionChange={setSelected}
       />
+
+      {ticket && (
+        <TicketCancelModal
+          ticket={ticket}
+          isOpen={isCancelOpen}
+          onRefresh={onRefresh}
+          onClose={onCloseModal}
+        />
+      )}
     </>
   );
 };
