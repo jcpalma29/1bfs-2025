@@ -37,7 +37,7 @@ export default function App({Component, pageProps}: AppProps) {
           </StepperStateProvider>
         </PersistGate>
       </Provider>
-      <GoogleTagManager gtmId={GTM_CODE} />
+      {GTM_CODE && GTM_CODE.length > 0 && <GoogleTagManager gtmId={GTM_CODE} />}
     </>
   )
 }
