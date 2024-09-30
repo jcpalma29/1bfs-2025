@@ -1,7 +1,6 @@
-import { Badge } from "@/components/badge/Badge"
-import { ColorVariant } from "@/components/button/Button"
-import { TicketModelStatus } from "@/components/models/TicketModel"
-
+import {Badge} from '@/components/badge/Badge'
+import {ColorVariant} from '@/components/button/Button'
+import {TicketModelStatus} from '@/components/models/TicketModel'
 
 export interface TicketStatusColumnProps {
   uppercase?: boolean
@@ -11,7 +10,7 @@ export interface TicketStatusColumnProps {
 export const TicketStatusColumn = ({data, uppercase}: TicketStatusColumnProps) => {
   return (
     <Badge variant={getBadgeVariant(data.status)} uppercase={uppercase}>
-      {data.status === 'shared' ? 'logged-in' : data.status}
+      {data.status === 'shared' ? 'accepted' : data.status}
     </Badge>
   )
 }

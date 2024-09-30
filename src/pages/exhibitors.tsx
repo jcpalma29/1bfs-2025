@@ -1,38 +1,34 @@
-import { Layout } from "@/components/Layout";
-import Head from "next/head";
-import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
-import { Button, Col, Container, Row } from "react-bootstrap";
-import {
-  monumentExtendedBold,
-  monumentExtendedRegular,
-  robotoCondensed,
-} from "@/utils/Fonts";
-import Link from "next/link";
-import FloatingButton from "@/components/FloatingButton/FloatingButton";
-import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
+import {Layout} from '@/components/Layout'
+import Head from 'next/head'
+import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
+import {Button, Col, Container, Row} from 'react-bootstrap'
+import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
+import Link from 'next/link'
+import FloatingButton from '@/components/FloatingButton/FloatingButton'
+import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 
 interface PageProps {
-  appData?: DefaulLayoutDataProps;
+  appData?: DefaulLayoutDataProps
 }
 
 export const getServerSideProps = async () => {
   try {
-    const appData = await DefaulLayoutData();
-    return { props: { appData } };
+    const appData = await DefaulLayoutData()
+    return {props: {appData}}
   } catch (er) {
-    return {};
+    return {}
   }
-};
+}
 
-export default function Exhibitors({ appData }: PageProps) {
+export default function Exhibitors({appData}: PageProps) {
   return (
     <>
       <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name='viewport' content='width=device-width, initial-scale=1' />
       </Head>
       <Layout appData={appData}>
-        <ContainerWrapper height="85vh" src="/static/images/bg-exhibit.png">
-          <Container className="mb-5">
+        <ContainerWrapper height='85vh' src='/static/images/bg-exhibit.png'>
+          <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
                 <h1
@@ -47,16 +43,11 @@ export default function Exhibitors({ appData }: PageProps) {
                   industry leaders from around the world.`}
                 </h3>
                 <Link
-                  href={
-                    "https://1bfs.typeform.com/to/HR2dQTLJ?typeform-source=www.1billionsummit.com"
-                  }
-                  target="_blank"
+                  href={'https://1bfs.typeform.com/to/Rt3JVYMk'}
+                  target='_blank'
                   className={monumentExtendedRegular.className}
                 >
-                  <Button
-                    className="header-button border-0 text-white"
-                    size="lg"
-                  >
+                  <Button className='header-button border-0 text-white' size='lg'>
                     APPLY NOW
                   </Button>
                 </Link>
@@ -67,5 +58,5 @@ export default function Exhibitors({ appData }: PageProps) {
         <FloatingButton />
       </Layout>
     </>
-  );
+  )
 }
