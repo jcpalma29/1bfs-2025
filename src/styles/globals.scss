@@ -19,8 +19,6 @@
 @import "./custom/card";
 @import "./custom/badge";
 
-@import "./mixins/svg-bg-icon";
-
 @import "./custom/category-card";
 @import "./custom/helpers";
 @import "./custom/cart";
@@ -178,6 +176,9 @@ a:hover {
 .fs-h-45px {
   font-size: 45px !important;
 }
+.fs-10px {
+  font-size: 10px !important;
+}
 
 .bg-gradient {
   background-color: var(--gradient-bg);
@@ -227,7 +228,7 @@ video {
 }
 
 .fs-18px {
-  font-size: 18px;
+  font-size: 18px !important;
 }
 
 .required:after {

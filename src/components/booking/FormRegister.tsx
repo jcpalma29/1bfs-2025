@@ -181,12 +181,19 @@ const FormRegister = ({
             </Row>
           </Container>
         </Col>
-        <Col xs={12} className="text-right mt-5">
+        <Col
+          xs={12}
+          className="mt-5 d-flex justify-content-end justify-content-md-end flex-column-reverse flex-sm-row flex-md-row flex-lg-row"
+        >
           <Button
             size="lg"
             variant="default"
-            className="me-3 d-none"
-            onClick={() => backToLogin(false)}
+            className='me-sm-3 me-md-3 me-lg-3  mt-4 mt-sm-4 mt-md-0 mt-lg-0'
+            onClick={() => {
+              document.body.scrollTop = 0
+              document.documentElement.scrollTop = 0  
+              backToLogin(false)
+            }}
           >
             <span className={`${robotoCondensed.className}`}>CANCEL</span>
           </Button>

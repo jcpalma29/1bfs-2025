@@ -1,26 +1,19 @@
 /* eslint-disable react/display-name */
-import {
-  ChangeEvent,
-  forwardRef,
-  ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-} from "react";
-import clsx from "clsx";
-import { useBooleanState } from "@/hooks/useBooleanState";
-import { PASSWORD_DOT } from "./PinInput";
-import { Validators } from "@/utils/Validators";
-import {  montserrat} from "@/utils/Fonts";
+import {ChangeEvent, forwardRef, ReactNode, useCallback, useEffect, useMemo} from 'react'
+import clsx from 'clsx'
+import {useBooleanState} from '@/hooks/useBooleanState'
+// import {PASSWORD_DOT} from './PinInput'
+import {Validators} from '@/utils/Validators'
+import {montserrat} from '@/utils/Fonts'
 
 export interface DigitInputProps {
-  length: number;
-  value: string;
-  onChange: (value: string) => void;
-  disabled?: boolean;
-  className?: string;
-  isAlphaNumeric?: boolean;
-  shouldAutoFocus?: boolean;
+  length: number
+  value: string
+  onChange: (value: string) => void
+  disabled?: boolean
+  className?: string
+  isAlphaNumeric?: boolean
+  shouldAutoFocus?: boolean
 }
 
 export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
@@ -36,108 +29,97 @@ export const DigitInput = forwardRef<HTMLInputElement, DigitInputProps>(
     }: DigitInputProps,
     ref
   ) => {
-    const {
-      enableState: onFocus,
-      disableState: onBlur,
-      state: isFocused,
-    } = useBooleanState(false);
+    const {enableState: onFocus, disableState: onBlur, state: isFocused} = useBooleanState(false)
 
     const isItemFocused = useCallback(
       (index: number) => {
-        const isItemFocused = value.length === index && isFocused;
-        return isItemFocused;
+        const isItemFocused = value.length === index && isFocused
+        return isItemFocused
       },
       [isFocused, value.length]
-    );
+    )
 
     const getValue = useCallback(
       (index: number, isItemFocused: boolean) => {
-        const itemValue = value[index];
+        const itemValue = value[index]
         if (itemValue) {
-          return itemValue;
+          return itemValue
         } else if (isItemFocused) {
-          return "-";
+          return '-'
         } else {
-          return PASSWORD_DOT;
+          // return PASSWORD_DOT
+          return '-'
         }
       },
       [value]
-    );
+    )
 
     const digits = useMemo(() => {
-      const digitNodes: ReactNode[] = [];
+      const digitNodes: ReactNode[] = []
 
       for (let i = 0; i < length; i++) {
-        const isFocused = isItemFocused(i);
+        const isFocused = isItemFocused(i)
+        // const isDot = getValue(i, isFocused) === PASSWORD_DOT
         digitNodes.push(
           <span
             className={
-              "form-control form-control-solid mx-1 fs-1 fw-bolder digit-input-item text-uppercase mt-3"
+              'form-control form-control-solid mx-1 fs-1 fw-bolder digit-input-item text-uppercase mt-3'
             }
             key={i}
           >
             <span
-              className={clsx("digit-input-item__value", {
-                "digit-input-item__value--focused": isFocused,
+              className={clsx('digit-input-item__value', {
+                'digit-input-item__value--focused': isFocused,
+                // 'digit-opacity-0': isDot,
               })}
             >
               {getValue(i, isFocused)}
             </span>
           </span>
-        );
+        )
       }
 
-      return digitNodes;
-    }, [getValue, isItemFocused, length]);
+      return digitNodes
+    }, [getValue, isItemFocused, length])
 
     const handleChange = useCallback(
       (e: ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
+        const value = e.target.value
         if (isAlphaNumeric) {
           if (value.length <= length) {
-            onChange(value);
+            onChange(value)
           }
         } else {
-          if (
-            Validators.WHOLE_NUMBER_REGEX.test(value) &&
-            value.length <= length
-          ) {
-            onChange(value);
+          if (Validators.WHOLE_NUMBER_REGEX.test(value) && value.length <= length) {
+            onChange(value)
           }
         }
       },
       [isAlphaNumeric, length, onChange]
-    );
+    )
 
     useEffect(() => {
-      if (shouldAutoFocus && ref && typeof ref === "object" && ref.current) {
-        ref.current.focus();
+      if (shouldAutoFocus && ref && typeof ref === 'object' && ref.current) {
+        ref.current.focus()
       }
-    }, [shouldAutoFocus, ref]);
+    }, [shouldAutoFocus, ref])
 
     return (
-      <div
-        className={clsx(
-          "digit-input",
-          className,
-          `${montserrat.className}`,
-      
-        )}
-      >
-        <label className="digit-input-label">
+      <div className={clsx('digit-input', className, `${montserrat.className}`)}>
+        <label className='digit-input-label'>
           {digits}
           <input
             ref={ref}
             onFocus={onFocus}
             onBlur={onBlur}
             disabled={disabled}
-            className={clsx("digit-hidden-input", "form-control-custom")}
-            type={isAlphaNumeric ? "string" : "number"}
+            className={clsx('digit-hidden-input', 'form-control-custom')}
+            type={isAlphaNumeric ? 'string' : 'number'}
             onChange={handleChange}
             value={value}
           />
         </label>
       </div>
-    );
+    )
   }
-);
+)

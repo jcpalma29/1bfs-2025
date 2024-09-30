@@ -11,7 +11,7 @@ export interface TicketStatusColumnProps {
 export const TicketStatusColumn = ({data, uppercase}: TicketStatusColumnProps) => {
   return (
     <Badge variant={getBadgeVariant(data.status)} uppercase={uppercase}>
-      {data.status}
+      {data.status === 'shared' ? 'logged-in' : data.status}
     </Badge>
   )
 }
