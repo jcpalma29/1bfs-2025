@@ -1,6 +1,6 @@
-@import "../../../node_modules/bootstrap/scss/functions";
-@import "../../../node_modules/bootstrap/scss/variables";
-@import "../../../node_modules/bootstrap/scss/mixins/breakpoints";
+@import '../../../node_modules/bootstrap/scss/functions';
+@import '../../../node_modules/bootstrap/scss/variables';
+@import '../../../node_modules/bootstrap/scss/mixins/breakpoints';
 
 //
 // Card
@@ -288,7 +288,13 @@
     background: var(--linear-economy-45);
   }
 }
-
+.shared-status {
+  background-color: #35d48f;
+}
+.shared-status-container {
+  width: 100px !important;
+  position: absolute;
+}
 .offcanvas-share {
 }
 
