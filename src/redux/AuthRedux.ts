@@ -28,7 +28,7 @@ export interface IAuthState {
 const initialAuthState: IAuthState = {};
 
 export const reducer = persistReducer(
-  { storage, key: "1bs-auth", whitelist: ["auth"] },
+  { storage, key: "auth", whitelist: ["auth"] },
   (
     state: IAuthState = initialAuthState,
     action: ActionWithPayload<IAuthState>
