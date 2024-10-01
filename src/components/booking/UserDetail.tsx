@@ -1,107 +1,136 @@
-import { Button, Col, Container, Row, Spinner } from "react-bootstrap";
-import { SetStateAction, useCallback, useState } from "react";
-import { FormStep } from "@/data/types/Booking";
-import { Image } from "react-bootstrap";
-import { PUBLIC_FILE_URL } from "@/config/env";
-import { AuthModel } from "../models/AuthModel";
-import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
-import { useAlerts } from "../alerts/useAlerts";
-import { actions } from "@/redux/AuthRedux";
-import { AxiosError } from "axios";
-import { AuthLogin } from "@/redux/axiosCrud";
-import { useAppDispatch } from "@/setup/redux/Store";
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
+import {useCallback, useState} from 'react'
+import {CartItem} from '@/data/types/Booking'
+import {Image} from 'react-bootstrap'
+import {EVENT_CODE, PUBLIC_FILE_URL} from '@/config/env'
+import {AuthModel} from '../models/AuthModel'
+import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {useAlerts} from '../alerts/useAlerts'
+import {actions} from '@/redux/AuthRedux'
+import {AxiosError} from 'axios'
+import {CreateBooking} from '@/redux/axiosCrud'
+import {BookingModelCreateParams} from './FormOTP'
+import { useAppDispatch } from '@/setup/redux/Store'
 
 interface ComponentProps {
-  setCurrentStep: (value: SetStateAction<FormStep>) => void;
-  productItems: number;
-  setAuthToken: (token: string) => void;
-  auth: AuthModel;
+  // setCurrentStep: (value: SetStateAction<FormStep>) => void
+  productItems: number
+  // setAuthToken: (token: string) => void
+  auth: AuthModel
+  cartItem: CartItem[]
 }
 
 const UserDetail = ({
-  setCurrentStep,
+  // setCurrentStep,
   productItems,
-  setAuthToken,
+  // setAuthToken,
   auth,
+  cartItem,
 }: ComponentProps) => {
-  const { pushError } = useAlerts();
-  const dispatch = useAppDispatch();
-  const { token, user } = auth;
-  const [isLoading, setIsLoading] = useState(false);
-  const [isLoadingSignOut] = useState(false);
+  const {pushError} = useAlerts()
+  const dispatch = useAppDispatch()
+  const {token, user} = auth
+  const [isLoading, setIsLoading] = useState(false)
+  const [isLoadingSignOut] = useState(false)
 
   const onPressContinue = async () => {
     try {
-      setIsLoading(true);
-      const { data, status } = await AuthLogin(user.email);
-      if (status === 202) {
-        setCurrentStep(FormStep.CONFIRM);
-        setAuthToken(token);
-      } else {
-        dispatch(actions.login(data.token));
-      }
-      setIsLoading(false);
+      setIsLoading(true)
+      await handleBookTicket(token)
+      // const {data, status} = await AuthLogin(user.email)
+      // if (status === 202) {
+      //   // setCurrentStep(FormStep.CONFIRM)
+      //   await handleBookTicket(data.token)
+      //   setAuthToken(token)
+      // } else {
+      //   dispatch(actions.login(data.token))
+      // }
+      setIsLoading(false)
     } catch (e: any) {
-      const responseError: AxiosError<unknown> = e;
+      const responseError: AxiosError<unknown> = e
       if (responseError.response?.status) {
-        pushError(e);
+        pushError(e)
       }
-      setIsLoading(false);
+      setIsLoading(false)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   const handleLogout = useCallback(() => {
-    dispatch(actions.logout());
-  }, [dispatch]);
+    dispatch(actions.logout())
+  }, [dispatch])
+
+  const handleBookTicket = useCallback(
+    (verifiedUserToken: string) => {
+      const bookTicket = async () => {
+        try {
+          const eventCode = EVENT_CODE
+          const payload: BookingModelCreateParams = {
+            eventCode: eventCode,
+            products: cartItem
+              .filter((p) => p.qty !== 0)
+              .map((item: CartItem) => ({
+                code: item.code,
+                qty: item.qty,
+              })),
+          }
+
+          const response = await CreateBooking(payload, verifiedUserToken)
+          if (response.data.sessionUrl) {
+            setIsLoading(false)
+            window.location.href = response.data.sessionUrl
+          } else {
+            setIsLoading(false)
+          }
+          // formik.resetForm()
+        } catch (error) {
+          setIsLoading(false)
+        }
+      }
+
+      bookTicket()
+    },
+    [cartItem]
+  )
 
   return (
-    <Container fluid className="pb-3">
-      <Row className="gy-4 pt-4">
-        <Col xs={12} sm={8} className="mx-auto text-center">
+    <Container fluid className='pb-3'>
+      <Row className='gy-4 pt-4'>
+        <Col xs={12} sm={8} className='mx-auto text-center'>
           {user?.photo ? (
             <Image
               alt={user.firstName}
               src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}`}
-              className="user-profile-pic"
+              className='user-profile-pic'
             />
           ) : (
-            <Col className="user-profile-pic d-inline-grid">
+            <Col className='user-profile-pic d-inline-grid'>
               <h1>{user?.avatarCode}</h1>
             </Col>
           )}
         </Col>
-        <Col xs={12} sm={8} className="mx-auto text-center">
+        <Col xs={12} sm={8} className='mx-auto text-center'>
           <h4 className={`${robotoCondensedBold.className}`}>
             {`${user?.firstName} ${user?.lastName}`}
           </h4>
         </Col>
       </Row>
-      <Row className="py-5">
-        <Col xs={12} sm={8} className="mx-auto text-center">
+      <Row className='py-5'>
+        <Col xs={12} sm={8} className='mx-auto text-center'>
           <Button
-            size="lg"
-            className="nav-booking mw-220px px-5"
+            size='lg'
+            className='nav-booking mw-220px px-5'
             disabled={productItems === 0 || isLoading || isLoadingSignOut}
             onClick={onPressContinue}
           >
-            {isLoading && (
-              <Spinner
-                className="me-2"
-                animation="grow"
-                size="sm"
-                variant="primary"
-              />
-            )}
-            <span className={`${robotoCondensedBold.className} fs-5`}>
-              CONTINUE
-            </span>
+            {isLoading && <Spinner className='me-2' animation='grow' size='sm' variant='primary' />}
+            <span className={`${robotoCondensedBold.className} fs-5`}>CONTINUE</span>
           </Button>
         </Col>
       </Row>
       <Row>
-        <Col className="text-center">
+        <Col className='text-center'>
           <h4 className={`${robotoCondensed.className}`}>
             NOT YOU?
             <span
@@ -114,7 +143,7 @@ const UserDetail = ({
         </Col>
       </Row>
     </Container>
-  );
-};
+  )
+}
 
-export default UserDetail;
+export default UserDetail
