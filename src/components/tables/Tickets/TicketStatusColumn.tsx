@@ -24,11 +24,11 @@ const getBadgeVariant = (status: TicketModelStatus): ColorVariant => {
     case 'active':
       return 'primary'
     case 'sent':
-      return 'secondary'
+      return 'info'
     case 'printed':
       return 'info'
     case 'shared':
-      return 'warning'
+      return 'success'
     case 'converted':
       return 'info'
     case 'closed':

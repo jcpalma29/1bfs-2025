@@ -64,7 +64,7 @@ const TicketPage = ({appData}: PageProps) => {
       }
 
       if (currentTableKey === '001') {
-        appliedFilter.filters.status = ['active', 'confirmed', 'printed']
+        appliedFilter.filters.status = ['active', 'confirmed', 'printed', 'downloadble']
       } else if (currentTableKey === '002') {
         appliedFilter.filters.status = ['sent', 'shared']
       }
@@ -99,7 +99,7 @@ const TicketPage = ({appData}: PageProps) => {
     }
 
     if (currentTableKey === '001') {
-      appliedFilter.filters.status = ['active', 'confirmed', 'printed']
+      appliedFilter.filters.status = ['active', 'confirmed', 'printed', 'downloadble']
     } else if (currentTableKey === '002') {
       appliedFilter.filters.status = ['sent', 'shared']
     }
@@ -114,7 +114,9 @@ const TicketPage = ({appData}: PageProps) => {
         filters: {
           ...filters.filters,
           status:
-            currentTableKey === '001' ? ['active', 'confirmed', 'printed'] : ['sent', 'shared'],
+            currentTableKey === '001'
+              ? ['active', 'confirmed', 'printed', 'downloadble']
+              : ['sent', 'shared'],
           event: EVENT_CODE,
         },
       }
