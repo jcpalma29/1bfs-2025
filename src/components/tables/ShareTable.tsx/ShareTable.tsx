@@ -2,18 +2,12 @@ import {FilterModel} from '@/components/models/FilterModel'
 import {GlobalSearchModel} from '@/components/models/GlobalSearchModel'
 import {TicketListModel} from '@/components/models/TicketModel'
 import {useCallback, useMemo, useState} from 'react'
-import {TableRowId} from '../TableRow'
-import {useLoadingState} from '@/hooks/useLoadingState'
-import {FilterTable} from '../FilterTable'
-import {idExtractor} from '@/utils/idExtractor'
 import {TableColumnOptions} from '../TableColumn'
 import {ColumnStyle} from '../constants/ColumnStyle'
-import {ShareTicketTableRowActions} from './ShareTicketTableRowActions'
-import {useShareTicketTableActions} from './useShareTicketTableActions'
-import TicketCard from '@/components/cards/TicketCard'
 import {TicketCancelModal} from '@/components/modals/CancelTicketModal'
 import {GetTicketByDetail} from '@/redux/axiosCrud'
 import {TicketStatusColumn} from '../Tickets/TicketStatusColumn'
+import TicketCardList from '@/components/cards/TicketCardList'
 
 export interface ShareTicketTableProps {
   onFilter: (filter: FilterModel) => void
@@ -22,16 +16,8 @@ export interface ShareTicketTableProps {
 }
 
 export const ShareTicketTable = ({onFilter, data, onRefresh}: ShareTicketTableProps) => {
-  const [selected, setSelected] = useState<TableRowId[]>([])
-  const {isKeyLoading} = useLoadingState()
   const [ticket, setSelectedTicket] = useState<TicketListModel | null>()
   const [isCancelOpen, setIsCancelOpen] = useState<boolean>(false)
-  const isTicketLoading = useCallback(
-    (ticket: TicketListModel) => {
-      return isKeyLoading(ticket.code)
-    },
-    [isKeyLoading]
-  )
 
   const cancelSingle = useCallback(async (_ticket: TicketListModel) => {
     try {
@@ -48,24 +34,13 @@ export const ShareTicketTable = ({onFilter, data, onRefresh}: ShareTicketTablePr
     setSelectedTicket(null)
   }, [])
 
-  const rowActions = useCallback(
-    (data: TicketListModel) => (
-      <ShareTicketTableRowActions
-        loading={isTicketLoading(data)}
-        data={data}
-        onShare={cancelSingle}
-      />
-    ),
-    [cancelSingle, isTicketLoading]
-  )
-
   const tableItems = useMemo(() => {
     return data?.data || []
   }, [data?.data])
 
   return (
     <>
-      <TicketCard
+      <TicketCardList
         tickets={tableItems}
         isSharedTab={true}
         handleShareTicket={cancelSingle}

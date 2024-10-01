@@ -16,9 +16,10 @@ import {useSelector} from 'react-redux'
 import {RootState} from '@/setup/redux/RootReducer'
 import {useAlerts} from '@/components/alerts/useAlerts'
 import {KTSVG} from '@/components/icon/KSTVG'
+import {EVENT_CODE} from '@/config/env'
 import {TicketShareModal} from '@/components/modals/TicketShareModal'
 import {useModalState} from '@/components/modals/useModalState'
-import TicketCard from '@/components/cards/TicketCard'
+import TicketCardList from '@/components/cards/TicketCardList'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -70,11 +71,12 @@ const TicketPage = ({appData}: PageProps) => {
         filters: {
           ...overrideFilter?.filters,
           status: overrideFilter?.filters?.status || [],
+          event: EVENT_CODE,
         },
       }
 
       if (currentTableKey === '001') {
-        appliedFilter.filters.status = ['active']
+        appliedFilter.filters.status = ['active', 'confirmed', 'printed', 'downloadble']
       } else if (currentTableKey === '002') {
         appliedFilter.filters.status = ['sent', 'shared']
       }
@@ -131,7 +133,7 @@ const TicketPage = ({appData}: PageProps) => {
     }
 
     if (currentTableKey === '001') {
-      appliedFilter.filters.status = ['active']
+      appliedFilter.filters.status = ['active', 'confirmed', 'printed', 'downloadble']
     } else if (currentTableKey === '002') {
       appliedFilter.filters.status = ['sent', 'shared']
     }
@@ -145,7 +147,10 @@ const TicketPage = ({appData}: PageProps) => {
         ...filters,
         filters: {
           ...filters.filters,
-          status: currentTableKey === '001' ? ['active'] : ['sent', 'shared'],
+          status:
+            currentTableKey === '001'
+              ? ['active', 'confirmed', 'printed', 'downloadable']
+              : ['sent', 'shared'],
         },
       }
 
@@ -199,7 +204,6 @@ const TicketPage = ({appData}: PageProps) => {
       </Col>
     ))
   }
-
   const renderTables = () => {
     return (
       <Collapse in={true}>
@@ -208,7 +212,7 @@ const TicketPage = ({appData}: PageProps) => {
             tickets &&
             tickets.data.length > 0 && (
               <>
-                <TicketCard
+                <TicketCardList
                   tickets={tickets.data}
                   handleShareTicket={handleShareTicket}
                   onFilter={onFilterHandler}

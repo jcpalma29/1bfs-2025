@@ -10,7 +10,7 @@ import {useSelector} from 'react-redux'
 import {RootState} from '@/setup/redux/RootReducer'
 import {TextInput} from '../textInput/TextInput'
 
-interface TicketCardProps {
+interface TicketCardListProps {
   tickets: TicketListModel[]
   currentPageNumber?: number
   onFilter: (filter: FilterModel) => void
@@ -21,7 +21,7 @@ interface TicketCardProps {
   handleShareTicket: (ticket: TicketListModel) => void
 }
 
-const TicketCard = ({
+const TicketCardList = ({
   tickets,
   handleShareTicket,
   isSharedTab,
@@ -29,23 +29,11 @@ const TicketCard = ({
   initialFilters,
   totalItems,
   currentPageNumber,
-}: TicketCardProps) => {
+}: TicketCardListProps) => {
   const filterState = useFilterState(onFilter, {initialFilters})
   const user: User = useSelector((state: RootState) => state.auth?.auth?.user)
 
-  const {
-    sortColumn,
-    setSortColumn,
-    pageNumber,
-    pageSize,
-    setPageSize,
-    setPageNumber,
-    setSearch,
-    search,
-    clearFilters,
-    hasFilters,
-    advancedFilters,
-  } = filterState
+  const {pageNumber, pageSize, setPageSize, setPageNumber, setSearch, search} = filterState
 
   const handleChangePageNumber = useCallback(
     (pageNumber: number) => {
@@ -123,7 +111,7 @@ const TicketCard = ({
           return renderTicketCard(_ticket, i)
         })}
       </Row>
-      <Row>
+      <Row className='mt-3'>
         <Col>
           <PaginationHelper
             currentPageNumber={currentPageNumber || pageNumber}
@@ -138,4 +126,4 @@ const TicketCard = ({
   )
 }
 
-export default TicketCard
+export default TicketCardList
