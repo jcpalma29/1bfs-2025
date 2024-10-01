@@ -1,17 +1,18 @@
 import { AxiosError } from 'axios'
 import { useCallback, useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { RootState } from '../../setup'
 import { ApiFormValidationError } from './ApiValidationException'
 import { actions } from '../../redux/GlobalRedux'
 import { ApiValidationException } from './ApiValidationException'
 import { BlobUtils } from '../../utils/BlobUtils'
 import { AlertCreateOptions, AlertData } from './alert'
+import { useAppDispatch } from '@/setup/redux/Store'
 
 export const useAlerts = () => {
   const alertState = useSelector((state: RootState) => state.global.alerts)
 
-  const dispatch = useDispatch()
+  const dispatch = useAppDispatch()
 
   const push = useCallback(
     (options: AlertCreateOptions) => {

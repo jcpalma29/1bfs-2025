@@ -7,9 +7,9 @@ import { AuthModel } from "../models/AuthModel";
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
 import { useAlerts } from "../alerts/useAlerts";
 import { actions } from "@/redux/AuthRedux";
-import { useDispatch } from "react-redux";
 import { AxiosError } from "axios";
 import { AuthLogin } from "@/redux/axiosCrud";
+import { useAppDispatch } from "@/setup/redux/Store";
 
 interface ComponentProps {
   setCurrentStep: (value: SetStateAction<FormStep>) => void;
@@ -25,7 +25,7 @@ const UserDetail = ({
   auth,
 }: ComponentProps) => {
   const { pushError } = useAlerts();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const { token, user } = auth;
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingSignOut] = useState(false);

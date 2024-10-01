@@ -1,147 +1,147 @@
-import { Button, Col, Container, Row, Spinner, Stack } from "react-bootstrap";
-import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FormikContextType, useFormik } from "formik";
-import { useFormikLogin } from "@/hooks/useFormikLogin";
-import { LoginHeader } from "@/components/forms/LoginHeader";
+import { Button, Col, Container, Row, Spinner, Stack } from "react-bootstrap"
+import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { FormikContextType, useFormik } from "formik"
+import { useFormikLogin } from "@/hooks/useFormikLogin"
+import { LoginHeader } from "@/components/forms/LoginHeader"
 import {
   monumentExtendedRegular,
   robotoCondensed,
   robotoCondensedBold,
-} from "@/utils/Fonts";
-import * as Yup from "yup";
-import clsx from "clsx";
-import { DigitInput } from "@/components/inputs/DigitInput";
-import { AxiosError } from "axios";
-import { AuthLogin } from "@/redux/axiosCrud";
-import { useDispatch } from "react-redux";
-import { actions } from "@/redux/AuthRedux";
-import { useRouter } from "next/router";
-import { LoginFields } from "@/components/forms/LoginFields";
-import Link from "next/link";
-import { KTSVG } from "@/components/icon/KSTVG";
+} from "@/utils/Fonts"
+import * as Yup from "yup"
+import clsx from "clsx"
+import { DigitInput } from "@/components/inputs/DigitInput"
+import { AxiosError } from "axios"
+import { AuthLogin } from "@/redux/axiosCrud"
+import { actions } from "@/redux/AuthRedux"
+import { useRouter } from "next/router"
+import { LoginFields } from "@/components/forms/LoginFields"
+import Link from "next/link"
+import { KTSVG } from "@/components/icon/KSTVG"
+import { useAppDispatch } from "@/setup/redux/Store"
 
 export interface FormikProps {
-  username: string;
-  otpValue: string;
+  username: string
+  otpValue: string
 }
 
 interface PageProps {
-  appData?: DefaulLayoutDataProps;
+  appData?: DefaulLayoutDataProps
 }
 
 export const getServerSideProps = async () => {
   try {
-    const appData = await DefaulLayoutData();
-    return { props: { appData } };
+    const appData = await DefaulLayoutData()
+    return { props: { appData } }
   } catch (er) {
-    return {};
+    return {}
   }
-};
+}
 
 export const loginSchema = Yup.object().shape({
   username: Yup.string()
     .max(50, "Maximum 50 characters")
     .email("Email must be valid")
     .required("Email is required"),
-});
+})
 
 const LoginPage = ({ appData }: PageProps) => {
-  const [authToken, setAuthToken] = useState<string>();
-  const otpInputRef = useRef<HTMLInputElement | null>(null);
-  const [loading, setLoading] = useState(false);
-  const dispatch = useDispatch();
-  const router = useRouter();
+  const [authToken, setAuthToken] = useState<string>()
+  const otpInputRef = useRef<HTMLInputElement | null>(null)
+  const [loading, setLoading] = useState(false)
+  const dispatch = useAppDispatch()
+  const router = useRouter()
 
   const formikSubmit = useFormikLogin({
     setAuthToken,
-  });
+  })
 
   const loginInitialValues: FormikProps = {
     username: "",
     otpValue: "",
-  };
+  }
 
   const validate = (values: FormikProps) => {
-    const errors: Partial<FormikProps> = {};
+    const errors: Partial<FormikProps> = {}
 
     if (!values.username) {
-      errors.username = "Email is required";
+      errors.username = "Email is required"
     } else if (
       !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.username)
     ) {
-      errors.username = "Email must be valid";
+      errors.username = "Email must be valid"
     }
 
     if (authToken && !values.otpValue) {
-      errors.otpValue = "OTP is required";
+      errors.otpValue = "OTP is required"
     }
 
-    return errors;
-  };
+    return errors
+  }
 
   const formik: FormikContextType<FormikProps> = useFormik({
     initialValues: loginInitialValues,
     validationSchema: loginSchema,
     validate,
     onSubmit: async (values, { setStatus }) => {
-      setStatus("");
-      setLoading(true);
+      setStatus("")
+      setLoading(true)
       try {
         if (values.otpValue && authToken) {
           const isOtpValid = await formikSubmit.sendRequestByOTP(
             values.otpValue,
             formik,
             authToken
-          );
+          )
           if (isOtpValid) {
-            router.push("/portal/tickets");
+            router.push("/portal/tickets")
           } else if (!isOtpValid) {
-            formik.setFieldValue("otpValue", "");
-            formik.setStatus("Invalid OTP!");
+            formik.setFieldValue("otpValue", "")
+            formik.setStatus("Invalid OTP!")
           }
         } else {
           try {
-            const { data, status } = await AuthLogin(values.username);
+            const { data, status } = await AuthLogin(values.username)
             if (status === 202) {
-              setAuthToken(data.token);
-              otpInputRef.current?.focus();
+              setAuthToken(data.token)
+              otpInputRef.current?.focus()
             } else {
-              dispatch(actions.login(data.token));
+              dispatch(actions.login(data.token))
             }
           } catch (e: any) {
-            const responseError: AxiosError<unknown> = e;
+            const responseError: AxiosError<unknown> = e
             if (responseError.response?.status) {
-              setStatus("Invalid Email.");
+              setStatus("Invalid Email.")
             } else {
-              setStatus("Something went wrong. Please try again later.");
+              setStatus("Something went wrong. Please try again later.")
             }
           }
         }
       } catch (e) {
-        setStatus("Something went wrong. Please try again later.");
-        return false;
+        setStatus("Something went wrong. Please try again later.")
+        return false
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
     },
-  });
+  })
 
   const handleOtpChange = useCallback(
     (value: string) => {
-      formik.setFieldValue("otpValue", value);
+      formik.setFieldValue("otpValue", value)
     },
     [formik]
-  );
+  )
 
   const loginFields = useMemo(() => {
     if (!authToken) {
-      return <LoginFields formik={formik} />;
+      return <LoginFields formik={formik} />
     }
-  }, [formik, authToken]);
+  }, [formik, authToken])
 
   const otpFields = useMemo(() => {
-    const isShown = Boolean(authToken);
+    const isShown = Boolean(authToken)
     return (
       <div className={clsx({ "d-none": !isShown })}>
         <DigitInput
@@ -152,14 +152,14 @@ const LoginPage = ({ appData }: PageProps) => {
           length={OTP_LENGTH}
         />
       </div>
-    );
-  }, [authToken, formik.values.otpValue, handleOtpChange]);
+    )
+  }, [authToken, formik.values.otpValue, handleOtpChange])
 
   useEffect(() => {
     if (authToken) {
-      otpInputRef.current?.focus();
+      otpInputRef.current?.focus()
     }
-  }, [authToken]);
+  }, [authToken])
 
   return (
     <div className="booking-background-wrapper d-flex align-items-center justify-content-center">
@@ -177,8 +177,8 @@ const LoginPage = ({ appData }: PageProps) => {
               <form
                 className="form w-100 my-3"
                 onSubmit={(e) => {
-                  e.preventDefault();
-                  formik.handleSubmit(e);
+                  e.preventDefault()
+                  formik.handleSubmit(e)
                 }}
                 noValidate
                 id="kt_login_signin_form"
@@ -351,9 +351,9 @@ const LoginPage = ({ appData }: PageProps) => {
         </Row>
       </Container>
     </div>
-  );
-};
+  )
+}
 
-export default LoginPage;
+export default LoginPage
 
-const OTP_LENGTH = 6;
+const OTP_LENGTH = 6

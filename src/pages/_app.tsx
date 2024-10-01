@@ -1,6 +1,5 @@
-// _app.tsx
 import { AlertContainer } from '@/components/alerts/AlertContainer'
-import store, { persistor } from '@/setup/redux/Store'
+import  { persistor, store } from '@/setup/redux/Store'
 import type { AppProps } from 'next/app'
 import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'

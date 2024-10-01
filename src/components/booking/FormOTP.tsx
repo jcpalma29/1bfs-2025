@@ -6,10 +6,10 @@ import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import * as yup from 'yup'
 import {useAlerts} from '../alerts/useAlerts'
 import {CreateBooking, validateMfa, VerifyCustomerBookingAuthToken} from '@/redux/axiosCrud'
-import {useDispatch} from 'react-redux'
 import {actions} from '@/redux/AuthRedux'
 import {EVENT_CODE} from '@/config/env'
 import {CartItem, FormStep} from '@/data/types/Booking'
+import { useAppDispatch } from '@/setup/redux/Store'
 
 interface SectionProps {
   authToken?: string
@@ -19,7 +19,7 @@ interface SectionProps {
 
 const FormOTP = ({authToken, cartItem, setCurrentStep}: SectionProps) => {
   const {pushError} = useAlerts()
-  const dispatch = useDispatch()
+  const dispatch = useAppDispatch()
   const otpInputRef = useRef<HTMLInputElement | null>(null)
   const [isLoading, setIsLoading] = useState(false)
 
