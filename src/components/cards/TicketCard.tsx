@@ -1,20 +1,24 @@
-import React, { useCallback } from "react";
-import { Col, Container, Row } from "react-bootstrap";
-import { TicketListModel } from "../models/TicketModel";
-import TicketDetailCard from "./TicketDetailCard";
-import PaginationHelper from "../tables/PaginationHelper";
-import { useFilterState } from "@/hooks/useFilterState";
-import { FilterModel } from "../models/FilterModel";
+import React, {ChangeEvent, useCallback, useMemo} from 'react'
+import {Col, Container, Row} from 'react-bootstrap'
+import {TicketListModel} from '../models/TicketModel'
+import TicketDetailCard from './TicketDetailCard'
+import PaginationHelper from '../tables/PaginationHelper'
+import {useFilterState} from '@/hooks/useFilterState'
+import {FilterModel} from '../models/FilterModel'
+import {User} from '@/data/types/User'
+import {useSelector} from 'react-redux'
+import {RootState} from '@/setup/redux/RootReducer'
+import {TextInput} from '../textInput/TextInput'
 
 interface TicketCardProps {
-  tickets: TicketListModel[];
-  currentPageNumber?: number;
-  onFilter: (filter: FilterModel) => void;
-  initialFilters?: FilterModel;
-  isSharedTab?: boolean;
-  totalItems?: number;
+  tickets: TicketListModel[]
+  currentPageNumber?: number
+  onFilter: (filter: FilterModel) => void
+  initialFilters?: FilterModel
+  isSharedTab?: boolean
+  totalItems?: number
 
-  handleShareTicket: (ticket: TicketListModel) => void;
+  handleShareTicket: (ticket: TicketListModel) => void
 }
 
 const TicketCard = ({
@@ -26,7 +30,8 @@ const TicketCard = ({
   totalItems,
   currentPageNumber,
 }: TicketCardProps) => {
-  const filterState = useFilterState(onFilter, { initialFilters });
+  const filterState = useFilterState(onFilter, {initialFilters})
+  const user: User = useSelector((state: RootState) => state.auth?.auth?.user)
 
   const {
     sortColumn,
@@ -40,49 +45,82 @@ const TicketCard = ({
     clearFilters,
     hasFilters,
     advancedFilters,
-  } = filterState;
+  } = filterState
 
   const handleChangePageNumber = useCallback(
     (pageNumber: number) => {
-      setPageNumber(pageNumber);
+      setPageNumber(pageNumber)
     },
     [setPageNumber]
-  );
+  )
 
   const handleChangePageSize = useCallback(
     (size: number) => {
-      setPageSize(size);
+      setPageSize(size)
     },
     [setPageSize]
-  );
+  )
   const renderTicketCard = useCallback(
     (ticket: TicketListModel, index: number) => {
       return (
         <Col
           key={index}
-          lg={2}
-          md={3}
-          sm={7}
-          xs={8}
-          onClick={() => handleShareTicket && handleShareTicket(ticket)}
-          className={`mx-3 mb-3 px-0 card-ticket align-items-center shadow`}
+          lg={3}
+          xl={3}
+          md={4}
+          sm={8}
+          xs={12}
+          onClick={() => {
+            if (user?.code === ticket?.mainCustomerCode) {
+              handleShareTicket && handleShareTicket(ticket)
+            }
+          }}
+          className={``}
         >
-          <TicketDetailCard
-            ticket={ticket}
-            index={index}
-            isSharedTab={isSharedTab}
-            handleShareTicket={handleShareTicket}
-          />
+          <div className='m-2 card-ticket shadow'>
+            <TicketDetailCard
+              ticket={ticket}
+              index={index}
+              isSharedTab={isSharedTab}
+              handleShareTicket={handleShareTicket}
+            />
+          </div>
         </Col>
-      );
+      )
     },
     [handleShareTicket]
-  );
+  )
+
+  const handleSearchChange = useCallback(
+    (e: ChangeEvent<HTMLInputElement>) => {
+      setSearch(e.target.value)
+    },
+    [setSearch]
+  )
+
+  const searchAction = useMemo(() => {
+    return (
+      <div className='w-100'>
+        <div className='table-left-toolbar'>
+          <TextInput
+            className='filter-table-search-input'
+            noMargin
+            placeholder='Search'
+            value={search}
+            onChange={handleSearchChange}
+          />
+        </div>
+      </div>
+    )
+  }, [search])
   return (
-    <Container fluid className="my-3">
-      <Row className="g-3 justify-content-center">
+    <Container fluid={'xl'} className='my-3 px-0'>
+      <Row className='mb-3'>
+        <div className='table-action-header-left'>{searchAction}</div>
+      </Row>
+      <Row className='g-3'>
         {tickets.map((_ticket, i) => {
-          return renderTicketCard(_ticket, i);
+          return renderTicketCard(_ticket, i)
         })}
       </Row>
       <Row>
@@ -97,7 +135,7 @@ const TicketCard = ({
         </Col>
       </Row>
     </Container>
-  );
-};
+  )
+}
 
-export default TicketCard;
+export default TicketCard

@@ -4,7 +4,7 @@
   --fs-5: calc(0.55rem + 0.6vw) !important;
 
   &.show {
-    background-image: url("../../../public/static/images/offcanvas-bg.png");
+    background-image: url('../../../public/static/images/offcanvas-bg.png');
     object-fit: contain;
     background-repeat: no-repeat;
     &.offcanvas-bottom {
@@ -82,6 +82,16 @@
     &.show {
       &.offcanvas-bottom {
         height: 80vh;
+      }
+    }
+  }
+}
+
+@media (max-height: 450px) {
+  .offcanvas {
+    &.show {
+      &.offcanvas-bottom {
+        height: 100vh;
       }
     }
   }

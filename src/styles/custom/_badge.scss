@@ -1,92 +1,93 @@
 //
 // Badge
 //
-@import "./variable";
+@import './variable';
 
 .badge {
-    // Fixed size
-    &.badge-circle,
-    &.badge-square {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: $badge-size;
-      min-width: $badge-size;
-      padding: 0 0.1rem;
-    }
-  
-    // Circle
-    &.badge-circle {
-      border-radius: 50%;
-      padding: 0;
-      min-width: unset;
-      width: $badge-size;
-    }
-  
-    // Sizes
-    &.badge-sm {
-      min-width: $badge-size-sm;
-      font-size: $badge-font-size-sm;
-  
-      &.badge-circle {
-        width: $badge-size-sm;
-        height: $badge-size-sm;
-      }
-    }
-  
-    &.badge-lg {
-      min-width: $badge-size-lg;
-      font-size: $badge-font-size-lg;
-  
-      &.badge-circle {
-        width: $badge-size-lg;
-        height: $badge-size-lg;
-      }
-    }
-
-
-      &.badge-bg-primary {
-        background-color:lighten(#4e9131, 20%) ;
-      }
-      
-      &.badge-bg-secondary {
-        background-color: #52d01c;
-      }
-    
-      &.badge-bg-danger {
-        background-color: lighten($danger, 20%) ;
-      }
-    
-      &.badge-bg-warning {
-        background-color: #ffc107;
-      }
-    
-      &.badge-bg-success {
-        background-color: lighten($primary, 30%);
-
-      }
-    
-      &.badge-bg-info {
-        background-color: lighten($info, 30%); ;
-      }
-    
-      &.badge-bg-light {
-        background-color: #f8f9fa;
-      }
-    
-      &.badge-bg-gray {
-        background-color: #989899;
-      }
-    
-      &.badge-bg-white {
-        background-color: #fff;
-      }
-    
-      &.badge-bg-blue {
-        background-color: blue;
-      }
-    
+  // Fixed size
+  &.badge-circle,
+  &.badge-square {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: $badge-size;
+    min-width: $badge-size;
+    padding: 0 0.1rem;
   }
-  
 
-  
+  // Circle
+  &.badge-circle {
+    border-radius: 50%;
+    padding: 0;
+    min-width: unset;
+    width: $badge-size;
+  }
+
+  // Sizes
+  &.badge-sm {
+    min-width: $badge-size-sm;
+    font-size: $badge-font-size-sm;
+
+    &.badge-circle {
+      width: $badge-size-sm;
+      height: $badge-size-sm;
+    }
+  }
+
+  &.badge-lg {
+    min-width: $badge-size-lg;
+    font-size: $badge-font-size-lg;
+
+    &.badge-circle {
+      width: $badge-size-lg;
+      height: $badge-size-lg;
+    }
+  }
+
+  &.badge-status {
+    border-top-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+  }
+
+  &.badge-bg-primary {
+    background-color: lighten(#4e9131, 20%);
+  }
+
+  &.badge-bg-secondary {
+    background-color: #52d01c;
+  }
+
+  &.badge-bg-danger {
+    background-color: lighten($danger, 20%);
+  }
+
+  &.badge-bg-warning {
+    background-color: #ffc107;
+  }
+
+  &.badge-bg-success {
+    background-color: lighten($primary, 30%);
+  }
+
+  &.badge-bg-info {
+    background-color: lighten($info, 30%);
+  }
+
+  &.badge-bg-light {
+    background-color: #f8f9fa;
+  }
+
+  &.badge-bg-gray {
+    background-color: #989899;
+  }
+
+  &.badge-bg-white {
+    background-color: #fff;
+  }
+
+  &.badge-bg-blue {
+    background-color: blue;
+  }
+}

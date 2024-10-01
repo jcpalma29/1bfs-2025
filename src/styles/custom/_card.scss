@@ -256,7 +256,6 @@
 }
 
 .card-ticket {
-  width: 300px;
   height: 250px;
   border-radius: 10px;
   background-color: #f4f4f4;
@@ -288,14 +287,12 @@
     background: var(--linear-economy-45);
   }
 }
-.shared-status {
-  background-color: #35d48f;
-}
-.shared-status-container {
-  width: 100px !important;
-  position: absolute;
-}
-.offcanvas-share {
+.status-container {
+  height: 0px;
+  .status-text {
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+  }
 }
 
 // Mobile mode

@@ -213,6 +213,7 @@ const TicketPage = ({appData}: PageProps) => {
                   handleShareTicket={handleShareTicket}
                   onFilter={onFilterHandler}
                   currentPageNumber={tickets.page}
+                  totalItems={tickets.total}
                 />
 
                 {ticket && (
