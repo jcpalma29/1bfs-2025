@@ -112,57 +112,65 @@ const FormOTP = ({authToken, cartItem, setCurrentStep}: SectionProps) => {
     [formik]
   )
 
-  const handleClickVerify = useCallback(() => {
-    formik.handleSubmit()
-  }, [formik])
-
   return (
-    <div className='text-center'>
-      <div className='text-center mt-5 mb-4'>
-        <h1 className={`text-dark mb-3 ${robotoCondensedBold.className}`}>
-          ENTER ONE-TIME PASSCODE
-        </h1>
-        <div className={`text-gray-400 fs-3 ${robotoCondensed.className}`}>
-          Check your email for the OTP
+    <form
+      className='form w-100'
+      onSubmit={(e) => {
+        e.preventDefault()
+        formik.handleSubmit(e)
+      }}
+      noValidate
+    >
+      <div className='text-center'>
+        <div className='text-center mt-5 mb-4'>
+          <h1 className={`text-dark mb-3 ${robotoCondensedBold.className}`}>
+            ENTER ONE-TIME PASSCODE
+          </h1>
+          <div className={`text-gray-400 fs-3 ${robotoCondensed.className}`}>
+            Check your email for the OTP
+          </div>
         </div>
+        <DigitInput
+          ref={otpInputRef}
+          className='mb-5 mx-auto mw-500px'
+          value={formik.values.otpValue}
+          onChange={handleOtpChange}
+          length={6}
+          shouldAutoFocus
+        />
+        <Col
+          xs={12}
+          className='pt-4 d-flex justify-content-center flex-column-reverse flex-sm-row flex-md-row flex-lg-row'
+        >
+          <Button
+            size='lg'
+            variant='default'
+            className='me-sm-3 me-md-3 me-lg-3  mt-4 mt-sm-4 mt-md-0 mt-lg-0'
+            onClick={() => {
+              document.body.scrollTop = 0
+              document.documentElement.scrollTop = 0
+              setCurrentStep(FormStep.REGISTER)
+            }}
+          >
+            <span className={`${robotoCondensed.className}`}>CANCEL</span>
+          </Button>
+          <Button
+            size='lg'
+            className='nav-booking mw-220px px-5'
+            type='submit'
+            disabled={
+              !formik.isValid ||
+              formik.isSubmitting ||
+              formik.values.otpValue.length < 6 ||
+              isLoading
+            }
+          >
+            {isLoading && <Spinner className='me-2' animation='grow' size='sm' variant='primary' />}
+            <span className={`${robotoCondensedBold.className} fs-5`}>VERIFY</span>
+          </Button>
+        </Col>
       </div>
-      <DigitInput
-        ref={otpInputRef}
-        className='mb-5 mx-auto mw-500px'
-        value={formik.values.otpValue}
-        onChange={handleOtpChange}
-        length={6}
-        shouldAutoFocus
-      />
-      <Col
-        xs={12}
-        className='pt-4 d-flex justify-content-center flex-column-reverse flex-sm-row flex-md-row flex-lg-row'
-      >
-        <Button
-          size='lg'
-          variant='default'
-          className='me-sm-3 me-md-3 me-lg-3  mt-4 mt-sm-4 mt-md-0 mt-lg-0'
-          onClick={() => {
-            document.body.scrollTop = 0
-            document.documentElement.scrollTop = 0
-            setCurrentStep(FormStep.REGISTER)
-          }}
-        >
-          <span className={`${robotoCondensed.className}`}>CANCEL</span>
-        </Button>
-        <Button
-          size='lg'
-          className='nav-booking mw-220px px-5'
-          disabled={
-            !formik.isValid || formik.isSubmitting || formik.values.otpValue.length < 6 || isLoading
-          }
-          onClick={handleClickVerify}
-        >
-          {isLoading && <Spinner className='me-2' animation='grow' size='sm' variant='primary' />}
-          <span className={`${robotoCondensedBold.className} fs-5`}>VERIFY</span>
-        </Button>
-      </Col>
-    </div>
+    </form>
   )
 }
 
