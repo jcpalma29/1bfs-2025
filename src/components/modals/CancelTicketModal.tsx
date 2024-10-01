@@ -1,9 +1,6 @@
 import {TableActionModalProps} from '@/hooks/useTableActionModal'
-import {ChangeEvent, useCallback, useMemo, useState} from 'react'
-import {useOnChange} from '@/hooks/useOnChange'
-import {TextInput} from '../textInput/TextInput'
-import {monumentExtendedBold, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import clsx from 'clsx'
+import {useCallback} from 'react'
+import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {Button, Col, Container, Offcanvas, Row, Stack} from 'react-bootstrap'
 import {TicketListModel} from '../models/TicketModel'
 import TicketDetailCard from '../cards/TicketDetailCard'
@@ -20,7 +17,7 @@ export interface TicketCancelModalProps extends TableActionModalProps {
 
 export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCancelModalProps) => {
   const {pushError, push} = useAlerts()
-  const {isLoading, isKeyLoading, setIsLoading} = useLoadingState()
+  const {setIsLoading} = useLoadingState()
 
   const onCancelTicket = useCallback(async (code: string) => {
     const doneLoading = setIsLoading(code)
