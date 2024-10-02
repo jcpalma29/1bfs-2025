@@ -8,18 +8,18 @@ import {
   monumentExtendedRegular,
   robotoCondensed,
   robotoCondensedBold,
-} from "@/utils/Fonts"
-import * as Yup from "yup"
-import clsx from "clsx"
-import { DigitInput } from "@/components/inputs/DigitInput"
-import { AxiosError } from "axios"
-import { AuthLogin } from "@/redux/axiosCrud"
-import { actions } from "@/redux/AuthRedux"
-import { useRouter } from "next/router"
-import { LoginFields } from "@/components/forms/LoginFields"
-import Link from "next/link"
-import { KTSVG } from "@/components/icon/KSTVG"
-import { useAppDispatch } from "@/setup/redux/Store"
+} from "@/utils/Fonts";
+import * as Yup from "yup";
+import clsx from "clsx";
+import { DigitInput } from "@/components/inputs/DigitInput";
+import { AxiosError } from "axios";
+import { AuthLogin } from "@/redux/axiosCrud";
+import { actions } from "@/redux/AuthRedux";
+import { useRouter } from "next/router";
+import { LoginFields } from "@/components/forms/LoginFields";
+import Link from "next/link";
+import { KTSVG } from "@/components/icon/KSTVG";
+import { RootState, useAppDispatch, useAppSelector } from "@/setup/redux/Store";
 
 export interface FormikProps {
   username: string
@@ -47,11 +47,18 @@ export const loginSchema = Yup.object().shape({
 })
 
 const LoginPage = ({ appData }: PageProps) => {
-  const [authToken, setAuthToken] = useState<string>()
-  const otpInputRef = useRef<HTMLInputElement | null>(null)
-  const [loading, setLoading] = useState(false)
-  const dispatch = useAppDispatch()
-  const router = useRouter()
+   const auth = useAppSelector((state: RootState) => state.auth.auth)
+  const [authToken, setAuthToken] = useState<string>();
+  const otpInputRef = useRef<HTMLInputElement | null>(null);
+  const [loading, setLoading] = useState(false);
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+
+  useEffect(() => {
+      if (auth) {
+        router.replace('/portal/tickets')
+      }
+  }, [router, auth])
 
   const formikSubmit = useFormikLogin({
     setAuthToken,
@@ -97,8 +104,9 @@ const LoginPage = ({ appData }: PageProps) => {
           if (isOtpValid) {
             router.push("/portal/tickets")
           } else if (!isOtpValid) {
-            formik.setFieldValue("otpValue", "")
-            formik.setStatus("Invalid OTP!")
+            formik.setFieldValue("otpValue", "");
+            formik.setStatus("Invalid OTP!");
+            setLoading(false)
           }
         } else {
           try {
@@ -109,6 +117,7 @@ const LoginPage = ({ appData }: PageProps) => {
             } else {
               dispatch(actions.login(data.token))
             }
+             setLoading(false)
           } catch (e: any) {
             const responseError: AxiosError<unknown> = e
             if (responseError.response?.status) {
@@ -116,13 +125,13 @@ const LoginPage = ({ appData }: PageProps) => {
             } else {
               setStatus("Something went wrong. Please try again later.")
             }
+             setLoading(false)
           }
         }
       } catch (e) {
-        setStatus("Something went wrong. Please try again later.")
-        return false
-      } finally {
+        setStatus("Something went wrong. Please try again later.");
         setLoading(false)
+        return false;
       }
     },
   })
