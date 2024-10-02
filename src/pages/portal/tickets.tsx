@@ -20,7 +20,6 @@ import {EVENT_CODE} from '@/config/env'
 import {TicketShareModal} from '@/components/modals/TicketShareModal'
 import {useModalState} from '@/components/modals/useModalState'
 import TicketCardList from '@/components/cards/TicketCardList'
-import {Spinner} from '@/components/Spinner'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -224,8 +223,7 @@ const TicketPage = ({appData}: PageProps) => {
               </Row>
             </Container>
           ) : currentTableKey === '001' ? (
-            tickets &&
-            tickets.data.length > 0 && (
+            tickets && (
               <>
                 <TicketCardList
                   tickets={tickets.data}
@@ -289,7 +287,7 @@ const TicketPage = ({appData}: PageProps) => {
                 >
                   <Row>
                     <Col>
-                      <h1 className='circle-loader' />
+                      <h1 className='circle-loader text-black' />
                     </Col>
                   </Row>
                 </Container>
