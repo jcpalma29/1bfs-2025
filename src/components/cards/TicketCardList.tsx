@@ -6,10 +6,10 @@ import PaginationHelper from '../tables/PaginationHelper'
 import {useFilterState} from '@/hooks/useFilterState'
 import {FilterModel} from '../models/FilterModel'
 import {User} from '@/data/types/User'
-import {useSelector} from 'react-redux'
 import {RootState} from '@/setup/redux/RootReducer'
 import {TextInput} from '../textInput/TextInput'
 import {robotoCondensed} from '@/utils/Fonts'
+import { useAppSelector } from '@/setup/redux/Store'
 
 interface TicketCardListProps {
   tickets: TicketListModel[]
@@ -32,7 +32,7 @@ const TicketCardList = ({
   currentPageNumber,
 }: TicketCardListProps) => {
   const filterState = useFilterState(onFilter, {initialFilters})
-  const user: User = useSelector((state: RootState) => state.auth?.auth?.user)
+  const user: User = useAppSelector((state: RootState) => state.auth?.auth?.user)
 
   const {pageNumber, pageSize, setPageSize, setPageNumber, setSearch, search} = filterState
 
@@ -90,7 +90,7 @@ const TicketCardList = ({
         </Col>
       )
     },
-    [handleShareTicket]
+    [handleShareTicket, isSharedTab, user?.code]
   )
 
   const handleSearchChange = useCallback(
@@ -114,7 +114,7 @@ const TicketCardList = ({
         </div>
       </div>
     )
-  }, [search])
+  }, [handleSearchChange, search])
   return (
     <Container fluid={'xl'} className='my-3 px-0'>
       <Row className='mb-5'>
