@@ -212,8 +212,7 @@ const LoginPage = ({ appData }: PageProps) => {
                           formikSubmit.isLoading ||
                           !formik.isValid ||
                           loading ||
-                          (Boolean(authToken) &&
-                            !Boolean(formik.values.otpValue)) ||
+                          (Boolean(authToken) && formik.values.otpValue.length < 6) ||
                           !Boolean(formik.values.username)
                         }
                       >

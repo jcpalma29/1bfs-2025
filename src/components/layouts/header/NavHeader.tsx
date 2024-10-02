@@ -13,21 +13,20 @@ import {
 import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts"
 import { usePathname, useRouter } from "next/navigation"
 import { RootState } from "@/setup/redux/RootReducer"
-import { useSelector } from "react-redux"
 import { actions } from "@/redux/AuthRedux"
 import { KTSVG } from "@/components/icon/KSTVG"
 import Link from "next/link"
 import { User } from "@/data/types/User"
 import clsx from "clsx"
 import { PUBLIC_FILE_URL } from "@/config/env"
-import { useAppDispatch } from "@/setup/redux/Store"
+import { useAppDispatch, useAppSelector } from "@/setup/redux/Store"
 
 export const NavHeader = () => {
   const currentPathName = usePathname()
   const router = useRouter()
   const dispatch = useAppDispatch()
-  const token = useSelector((state: RootState) => state.auth?.auth?.token)
-  const user: User = useSelector((state: RootState) => state.auth?.auth?.user)
+  const token = useAppSelector((state: RootState) => state.auth?.auth?.token)
+  const user: User = useAppSelector((state: RootState) => state.auth?.auth?.user)
 
   const [loginCanvas, setLoginCanvas] = useState<boolean>(false)
   const handleShowCanvas = () => setLoginCanvas(true)

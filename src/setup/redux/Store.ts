@@ -3,22 +3,32 @@ import createSagaMiddleware from 'redux-saga'
 import { persistStore, persistReducer } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
 import { rootReducer, rootSaga } from './RootReducer'
-import { createWrapper } from 'next-redux-wrapper'
-import { useDispatch } from 'react-redux'
+import { createWrapper, HYDRATE } from 'next-redux-wrapper'
+import { useDispatch, useSelector } from 'react-redux'
 
 const sagaMiddleware = createSagaMiddleware()
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['auth'], 
+  whitelist: ['auth'],
 }
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
+const reducer = (state: any, action: any) => {
+  if (action.type === HYDRATE) {
+    return {
+      ...state,
+      ...action.payload,
+    }
+  }
+  return persistedReducer(state, action)
+}
+
 export const makeStore = () => {
   const store = configureStore({
-    reducer: persistedReducer,
+    reducer,
     middleware: (getDefaultMiddleware: any) =>
       getDefaultMiddleware({ serializableCheck: false }).concat(sagaMiddleware),
     devTools: process.env.NODE_ENV !== 'production',
@@ -28,11 +38,16 @@ export const makeStore = () => {
   return store
 }
 
-export const store = makeStore() 
-export const persistor = persistStore(store) 
+export const store = makeStore()
+export const persistor = persistStore(store)
 
 export type AppDispatch = typeof store.dispatch
 export const useAppDispatch: () => AppDispatch = useDispatch
-export type RootState = ReturnType<typeof store.getState>
+export type RootState = ReturnType<typeof rootReducer>
+
+export const useAppStore = () => store
+export const useAppSelector = <TSelected>(selector: (state: RootState) => TSelected): TSelected => {
+  return useSelector(selector)
+}
 
 export const wrapper = createWrapper(makeStore)

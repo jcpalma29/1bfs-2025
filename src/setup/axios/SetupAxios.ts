@@ -1,12 +1,16 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { AxiosRequestConfig, AxiosStatic } from 'axios'
 import { API_URL } from '../../config/env'
-import { store } from '../redux/Store'
+import { useAppStore } from '../redux/Store'
+
 
 export default function setupAxios(axios: AxiosStatic) {
+  const store = useAppStore()
+
   axios.interceptors.request.use(
     (config) => {
       const state = store.getState()
-      const token = state.auth?.auth?.token 
+      const token = state.auth?.auth?.token
 
       const _exception = config.url?.split(':')[0]
       const isTokenRequired = _exception === 'https' ? false : true
