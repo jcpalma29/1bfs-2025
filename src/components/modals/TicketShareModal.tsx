@@ -79,13 +79,13 @@ export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShar
                     md={4}
                     sm={10}
                     xs={12}
-                    className={` mt-3 mt-1 px-0 card-ticket align-items-center shadow`}
+                    className={` mt-3  mt-1 px-0 card-ticket align-items-center shadow`}
                   >
                     <TicketDetailCard ticket={ticket} />
                   </Col>
                   <Col>
                     <Row>
-                      <div className='mx-lg-3 mx-xl-3 mx-md-3 mt-2'>
+                      <div className='mx-lg-3 mx-xl-3 mx-md-3 mt-5 mt-lg-3 mt-md-3 '>
                         <div className='pt-0  '>
                           <TextInput
                             isRequired

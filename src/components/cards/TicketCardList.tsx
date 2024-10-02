@@ -9,6 +9,7 @@ import {User} from '@/data/types/User'
 import {useSelector} from 'react-redux'
 import {RootState} from '@/setup/redux/RootReducer'
 import {TextInput} from '../textInput/TextInput'
+import {robotoCondensed} from '@/utils/Fonts'
 
 interface TicketCardListProps {
   tickets: TicketListModel[]
@@ -56,7 +57,7 @@ const TicketCardList = ({
           lg={3}
           xl={3}
           md={4}
-          sm={8}
+          sm={6}
           xs={12}
           onClick={() => {
             if (user?.code === ticket?.mainCustomerCode) {
@@ -65,13 +66,26 @@ const TicketCardList = ({
           }}
           className={``}
         >
-          <div className='m-2 card-ticket shadow'>
+          <div className='mt-2 mx-2 card-ticket shadow'>
             <TicketDetailCard
               ticket={ticket}
               index={index}
               isSharedTab={isSharedTab}
               handleShareTicket={handleShareTicket}
             />
+          </div>
+          <div className='mx-2'>
+            <Container className='justify-content-end  d-flex h-25px'>
+              <Row className=' justify-content-end'>
+                <Col
+                  className={`me-2 card-btn px-4 d-flex justify-content-center align-items-center`}
+                >
+                  <h6 className={`text-center ls-3 mb-0 fs-12px ${robotoCondensed.className}`}>
+                    {isSharedTab ? 'REVOKE' : 'SHARE'}
+                  </h6>
+                </Col>
+              </Row>
+            </Container>
           </div>
         </Col>
       )
@@ -103,7 +117,7 @@ const TicketCardList = ({
   }, [search])
   return (
     <Container fluid={'xl'} className='my-3 px-0'>
-      <Row className='mb-3'>
+      <Row className='mb-5'>
         <div className='table-action-header-left'>{searchAction}</div>
       </Row>
       <Row className='g-3'>
@@ -111,7 +125,7 @@ const TicketCardList = ({
           return renderTicketCard(_ticket, i)
         })}
       </Row>
-      <Row className='mt-3'>
+      <Row className='mt-5'>
         <Col>
           <PaginationHelper
             currentPageNumber={currentPageNumber || pageNumber}

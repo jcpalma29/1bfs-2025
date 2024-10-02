@@ -44,7 +44,7 @@ export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCa
         <Container className='mt-sm-5 mt-md-3 mt-3'>
           <Row>
             <Col lg={8} xl={8} md={10} sm={10} xs={12} className='mx-auto'>
-              <h1 className={`mb-0 pt-0 ${robotoCondensedBold.className}`}>CANCEL TICKET</h1>
+              <h1 className={`mb-0 pt-0 ${robotoCondensedBold.className}`}>CANCEL SHARING</h1>
             </Col>
           </Row>
         </Container>
@@ -109,15 +109,15 @@ export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCa
                   </Col>
                   <Col lg={8} xl={6} md={8} sm={10} xs={12} className=''>
                     <Row className='px-lg-3  px-md-3 px-sm-0 px-2 px-xs-0'>
-                      <Col className='mt-3 px-0'>
+                      <Col className='mt-4 mt-md-3 mt-lg-3 px-0'>
                         <h4 className={`p-0 ${robotoCondensed.className}`}>
-                          Are you sure you want to revoke this ticket?
+                          Are you sure you want to revoke this shared ticket?
                         </h4>
                       </Col>
                     </Row>
 
                     <Row className='mt-3  '>
-                      <Col className='px-0 mt-1  px-lg-3 px-xl-4 px-md-4 px-sm-0 px-0  justify-content-end d-flex'>
+                      <Col className='px-0 mt-1  px-lg-3 px-xl-4 px-md-5 px-sm-0 px-0  justify-content-end d-flex'>
                         <Button
                           size='sm'
                           variant='default'
@@ -134,7 +134,7 @@ export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCa
                           onClick={() => onClose()}
                         >
                           <span className={`fs-4 text-white ${robotoCondensed.className}`}>
-                            CANCEL
+                            CLOSE
                           </span>
                         </Button>
                       </Col>

@@ -20,6 +20,7 @@ import {EVENT_CODE} from '@/config/env'
 import {TicketShareModal} from '@/components/modals/TicketShareModal'
 import {useModalState} from '@/components/modals/useModalState'
 import TicketCardList from '@/components/cards/TicketCardList'
+import {Spinner} from '@/components/Spinner'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -39,11 +40,11 @@ const TicketPage = ({appData}: PageProps) => {
   const [eventKey, setEventKey] = useState<string>('tickets')
   const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>()
   const [currentTableKey, setTableKey] = useState('001')
+  const [isTicketsLoading, setTicketsLoading] = useState<boolean>(false)
   const [pageLoad, setPageLoad] = useState<boolean>(true)
   const router = useRouter()
   const auth = useSelector((state: RootState) => state.auth?.auth)
   const {pushError, push} = useAlerts()
-
   const INITIAL_FILTERS: FilterModel = {
     filters: {
       search: '',
@@ -74,18 +75,18 @@ const TicketPage = ({appData}: PageProps) => {
           event: EVENT_CODE,
         },
       }
-
       if (currentTableKey === '001') {
         appliedFilter.filters.status = ['active', 'confirmed', 'printed', 'downloadble']
       } else if (currentTableKey === '002') {
         appliedFilter.filters.status = ['sent', 'shared']
       }
-
       try {
         const {data} = await GetTicketList(appliedFilter)
         setTickets(data)
       } catch (e: any) {
         pushError(e)
+      } finally {
+        setTicketsLoading(false)
       }
     },
     [currentTableKey]
@@ -161,7 +162,10 @@ const TicketPage = ({appData}: PageProps) => {
   )
 
   const handleTableClick = (slug: string, code: string) => {
+    setTickets({data: [], total: 0, page: 0, limit: 0})
+    setTicketsLoading(true)
     setEventKey(slug)
+
     setTableKey(code)
   }
 
@@ -208,7 +212,18 @@ const TicketPage = ({appData}: PageProps) => {
     return (
       <Collapse in={true}>
         <div className={`mt-5 mx-2 fs-regular fs-3 text-white ${robotoCondensed.className}`}>
-          {currentTableKey === '001' ? (
+          {isTicketsLoading ? (
+            <Container
+              fluid='xl'
+              className='justify-content-center align-items-center flex-grow-1 d-flex mb-5 h-50px'
+            >
+              <Row>
+                <Col>
+                  <h1 className='circle-loader text-black' />
+                </Col>
+              </Row>
+            </Container>
+          ) : currentTableKey === '001' ? (
             tickets &&
             tickets.data.length > 0 && (
               <>

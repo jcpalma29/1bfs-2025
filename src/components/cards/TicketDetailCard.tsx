@@ -3,6 +3,7 @@ import {Col, Container, Row} from 'react-bootstrap'
 import {TicketListModel} from '../models/TicketModel'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {Badge} from '../badge/Badge'
+import Barcode from 'react-barcode'
 
 interface TicketDetailProps {
   ticket: TicketListModel
@@ -20,14 +21,15 @@ const TicketDetailCard = ({ticket, isSharedTab, isCancelModal}: TicketDetailProp
 
     return ticket.status
   }, [ticket])
+
   return (
     <Container className={`py-0  flex-grow-1`}>
       <Row>
-        <Col className='position-relative'>
+        <Col className='position-relative px-0'>
           {isSharedTab || isCancelModal ? (
-            <Container className='d-flex p-0 mb-0 justify-content-end status-container p-0'>
-              <Row className='p-0'>
-                <Col className='d-flex status-text p-0'>
+            <Container className='d-flex   mb-0 justify-content-end status-container p-0'>
+              <Row className=' '>
+                <Col className='d-flex status-text '>
                   <Badge
                     uppercase
                     className='text-center badge-status'
@@ -35,72 +37,69 @@ const TicketDetailCard = ({ticket, isSharedTab, isCancelModal}: TicketDetailProp
                   >
                     {status}
                   </Badge>
-                  {/* <p
-                      className={`text-black text-uppercase text-center mb-0 fs-6 ${robotoCondensedBold.className}`}
-                    >
-                      {ticket?.status}
-                    </p> */}
                 </Col>
               </Row>
             </Container>
           ) : null}
-          <Container style={{position: 'relative'}} className={'h-140px p-0'}>
-            <div className={`py-4`}>
-              <Row>
-                <Col>
-                  {ticket?.productName || ticket?.product?.name ? (
-                    <h3
-                      className={`text-black mt-2 mb-3 mt-1 fs-4 float-start ${robotoCondensedBold.className}`}
+          <Container style={{position: 'relative'}} className={'h-180px card-ticket-bg p-0'}>
+            <Row className='h-110px px-3 pt-4 justify-content-between'>
+              <Col className=' align-items-between w-100 '>
+                {ticket?.productName || ticket?.product?.name ? (
+                  <div className='w-100'>
+                    <h5
+                      className={`text-black mt-2 mb-3 mt-1  float-start ${robotoCondensedBold.className}`}
                     >
                       {ticket?.productName || ticket?.product?.name}
+                    </h5>
+                  </div>
+                ) : null}
+              </Col>
+            </Row>
+            <Row className='px-3 h-45px'>
+              <Col className=''>
+                {isSharedTab ? (
+                  <div className='w-100'>
+                    <h3 className={`text-black  mb-1 lh-1  fs-5 ${robotoCondensed.className}`}>
+                      {ticket?.childCustomerName}
                     </h3>
-                  ) : null}
-                </Col>
-              </Row>
+                    <h3
+                      style={{wordBreak: 'break-all'}}
+                      className={`text-black mb-1 lh-3 fs-12px ${robotoCondensed.className}`}
+                    >
+                      {ticket?.childCustomerEmail || ticket.childCustomer?.email}
+                    </h3>
+                  </div>
+                ) : null}
+              </Col>
+            </Row>
 
-              {isSharedTab ? (
-                <>
-                  <Row className='mt-2'>
-                    <Col>
-                      <h3 className={`text-black mb-1  fs-5 ${robotoCondensed.className}`}>
-                        {ticket?.childCustomerName}
-                      </h3>
-                    </Col>
-                  </Row>
-
-                  <Row>
-                    <Col>
-                      <h3
-                        style={{wordBreak: 'break-all'}}
-                        className={`text-black mb-1 fs-6 ${robotoCondensed.className}`}
-                      >
-                        {ticket?.childCustomerEmail || ticket.childCustomer?.email}
-                      </h3>
-                    </Col>
-                  </Row>
-                </>
-              ) : null}
-            </div>
+            <Row className={`mx-auto py-0`}>
+              <Col
+                className={`card-slug  card-bg-${
+                  ticket.productName
+                    ? ticket.productName?.toLowerCase()
+                    : ticket.product?.name?.toLowerCase()
+                } align-items-center justify-content-center align-content-center d-flex`}
+              >
+                <h5 className={`text-white mb-0 mt-3 pt-1 ${robotoCondensedBold.className}`}>
+                  {ticket?.productCategoryName || ticket?.product?.productCategory?.name}
+                </h5>
+              </Col>
+            </Row>
           </Container>
 
-          <Row className='my-3'>
-            <Col
-              className={`card-slug card-bg-${
-                ticket.productName
-                  ? ticket.productName?.toLowerCase()
-                  : ticket.product?.name?.toLowerCase()
-              } align-items-center justify-content-center d-flex`}
-            >
-              <h4 className={`text-white mb-0 fs-5 ${robotoCondensedBold.className}`}>
-                {ticket?.productCategoryName || ticket?.product?.productCategory?.name}
-              </h4>
-            </Col>
-          </Row>
-          <Row>
-            <Col>
-              <h6
-                className={`text-danger py-0 mb-3 ls-3 text-center  ${robotoCondensed.className}`}
-              >
+          <Row className='py-1 px-3'>
+            <Col className='p-0 py-2 barcode-container d-flex justify-content-center flex-column align-items-center '>
+              <Barcode
+                value={ticket.batchId.toString()}
+                background='transparent'
+                height={25}
+                margin={0}
+                width={1.7}
+                marginBottom={10}
+                displayValue={false}
+              />
+              <h6 className={`text-black mb-0  ls-8 fs-10px ${robotoCondensed.className}`}>
                 {ticket.batchId}
               </h6>
             </Col>

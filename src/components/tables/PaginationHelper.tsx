@@ -176,11 +176,11 @@ const PaginationHelper = ({
           className='d-flex flex-stack flex-wrap justify-content-center mb-1'
           style={{fontSize: '14px'}}
         >
-          <div className='align-middle text-muted flex-grow-1 py-2  mb-2 me-5 me-sm-0 page-size'>
-            Showing {showingCount} of {total}
+          <div className='align-middle text-muted flex-grow-1 py-2 d-none d-md-flex d-sm-none d-lg-flex  mb-2 me-5 me-sm-0 page-size'>
+            SHOWING {showingCount} OF {total}
           </div>
-          <div className={`d-flex mb-5 mb-sm-0 me-1 me-sm-0}`}>
-            <div className='align-middle w-70px py-2 text-muted page-size'>Page Size:</div>
+          <div className={`d-flex mb-5 mb-sm-0 me-1 d-none d-md-flex d-sm-none d-lg-flex me-sm-0}`}>
+            <div className='align-middle w-70px py-2 text-muted page-size'>PAGE SIZE:</div>
             <div className='ms-2 page-size'>
               <select
                 value={currentPageSize}
@@ -233,7 +233,7 @@ const PaginationHelper = ({
                         key={page}
                       >
                         <button
-                          className='p-xs-1 p-auto page-link'
+                          className='p-xs-1 p-auto text-black page-link'
                           onClick={() => handleChangePageNumber(page)}
                         >
                           {page}

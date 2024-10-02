@@ -8,7 +8,7 @@
     object-fit: contain;
     background-repeat: no-repeat;
     &.offcanvas-bottom {
-      min-height: 58vh;
+      min-height: 60vh;
     }
     .offcanvas-body {
       align-self: center !important;
@@ -96,3 +96,48 @@
     }
   }
 }
+
+/* Portrait and Landscape */
+@media (max-height: 800px) {
+  .offcanvas {
+    &.show {
+      &.offcanvas-bottom {
+        height: 80vh;
+      }
+    }
+  }
+}
+
+/* Portrait and Landscape */
+@media (max-height: 1200px) and (max-width: 475px) {
+  .offcanvas {
+    &.show {
+      &.offcanvas-bottom {
+        height: 100vh;
+      }
+    }
+  }
+}
+
+/* Portrait and Landscape */
+@media (max-width: 1200px) and (max-height: 475px) {
+  .offcanvas {
+    &.show {
+      &.offcanvas-bottom {
+        height: 100vh;
+      }
+    }
+  }
+}
+
+// // PORTRAIT TABLETS
+
+// @media (min-device-width: 1024px) and (max-height: 1366px) {
+//   .offcanvas {
+//     &.show {
+//       &.offcanvas-bottom {
+//         height: 80vh;
+//       }
+//     }
+//   }
+// }
