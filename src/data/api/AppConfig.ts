@@ -7,7 +7,6 @@ const GetAppConfig = async (): Promise<ConfigData> => {
   try {
     const res = await fetchPlus(`/config-group/app`);
     const data: ConfigModel[] = await res.json();
-
     let _configData: ConfigData = {};
     data.forEach((obj) => (_configData = { ..._configData, ...obj.data }));
 

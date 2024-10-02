@@ -47,6 +47,7 @@
     "next": "^14.2.9",
     "react": "^18",
     "react-avatar-editor": "^13.0.2",
+    "react-barcode": "^1.5.3",
     "react-bootstrap": "^2.10.4",
     "react-dom": "^18",
     "react-inlinesvg": "^4.1.3",

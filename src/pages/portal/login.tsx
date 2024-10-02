@@ -20,6 +20,8 @@ import { useRouter } from "next/router";
 import { LoginFields } from "@/components/forms/LoginFields";
 import Link from "next/link";
 import { KTSVG } from "@/components/icon/KSTVG";
+import { useSelector } from "react-redux";
+import { RootState } from "@/setup/redux/Store";
 
 export interface FormikProps {
   username: string;
@@ -47,11 +49,18 @@ export const loginSchema = Yup.object().shape({
 });
 
 const LoginPage = ({ appData }: PageProps) => {
+   const auth = useSelector((state: RootState) => state.auth.auth)
   const [authToken, setAuthToken] = useState<string>();
   const otpInputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
   const router = useRouter();
+
+  useEffect(() => {
+      if (auth) {
+        router.replace('/portal/tickets')
+      }
+  }, [router, auth])
 
   const formikSubmit = useFormikLogin({
     setAuthToken,
@@ -99,6 +108,7 @@ const LoginPage = ({ appData }: PageProps) => {
           } else if (!isOtpValid) {
             formik.setFieldValue("otpValue", "");
             formik.setStatus("Invalid OTP!");
+            setLoading(false)
           }
         } else {
           try {
@@ -109,6 +119,7 @@ const LoginPage = ({ appData }: PageProps) => {
             } else {
               dispatch(actions.login(data.token));
             }
+             setLoading(false)
           } catch (e: any) {
             const responseError: AxiosError<unknown> = e;
             if (responseError.response?.status) {
@@ -116,13 +127,13 @@ const LoginPage = ({ appData }: PageProps) => {
             } else {
               setStatus("Something went wrong. Please try again later.");
             }
+             setLoading(false)
           }
         }
       } catch (e) {
         setStatus("Something went wrong. Please try again later.");
+        setLoading(false)
         return false;
-      } finally {
-        setLoading(false);
       }
     },
   });

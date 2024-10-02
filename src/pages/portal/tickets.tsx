@@ -4,13 +4,12 @@ import {Col, Collapse, Container, Row} from 'react-bootstrap'
 import {useCallback, useEffect, useState} from 'react'
 import clsx from 'clsx'
 import {robotoCondensed} from '@/utils/Fonts'
-import {TicketTable} from '@/components/tables/Tickets/TicketTable'
 import {FilterModel} from '@/components/models/FilterModel'
 import {TicketListModel} from '@/components/models/TicketModel'
 import {GlobalSearchModel} from '@/components/models/GlobalSearchModel'
 import {Layout} from '@/components/Layout'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
-import {GetTicketList} from '@/redux/axiosCrud'
+import {GetTicketList, ShareTicket} from '@/redux/axiosCrud'
 import {ShareTicketTable} from '@/components/tables/ShareTable.tsx/ShareTable'
 import {useRouter} from 'next/navigation'
 import {useSelector} from 'react-redux'
@@ -18,6 +17,9 @@ import {RootState} from '@/setup/redux/RootReducer'
 import {useAlerts} from '@/components/alerts/useAlerts'
 import {KTSVG} from '@/components/icon/KSTVG'
 import {EVENT_CODE} from '@/config/env'
+import {TicketShareModal} from '@/components/modals/TicketShareModal'
+import {useModalState} from '@/components/modals/useModalState'
+import TicketCardList from '@/components/cards/TicketCardList'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -36,13 +38,12 @@ export const getServerSideProps = async () => {
 const TicketPage = ({appData}: PageProps) => {
   const [eventKey, setEventKey] = useState<string>('tickets')
   const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>()
-  const [ticketsShared, setTicketsShared] = useState<GlobalSearchModel<TicketListModel>>()
   const [currentTableKey, setTableKey] = useState('001')
+  const [isTicketsLoading, setTicketsLoading] = useState<boolean>(true)
   const [pageLoad, setPageLoad] = useState<boolean>(true)
   const router = useRouter()
   const auth = useSelector((state: RootState) => state.auth?.auth)
-  const {pushError} = useAlerts()
-
+  const {pushError, push} = useAlerts()
   const INITIAL_FILTERS: FilterModel = {
     filters: {
       search: '',
@@ -50,8 +51,19 @@ const TicketPage = ({appData}: PageProps) => {
     },
   }
 
-  const [filter, setFilter] = useState<FilterModel>(INITIAL_FILTERS)
+  const [ticketCode, setTicketCode] = useState('')
+  const [selectedTicket, setSelectedTicket] = useState<TicketListModel>()
 
+  const {isOpen: isModalOpen, open: openModal, hide: hideModal} = useModalState()
+
+  const handleShareTicket = useCallback(
+    (ticket: TicketListModel) => {
+      setTicketCode(ticket.code)
+      setSelectedTicket(ticket)
+      openModal()
+    },
+    [openModal]
+  )
   const onRefresh = useCallback(
     async (overrideFilter?: FilterModel) => {
       const appliedFilter = {
@@ -62,27 +74,49 @@ const TicketPage = ({appData}: PageProps) => {
           event: EVENT_CODE,
         },
       }
-
       if (currentTableKey === '001') {
         appliedFilter.filters.status = ['active', 'confirmed', 'printed', 'downloadble']
       } else if (currentTableKey === '002') {
         appliedFilter.filters.status = ['sent', 'shared']
       }
-
       try {
         const {data} = await GetTicketList(appliedFilter)
-
-        if (currentTableKey === '001') {
-          setTickets(data)
-        } else if (currentTableKey === '002') {
-          setTicketsShared(data)
-        }
+        setTickets(data)
       } catch (e: any) {
         pushError(e)
+      } finally {
+        setTicketsLoading(false)
       }
     },
     [currentTableKey]
   )
+  const onShareTicket = useCallback(
+    async (firstName: string, lastName: string, email: string) => {
+      if (ticketCode) {
+        try {
+          const payload = {
+            firstName,
+            lastName,
+            email,
+            ticketCode,
+          }
+          await ShareTicket(payload)
+          hideModal()
+          push({
+            message: `Successfully shared the ticket`,
+            variant: 'success',
+            timeout: 3000,
+          })
+          onRefresh?.()
+        } catch (e: any) {
+          pushError(e)
+        }
+      }
+    },
+    [hideModal, onRefresh, push, pushError, ticketCode]
+  )
+
+  const [filter, setFilter] = useState<FilterModel>(INITIAL_FILTERS)
 
   useEffect(() => {
     if (!auth?.token) {
@@ -115,9 +149,8 @@ const TicketPage = ({appData}: PageProps) => {
           ...filters.filters,
           status:
             currentTableKey === '001'
-              ? ['active', 'confirmed', 'printed', 'downloadble']
+              ? ['active', 'confirmed', 'printed', 'downloadable']
               : ['sent', 'shared'],
-          event: EVENT_CODE,
         },
       }
 
@@ -128,7 +161,10 @@ const TicketPage = ({appData}: PageProps) => {
   )
 
   const handleTableClick = (slug: string, code: string) => {
+    setTickets({data: [], total: 0, page: 0, limit: 0})
+    setTicketsLoading(true)
     setEventKey(slug)
+
     setTableKey(code)
   }
 
@@ -171,19 +207,44 @@ const TicketPage = ({appData}: PageProps) => {
       </Col>
     ))
   }
-
   const renderTables = () => {
     return (
       <Collapse in={true}>
         <div className={`mt-5 mx-2 fs-regular fs-3 text-white ${robotoCondensed.className}`}>
-          {currentTableKey === '001' ? (
-            <TicketTable data={tickets} onFilter={onFilterHandler} onRefresh={onRefresh} />
+          {isTicketsLoading ? (
+            <Container
+              fluid='xl'
+              className='justify-content-center align-items-center flex-grow-1 d-flex mb-5 h-50px'
+            >
+              <Row>
+                <Col>
+                  <h1 className='circle-loader text-black' />
+                </Col>
+              </Row>
+            </Container>
+          ) : currentTableKey === '001' ? (
+            tickets && (
+              <>
+                <TicketCardList
+                  tickets={tickets.data}
+                  handleShareTicket={handleShareTicket}
+                  onFilter={onFilterHandler}
+                  currentPageNumber={tickets.page}
+                  totalItems={tickets.total}
+                />
+
+                {selectedTicket && (
+                  <TicketShareModal
+                    isOpen={isModalOpen}
+                    onClose={hideModal}
+                    ticket={selectedTicket}
+                    onSubmit={onShareTicket}
+                  />
+                )}
+              </>
+            )
           ) : (
-            <ShareTicketTable
-              data={ticketsShared}
-              onFilter={onFilterHandler}
-              onRefresh={onRefresh}
-            />
+            <ShareTicketTable data={tickets} onFilter={onFilterHandler} onRefresh={onRefresh} />
           )}
         </div>
       </Collapse>
@@ -221,7 +282,7 @@ const TicketPage = ({appData}: PageProps) => {
                 >
                   <Row>
                     <Col>
-                      <h1 className='circle-loader' />
+                      <h1 className='circle-loader text-black' />
                     </Col>
                   </Row>
                 </Container>
