@@ -1,81 +1,43 @@
-import { useCallback, useMemo, useState } from "react";
-import { TableRowId } from "../TableRow";
-import { FilterTable } from "../FilterTable";
-import { idExtractor } from "@/utils/idExtractor";
-import { TicketListModel } from "@/components/models/TicketModel";
-import { FilterModel } from "@/components/models/FilterModel";
-import { GlobalSearchModel } from "@/components/models/GlobalSearchModel";
-import { useLoadingState } from "@/hooks/useLoadingState";
-import { TicketTableRowActions } from "./TicketTableRowActions";
-import { TableColumnOptions } from "../TableColumn";
-import { ColumnStyle } from "../constants/ColumnStyle";
-import { TicketShareModal } from "@/components/modals/TicketShareModal";
-import { useAlerts } from "@/components/alerts/useAlerts";
-import { useModalState } from "@/components/modals/useModalState";
-import { ShareTicket } from "@/redux/axiosCrud";
+import {useCallback, useMemo, useState} from 'react'
+import {TableRowId} from '../TableRow'
+import {FilterTable} from '../FilterTable'
+import {idExtractor} from '@/utils/idExtractor'
+import {TicketListModel} from '@/components/models/TicketModel'
+import {FilterModel} from '@/components/models/FilterModel'
+import {GlobalSearchModel} from '@/components/models/GlobalSearchModel'
+import {useLoadingState} from '@/hooks/useLoadingState'
+import {TicketTableRowActions} from './TicketTableRowActions'
+import {TableColumnOptions} from '../TableColumn'
+import {ColumnStyle} from '../constants/ColumnStyle'
+import {useModalState} from '@/components/modals/useModalState'
 
 export interface TicketTableProps {
-  onFilter: (filter: FilterModel) => void;
-  data?: GlobalSearchModel<TicketListModel>;
-  onRefresh?: () => void;
+  onFilter: (filter: FilterModel) => void
+  data?: GlobalSearchModel<TicketListModel>
+  onRefresh?: () => void
 }
 
-export const TicketTable = ({
-  onFilter,
-  data,
-  onRefresh,
-}: TicketTableProps) => {
-  const [selected, setSelected] = useState<TableRowId[]>([]);
-  const { isKeyLoading } = useLoadingState();
-  const { pushError, push } = useAlerts();
-  const [ticketCode, setTicketCode] = useState("");
+export const TicketTable = ({onFilter, data}: TicketTableProps) => {
+  const [selected, setSelected] = useState<TableRowId[]>([])
+  const {isKeyLoading} = useLoadingState()
+  const [, setTicketCode] = useState('')
 
-  const {
-    isOpen: isModalOpen,
-    open: openModal,
-    hide: hideModal,
-  } = useModalState();
+  const {open: openModal} = useModalState()
 
   const isTicketLoading = useCallback(
     (ticket: TicketListModel) => {
-      return isKeyLoading(ticket.code);
+      return isKeyLoading(ticket.code)
     },
     [isKeyLoading]
-  );
+  )
 
   const handleShareTicket = useCallback(
     (ticket: TicketListModel) => {
-      setTicketCode(ticket.code);
-      openModal();
+      setTicketCode(ticket.code)
+      openModal()
     },
     [openModal]
-  );
-
-  const onShareTicket = useCallback(
-    async (firstName: string, lastName: string, email: string) => {
-      if (ticketCode) {
-        try {
-          const payload = {
-            firstName,
-            lastName,
-            email,
-            ticketCode,
-          };
-          await ShareTicket(payload);
-          hideModal();
-          push({
-            message: `Successfully shared the ticket`,
-            variant: "success",
-            timeout: 3000,
-          });
-          onRefresh?.();
-        } catch (e: any) {
-          pushError(e);
-        }
-      }
-    },
-    [hideModal, onRefresh, push, pushError, ticketCode]
-  );
+  )
 
   const rowActions = useCallback(
     (data: TicketListModel) => (
@@ -86,11 +48,11 @@ export const TicketTable = ({
       />
     ),
     [handleShareTicket, isTicketLoading]
-  );
+  )
 
   const tableItems = useMemo(() => {
-    return data?.data || [];
-  }, [data?.data]);
+    return data?.data || []
+  }, [data?.data])
 
   return (
     <>
@@ -105,35 +67,29 @@ export const TicketTable = ({
         selection={selected}
         onSelectionChange={setSelected}
       />
-      <TicketShareModal
-        isOpen={isModalOpen}
-        onClose={hideModal}
-        onSubmit={onShareTicket}
-      />
     </>
-  );
-};
+  )
+}
 
 export const columns: TableColumnOptions<TicketListModel>[] = [
   {
-    field: "batchId",
-    label: "ID",
+    field: 'batchId',
+    label: 'ID',
     sortable: false,
     hideable: true,
     cellStyle: ColumnStyle.NAME,
   },
   {
-    field: "productName",
-    label: "Ticket",
+    field: 'productName',
+    label: 'Ticket',
     hideable: true,
     cellStyle: ColumnStyle.NAME,
   },
   {
-    field: "bookingCode",
-    label: "Booking",
+    field: 'bookingCode',
+    label: 'Booking',
     hideable: true,
     sortable: false,
     cellStyle: ColumnStyle.NAME,
   },
-
-];
+]
