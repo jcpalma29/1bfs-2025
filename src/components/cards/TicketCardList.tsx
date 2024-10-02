@@ -90,7 +90,7 @@ const TicketCardList = ({
         </Col>
       )
     },
-    [handleShareTicket]
+    [handleShareTicket, isSharedTab, user?.code]
   )
 
   const handleSearchChange = useCallback(

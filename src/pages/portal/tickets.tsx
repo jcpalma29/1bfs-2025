@@ -20,7 +20,6 @@ import {EVENT_CODE} from '@/config/env'
 import {TicketShareModal} from '@/components/modals/TicketShareModal'
 import {useModalState} from '@/components/modals/useModalState'
 import TicketCardList from '@/components/cards/TicketCardList'
-import {Spinner} from '@/components/Spinner'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -40,7 +39,7 @@ const TicketPage = ({appData}: PageProps) => {
   const [eventKey, setEventKey] = useState<string>('tickets')
   const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>()
   const [currentTableKey, setTableKey] = useState('001')
-  const [isTicketsLoading, setTicketsLoading] = useState<boolean>(false)
+  const [isTicketsLoading, setTicketsLoading] = useState<boolean>(true)
   const [pageLoad, setPageLoad] = useState<boolean>(true)
   const router = useRouter()
   const auth = useSelector((state: RootState) => state.auth?.auth)
@@ -53,14 +52,14 @@ const TicketPage = ({appData}: PageProps) => {
   }
 
   const [ticketCode, setTicketCode] = useState('')
-  const [ticket, setTicket] = useState<TicketListModel>()
+  const [selectedTicket, setSelectedTicket] = useState<TicketListModel>()
 
   const {isOpen: isModalOpen, open: openModal, hide: hideModal} = useModalState()
 
   const handleShareTicket = useCallback(
     (ticket: TicketListModel) => {
       setTicketCode(ticket.code)
-      setTicket(ticket)
+      setSelectedTicket(ticket)
       openModal()
     },
     [openModal]
@@ -224,8 +223,7 @@ const TicketPage = ({appData}: PageProps) => {
               </Row>
             </Container>
           ) : currentTableKey === '001' ? (
-            tickets &&
-            tickets.data.length > 0 && (
+            tickets && (
               <>
                 <TicketCardList
                   tickets={tickets.data}
@@ -235,20 +233,15 @@ const TicketPage = ({appData}: PageProps) => {
                   totalItems={tickets.total}
                 />
 
-                {ticket && (
+                {selectedTicket && (
                   <TicketShareModal
                     isOpen={isModalOpen}
                     onClose={hideModal}
-                    ticket={ticket}
+                    ticket={selectedTicket}
                     onSubmit={onShareTicket}
                   />
                 )}
               </>
-              //   <TicketTable
-              //   data={tickets}
-              //   onFilter={onFilterHandler}
-              //   onRefresh={onRefresh}
-              // />
             )
           ) : (
             <ShareTicketTable data={tickets} onFilter={onFilterHandler} onRefresh={onRefresh} />
@@ -289,7 +282,7 @@ const TicketPage = ({appData}: PageProps) => {
                 >
                   <Row>
                     <Col>
-                      <h1 className='circle-loader' />
+                      <h1 className='circle-loader text-black' />
                     </Col>
                   </Row>
                 </Container>
