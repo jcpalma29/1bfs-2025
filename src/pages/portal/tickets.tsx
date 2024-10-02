@@ -39,7 +39,7 @@ const TicketPage = ({appData}: PageProps) => {
   const [eventKey, setEventKey] = useState<string>('tickets')
   const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>()
   const [currentTableKey, setTableKey] = useState('001')
-  const [isTicketsLoading, setTicketsLoading] = useState<boolean>(false)
+  const [isTicketsLoading, setTicketsLoading] = useState<boolean>(true)
   const [pageLoad, setPageLoad] = useState<boolean>(true)
   const router = useRouter()
   const auth = useSelector((state: RootState) => state.auth?.auth)
@@ -52,14 +52,14 @@ const TicketPage = ({appData}: PageProps) => {
   }
 
   const [ticketCode, setTicketCode] = useState('')
-  const [ticket, setTicket] = useState<TicketListModel>()
+  const [selectedTicket, setSelectedTicket] = useState<TicketListModel>()
 
   const {isOpen: isModalOpen, open: openModal, hide: hideModal} = useModalState()
 
   const handleShareTicket = useCallback(
     (ticket: TicketListModel) => {
       setTicketCode(ticket.code)
-      setTicket(ticket)
+      setSelectedTicket(ticket)
       openModal()
     },
     [openModal]
@@ -233,20 +233,15 @@ const TicketPage = ({appData}: PageProps) => {
                   totalItems={tickets.total}
                 />
 
-                {ticket && (
+                {selectedTicket && (
                   <TicketShareModal
                     isOpen={isModalOpen}
                     onClose={hideModal}
-                    ticket={ticket}
+                    ticket={selectedTicket}
                     onSubmit={onShareTicket}
                   />
                 )}
               </>
-              //   <TicketTable
-              //   data={tickets}
-              //   onFilter={onFilterHandler}
-              //   onRefresh={onRefresh}
-              // />
             )
           ) : (
             <ShareTicketTable data={tickets} onFilter={onFilterHandler} onRefresh={onRefresh} />
