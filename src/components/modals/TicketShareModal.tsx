@@ -7,6 +7,10 @@ import clsx from 'clsx'
 import {Button, Col, Container, Offcanvas, Row} from 'react-bootstrap'
 import {TicketListModel} from '../models/TicketModel'
 import TicketDetailCard from '../cards/TicketDetailCard'
+import {AlertContainer} from '../alerts/AlertContainer'
+import {User} from '@/data/types/User'
+import {useSelector} from 'react-redux'
+import {RootState} from '@/setup/redux/RootReducer'
 
 export interface TicketShareModalProps extends TableActionModalProps {
   onSubmit: (firstName: string, lastName: string, email: string) => void
@@ -18,6 +22,7 @@ export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShar
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [emailError, setEmailError] = useState<string | null>(null)
+  const user: User = useSelector((state: RootState) => state.auth?.auth?.user)
 
   const handleSubmit = useCallback(() => {
     if (firstName && lastName && email) {
@@ -34,7 +39,7 @@ export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShar
 
   const handleEmailValidation = (value: string) => {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailPattern.test(value)) {
+    if (!emailPattern.test(value) || value === user?.email) {
       setEmailError('Please enter a valid email address')
     } else {
       setEmailError(null)
@@ -167,6 +172,7 @@ export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShar
               </Container>
             </Col>
           </Row>
+          <AlertContainer />
         </Container>
       </Offcanvas.Body>
     </Offcanvas>
