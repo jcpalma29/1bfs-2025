@@ -39,7 +39,7 @@ const TicketPage = ({appData}: PageProps) => {
   const [eventKey, setEventKey] = useState<string>('tickets')
   const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>()
   const [currentTableKey, setTableKey] = useState('001')
-  const [isTicketsLoading, setTicketsLoading] = useState<boolean>(false)
+  const [isTicketsLoading, setTicketsLoading] = useState<boolean>(true)
   const [pageLoad, setPageLoad] = useState<boolean>(true)
   const router = useRouter()
   const auth = useAppSelector((state: RootState) => state.auth?.auth)
@@ -53,14 +53,14 @@ const TicketPage = ({appData}: PageProps) => {
   }
 
   const [ticketCode, setTicketCode] = useState('')
-  const [ticket, setTicket] = useState<TicketListModel>()
+  const [selectedTicket, setSelectedTicket] = useState<TicketListModel>()
 
   const {isOpen: isModalOpen, open: openModal, hide: hideModal} = useModalState()
 
   const handleShareTicket = useCallback(
     (ticket: TicketListModel) => {
       setTicketCode(ticket.code)
-      setTicket(ticket)
+      setSelectedTicket(ticket)
       openModal()
     },
     [openModal]
@@ -83,9 +83,9 @@ const TicketPage = ({appData}: PageProps) => {
       try {
         const {data} = await GetTicketList(appliedFilter)
         setTickets(data)
+        setTicketsLoading(false)
       } catch (e: any) {
         pushError(e)
-      } finally {
         setTicketsLoading(false)
       }
     },
@@ -162,11 +162,13 @@ const TicketPage = ({appData}: PageProps) => {
   )
 
   const handleTableClick = (slug: string, code: string) => {
-    setTickets({data: [], total: 0, page: 0, limit: 0})
-    setTicketsLoading(true)
-    setEventKey(slug)
-
-    setTableKey(code)
+    if(slug !== eventKey){
+      setTickets({data: [], total: 0, page: 0, limit: 0})
+      setTicketsLoading(true)
+      setEventKey(slug)
+  
+      setTableKey(code)
+    }
   }
 
   const renderAccordionHeadings = () => {
@@ -224,8 +226,7 @@ const TicketPage = ({appData}: PageProps) => {
               </Row>
             </Container>
           ) : currentTableKey === '001' ? (
-            tickets &&
-            tickets.data.length > 0 && (
+            tickets && (
               <>
                 <TicketCardList
                   tickets={tickets.data}
@@ -235,20 +236,15 @@ const TicketPage = ({appData}: PageProps) => {
                   totalItems={tickets.total}
                 />
 
-                {ticket && (
+                {selectedTicket && (
                   <TicketShareModal
                     isOpen={isModalOpen}
                     onClose={hideModal}
-                    ticket={ticket}
+                    ticket={selectedTicket}
                     onSubmit={onShareTicket}
                   />
                 )}
               </>
-              //   <TicketTable
-              //   data={tickets}
-              //   onFilter={onFilterHandler}
-              //   onRefresh={onRefresh}
-              // />
             )
           ) : (
             <ShareTicketTable data={tickets} onFilter={onFilterHandler} onRefresh={onRefresh} />
@@ -289,7 +285,7 @@ const TicketPage = ({appData}: PageProps) => {
                 >
                   <Row>
                     <Col>
-                      <h1 className='circle-loader' />
+                      <h1 className='circle-loader text-black' />
                     </Col>
                   </Row>
                 </Container>

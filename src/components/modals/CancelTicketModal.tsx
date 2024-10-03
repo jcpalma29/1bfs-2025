@@ -19,24 +19,27 @@ export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCa
   const {pushError, push} = useAlerts()
   const {setIsLoading} = useLoadingState()
 
-  const onCancelTicket = useCallback(async (code: string) => {
-    const doneLoading = setIsLoading(code)
-    try {
-      await RecallTicket(code)
-      push({
-        message: `Successfully cancelled.`,
-        timeout: 5000,
-        variant: 'success',
-      })
-      onClose()
-      onRefresh && onRefresh()
-    } catch (e: any) {
-      pushError(e)
-      onClose()
-    } finally {
-      doneLoading()
-    }
-  }, [])
+  const onCancelTicket = useCallback(
+    async (code: string) => {
+      const doneLoading = setIsLoading(code)
+      try {
+        await RecallTicket(code)
+        push({
+          message: `Successfully cancelled.`,
+          timeout: 5000,
+          variant: 'success',
+        })
+        onClose()
+        onRefresh && onRefresh()
+      } catch (e: any) {
+        pushError(e)
+        onClose()
+      } finally {
+        doneLoading()
+      }
+    },
+    [onClose, onRefresh, push, pushError, setIsLoading]
+  )
 
   return (
     <Offcanvas className={'py-0'} show={isOpen} placement='bottom' onHide={onClose}>
@@ -58,7 +61,7 @@ export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCa
                   {ticket.childCustomer?.photo ? (
                     <Image
                       alt={ticket.childCustomer?.firstName}
-                      src={`${PUBLIC_FILE_URL}/${ticket.childCustomer?.photo?.slug}?w=70&h=70`}
+                      src={`${PUBLIC_FILE_URL}/${ticket.childCustomer?.photo?.slug}?fit=facearea&w=70&h=70`}
                       fluid
                       rounded
                       className='customer-img'

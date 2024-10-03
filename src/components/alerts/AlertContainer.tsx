@@ -1,7 +1,7 @@
 import {ReactNode, useMemo} from 'react'
 import React from 'react'
-import { useAlerts } from './useAlerts'
-import { Alert } from './alert'
+import {useAlerts} from './useAlerts'
+import {Alert} from './alert'
 
 export const AlertContainer = () => {
   const {alerts, close} = useAlerts()
@@ -25,5 +25,5 @@ export const AlertContainer = () => {
     return nodes
   }, [alerts, close])
 
-  return <div className='alert-container position-fixed end-0 bottom-0 m-4'>{alertNodes}</div>
+  return <div className='alert-container position-fixed end-0 z-2 bottom-0 m-4'>{alertNodes}</div>
 }
