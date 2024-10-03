@@ -53,12 +53,15 @@ const LoginPage = ({ appData }: PageProps) => {
   const [authToken, setAuthToken] = useState<string>();
   const otpInputRef = useRef<HTMLInputElement | null>(null);
   const [loading, setLoading] = useState(false);
+  const [isPageLoading, setPageLoading] = useState(true);
   const dispatch = useDispatch();
   const router = useRouter();
 
   useEffect(() => {
       if (auth) {
         router.replace('/portal/tickets')
+      }else {
+        setPageLoading(false)
       }
   }, [router, auth])
 
@@ -173,196 +176,172 @@ const LoginPage = ({ appData }: PageProps) => {
   }, [authToken]);
 
   return (
-    <div className="booking-background-wrapper d-flex align-items-center justify-content-center">
-      <Container className="my-5">
-        <Row className="justify-content-center">
-          <Col xs={12} sm={10} md={8} className="mb-5 pt-3">
-            <Link href="/" className="d-block text-center">
-              <KTSVG path="/static/icons/logo.svg" svgClassName="w-150px" />
+    <div className='booking-background-wrapper d-flex align-items-center justify-content-center'>
+      <Container className='my-5'>
+        <Row className='justify-content-center'>
+          <Col xs={12} sm={10} md={8} className='mb-5 pt-3'>
+            <Link href='/' className='d-block text-center'>
+              <KTSVG path='/static/icons/logo.svg' svgClassName='w-150px' />
             </Link>
           </Col>
         </Row>
-        <Row className="justify-content-center">
+        <Row className='justify-content-center'>
           <Col md={8} sm={10} xs={12}>
-            <Container className="page-white p-4 mw-500px">
-              <form
-                className="form w-100 my-3"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  formik.handleSubmit(e);
-                }}
-                noValidate
-                id="kt_login_signin_form"
+            {isPageLoading ? (
+              <Container
+                fluid='xl'
+                className='justify-content-center align-items-center flex-grow-1 d-flex mb-5 h-50px'
               >
-                <Row className="d-flex flex-column align-items-center justify-content-center">
-                  <LoginHeader authToken={authToken} />
-
-                  {formik.status && (
-                    <div
-                      className={`my-3 text-danger ${robotoCondensed.className}`}
-                    >
-                      <div className="alert-text font-weight-bold">
-                        {formik.status}
-                      </div>
-                    </div>
-                  )}
-
-                  {loginFields}
-
-                  <Container>{otpFields}</Container>
-
-                  <Row className="py-3 mt-4">
-                    <Col xs={12} className="text-center">
-                      <Button
-                        className="nav-booking mw-220px"
-                        size="lg"
-                        variant="white"
-                        style={{ border: "none" }}
-                        type="submit"
-                        disabled={
-                          formikSubmit.isLoading ||
-                          !formik.isValid ||
-                          loading ||
-                          (Boolean(authToken) &&
-                            !Boolean(formik.values.otpValue)) ||
-                          !Boolean(formik.values.username)
-                        }
-                      >
-                        {loading && (
-                          <Spinner
-                            className="me-2"
-                            animation="grow"
-                            size="sm"
-                            variant="primary"
-                          />
-                        )}
-                        <span
-                          className={`${robotoCondensedBold.className} fs-5`}
-                        >
-                          {!authToken ? "CONTINUE" : "VALIDATE"}
-                        </span>
-                      </Button>
-                    </Col>
-                  </Row>
+                <Row>
+                  <Col>
+                    <h1 className='circle-loader text-white' />
+                  </Col>
                 </Row>
-              </form>
-            </Container>
+              </Container>
+            ) : (
+              <Container className='page-white p-4 mw-500px'>
+                <form
+                  className='form w-100 my-3'
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    formik.handleSubmit(e)
+                  }}
+                  noValidate
+                  id='kt_login_signin_form'
+                >
+                  <Row className='d-flex flex-column align-items-center justify-content-center'>
+                    <LoginHeader authToken={authToken} />
+
+                    {formik.status && (
+                      <div className={`my-3 text-danger ${robotoCondensed.className}`}>
+                        <div className='alert-text font-weight-bold'>{formik.status}</div>
+                      </div>
+                    )}
+
+                    {loginFields}
+
+                    <Container>{otpFields}</Container>
+
+                    <Row className='py-3 mt-4'>
+                      <Col xs={12} className='text-center'>
+                        <Button
+                          className='nav-booking mw-220px'
+                          size='lg'
+                          variant='white'
+                          style={{border: 'none'}}
+                          type='submit'
+                          disabled={
+                            formikSubmit.isLoading ||
+                            !formik.isValid ||
+                            loading ||
+                            (Boolean(authToken) && !Boolean(formik.values.otpValue)) ||
+                            !Boolean(formik.values.username)
+                          }
+                        >
+                          {loading && (
+                            <Spinner
+                              className='me-2'
+                              animation='grow'
+                              size='sm'
+                              variant='primary'
+                            />
+                          )}
+                          <span className={`${robotoCondensedBold.className} fs-5`}>
+                            {!authToken ? 'CONTINUE' : 'VALIDATE'}
+                          </span>
+                        </Button>
+                      </Col>
+                    </Row>
+                  </Row>
+                </form>
+              </Container>
+            )}
           </Col>
         </Row>
-        <Row className="justify-content-center mt-5">
-          <Col className="text-center">
-            <h5
-              className={`text-white fs-18px ${monumentExtendedRegular.className}`}
-            >
+        <Row className='justify-content-center mt-5'>
+          <Col className='text-center'>
+            <h5 className={`text-white fs-18px ${monumentExtendedRegular.className}`}>
               CONTACT & FOLLOW
             </h5>
-            <div className="mb-3">
+            <div className='mb-3'>
               <Link
-                href="mailto:Hello@1billionsummit.com"
+                href='mailto:Hello@1billionsummit.com'
                 className={`text-white text-decoration-none ${robotoCondensed.className}`}
               >
                 Hello@1billionsummit.com
               </Link>
             </div>
-            <Stack
-              direction="horizontal"
-              gap={3}
-              className="justify-content-center mb-2"
-            >
+            <Stack direction='horizontal' gap={3} className='justify-content-center mb-2'>
               {appData?.config?.FACEBOOK_LINK && (
                 <Link
                   href={appData?.config.FACEBOOK_LINK}
-                  rel="noopener noreferrer"
-                  target="_blank"
+                  rel='noopener noreferrer'
+                  target='_blank'
                 >
-                  <KTSVG path="/static/images/icons/socialMedia/fb.svg" />
+                  <KTSVG path='/static/images/icons/socialMedia/fb.svg' />
                 </Link>
               )}
 
               {appData?.config?.INSTAGRAM_LINK && (
                 <Link
                   href={appData?.config.INSTAGRAM_LINK}
-                  rel="noopener noreferrer"
-                  target="_blank"
+                  rel='noopener noreferrer'
+                  target='_blank'
                 >
-                  <KTSVG path="/static/images/icons/socialMedia/instagram.svg" />
+                  <KTSVG path='/static/images/icons/socialMedia/instagram.svg' />
                 </Link>
               )}
 
               {appData?.config?.TWITTER_LINK && (
-                <Link
-                  href={appData?.config.TWITTER_LINK}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <KTSVG path="/static/images/icons/socialMedia/twitter.svg" />
+                <Link href={appData?.config.TWITTER_LINK} rel='noopener noreferrer' target='_blank'>
+                  <KTSVG path='/static/images/icons/socialMedia/twitter.svg' />
                 </Link>
               )}
 
               {appData?.config?.TIKTOK_LINK && (
-                <Link
-                  href={appData?.config.TIKTOK_LINK}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <KTSVG path="/static/images/icons/socialMedia/tiktok.svg" />
+                <Link href={appData?.config.TIKTOK_LINK} rel='noopener noreferrer' target='_blank'>
+                  <KTSVG path='/static/images/icons/socialMedia/tiktok.svg' />
                 </Link>
               )}
 
               {appData?.config?.LINKEDIN_LINK && (
                 <Link
                   href={appData?.config.LINKEDIN_LINK}
-                  rel="noopener noreferrer"
-                  target="_blank"
+                  rel='noopener noreferrer'
+                  target='_blank'
                 >
-                  <KTSVG path="/static/images/icons/socialMedia/linkedIn.svg" />
+                  <KTSVG path='/static/images/icons/socialMedia/linkedIn.svg' />
                 </Link>
               )}
 
               {appData?.config?.YOUTUBE_LINK && (
-                <Link
-                  href={appData?.config.YOUTUBE_LINK}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <KTSVG path="/static/images/icons/socialMedia/youtube.svg" />
+                <Link href={appData?.config.YOUTUBE_LINK} rel='noopener noreferrer' target='_blank'>
+                  <KTSVG path='/static/images/icons/socialMedia/youtube.svg' />
                 </Link>
               )}
             </Stack>
-            <div className="mb-5">
-              <Link
-                href="https://solaax.com"
-                target="_blank"
-                className="text-center"
-              >
-                <KTSVG
-                  path="/static/icons/solaax.svg"
-                  svgClassName="w-100px mx-auto"
-                />
+            <div className='mb-5'>
+              <Link href='https://solaax.com' target='_blank' className='text-center'>
+                <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px mx-auto' />
               </Link>
             </div>
-            <div className="pt-5">
+            <div className='pt-5'>
               <Link
-                href="/"
-                className="text-center pt-3 mt-5"
+                href='/'
+                className='text-center pt-3 mt-5'
                 style={{
-                  textDecoration: "none",
+                  textDecoration: 'none',
                 }}
               >
-                <KTSVG
-                  path="/static/images/icons/back.svg"
-                  svgClassName="svg-middle"
-                />
-                <span className={`ps-2 ${monumentExtendedRegular.className}`}>
-                  GO BACK
-                </span>
+                <KTSVG path='/static/images/icons/back.svg' svgClassName='svg-middle' />
+                <span className={`ps-2 ${monumentExtendedRegular.className}`}>GO BACK</span>
               </Link>
             </div>
           </Col>
         </Row>
       </Container>
     </div>
-  );
+  )
 };
 
 export default LoginPage;
