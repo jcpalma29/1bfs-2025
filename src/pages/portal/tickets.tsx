@@ -82,9 +82,9 @@ const TicketPage = ({appData}: PageProps) => {
       try {
         const {data} = await GetTicketList(appliedFilter)
         setTickets(data)
+        setTicketsLoading(false)
       } catch (e: any) {
         pushError(e)
-      } finally {
         setTicketsLoading(false)
       }
     },
@@ -161,11 +161,13 @@ const TicketPage = ({appData}: PageProps) => {
   )
 
   const handleTableClick = (slug: string, code: string) => {
-    setTickets({data: [], total: 0, page: 0, limit: 0})
-    setTicketsLoading(true)
-    setEventKey(slug)
-
-    setTableKey(code)
+    if(slug !== eventKey){
+      setTickets({data: [], total: 0, page: 0, limit: 0})
+      setTicketsLoading(true)
+      setEventKey(slug)
+  
+      setTableKey(code)
+    }
   }
 
   const renderAccordionHeadings = () => {

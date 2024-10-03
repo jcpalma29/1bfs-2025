@@ -61,7 +61,7 @@ export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCa
                   {ticket.childCustomer?.photo ? (
                     <Image
                       alt={ticket.childCustomer?.firstName}
-                      src={`${PUBLIC_FILE_URL}/${ticket.childCustomer?.photo?.slug}?w=70&h=70`}
+                      src={`${PUBLIC_FILE_URL}/${ticket.childCustomer?.photo?.slug}?fit=facearea&w=70&h=70`}
                       fluid
                       rounded
                       className='customer-img'

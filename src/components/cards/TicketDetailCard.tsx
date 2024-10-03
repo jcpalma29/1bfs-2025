@@ -99,7 +99,7 @@ const TicketDetailCard = ({ticket, isSharedTab, isCancelModal}: TicketDetailProp
                 marginBottom={10}
                 displayValue={false}
               />
-              <h6 className={`text-black mb-0  ls-8 fs-10px ${robotoCondensed.className}`}>
+              <h6 className={`text-black mb-0  ls-8 fs-12px ${robotoCondensed.className}`}>
                 {ticket.batchId}
               </h6>
             </Col>
