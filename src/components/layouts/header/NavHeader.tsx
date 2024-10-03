@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react"
 import {
   Button,
   Container,
@@ -9,35 +9,34 @@ import {
   Stack,
   Col,
   Image,
-} from "react-bootstrap";
-import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts";
-import { usePathname, useRouter } from "next/navigation";
-import { useDispatch } from "react-redux";
-import { RootState } from "@/setup/redux/RootReducer";
-import { useSelector } from "react-redux";
-import { actions } from "@/redux/AuthRedux";
-import { KTSVG } from "@/components/icon/KSTVG";
-import Link from "next/link";
-import { User } from "@/data/types/User";
-import clsx from "clsx";
-import { PUBLIC_FILE_URL } from "@/config/env";
+} from "react-bootstrap"
+import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts"
+import { usePathname, useRouter } from "next/navigation"
+import { RootState } from "@/setup/redux/RootReducer"
+import { actions } from "@/redux/AuthRedux"
+import { KTSVG } from "@/components/icon/KSTVG"
+import Link from "next/link"
+import { User } from "@/data/types/User"
+import clsx from "clsx"
+import { PUBLIC_FILE_URL } from "@/config/env"
+import { useAppDispatch, useAppSelector } from "@/setup/redux/Store"
 
 export const NavHeader = () => {
-  const currentPathName = usePathname();
-  const router = useRouter();
-  const dispatch = useDispatch();
-  const token = useSelector((state: RootState) => state.auth?.auth?.token);
-  const user: User = useSelector((state: RootState) => state.auth?.auth?.user);
+  const currentPathName = usePathname()
+  const router = useRouter()
+  const dispatch = useAppDispatch()
+  const token = useAppSelector((state: RootState) => state.auth?.auth?.token)
+  const user: User = useAppSelector((state: RootState) => state.auth?.auth?.user)
 
-  const [loginCanvas, setLoginCanvas] = useState<boolean>(false);
-  const handleShowCanvas = () => setLoginCanvas(true);
-  const handleHideCanvas = () => setLoginCanvas(false);
+  const [loginCanvas, setLoginCanvas] = useState<boolean>(false)
+  const handleShowCanvas = () => setLoginCanvas(true)
+  const handleHideCanvas = () => setLoginCanvas(false)
 
   const handleLogout = useCallback(() => {
-    handleHideCanvas();
-    dispatch(actions.logout());
-    router.replace("/");
-  }, [dispatch, router]);
+    handleHideCanvas()
+    dispatch(actions.logout())
+    router.replace("/")
+  }, [dispatch, router])
 
   const renderAvatar = useMemo(() => {
     if (user) {
@@ -74,10 +73,10 @@ export const NavHeader = () => {
             )}
           </div>
         </Stack>
-      );
+      )
     }
-    return null;
-  }, [user]);
+    return null
+  }, [user])
 
   const menuItems = useMemo(() => {
     return (
@@ -179,8 +178,8 @@ export const NavHeader = () => {
           </>
         )}
       </Nav>
-    );
-  }, [token, renderAvatar, user, currentPathName, handleLogout]);
+    )
+  }, [token, renderAvatar, user, currentPathName, handleLogout])
 
   return (
     <>
@@ -254,5 +253,5 @@ export const NavHeader = () => {
         </Container>
       </Navbar>
     </>
-  );
-};
+  )
+}

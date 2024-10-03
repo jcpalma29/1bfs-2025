@@ -3,9 +3,9 @@ import {TicketListModel} from '@/components/models/TicketModel'
 import {useMemo} from 'react'
 import {KTSVG} from '@/components/icon/KSTVG'
 import {Button} from 'react-bootstrap'
-import {useSelector} from 'react-redux'
 import {RootState} from '@/setup/redux/RootReducer'
 import {User} from '@/data/types/User'
+import { useAppSelector } from '@/setup/redux/Store'
 
 export interface TicketTableActionsProps {
   onShare?: (data: TicketListModel) => void
@@ -14,7 +14,7 @@ export interface TicketTableActionsProps {
 }
 
 export const TicketTableRowActions = ({data, onShare, loading}: TicketTableActionsProps) => {
-  const user: User = useSelector((state: RootState) => state.auth?.auth?.user)
+  const user: User = useAppSelector((state: RootState) => state.auth?.auth?.user)
 
   const canBeShared = (data: TicketListModel) => {
     if (user && user.code) {

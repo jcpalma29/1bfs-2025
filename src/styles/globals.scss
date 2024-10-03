@@ -347,6 +347,10 @@ video {
   background: var(--linear-economy-45);
 }
 
+.svg-middle{
+  margin-bottom: 2px;
+}
+
 @media (max-width: 991px) {
   .navbar-expand-lg .hide-data-toggle {
     display: none;

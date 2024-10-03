@@ -9,10 +9,10 @@ import {useAlerts} from '../alerts/useAlerts'
 import {AuthLogin} from '@/redux/axiosCrud'
 import {actions} from '@/redux/AuthRedux'
 import {FormStep} from '@/data/types/Booking'
-import {useDispatch} from 'react-redux'
 import {AxiosError} from 'axios'
 import {Country} from '@/data/types/Country'
 import FormRegister from './FormRegister'
+import { useAppDispatch } from '@/setup/redux/Store'
 
 interface ComponentProps {
   countries: Country[]
@@ -23,7 +23,7 @@ interface ComponentProps {
 
 const FormEntry = ({countries, setCurrentStep, productItems, setAuthToken}: ComponentProps) => {
   const {pushError} = useAlerts()
-  const dispatch = useDispatch()
+  const dispatch = useAppDispatch()
   const [isLoading, setIsLoading] = useState(false)
   const [isRegistration, setRegistration] = useState(false)
 

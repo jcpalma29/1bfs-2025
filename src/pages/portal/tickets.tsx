@@ -12,11 +12,11 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {GetTicketList, ShareTicket} from '@/redux/axiosCrud'
 import {ShareTicketTable} from '@/components/tables/ShareTable.tsx/ShareTable'
 import {useRouter} from 'next/navigation'
-import {useSelector} from 'react-redux'
 import {RootState} from '@/setup/redux/RootReducer'
 import {useAlerts} from '@/components/alerts/useAlerts'
 import {KTSVG} from '@/components/icon/KSTVG'
 import {EVENT_CODE} from '@/config/env'
+import { useAppSelector } from '@/setup/redux/Store'
 import {TicketShareModal} from '@/components/modals/TicketShareModal'
 import {useModalState} from '@/components/modals/useModalState'
 import TicketCardList from '@/components/cards/TicketCardList'
@@ -42,8 +42,9 @@ const TicketPage = ({appData}: PageProps) => {
   const [isTicketsLoading, setTicketsLoading] = useState<boolean>(true)
   const [pageLoad, setPageLoad] = useState<boolean>(true)
   const router = useRouter()
-  const auth = useSelector((state: RootState) => state.auth?.auth)
+  const auth = useAppSelector((state: RootState) => state.auth?.auth)
   const {pushError, push} = useAlerts()
+
   const INITIAL_FILTERS: FilterModel = {
     filters: {
       search: '',

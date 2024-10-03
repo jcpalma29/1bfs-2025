@@ -37,18 +37,25 @@ export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShar
     setLastName(value)
   }, [])
 
-  const handleEmailValidation = (value: string) => {
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailPattern.test(value) || value === user?.email) {
-      setEmailError('Please enter a valid email address')
-    } else {
-      setEmailError(null)
-    }
-  }
-  const handleEmail = useCallback((value: string) => {
-    setEmail(value)
-    handleEmailValidation(value)
-  }, [])
+  const handleEmailValidation = useCallback(
+    (value: string) => {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!emailPattern.test(value) || value === user?.email) {
+        setEmailError('Please enter a valid email address')
+      } else {
+        setEmailError(null)
+      }
+    },
+    [user?.email]
+  )
+
+  const handleEmail = useCallback(
+    (value: string) => {
+      setEmail(value)
+      handleEmailValidation(value)
+    },
+    [handleEmailValidation]
+  )
 
   useOnChange(isOpen, () => {
     if (!isOpen) {
