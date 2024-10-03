@@ -16,10 +16,12 @@ function App({Component, pageProps}: AppProps) {
     <>
       <Provider store={store}>
         <PersistGate persistor={persistor} loading={null}>
-          <StepperStateProvider>
-            <Component {...pageProps} />
-            <AlertContainer />
-          </StepperStateProvider>
+          {() => (
+            <StepperStateProvider>
+              <Component {...pageProps} />
+              <AlertContainer />
+            </StepperStateProvider>
+          )}
         </PersistGate>
       </Provider>
       {GTM_CODE && GTM_CODE.length > 0 && <GoogleTagManager gtmId={GTM_CODE} />}
