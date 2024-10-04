@@ -74,7 +74,7 @@ const TicketCardList = ({
               handleShareTicket={handleShareTicket}
             />
           </div>
-          {user?.code === ticket?.mainCustomerCode ? (
+          {isSharedTab ? (
             <div className='mx-2'>
               <Container className='justify-content-end  d-flex h-25px'>
                 <Row className=' justify-content-end'>
@@ -82,7 +82,21 @@ const TicketCardList = ({
                     className={`me-2 card-btn px-4 d-flex justify-content-center align-items-center`}
                   >
                     <h6 className={`text-center ls-3 mb-0 fs-12px ${robotoCondensed.className}`}>
-                      {isSharedTab ? 'REVOKE' : 'SHARE'}
+                      REVOKE
+                    </h6>
+                  </Col>
+                </Row>
+              </Container>
+            </div>
+          ) : user?.code === ticket?.mainCustomerCode ? (
+            <div className='mx-2'>
+              <Container className='justify-content-end  d-flex h-25px'>
+                <Row className=' justify-content-end'>
+                  <Col
+                    className={`me-2 card-btn px-4 d-flex justify-content-center align-items-center`}
+                  >
+                    <h6 className={`text-center ls-3 mb-0 fs-12px ${robotoCondensed.className}`}>
+                      SHARE
                     </h6>
                   </Col>
                 </Row>

@@ -8,7 +8,7 @@ const GetAppConfig = async (): Promise<ConfigData> => {
     const res = await fetchPlus(`/config-group/app`)
     const data: ConfigModel[] = await res.json()
     let _configData: ConfigData = {}
-    let socialLinkData = data.filter((_config) => {
+    const socialLinkData = data.filter((_config) => {
       if (_config.code === 'SOCIALLINKS') {
         return _config
       }
