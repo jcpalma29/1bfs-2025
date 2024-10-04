@@ -6,8 +6,8 @@ import FormOTP from './FormOTP'
 import {CartItem, FormStep} from '@/data/types/Booking'
 import FormEntry from './FormEntry'
 import {RootState} from '@/setup/redux/RootReducer'
-import {useSelector} from 'react-redux'
 import UserDetail from './UserDetail'
+import { useAppSelector } from '@/setup/redux/Store'
 interface SectionProps {
   countries: Country[]
   productItems: number
@@ -18,7 +18,7 @@ interface SectionProps {
 
 const Wizard = ({countries, productItems, setCurrentStep, currentStep, cartItem}: SectionProps) => {
   const [authToken, setAuthToken] = useState<string | undefined>()
-  const auth = useSelector((state: RootState) => state.auth.auth)
+  const auth = useAppSelector((state: RootState) => state.auth.auth)
 
   const stepForm = useMemo(() => {
     if (auth) {

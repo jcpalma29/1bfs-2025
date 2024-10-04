@@ -1,10 +1,9 @@
 import {actions} from '../redux/AuthRedux'
-
-import {useDispatch} from 'react-redux'
 import {useCallback, useState} from 'react'
 import {FormikContextType} from 'formik'
 import { validateMfa, VerifyCustomerBookingAuthToken } from '@/redux/axiosCrud'
 import { FormikProps } from '@/components/forms/LoginFields'
+import { useAppDispatch } from '@/setup/redux/Store'
 
 interface UseFormikLoginProps {
 //   setMfaLink: (value: string) => void
@@ -13,7 +12,7 @@ interface UseFormikLoginProps {
 }
 
 export const useFormikLogin = ({setAuthToken}: UseFormikLoginProps) => {
-  const dispatch = useDispatch()
+  const dispatch = useAppDispatch()
   const [isLoading, setIsLoading] = useState(false);
 
 
