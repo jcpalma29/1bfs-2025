@@ -9,7 +9,7 @@ import {ProductModel} from '@/data/types/Product'
 import {usePriceFormatter} from '@/hooks/usePriceFormatter'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {GetServerSideProps} from 'next'
-import {useCallback, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {Button, ButtonGroup, Col, Container, Row} from 'react-bootstrap'
 import Wizard from '@/components/booking/Wizard'
 import {Country} from '@/data/types/Country'
@@ -157,12 +157,36 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     })
   }, [cartItems, renderItem])
 
+  const headTitle = useMemo(() => {
+    if (cartItems) {
+      let _title = ''
+      const productTitle: string[] = []
+      cartItems.map((_product) => {
+        productTitle.push(_product.name)
+      })
+
+      _title = productTitle.join(' - ')
+      return `1 Billion Followers Summit - ${_title}`
+    }
+  }, [])
+
+  const metaDescription = useMemo(() => {
+    if (cartItems) {
+      let content = ''
+      const _productContent: string[] = []
+      cartItems.map((_product) => {
+        _productContent.push(`${_product.name} - ${_product.description}`)
+      })
+
+      content = _productContent.join(' ')
+      return content
+    }
+    return ''
+  }, [])
+
   return (
     <>
-      <MetaCustomHead
-        title={`1 Billion Followers Summit - ${cartItems[0].name}`}
-        description='TICKET SUMMARY'
-      />
+      <MetaCustomHead title={headTitle} description={metaDescription} />
       <main className='bg-linear'>
         <Layout appData={appData}>
           <Container fluid='xl' className='mb-5 pb-5'>
