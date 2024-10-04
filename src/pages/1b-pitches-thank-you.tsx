@@ -36,40 +36,27 @@ export default function ThankYou({appData}: PageProps) {
                 <NavHeader />
               </Col>
             </Row>
-            <Row>
-              <Col className='mx-auto h-500px d-flex flex-grow-1 justify-content-center align-items-center'>
-                <Container>
-                  <Row>
-                    <Col>
-                      <h1
-                        className={`${monumentExtendedRegular.className} text-center ls-3 text-white mt-4`}
-                      >
-                        THANK YOU!
-                      </h1>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col>
-                      <h3
-                        className={`${robotoCondensed.className} pitches-txt text-center text-white mt-5`}
-                      >
-                        We appreciate your time and effort in sharing your innovative idea with us.
-                        Every pitch brings us one step closer to discovering the next big thing! Our
-                        team will review your submission carefully, and if selected, we'll be in
-                        touch soon.
-                      </h3>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <Col>
-                      <h3
-                        className={`${robotoCondensed.className} pitches-txt mt-2  text-center text-white`}
-                      >
-                        Stay tuned and keep innovating—the world is ready for your idea!
-                      </h3>
-                    </Col>
-                  </Row>
-                </Container>
+            <Row className='mt-5 pt-5 '>
+              <Col>
+                <h1 className={`${monumentExtendedRegular.className} text-center ls-3 text-white`}>
+                  THANK YOU!
+                </h1>
+              </Col>
+            </Row>
+            <Row className='justify-content-center mt-5'>
+              <Col xs={10} sm={8}>
+                <h3 className={`${robotoCondensed.className} text-center text-white`}>
+                  We appreciate your time and effort in sharing your innovative idea with us. Every
+                  pitch brings us one step closer to discovering the next big thing! Our team will
+                  review your submission carefully, and if selected, we'll be in touch soon.
+                </h3>
+              </Col>
+            </Row>
+            <Row className='justify-content-center my-5 pb-5'>
+              <Col xs={10} sm={8}>
+                <h3 className={`${robotoCondensed.className}   text-center text-white`}>
+                  Stay tuned and keep innovating—the world is ready for your idea!
+                </h3>
               </Col>
             </Row>
           </Container>

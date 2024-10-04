@@ -112,7 +112,7 @@ a:hover {
   right: auto !important;
 }
 .pitches-container {
-  height: 85vh;
+  min-height: 400px;
 }
 .pitches-txt {
   font-size: var(--fs-3) !important;
