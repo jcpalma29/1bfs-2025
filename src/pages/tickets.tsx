@@ -38,7 +38,7 @@ const Tickets = ({appData, productCategories}: PageProps) => {
     <>
       <MetaCustomHead
         title='1 Billion Followers Summit - Tickets'
-        description='CHOOSE YOUR TICKET'
+        description='CHOOSE YOUR TICKET '
       />
       <main className='bg-linear'>
         <Layout appData={appData}>
