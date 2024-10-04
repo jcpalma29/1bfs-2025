@@ -45,6 +45,7 @@ body,
 // DEFAULT FONT WEIGHT ENTIRE PAGE
 * {
   font-weight: 300;
+  --fs-3: calc(1.3rem + 0.6vw) !important;
 
   // TRACK COLORS
   --bg-track-technology: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
@@ -109,6 +110,12 @@ a:hover {
 
 .end-auto {
   right: auto !important;
+}
+.pitches-container {
+  height: 85vh;
+}
+.pitches-txt {
+  font-size: var(--fs-3) !important;
 }
 
 .h-500px {
@@ -347,7 +354,7 @@ video {
   background: var(--linear-economy-45);
 }
 
-.svg-middle{
+.svg-middle {
   margin-bottom: 2px;
 }
 
