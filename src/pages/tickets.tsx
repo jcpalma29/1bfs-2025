@@ -7,6 +7,7 @@ import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {monumentExtendedBold} from '@/utils/Fonts'
 import ProductCategoryCard from '@/components/cards/ProductCategoryCard'
 import {useMemo, useState} from 'react'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -35,6 +36,10 @@ const Tickets = ({appData, productCategories}: PageProps) => {
   }, [loading, productCategories])
   return (
     <main className='bg-linear'>
+      <MetaCustomHead
+        title='1 Billion Followers Summit - Tickets'
+        description='CHOOSE YOUR TICKET'
+      />
       <Layout appData={appData}>
         <Container fluid='xl' className='mb-5 pb-5'>
           <Row>

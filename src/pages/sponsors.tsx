@@ -24,7 +24,7 @@ export default function Sponsors({appData}: PageProps) {
   return (
     <>
       <MetaCustomHead
-        title='Sponsors'
+        title='1 Billion Followers Summit - Sponsors'
         description='UNLOCK UNMATCHED OPPORTUNITIES. - Join the world’s most influential gathering of digital content creators, industry pioneers, and thought leaders. Partnering with the 1 Billion Followers Summit places your brand at the forefront of innovation and creativity, offering unparalleled exposure and engagement opportunities.'
       />
       <Layout appData={appData}>
