@@ -55,7 +55,7 @@ const LoginPage = ({appData}: PageProps) => {
   const [authState, setAuthState] = useState<AuthModel | undefined>(undefined)
   useEffect(() => {
     if (auth) setAuthState(auth)
-  }, [setAuthState])
+  }, [setAuthState, auth])
 
   useEffect(() => {
     if (authState) {

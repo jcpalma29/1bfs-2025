@@ -24,7 +24,7 @@ const Wizard = ({countries, productItems, setCurrentStep, currentStep, cartItem}
   const [authState, setAuthState] = useState<AuthModel | undefined>(undefined)
   useEffect(() => {
     if (auth) setAuthState(auth)
-  }, [setAuthState])
+  }, [setAuthState, auth])
 
   const stepForm = useMemo(() => {
     if (authState) {

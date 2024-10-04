@@ -62,7 +62,7 @@ const UserDetail = ({
   const handleLogout = useCallback(() => {
     dispatch(actions.logout())
     router.reload()
-  }, [dispatch])
+  }, [dispatch, router])
 
   const handleBookTicket = useCallback(
     (verifiedUserToken: string) => {
