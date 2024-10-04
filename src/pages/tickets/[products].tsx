@@ -168,7 +168,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       _title = productTitle.join(' - ')
       return `1 Billion Followers Summit - ${_title}`
     }
-  }, [])
+  }, [cartItems])
 
   const metaDescription = useMemo(() => {
     if (cartItems) {
@@ -182,7 +182,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       return content
     }
     return ''
-  }, [])
+  }, [cartItems])
 
   return (
     <>

@@ -16,10 +16,11 @@ import {RootState} from '@/setup/redux/RootReducer'
 import {useAlerts} from '@/components/alerts/useAlerts'
 import {KTSVG} from '@/components/icon/KSTVG'
 import {EVENT_CODE} from '@/config/env'
-import { useAppSelector } from '@/setup/redux/Store'
+import {useAppSelector} from '@/setup/redux/Store'
 import {TicketShareModal} from '@/components/modals/TicketShareModal'
 import {useModalState} from '@/components/modals/useModalState'
 import TicketCardList from '@/components/cards/TicketCardList'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -162,11 +163,11 @@ const TicketPage = ({appData}: PageProps) => {
   )
 
   const handleTableClick = (slug: string, code: string) => {
-    if(slug !== eventKey){
+    if (slug !== eventKey) {
       setTickets({data: [], total: 0, page: 0, limit: 0})
       setTicketsLoading(true)
       setEventKey(slug)
-  
+
       setTableKey(code)
     }
   }
@@ -268,40 +269,47 @@ const TicketPage = ({appData}: PageProps) => {
   ]
 
   return (
-    <div className='booking-background-wrapper'>
-      <Layout appData={appData}>
-        <Container fluid='xl'>
-          <Row>
-            <Col>
-              <NavHeader />
-            </Col>
-          </Row>
-          <Row>
-            <Col>
-              {pageLoad ? (
-                <Container
-                  fluid='xl'
-                  className='justify-content-center align-items-center flex-grow-1 d-flex mb-5 h-50px'
-                >
-                  <Row>
-                    <Col>
-                      <h1 className='circle-loader text-black' />
-                    </Col>
-                  </Row>
-                </Container>
-              ) : (
-                <Container className='my-5' fluid='xl'>
-                  <Row className='c-accordion'>{renderAccordionHeadings()}</Row>
-                  <Row>
-                    <Col className='table-card mx-0'>{renderTables()}</Col>
-                  </Row>
-                </Container>
-              )}
-            </Col>
-          </Row>
-        </Container>
-      </Layout>
-    </div>
+    <>
+      <MetaCustomHead
+        title={'1 Billion Followers Summit - My Tickets'}
+        description={`The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth.`}
+      />
+
+      <div className='booking-background-wrapper'>
+        <Layout appData={appData}>
+          <Container fluid='xl'>
+            <Row>
+              <Col>
+                <NavHeader />
+              </Col>
+            </Row>
+            <Row>
+              <Col>
+                {pageLoad ? (
+                  <Container
+                    fluid='xl'
+                    className='justify-content-center align-items-center flex-grow-1 d-flex mb-5 h-50px'
+                  >
+                    <Row>
+                      <Col>
+                        <h1 className='circle-loader text-black' />
+                      </Col>
+                    </Row>
+                  </Container>
+                ) : (
+                  <Container className='my-5' fluid='xl'>
+                    <Row className='c-accordion'>{renderAccordionHeadings()}</Row>
+                    <Row>
+                      <Col className='table-card mx-0'>{renderTables()}</Col>
+                    </Row>
+                  </Container>
+                )}
+              </Col>
+            </Row>
+          </Container>
+        </Layout>
+      </div>
+    </>
   )
 }
 
