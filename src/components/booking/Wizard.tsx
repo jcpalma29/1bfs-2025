@@ -1,13 +1,14 @@
 import {Col, Container, Row} from 'react-bootstrap'
 import WizardSteps from './WizardSteps'
 import {Country} from '@/data/types/Country'
-import {SetStateAction, useMemo, useState} from 'react'
+import {SetStateAction, useEffect, useMemo, useState} from 'react'
 import FormOTP from './FormOTP'
 import {CartItem, FormStep} from '@/data/types/Booking'
 import FormEntry from './FormEntry'
 import {RootState} from '@/setup/redux/RootReducer'
 import UserDetail from './UserDetail'
-import { useAppSelector } from '@/setup/redux/Store'
+import {useAppSelector} from '@/setup/redux/Store'
+import {AuthModel} from '../models/AuthModel'
 interface SectionProps {
   countries: Country[]
   productItems: number
@@ -20,19 +21,16 @@ const Wizard = ({countries, productItems, setCurrentStep, currentStep, cartItem}
   const [authToken, setAuthToken] = useState<string | undefined>()
   const auth = useAppSelector((state: RootState) => state.auth.auth)
 
+  const [authState, setAuthState] = useState<AuthModel | undefined>(undefined)
+  useEffect(() => {
+    if (auth) setAuthState(auth)
+  }, [setAuthState])
+
   const stepForm = useMemo(() => {
-    if (auth) {
+    if (authState) {
       switch (currentStep) {
         case FormStep.REGISTER: {
-          return (
-            <UserDetail
-              auth={auth}
-              // setCurrentStep={setCurrentStep}
-              productItems={productItems}
-              // setAuthToken={setAuthToken}
-              cartItem={cartItem}
-            />
-          )
+          return <UserDetail auth={authState} productItems={productItems} cartItem={cartItem} />
         }
         case FormStep.CONFIRM: {
           return (
@@ -65,13 +63,13 @@ const Wizard = ({countries, productItems, setCurrentStep, currentStep, cartItem}
         }
       }
     }
-  }, [auth, countries, currentStep, productItems, setCurrentStep, authToken, cartItem])
+  }, [authState, countries, currentStep, productItems, setCurrentStep, authToken, cartItem])
 
   return (
     <Container fluid='xl' className='px-0'>
       <Row className='gy-3'>
         <Col xs={12}>
-          <WizardSteps currentStep={currentStep} auth={auth} />
+          <WizardSteps currentStep={currentStep} auth={authState} />
         </Col>
         <Col>{stepForm}</Col>
       </Row>

@@ -6,7 +6,7 @@ import {AuthModel} from '../models/AuthModel'
 
 interface ComponentProps {
   currentStep: FormStep
-  auth: AuthModel
+  auth?: AuthModel
 }
 
 const WizardSteps = ({currentStep, auth}: ComponentProps) => {
