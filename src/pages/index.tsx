@@ -24,18 +24,18 @@ import { GetLocations } from "@/data/api/Locations";
 import { Location } from "@/data/types/Location";
 import { GetAboutUs } from "@/data/api/Pages";
 import { PageModel } from "@/data/types/Pages";
-import { GetSpeakers } from "@/data/api/Speakers";
-import { SpeakerGroup } from "@/data/types/SpeakerGroup";
-import ScrollingFeaturedSpeaker from "@/components/home/ScrollingFeaturedSpeaker";
+import { GetFeaturedSpeakers } from "@/data/api/Speakers";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { Speaker } from "@/data/types/Speaker";
+import FeaturedSpeaker from "@/components/home/FeaturedSpeaker";
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
   partners?: Partner[];
   locations?: Location[];
   aboutUs?: PageModel;
-  speakers?: SpeakerGroup[];
+  speakers?: Speaker[];
 }
 
 export const getServerSideProps = async () => {
@@ -44,7 +44,7 @@ export const getServerSideProps = async () => {
     const partners = await GetPartners();
     const locations = await GetLocations();
     const aboutUs = await GetAboutUs();
-    const speakers = await GetSpeakers();
+    const speakers = await GetFeaturedSpeakers();
     return { props: { appData, partners, locations, speakers, aboutUs } };
   } catch (er) {
     return {};
@@ -116,7 +116,7 @@ export default function Home({
         <StatsSection />
         {aboutUs && <AboutUs content={aboutUs} />}
         {speakers && speakers.length > 0 && (
-          <ScrollingFeaturedSpeaker speakers={speakers} />
+          <FeaturedSpeaker speakers={speakers} />
         )}
         {locations && locations?.length > 0 && (
           <FeaturedLocation locations={locations} />

@@ -1,26 +1,100 @@
-import {Layout} from '@/components/Layout'
+/* eslint-disable react-hooks/exhaustive-deps */
+import { Layout } from '@/components/Layout'
 import Head from 'next/head'
-import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
-import {Button, Col, Container, Row} from 'react-bootstrap'
-import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
+import { ContainerWrapper } from '@/components/layouts/body/ContainerWrapper'
+import { Button, Col, Container, Row, Spinner } from 'react-bootstrap'
+import { monumentExtendedBold, monumentExtendedRegular, robotoCondensed } from '@/utils/Fonts'
 import Link from 'next/link'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
-import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import { DefaulLayoutData, DefaulLayoutDataProps } from '@/data'
+import { Speaker } from '@/data/types/Speaker'
+import SpeakerList from '@/components/home/SpeakerList'
+import { useState, useEffect } from 'react'
+import { GetSpeakerList } from '@/data/api/Speakers'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
+  speakers?: Speaker[]
+  totalSpeakers?: number
+}
+
+function throttle(func: (...args: any[]) => void, limit: number) {
+  let inThrottle: boolean
+  return function (...args: any[]) {
+    if (!inThrottle) {
+      func(...args)
+      inThrottle = true
+      setTimeout(() => (inThrottle = false), limit)
+    }
+  }
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    return {props: {appData}}
+    const speakerData = await GetSpeakerList(1)
+    return { props: { appData, speakers: speakerData.data, totalSpeakers: speakerData.total } }
   } catch (er) {
-    console.log('er', er)
+    return { props: { appData: null, speakers: [], totalSpeakers: 0 } }
   }
 }
 
-export default function Speakers({appData}: PageProps) {
+export default function Speakers({ appData, speakers, totalSpeakers }: PageProps) {
+  const [speakerList, setSpeakerList] = useState<Speaker[]>(speakers || [])
+  const [page, setPage] = useState<number>(1)
+  const [loading, setLoading] = useState<boolean>(false)
+  const [hasMore, setHasMore] = useState<boolean>(true)
+
+  useEffect(() => {
+    if (totalSpeakers && speakerList.length >= totalSpeakers) {
+      setHasMore(false)
+    }
+  }, [totalSpeakers, speakerList.length])
+
+  const loadMoreSpeakers = async () => {
+    if (loading || !hasMore) return
+
+    setLoading(true)
+
+    try {
+      const nextPage = page + 1
+
+      const newSpeakerData = await GetSpeakerList(nextPage)
+
+      setSpeakerList((prevList) => {
+        const updatedList = [...prevList, ...newSpeakerData.data]
+        if (totalSpeakers && updatedList.length >= totalSpeakers) {
+          setHasMore(false)
+        }
+        return updatedList
+      })
+
+      setPage(nextPage)
+    } catch (error) {
+      console.error('err', error)
+    }
+
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    const handleScroll = throttle(() => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop
+      const scrollHeight = document.documentElement.scrollHeight
+      const clientHeight = window.innerHeight || document.documentElement.clientHeight
+
+      if (scrollTop + clientHeight >= scrollHeight - 200 && hasMore && !loading) {
+        loadMoreSpeakers()
+      }
+    }, 300)
+
+    window.addEventListener('scroll', handleScroll)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [hasMore, loading, page])
+
   return (
     <>
       <Head>
@@ -51,6 +125,15 @@ export default function Speakers({appData}: PageProps) {
             </Row>
           </Container>
         </ContainerWrapper>
+
+        {speakerList && speakerList.length > 0 && <SpeakerList speakers={speakerList} />}
+
+        {loading && (
+          <div className='d-flex justify-content-center align-items-center my-4'>
+            <Spinner className='me-2' animation='grow' size='sm' variant='primary' />
+          </div>
+        )}
+
         <FloatingButton />
       </Layout>
     </>
