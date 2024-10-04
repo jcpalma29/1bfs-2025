@@ -1,11 +1,11 @@
 import {Layout} from '@/components/Layout'
-import Head from 'next/head'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import Link from 'next/link'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -23,9 +23,10 @@ export const getServerSideProps = async () => {
 export default function Sponsors({appData}: PageProps) {
   return (
     <>
-      <Head>
-        <meta name='viewport' content='width=device-width, initial-scale=1' />
-      </Head>
+      <MetaCustomHead
+        title='1 Billion Followers Summit - Sponsors'
+        description='UNLOCK UNMATCHED OPPORTUNITIES. - Join the world’s most influential gathering of digital content creators, industry pioneers, and thought leaders. Partnering with the 1 Billion Followers Summit places your brand at the forefront of innovation and creativity, offering unparalleled exposure and engagement opportunities.'
+      />
       <Layout appData={appData}>
         <ContainerWrapper height='85vh' src='/static/images/bg-partner.png'>
           <Container className='mb-5'>

@@ -7,6 +7,7 @@ import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {monumentExtendedBold} from '@/utils/Fonts'
 import ProductCategoryCard from '@/components/cards/ProductCategoryCard'
 import {useMemo, useState} from 'react'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -34,33 +35,39 @@ const Tickets = ({appData, productCategories}: PageProps) => {
     ))
   }, [loading, productCategories])
   return (
-    <main className='bg-linear'>
-      <Layout appData={appData}>
-        <Container fluid='xl' className='mb-5 pb-5'>
-          <Row>
-            <Col>
-              <NavHeader />
-            </Col>
-          </Row>
-          <Row>
-            <Col>
-              <h1
-                className={`text-white text-center ls-3 p-3 my-5 ${monumentExtendedBold.className}`}
-              >
-                CHOOSE YOUR TICKET
-              </h1>
-            </Col>
-          </Row>
-          <Row>
-            <Col>
-              <Container fluid='xl' className='px-0'>
-                <Row className='align-content-stretch gx-3 gy-3'>{renderProductCategory}</Row>
-              </Container>
-            </Col>
-          </Row>
-        </Container>
-      </Layout>
-    </main>
+    <>
+      <MetaCustomHead
+        title='1 Billion Followers Summit - Tickets'
+        description='CHOOSE YOUR TICKET'
+      />
+      <main className='bg-linear'>
+        <Layout appData={appData}>
+          <Container fluid='xl' className='mb-5 pb-5'>
+            <Row>
+              <Col>
+                <NavHeader />
+              </Col>
+            </Row>
+            <Row>
+              <Col>
+                <h1
+                  className={`text-white text-center ls-3 p-3 my-5 ${monumentExtendedBold.className}`}
+                >
+                  CHOOSE YOUR TICKET
+                </h1>
+              </Col>
+            </Row>
+            <Row>
+              <Col>
+                <Container fluid='xl' className='px-0'>
+                  <Row className='align-content-stretch gx-3 gy-3'>{renderProductCategory}</Row>
+                </Container>
+              </Col>
+            </Row>
+          </Container>
+        </Layout>
+      </main>
+    </>
   )
 }
 

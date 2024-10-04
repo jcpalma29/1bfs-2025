@@ -1,7 +1,6 @@
-"use client";
-import { Layout } from "@/components/Layout";
-import Head from "next/head";
-import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
+'use client'
+import {Layout} from '@/components/Layout'
+import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {
   PUBLIC_DESKTOP_THUMBNAIL,
   PUBLIC_MOBILE_THUMBNAIL,
@@ -29,6 +28,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { Speaker } from "@/data/types/Speaker";
 import FeaturedSpeaker from "@/components/home/FeaturedSpeaker";
+import { MetaCustomHead } from '@/components/MetaHead';
 
 interface PageProps {
   appData?: DefaulLayoutDataProps;
@@ -47,49 +47,41 @@ export const getServerSideProps = async () => {
     const speakers = await GetFeaturedSpeakers();
     return { props: { appData, partners, locations, speakers, aboutUs } };
   } catch (er) {
-    return {};
+    return {}
   }
-};
+}
 
-export default function Home({
-  appData,
-  partners,
-  locations,
-  aboutUs,
-  speakers,
-}: PageProps) {
-  const { isMobile } = useBreakpoint();
-  gsap.registerPlugin(ScrollTrigger);
+export default function Home({appData, partners, locations, aboutUs, speakers}: PageProps) {
+  const {isMobile} = useBreakpoint()
+  gsap.registerPlugin(ScrollTrigger)
   return (
     <>
-      <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <MetaCustomHead
+        title='1 Billion Followers Summit'
+        description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
+      />
+
       <Layout appData={appData}>
         <ContainerWrapper
-          height="750px"
+          height='750px'
           isVideo={true}
           src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
-          thumbnail={
-            isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL
-          }
+          thumbnail={isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL}
         >
-          <Container className="mb-5">
-            <Row className="mb-2">
+          <Container className='mb-5'>
+            <Row className='mb-2'>
               <Col md={8} lg={10} xl={10} sm={10} xs={12}>
-                <h1
-                  className={`mb-10 text-white ${monumentExtendedRegular.className} fs-h-45px`}
-                >
+                <h1 className={`mb-10 text-white ${monumentExtendedRegular.className} fs-h-45px`}>
                   JOIN THE LARGEST CONTENT CREATOR EXPO!
                 </h1>
               </Col>
             </Row>
-            <Row className="mb-3">
+            <Row className='mb-3'>
               <Col>
                 <h1
-                  className={`mb-10 ${
-                    isMobile ? "mobile-gradient-heading" : "gradient-heading"
-                  }  ${monumentExtendedBold.className}  home-tagline-text`}
+                  className={`mb-10 ${isMobile ? 'mobile-gradient-heading' : 'gradient-heading'}  ${
+                    monumentExtendedBold.className
+                  }  home-tagline-text`}
                 >
                   JAN 11, 12 & 13, 2025 DUBAI
                 </h1>
@@ -97,14 +89,8 @@ export default function Home({
             </Row>
             <Row>
               <Col>
-                <Link
-                  href={"/tickets"}
-                  className={monumentExtendedRegular.className}
-                >
-                  <Button
-                    className="header-button border-0 text-white"
-                    size="lg"
-                  >
+                <Link href={'/tickets'} className={monumentExtendedRegular.className}>
+                  <Button className='header-button border-0 text-white' size='lg'>
                     BOOK YOUR TICKET
                   </Button>
                 </Link>
@@ -122,11 +108,9 @@ export default function Home({
           <FeaturedLocation locations={locations} />
         )}
 
-        {partners && partners?.length > 0 && (
-          <OurPartners partners={partners} />
-        )}
+        {partners && partners?.length > 0 && <OurPartners partners={partners} />}
         <FloatingButton />
       </Layout>
     </>
-  );
+  )
 }

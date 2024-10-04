@@ -2,11 +2,11 @@
   &:hover {
     background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
     .speaker-img-container {
-      background: linear-gradient(
-        180deg,
-        transparent 0,
-        rgba(0, 0, 0, 0.401) 100%
-      );
+      background: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.401) 100%);
+    }
+    .on-hover-bounce {
+      transition: transform 0.5s;
+      transform: scale(1.1);
     }
     .follower-text {
       display: inline-block !important;
@@ -74,12 +74,12 @@
 }
 .c-card.card {
   border-width: 0px;
-  width: "13rem";
-  height: "210px";
-  position: "relative";
-  display: "inline-table";
-  background-color: "#bcbbc0";
-  border-color: "transparent";
+  width: '13rem';
+  height: '210px';
+  position: 'relative';
+  display: 'inline-table';
+  background-color: '#bcbbc0';
+  border-color: 'transparent';
 }
 
 .card-body {
