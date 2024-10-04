@@ -1,11 +1,11 @@
 import {Layout} from '@/components/Layout'
-import Head from 'next/head'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Link from 'next/link'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -23,9 +23,10 @@ export const getServerSideProps = async () => {
 export default function Speakers({appData}: PageProps) {
   return (
     <>
-      <Head>
-        <meta name='viewport' content='width=device-width, initial-scale=1' />
-      </Head>
+      <MetaCustomHead
+        title='1 Billion Followers Summit - Speakers'
+        description='SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
+      />
 
       <Layout appData={appData}>
         <ContainerWrapper height='85vh' src='/static/images/bg-speaker.png'>

@@ -1,11 +1,11 @@
 import {Layout} from '@/components/Layout'
-import Head from 'next/head'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Link from 'next/link'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -23,9 +23,13 @@ export const getServerSideProps = async () => {
 export default function OneBPitches({appData}: PageProps) {
   return (
     <>
-      <Head>
-        <meta name='viewport' content='width=device-width, initial-scale=1' />
-      </Head>
+      <MetaCustomHead
+        title='1 Billion Followers Summit - 1B Pitches'
+        description='PITCH YOUR IDEAS TO THE WORLD - The 1 Billion Pitches competition is an exciting opportunity for innovators,
+                  entrepreneurs, and creators to present their groundbreaking ideas to a global
+                  audience. Join us at the 1 Billion Followers Summit 2025 and showcase your vision
+                  to top influencers, industry leaders, and potential investors.'
+      />
       <Layout appData={appData}>
         <ContainerWrapper height='85vh' src='/static/images/bg-1b-pitches.png'>
           <Container className='mb-5'>
