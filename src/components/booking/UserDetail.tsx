@@ -10,7 +10,8 @@ import {actions} from '@/redux/AuthRedux'
 import {AxiosError} from 'axios'
 import {CreateBooking} from '@/redux/axiosCrud'
 import {BookingModelCreateParams} from './FormOTP'
-import { useAppDispatch } from '@/setup/redux/Store'
+import {useAppDispatch} from '@/setup/redux/Store'
+import {useRouter} from 'next/router'
 
 interface ComponentProps {
   // setCurrentStep: (value: SetStateAction<FormStep>) => void
@@ -32,6 +33,7 @@ const UserDetail = ({
   const {token, user} = auth
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingSignOut] = useState(false)
+  const router = useRouter()
 
   const onPressContinue = async () => {
     try {
@@ -59,6 +61,7 @@ const UserDetail = ({
 
   const handleLogout = useCallback(() => {
     dispatch(actions.logout())
+    router.reload()
   }, [dispatch])
 
   const handleBookTicket = useCallback(
