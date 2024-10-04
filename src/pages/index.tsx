@@ -56,7 +56,10 @@ export default function Home({appData, partners, locations, aboutUs, speakers}: 
   gsap.registerPlugin(ScrollTrigger)
   return (
     <>
-      <MetaCustomHead description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI' />
+      <MetaCustomHead
+        title='1 Billion Followers Summit'
+        description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
+      />
 
       <Layout appData={appData}>
         <ContainerWrapper

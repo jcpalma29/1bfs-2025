@@ -4,13 +4,11 @@ interface MetaCustomHeadProps {
   title?: string
   description: string
 }
-export const MetaCustomHead = ({description}: MetaCustomHeadProps) => {
+export const MetaCustomHead = ({title, description}: MetaCustomHeadProps) => {
   return (
     <Head>
       <meta name='viewport' content='width=device-width, initial-scale=1' />
-      <title>
-        1 Billion Followers Summit - Sponsors - Exhibitors - Apply as a speaker - 1B Pitches
-      </title>
+      <title>{title}</title>
       <meta name='description' content={description} />
     </Head>
   )
