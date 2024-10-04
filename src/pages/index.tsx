@@ -1,95 +1,84 @@
-"use client";
-import { Layout } from "@/components/Layout";
-import Head from "next/head";
-import { ContainerWrapper } from "@/components/layouts/body/ContainerWrapper";
+'use client'
+import {Layout} from '@/components/Layout'
+import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {
   PUBLIC_DESKTOP_THUMBNAIL,
   PUBLIC_MOBILE_THUMBNAIL,
   PUBLIC_STREAMING_MOBILE_URL,
   PUBLIC_STREAMING_URL,
-} from "@/config/env";
-import { Button, Col, Container, Row } from "react-bootstrap";
-import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
-import Link from "next/link";
-import StatsSection from "@/components/home/StatsSection";
-import FloatingButton from "@/components/FloatingButton/FloatingButton";
-import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
-import AboutUs from "@/components/home/AboutUs";
-import OurPartners from "@/components/home/OurPartners";
-import { GetPartners } from "@/data/api/Partners";
-import { Partner } from "@/data/types/Partner";
-import FeaturedLocation from "@/components/home/FeaturedLoction";
-import { GetLocations } from "@/data/api/Locations";
-import { Location } from "@/data/types/Location";
-import { GetAboutUs } from "@/data/api/Pages";
-import { PageModel } from "@/data/types/Pages";
-import { GetSpeakers } from "@/data/api/Speakers";
-import { SpeakerGroup } from "@/data/types/SpeakerGroup";
-import ScrollingFeaturedSpeaker from "@/components/home/ScrollingFeaturedSpeaker";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+} from '@/config/env'
+import {Button, Col, Container, Row} from 'react-bootstrap'
+import {monumentExtendedBold, monumentExtendedRegular} from '@/utils/Fonts'
+import {useBreakpoint} from '@/hooks/useBreakPoints'
+import Link from 'next/link'
+import StatsSection from '@/components/home/StatsSection'
+import FloatingButton from '@/components/FloatingButton/FloatingButton'
+import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import AboutUs from '@/components/home/AboutUs'
+import OurPartners from '@/components/home/OurPartners'
+import {GetPartners} from '@/data/api/Partners'
+import {Partner} from '@/data/types/Partner'
+import FeaturedLocation from '@/components/home/FeaturedLoction'
+import {GetLocations} from '@/data/api/Locations'
+import {Location} from '@/data/types/Location'
+import {GetAboutUs} from '@/data/api/Pages'
+import {PageModel} from '@/data/types/Pages'
+import {GetSpeakers} from '@/data/api/Speakers'
+import {SpeakerGroup} from '@/data/types/SpeakerGroup'
+import ScrollingFeaturedSpeaker from '@/components/home/ScrollingFeaturedSpeaker'
+import {gsap} from 'gsap'
+import {ScrollTrigger} from 'gsap/dist/ScrollTrigger'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
-  appData?: DefaulLayoutDataProps;
-  partners?: Partner[];
-  locations?: Location[];
-  aboutUs?: PageModel;
-  speakers?: SpeakerGroup[];
+  appData?: DefaulLayoutDataProps
+  partners?: Partner[]
+  locations?: Location[]
+  aboutUs?: PageModel
+  speakers?: SpeakerGroup[]
 }
 
 export const getServerSideProps = async () => {
   try {
-    const appData = await DefaulLayoutData();
-    const partners = await GetPartners();
-    const locations = await GetLocations();
-    const aboutUs = await GetAboutUs();
-    const speakers = await GetSpeakers();
-    return { props: { appData, partners, locations, speakers, aboutUs } };
+    const appData = await DefaulLayoutData()
+    const partners = await GetPartners()
+    const locations = await GetLocations()
+    const aboutUs = await GetAboutUs()
+    const speakers = await GetSpeakers()
+    return {props: {appData, partners, locations, speakers, aboutUs}}
   } catch (er) {
-    return {};
+    return {}
   }
-};
+}
 
-export default function Home({
-  appData,
-  partners,
-  locations,
-  aboutUs,
-  speakers,
-}: PageProps) {
-  const { isMobile } = useBreakpoint();
-  gsap.registerPlugin(ScrollTrigger);
+export default function Home({appData, partners, locations, aboutUs, speakers}: PageProps) {
+  const {isMobile} = useBreakpoint()
+  gsap.registerPlugin(ScrollTrigger)
   return (
     <>
-      <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <MetaCustomHead description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI' />
+
       <Layout appData={appData}>
         <ContainerWrapper
-          height="750px"
+          height='750px'
           isVideo={true}
           src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
-          thumbnail={
-            isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL
-          }
+          thumbnail={isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL}
         >
-          <Container className="mb-5">
-            <Row className="mb-2">
+          <Container className='mb-5'>
+            <Row className='mb-2'>
               <Col md={8} lg={10} xl={10} sm={10} xs={12}>
-                <h1
-                  className={`mb-10 text-white ${monumentExtendedRegular.className} fs-h-45px`}
-                >
+                <h1 className={`mb-10 text-white ${monumentExtendedRegular.className} fs-h-45px`}>
                   JOIN THE LARGEST CONTENT CREATOR EXPO!
                 </h1>
               </Col>
             </Row>
-            <Row className="mb-3">
+            <Row className='mb-3'>
               <Col>
                 <h1
-                  className={`mb-10 ${
-                    isMobile ? "mobile-gradient-heading" : "gradient-heading"
-                  }  ${monumentExtendedBold.className}  home-tagline-text`}
+                  className={`mb-10 ${isMobile ? 'mobile-gradient-heading' : 'gradient-heading'}  ${
+                    monumentExtendedBold.className
+                  }  home-tagline-text`}
                 >
                   JAN 11, 12 & 13, 2025 DUBAI
                 </h1>
@@ -97,14 +86,8 @@ export default function Home({
             </Row>
             <Row>
               <Col>
-                <Link
-                  href={"/tickets"}
-                  className={monumentExtendedRegular.className}
-                >
-                  <Button
-                    className="header-button border-0 text-white"
-                    size="lg"
-                  >
+                <Link href={'/tickets'} className={monumentExtendedRegular.className}>
+                  <Button className='header-button border-0 text-white' size='lg'>
                     BOOK YOUR TICKET
                   </Button>
                 </Link>
@@ -115,18 +98,12 @@ export default function Home({
 
         <StatsSection />
         {aboutUs && <AboutUs content={aboutUs} />}
-        {speakers && speakers.length > 0 && (
-          <ScrollingFeaturedSpeaker speakers={speakers} />
-        )}
-        {locations && locations?.length > 0 && (
-          <FeaturedLocation locations={locations} />
-        )}
+        {speakers && speakers.length > 0 && <ScrollingFeaturedSpeaker speakers={speakers} />}
+        {locations && locations?.length > 0 && <FeaturedLocation locations={locations} />}
 
-        {partners && partners?.length > 0 && (
-          <OurPartners partners={partners} />
-        )}
+        {partners && partners?.length > 0 && <OurPartners partners={partners} />}
         <FloatingButton />
       </Layout>
     </>
-  );
+  )
 }

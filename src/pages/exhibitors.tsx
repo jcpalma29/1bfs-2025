@@ -1,11 +1,11 @@
 import {Layout} from '@/components/Layout'
-import Head from 'next/head'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Link from 'next/link'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -23,9 +23,7 @@ export const getServerSideProps = async () => {
 export default function Exhibitors({appData}: PageProps) {
   return (
     <>
-      <Head>
-        <meta name='viewport' content='width=device-width, initial-scale=1' />
-      </Head>
+      <MetaCustomHead description='SHOWCASE YOUR BRAND TO A GLOBAL AUDIENCE - Join us at the 1 Billion Followers Summit and take advantage of an unparalleled platform to showcase your brand, products, and services to over 30,000 influencers, content creators, and industry leaders from around the world.' />
       <Layout appData={appData}>
         <ContainerWrapper height='85vh' src='/static/images/bg-exhibit.png'>
           <Container className='mb-5'>
