@@ -89,7 +89,7 @@ const TicketDetailCard = ({ticket, isSharedTab, isCancelModal}: TicketDetailProp
           </Container>
 
           <Row className='py-1 px-3'>
-            <Col className='p-0 py-2 barcode-container d-flex justify-content-center flex-column align-items-center '>
+            <Col className='p-0 pt-2 barcode-container d-flex justify-content-center flex-column align-items-center '>
               <Barcode
                 value={ticket.batchId.toString()}
                 background='transparent'
@@ -99,7 +99,7 @@ const TicketDetailCard = ({ticket, isSharedTab, isCancelModal}: TicketDetailProp
                 marginBottom={10}
                 displayValue={false}
               />
-              <h6 className={`text-black mb-0  ls-8 fs-12px ${robotoCondensed.className}`}>
+              <h6 className={`text-black mb-0  d-none ls-8 fs-12px ${robotoCondensed.className}`}>
                 {ticket.batchId}
               </h6>
             </Col>
