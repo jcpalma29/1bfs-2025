@@ -1,5 +1,5 @@
-import { Col, Container, Row } from "react-bootstrap";
-import { robotoCondensed, monumentExtendedRegular } from "@/utils/Fonts";
+import {Col, Container, Row} from 'react-bootstrap'
+import {robotoCondensed, monumentExtendedRegular} from '@/utils/Fonts'
 
 // import gsap from "gsap";
 // import { useEffect } from "react";
@@ -117,41 +117,50 @@ const StatsSection = () => {
   return (
     <Container
       fluid
-      className="stats-container px-0 d-flex flex-grow-1 justify-content-center py-5"
+      className='stats-container px-0 d-flex flex-grow-1 justify-content-center py-5'
     >
-      <Row className="justify-content-center flex-grow-1 align-items-center">
+      <Row className='justify-content-center flex-grow-1 align-items-center'>
         <Col>
           <Container>
-            <Row className="justify-content-center">
-              <Col xs={4} sm={4} md={4} lg={3} className="">
+            <Row className='justify-content-center'>
+              <Col xs={4} sm={4} md={4} lg={4} className=''>
                 <h1
-                  className={`ctr-attendees text-white text-center title-text ls-3 ${monumentExtendedRegular.className}`}
+                  className={`all-ctr text-center text-white title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
-                  7800
+                  <span className='ctr-creators title-text ls-3'>15000</span>
+                  <sup
+                    style={{
+                      verticalAlign: 'super',
+                      top: 1,
+                    }}
+                    className='plus-text'
+                  >
+                    +
+                  </sup>
                 </h1>
                 <p
-                  className={`all-ctr text-center text-white section-p mb-0 ${robotoCondensed.className}`}
+                  className={`all-ctr text-center text-white section-txt section-p mb-0 ${robotoCondensed.className}`}
                 >
                   ATTENDEES
                 </p>
               </Col>
               <Col xs={4} md={4} sm={4} lg={3}>
                 <h1
-                  className={`all-ctr text-center text-white title-text ls-3 ${monumentExtendedRegular.className}`}
+                  className={`all-ctr text-center text-white  title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
-                  <span className="ctr-creators title-text ls-3">3000</span>
+                  <span className='ctr-creators title-text ls-3'>5000</span>
                   <sup
                     style={{
-                      verticalAlign: "super",
+                      verticalAlign: 'super',
                       top: 1,
                     }}
-                    className="plus-text"
+                    className='plus-text'
                   >
                     +
                   </sup>
                 </h1>
                 <p
-                  className={`all-ctr text-center text-white section-p mb-0 ${robotoCondensed.className}`}
+                  className={`all-ctr text-center text-white section-txt section-p mb-0  ${robotoCondensed.className}`}
                 >
                   CONTENT CREATORS
                 </p>
@@ -173,7 +182,7 @@ const StatsSection = () => {
         </Col>
       </Row>
     </Container>
-  );
-};
+  )
+}
 
-export default StatsSection;
+export default StatsSection
