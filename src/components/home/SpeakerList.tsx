@@ -20,7 +20,7 @@ const SpeakerList = ({speakers}: SectionProps) => {
                   fluid
                   className='mt-5 mb-4 row-container align-items-center justify-content-center'
                 >
-                  <Row className='g-3 justify-content-center'>
+                  <Row className='g-3 justify-content-start'>
                     {_speakers.map((item: any, i: any) => {
                       return (
                         <Col
@@ -62,8 +62,8 @@ const SpeakerList = ({speakers}: SectionProps) => {
                 </h3>
               </Col>
             </Row>
-            <Row className='d-block px-0 gx-0 g-0 mx-0'>
-              <Col className='speaker-container'>{speakers && desktopCardContent(speakers)}</Col>
+            <Row>
+              <Col>{speakers && desktopCardContent(speakers)}</Col>
             </Row>
   
           </Container>
