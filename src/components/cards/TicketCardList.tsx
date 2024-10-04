@@ -9,7 +9,7 @@ import {User} from '@/data/types/User'
 import {RootState} from '@/setup/redux/RootReducer'
 import {TextInput} from '../textInput/TextInput'
 import {robotoCondensed} from '@/utils/Fonts'
-import { useAppSelector } from '@/setup/redux/Store'
+import {useAppSelector} from '@/setup/redux/Store'
 
 interface TicketCardListProps {
   tickets: TicketListModel[]
@@ -74,19 +74,35 @@ const TicketCardList = ({
               handleShareTicket={handleShareTicket}
             />
           </div>
-          <div className='mx-2'>
-            <Container className='justify-content-end  d-flex h-25px'>
-              <Row className=' justify-content-end'>
-                <Col
-                  className={`me-2 card-btn px-4 d-flex justify-content-center align-items-center`}
-                >
-                  <h6 className={`text-center ls-3 mb-0 fs-12px ${robotoCondensed.className}`}>
-                    {isSharedTab ? 'REVOKE' : 'SHARE'}
-                  </h6>
-                </Col>
-              </Row>
-            </Container>
-          </div>
+          {isSharedTab ? (
+            <div className='mx-2'>
+              <Container className='justify-content-end  d-flex h-25px'>
+                <Row className=' justify-content-end'>
+                  <Col
+                    className={`me-2 card-btn px-4 d-flex justify-content-center align-items-center`}
+                  >
+                    <h6 className={`text-center ls-3 mb-0 fs-12px ${robotoCondensed.className}`}>
+                      REVOKE
+                    </h6>
+                  </Col>
+                </Row>
+              </Container>
+            </div>
+          ) : user?.code === ticket?.mainCustomerCode ? (
+            <div className='mx-2'>
+              <Container className='justify-content-end  d-flex h-25px'>
+                <Row className=' justify-content-end'>
+                  <Col
+                    className={`me-2 card-btn px-4 d-flex justify-content-center align-items-center`}
+                  >
+                    <h6 className={`text-center ls-3 mb-0 fs-12px ${robotoCondensed.className}`}>
+                      SHARE
+                    </h6>
+                  </Col>
+                </Row>
+              </Container>
+            </div>
+          ) : null}
         </Col>
       )
     },
