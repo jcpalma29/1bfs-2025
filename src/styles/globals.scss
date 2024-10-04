@@ -205,13 +205,6 @@ video {
   cursor: pointer;
 }
 
-.on-hover-bounce {
-  transition: transform 0.3s;
-}
-.on-hover-bounce:hover {
-  transform: scale(1.1);
-}
-
 .cancel-share-btn {
   --bg-btn-color: #00232f;
   background-color: var(--bg-btn-color) !important;
