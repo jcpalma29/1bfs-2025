@@ -11,36 +11,23 @@ interface SectionProps {
 const SpeakerList = ({speakers}: SectionProps) => {
   const desktopCardContent = useCallback((_speakers: any[]) => {
     return _speakers ? (
-      <Container fluid className='px-0'>
-        <Row className='gx-0'>
-          <Col sm={12} className='px-0 justify-content-center align-items-center'>
-            <div className='d-flex justify-content-center align-items-center stack-container'>
-              <div className='d-flex flex-grow-1 stack-row align-items-center justify-content-center flex-row'>
-                <Container
-                  fluid
-                  className='mt-5 mb-4 row-container align-items-center justify-content-center'
-                >
-                  <Row className='g-3 justify-content-start'>
-                    {_speakers.map((item: any, i: any) => {
-                      return (
-                        <Col
-                          key={i}
-                          xs={12}
-                          md={6}   
-                          lg={3}
-                          className='py-4 d-flex justify-content-center'
-                        >
-                          <SpeakerCard speaker={item} />
-                        </Col>
-                      )
-                    })}
-                  </Row>
-                </Container>
-              </div>
-            </div>
-          </Col>
-        </Row>
-      </Container>
+      <Row className='g-5'>
+        {_speakers.map((item: any, i: any) => {
+          return (
+            <Col
+              key={i}
+              xs={12}
+              md={6}
+              sm={6}
+              lg={4}
+              xl={3}
+              className='py-4 justify-content-center d-flex  '
+            >
+              <SpeakerCard speaker={item} />
+            </Col>
+          )
+        })}
+      </Row>
     ) : null
   }, [])
 
@@ -62,10 +49,7 @@ const SpeakerList = ({speakers}: SectionProps) => {
                 </h3>
               </Col>
             </Row>
-            <Row>
-              <Col>{speakers && desktopCardContent(speakers)}</Col>
-            </Row>
-  
+            {speakers && desktopCardContent(speakers)}
           </Container>
         </Col>
       </Row>
