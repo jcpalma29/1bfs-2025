@@ -103,7 +103,7 @@ export default function Speakers({ appData, speakers, totalSpeakers }: PageProps
       />
 
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src='/static/images/bg-speaker.png'>
+        <ContainerWrapper height={speakerList && speakerList.length > 0  ? '50vh' :'85vh'} src='/static/images/bg-speaker.png'>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

@@ -45,7 +45,7 @@ const SpeakerList = ({speakers}: SectionProps) => {
   }, [])
 
   return (
-    <Container fluid className='px-0 bg-white h-50'>
+    <Container fluid className='px-0 bg-white'>
       <Row>
         <Col>
           <Container className='p-4 my-5' fluid={'xl'}>
