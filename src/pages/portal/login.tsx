@@ -16,6 +16,7 @@ import {LoginFields} from '@/components/forms/LoginFields'
 import Link from 'next/link'
 import {KTSVG} from '@/components/icon/KSTVG'
 import {RootState, useAppDispatch, useAppSelector} from '@/setup/redux/Store'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 export interface FormikProps {
   username: string
@@ -165,6 +166,10 @@ const LoginPage = ({appData}: PageProps) => {
 
   return (
     <div className='booking-background-wrapper d-flex align-items-center justify-content-center'>
+      <MetaCustomHead
+        title={'1 Billion Followers Summit - Login'}
+        description={`JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI`}
+      />
       <Container className='my-5'>
         <Row className='justify-content-center'>
           <Col xs={12} sm={10} md={8} className='mb-5 pt-3'>
