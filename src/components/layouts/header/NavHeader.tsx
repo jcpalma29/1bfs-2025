@@ -1,54 +1,50 @@
-import React, { useCallback, useMemo, useState } from "react"
-import {
-  Button,
-  Container,
-  Nav,
-  Navbar,
-  Offcanvas,
-  Row,
-  Stack,
-  Col,
-  Image,
-} from "react-bootstrap"
-import { robotoCondensed, robotoCondensedBold } from "@/utils/Fonts"
-import { usePathname, useRouter } from "next/navigation"
-import { RootState } from "@/setup/redux/RootReducer"
-import { actions } from "@/redux/AuthRedux"
-import { KTSVG } from "@/components/icon/KSTVG"
-import Link from "next/link"
-import { User } from "@/data/types/User"
-import clsx from "clsx"
-import { PUBLIC_FILE_URL } from "@/config/env"
-import { useAppDispatch, useAppSelector } from "@/setup/redux/Store"
+import React, {useCallback, useEffect, useMemo, useState} from 'react'
+import {Button, Container, Nav, Navbar, Offcanvas, Row, Stack, Col, Image} from 'react-bootstrap'
+import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {usePathname, useRouter} from 'next/navigation'
+import {RootState} from '@/setup/redux/RootReducer'
+import {actions} from '@/redux/AuthRedux'
+import {KTSVG} from '@/components/icon/KSTVG'
+import Link from 'next/link'
+import {User} from '@/data/types/User'
+import clsx from 'clsx'
+import {PUBLIC_FILE_URL} from '@/config/env'
+import {useAppDispatch, useAppSelector} from '@/setup/redux/Store'
 
 export const NavHeader = () => {
   const currentPathName = usePathname()
   const router = useRouter()
   const dispatch = useAppDispatch()
-  const token = useAppSelector((state: RootState) => state.auth?.auth?.token)
-  const user: User = useAppSelector((state: RootState) => state.auth?.auth?.user)
+  const auth = useAppSelector((state: RootState) => state.auth?.auth)
+  const [user, setUser] = useState<User | undefined>(undefined)
 
   const [loginCanvas, setLoginCanvas] = useState<boolean>(false)
   const handleShowCanvas = () => setLoginCanvas(true)
   const handleHideCanvas = () => setLoginCanvas(false)
 
+  useEffect(() => {
+    if (auth) {
+      setUser(auth?.user)
+    }
+  }, [setUser])
+
   const handleLogout = useCallback(() => {
     handleHideCanvas()
     dispatch(actions.logout())
-    router.replace("/")
+    router.replace('/')
   }, [dispatch, router])
 
   const renderAvatar = useMemo(() => {
     if (user) {
       return (
-        <Stack direction="horizontal" gap={3} className="px-3 mb-3">
+        <Stack direction='horizontal' gap={3} className='px-3 mb-3'>
           {user?.photo ? (
             <Image
               alt={user?.name}
               src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=80&h=80`}
               fluid
               roundedCircle
-              className="avatar-img"
+              className='avatar-img'
             />
           ) : (
             <div
@@ -58,19 +54,9 @@ export const NavHeader = () => {
             </div>
           )}
           <div>
-            {user?.name && (
-              <h3 className={`${robotoCondensedBold.className} mb-1`}>
-                {user.name}
-              </h3>
-            )}
-            {user?.email && (
-              <p className={`m-0 ${robotoCondensed.className}`}>{user.email}</p>
-            )}
-            {user?.mobile && (
-              <p className={`m-0 ${robotoCondensed.className}`}>
-                {user.mobile}
-              </p>
-            )}
+            {user?.name && <h3 className={`${robotoCondensedBold.className} mb-1`}>{user.name}</h3>}
+            {user?.email && <p className={`m-0 ${robotoCondensed.className}`}>{user.email}</p>}
+            {user?.mobile && <p className={`m-0 ${robotoCondensed.className}`}>{user.mobile}</p>}
           </div>
         </Stack>
       )
@@ -80,77 +66,75 @@ export const NavHeader = () => {
 
   const menuItems = useMemo(() => {
     return (
-      <Nav className="align-items-center">
-        <div className="avatar-img-container">{renderAvatar}</div>
-        {token && (
+      <Nav className='align-items-center'>
+        <div className='avatar-img-container'>{renderAvatar}</div>
+        {user && (
           <Nav.Link
-            href={"/portal/tickets"}
+            href={'/portal/tickets'}
             className={`${robotoCondensed.className} offcanvas-user-link`}
-            active={currentPathName === "/portal/tickets"}
+            active={currentPathName === '/portal/tickets'}
           >
             MY TICKETS
           </Nav.Link>
         )}
         <Nav.Link
-          href="/sponsors"
+          href='/sponsors'
           className={`${robotoCondensed.className}`}
-          active={currentPathName === "/sponsors"}
+          active={currentPathName === '/sponsors'}
         >
           Sponsors
         </Nav.Link>
         <Nav.Link
-          href="/exhibitors"
+          href='/exhibitors'
           className={`${robotoCondensed.className}`}
-          active={currentPathName == "/exhibitors"}
+          active={currentPathName == '/exhibitors'}
         >
           Exhibitors
         </Nav.Link>
         <Nav.Link
-          href="/speakers"
+          href='/speakers'
           className={`${robotoCondensed.className}`}
-          active={currentPathName === "/speakers"}
+          active={currentPathName === '/speakers'}
         >
           Apply as a Speaker
         </Nav.Link>
         <Nav.Link
-          href="/1b-pitches"
+          href='/1b-pitches'
           className={`${robotoCondensed.className}`}
-          active={currentPathName === "/1b-pitches"}
+          active={currentPathName === '/1b-pitches'}
         >
           1B Pitches
         </Nav.Link>
         <Nav.Link
-          href="/faq"
+          href='/faq'
           className={`${robotoCondensed.className}`}
-          active={currentPathName === "/faq"}
+          active={currentPathName === '/faq'}
         >
           FAQ
         </Nav.Link>
-        {!token && (
+        {!user && (
           <Nav.Link
-            href="/portal/login"
+            href='/portal/login'
             className={`${robotoCondensed.className}`}
-            active={currentPathName === "/portal/login"}
+            active={currentPathName === '/portal/login'}
           >
             Login
           </Nav.Link>
         )}
-        {currentPathName !== "/tickets" && (
-          <Nav.Link href="/tickets">
-            <Button className="nav-booking" size="lg">
-              <span className={`${robotoCondensed.className}`}>
-                BOOK YOUR TICKET
-              </span>
+        {currentPathName !== '/tickets' && (
+          <Nav.Link href='/tickets'>
+            <Button className='nav-booking' size='lg'>
+              <span className={`${robotoCondensed.className}`}>BOOK YOUR TICKET</span>
             </Button>
           </Nav.Link>
         )}
-        {token && (
+        {user && (
           <>
             <Nav.Link
-              href="#"
+              href='#'
               className={`${robotoCondensed.className} offcanvas-login-user`}
               onClick={handleShowCanvas}
-              aria-controls="offcanvas-login-user"
+              aria-controls='offcanvas-login-user'
             >
               {user?.photo ? (
                 <Image
@@ -158,7 +142,7 @@ export const NavHeader = () => {
                   src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40`}
                   fluid
                   roundedCircle
-                  className="avatar-img wh-40px"
+                  className='avatar-img wh-40px'
                 />
               ) : (
                 <div
@@ -169,7 +153,7 @@ export const NavHeader = () => {
               )}
             </Nav.Link>
             <Nav.Link
-              href={"/"}
+              href={'/'}
               onClick={handleLogout}
               className={`${robotoCondensed.className} mt-5 pt-5 offcanvas-user-link`}
             >
@@ -179,43 +163,39 @@ export const NavHeader = () => {
         )}
       </Nav>
     )
-  }, [token, renderAvatar, user, currentPathName, handleLogout])
+  }, [user, renderAvatar, user, currentPathName, handleLogout])
 
   return (
     <>
-      <Offcanvas placement="end" show={loginCanvas} onHide={handleHideCanvas}>
+      <Offcanvas placement='end' show={loginCanvas} onHide={handleHideCanvas}>
         <Offcanvas.Header closeButton>
           <Offcanvas.Title>
-            <Image alt={user?.name} src="/static/icons/logo-blue.svg" fluid />
+            <Image alt={user?.name} src='/static/icons/logo-blue.svg' fluid />
           </Offcanvas.Title>
         </Offcanvas.Header>
-        <Offcanvas.Body className="align-self-end">
-          <Container className="h-100">
-            <Row className="d-flex flex-column justify-content-between h-100">
+        <Offcanvas.Body className='align-self-end'>
+          <Container className='h-100'>
+            <Row className='d-flex flex-column justify-content-between h-100'>
               <Col>
-                <Stack
-                  direction="vertical"
-                  gap={3}
-                  className="align-items-center"
-                >
-                  <div className="mb-3">{renderAvatar}</div>
+                <Stack direction='vertical' gap={3} className='align-items-center'>
+                  <div className='mb-3'>{renderAvatar}</div>
                   <Link
-                    href={"/portal/tickets"}
+                    href={'/portal/tickets'}
                     onClick={handleHideCanvas}
                     className={clsx(
-                      "fs-3 text-decoration-none nav-link mb-2",
-                      currentPathName === "/portal/tickets" && "active"
+                      'fs-3 text-decoration-none nav-link mb-2',
+                      currentPathName === '/portal/tickets' && 'active'
                     )}
                   >
                     MY TICKETS
                   </Link>
                 </Stack>
               </Col>
-              <Col className="align-content-end text-center">
+              <Col className='align-content-end text-center'>
                 <Link
-                  href={"/"}
+                  href={'/'}
                   onClick={handleLogout}
-                  className={clsx("fs-3 text-decoration-none nav-link my-4")}
+                  className={clsx('fs-3 text-decoration-none nav-link my-4')}
                 >
                   LOGOUT
                 </Link>
@@ -224,31 +204,26 @@ export const NavHeader = () => {
           </Container>
         </Offcanvas.Body>
       </Offcanvas>
-      <Navbar expand="lg" className="py-3 justify-content-between">
-        <Container fluid="xl">
+      <Navbar expand='lg' className='py-3 justify-content-between'>
+        <Container fluid='xl'>
           <Navbar.Brand>
-            <Nav.Link href="/" className="w-150px">
-              <KTSVG path="/static/icons/logo.svg" />
+            <Nav.Link href='/' className='w-150px'>
+              <KTSVG path='/static/icons/logo.svg' />
             </Nav.Link>
           </Navbar.Brand>
-          <Navbar.Toggle
-            aria-controls="offcanvas-navbar-expand"
-            className="border-0"
-          />
+          <Navbar.Toggle aria-controls='offcanvas-navbar-expand' className='border-0' />
           <Navbar.Offcanvas
-            placement="end"
-            aria-labelledby="offcanvas-navbar-expand"
-            id="offcanvas-navbar-expand"
-            className="w-100vw"
+            placement='end'
+            aria-labelledby='offcanvas-navbar-expand'
+            id='offcanvas-navbar-expand'
+            className='w-100vw'
           >
             <Offcanvas.Header closeButton>
               <Offcanvas.Title>
-                <KTSVG path="/static/icons/logo-blue.svg" />
+                <KTSVG path='/static/icons/logo-blue.svg' />
               </Offcanvas.Title>
             </Offcanvas.Header>
-            <Offcanvas.Body className="align-self-end">
-              {menuItems}
-            </Offcanvas.Body>
+            <Offcanvas.Body className='align-self-end'>{menuItems}</Offcanvas.Body>
           </Navbar.Offcanvas>
         </Container>
       </Navbar>
