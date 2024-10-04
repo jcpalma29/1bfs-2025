@@ -1,9 +1,7 @@
 import {Layout} from '@/components/Layout'
-import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
-import {Button, Col, Container, Row} from 'react-bootstrap'
-import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import Link from 'next/link'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+import {Col, Container, Row} from 'react-bootstrap'
+import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
+
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
@@ -46,9 +44,9 @@ export default function ThankYou({appData}: PageProps) {
             <Row className='justify-content-center mt-5'>
               <Col xs={10} sm={8}>
                 <h3 className={`${robotoCondensed.className} text-center text-white`}>
-                  We appreciate your time and effort in sharing your innovative idea with us. Every
+                  {`We appreciate your time and effort in sharing your innovative idea with us. Every
                   pitch brings us one step closer to discovering the next big thing! Our team will
-                  review your submission carefully, and if selected, we'll be in touch soon.
+                  review your submission carefully, and if selected, we'll be in touch soon.`}
                 </h3>
               </Col>
             </Row>
