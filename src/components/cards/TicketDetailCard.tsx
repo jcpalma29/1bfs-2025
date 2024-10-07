@@ -75,10 +75,10 @@ const TicketDetailCard = ({ticket, isSharedTab, isCancelModal}: TicketDetailProp
 
             <Row className={`mx-auto py-0`}>
               <Col
-                className={`card-slug  card-bg-${
+                className={`card-slug card-bg-${
                   ticket.productName
-                    ? ticket.productName?.toLowerCase()
-                    : ticket.product?.name?.toLowerCase()
+                    ? ticket.productName.toLowerCase().replace(/\s+/g, '-')
+                    : ticket.product?.name?.toLowerCase().replace(/\s+/g, '-')
                 } align-items-center justify-content-center align-content-center d-flex`}
               >
                 <h5 className={`text-white mb-0 mt-3 pt-1 ${robotoCondensedBold.className}`}>
