@@ -11,10 +11,10 @@ export default function Document() {
         />
         <meta
           property='og:image'
-          content='https://https://www.1billionsummit.com/static/images/og-image.png'
+          content='https://www.1billionsummit.com/static/images/og-image.png'
         />
         <meta property='og:type' content='Website' />
-        <meta property='og:url' content='https://https://www.1billionsummit.com' />
+        <meta property='og:url' content='https://www.1billionsummit.com' />
         <meta name='twitter:card' content='summary' />
         <meta name='twitter:title' content='1 Billion Followers Summit' />
         <meta
@@ -23,7 +23,7 @@ export default function Document() {
         />
         <meta
           name='twitter:image'
-          content='https://https://www.1billionsummit.com/static/images/og-image.png'
+          content='https://www.1billionsummit.com/static/images/og-image.png'
         />
         <link rel='shortcut icon' href='/favicon.ico' type='image/x-icon' />
         <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
