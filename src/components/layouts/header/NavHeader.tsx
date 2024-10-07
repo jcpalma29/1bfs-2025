@@ -26,7 +26,7 @@ export const NavHeader = () => {
     if (auth) {
       setUser(auth?.user)
     }
-  }, [setUser])
+  }, [setUser, auth])
 
   const handleLogout = useCallback(() => {
     handleHideCanvas()
@@ -163,7 +163,7 @@ export const NavHeader = () => {
         )}
       </Nav>
     )
-  }, [user, renderAvatar, user, currentPathName, handleLogout])
+  }, [renderAvatar, user, currentPathName, handleLogout])
 
   return (
     <>
