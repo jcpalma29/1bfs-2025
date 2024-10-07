@@ -54,7 +54,7 @@ const FeaturedSpeaker = ({speakers}: SectionProps) => {
                       backgroundColor: 'transparent',
                       border: 'none',
                       padding: 0,
-                      zIndex: 2, 
+                      zIndex: 3, 
                     }}
                   >
                     <KTSVG path='/static/images/icons/circle-previous.svg' />
