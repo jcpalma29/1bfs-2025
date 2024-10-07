@@ -114,4 +114,12 @@ $theme-colors: (
   --linear-economy-45: linear-gradient(45deg, #f8a71b, #73f041 60%, #73f041);
   --linear-economy-90: linear-gradient(90deg, #f8a71b, #73f041 60%, #73f041);
   --linear-economy-180: linear-gradient(180deg, #f8a71b, #73f041 60%, #73f041);
+
+  --linear-premium-45: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
+  --linear-premium-90: linear-gradient(90deg, #f05a28, #b03780 35%, #4408f5);
+  --linear-premium-180: linear-gradient(180deg, #f05a28, #b03780 35%, #4408f5);
+  
+  --linear-vip-45: linear-gradient(45deg, #856a3d, #ded4c2 26%, #a57832);
+  --linear-vip-90: linear-gradient(90deg, #856a3d, #ded4c2 26%, #a57832);
+  --linear-vip-180: linear-gradient(180deg, #856a3d, #ded4c2 26%, #a57832);
 }

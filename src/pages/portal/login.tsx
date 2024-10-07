@@ -16,6 +16,8 @@ import {LoginFields} from '@/components/forms/LoginFields'
 import Link from 'next/link'
 import {KTSVG} from '@/components/icon/KSTVG'
 import {RootState, useAppDispatch, useAppSelector} from '@/setup/redux/Store'
+import {MetaCustomHead} from '@/components/MetaHead'
+import {AuthModel} from '@/components/models/AuthModel'
 
 export interface FormikProps {
   username: string
@@ -43,21 +45,25 @@ export const loginSchema = Yup.object().shape({
 })
 
 const LoginPage = ({appData}: PageProps) => {
-  const auth = useAppSelector((state: RootState) => state.auth.auth)
+  const auth = useAppSelector((state: RootState) => state.auth?.auth)
   const [authToken, setAuthToken] = useState<string>()
   const otpInputRef = useRef<HTMLInputElement | null>(null)
   const [loading, setLoading] = useState(false)
   const [isPageLoading, setPageLoading] = useState(true)
   const dispatch = useAppDispatch()
   const router = useRouter()
+  const [authState, setAuthState] = useState<AuthModel | undefined>(undefined)
+  useEffect(() => {
+    if (auth) setAuthState(auth)
+  }, [setAuthState, auth])
 
   useEffect(() => {
-    if (auth) {
+    if (authState) {
       router.replace('/portal/tickets')
     } else {
       setPageLoading(false)
     }
-  }, [router, auth])
+  }, [router, authState])
 
   const formikSubmit = useFormikLogin({
     setAuthToken,
@@ -165,6 +171,10 @@ const LoginPage = ({appData}: PageProps) => {
 
   return (
     <div className='booking-background-wrapper d-flex align-items-center justify-content-center'>
+      <MetaCustomHead
+        title={'1 Billion Followers Summit - Login'}
+        description={`JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI`}
+      />
       <Container className='my-5'>
         <Row className='justify-content-center'>
           <Col xs={12} sm={10} md={8} className='mb-5 pt-3'>
