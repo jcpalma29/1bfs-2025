@@ -43,7 +43,13 @@ const SpeakerCard = ({speaker}: SpeakerProps) => {
             <Container className='px-0 p-0 d-flex speaker-img-container'>
               <Row className='px-0 d-flex flex-grow-1'>
                 <Col className='d-flex flex-1 justify-content-end align-items-end'>
-                  <Card.Img className='on-hover-bounce' variant='top' src={imageUrl} height={280} />
+                  <Card.Img
+                    className='on-hover-bounce'
+                    variant='top'
+                    src={imageUrl}
+                    height={280}
+                    alt={`${speaker?.firstName} ${speaker?.lastName}`}
+                  />
                   {followersTag ? (
                     <div className='z-2 px-4 py-0 follower-text justify-content-end flex-grow-1'>
                       <h4

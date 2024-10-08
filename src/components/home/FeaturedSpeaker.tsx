@@ -40,7 +40,10 @@ const FeaturedSpeaker = ({speakers}: SectionProps) => {
       return _speakers ? (
         <Container fluid className='px-0 '>
           <Row className='gx-0'>
-            <Col sm={12} className='px-0 justify-content-center align-items-center position-relative '>
+            <Col
+              sm={12}
+              className='px-0 justify-content-center align-items-center position-relative '
+            >
               <div className='position-relative d-flex align-items-center'>
                 {!isAtStart && (
                   <Button
@@ -54,13 +57,14 @@ const FeaturedSpeaker = ({speakers}: SectionProps) => {
                       backgroundColor: 'transparent',
                       border: 'none',
                       padding: 0,
-                      zIndex: 3, 
+                      zIndex: 3,
                     }}
+                    aria-label='Navigate Previous'
                   >
                     <KTSVG path='/static/images/icons/circle-previous.svg' />
                   </Button>
                 )}
-  
+
                 <div
                   className='overflow-scroll d-flex align-items-center'
                   ref={scrollRef}
@@ -69,15 +73,15 @@ const FeaturedSpeaker = ({speakers}: SectionProps) => {
                     scrollBehavior: 'smooth',
                     maxWidth: '100%',
                     flexGrow: 1,
-                    gap: '10px', 
+                    gap: '10px',
                     height: '385px',
                   }}
                 >
                   <div className='d-flex stack-row align-items-center justify-content-start flex-row'>
                     <Container
                       fluid
-                      className='row-container align-items-center justify-content-start' 
-                      style={{ paddingRight: 0 }}
+                      className='row-container align-items-center justify-content-start'
+                      style={{paddingRight: 0}}
                     >
                       <Row className='gx-0'>
                         <Col className='py-4 flex-row d-flex gap-4'>
@@ -89,7 +93,7 @@ const FeaturedSpeaker = ({speakers}: SectionProps) => {
                     </Container>
                   </div>
                 </div>
-  
+
                 {!isAtEnd && (
                   <Button
                     className='right-arrow'
@@ -104,8 +108,9 @@ const FeaturedSpeaker = ({speakers}: SectionProps) => {
                       padding: 0,
                       zIndex: 2,
                     }}
+                    aria-label='Navigate Next'
                   >
-                    <KTSVG path='/static/images/icons/circle-next.svg'/>
+                    <KTSVG path='/static/images/icons/circle-next.svg' />
                   </Button>
                 )}
               </div>
