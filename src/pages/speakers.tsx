@@ -129,7 +129,7 @@ export default function Speakers({ appData, speakers, totalSpeakers }: PageProps
 
         {speakerList && speakerList.length > 0 && <SpeakerList speakers={speakerList} />}
 
-        {loading && (
+        {speakers && speakers.length > 0 && loading && (
           <div className='d-flex justify-content-center align-items-center my-4'>
             <Spinner className='me-2' animation='grow' size='sm' variant='primary' />
           </div>
