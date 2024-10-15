@@ -100,7 +100,7 @@ export const NavHeader = () => {
           active={currentPathName === '/speakers'}
           aria-label='Summit Speakers'
         >
-          Apply as a Speaker
+          Speakers
         </Nav.Link>
         <Nav.Link
           href='/1b-pitches'
