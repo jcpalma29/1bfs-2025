@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {Layout} from '@/components/Layout'
 // import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
-import {Col, Container, Row, Spinner} from 'react-bootstrap'
+import {Col, Container, Row} from 'react-bootstrap'
 // import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 // import Link from 'next/link'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
@@ -130,21 +130,17 @@ export default function Speakers({appData, speakers, totalSpeakers}: PageProps) 
             </Row>
           </Container>
         </ContainerWrapper> */}
-          <Container fluid='xl'>
+          <Container fluid>
             <Row>
               <Col>
                 <NavHeader />
               </Col>
             </Row>
             <Row>
-              <Container className='my-4'>
+              <Container className='mt-4'>
                 <Row>
-                  {speakerList && speakerList.length > 0 && <SpeakerList speakers={speakerList} />}
-
-                  {speakers && speakers.length > 0 && loading && (
-                    <div className='d-flex justify-content-center align-items-center my-4'>
-                      <Spinner className='me-2' animation='grow' size='sm' variant='primary' />
-                    </div>
+                  {speakerList && speakerList.length > 0 && (
+                    <SpeakerList speakers={speakerList} isLoading={loading} />
                   )}
                 </Row>
               </Container>
