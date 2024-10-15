@@ -1,16 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { Layout } from '@/components/Layout'
-import { ContainerWrapper } from '@/components/layouts/body/ContainerWrapper'
-import { Button, Col, Container, Row, Spinner } from 'react-bootstrap'
-import { monumentExtendedBold, monumentExtendedRegular, robotoCondensed } from '@/utils/Fonts'
-import Link from 'next/link'
+import {Layout} from '@/components/Layout'
+// import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
+import {Col, Container, Row, Spinner} from 'react-bootstrap'
+// import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
+// import Link from 'next/link'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
-import { DefaulLayoutData, DefaulLayoutDataProps } from '@/data'
-import { Speaker } from '@/data/types/Speaker'
+import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import {Speaker} from '@/data/types/Speaker'
 import SpeakerList from '@/components/home/SpeakerList'
-import { useState, useEffect } from 'react'
-import { GetSpeakerList } from '@/data/api/Speakers'
-import { MetaCustomHead } from '@/components/MetaHead'
+import {useState, useEffect} from 'react'
+import {GetSpeakerList} from '@/data/api/Speakers'
+import {MetaCustomHead} from '@/components/MetaHead'
+import {NavHeader} from '@/components/layouts/header/NavHeader'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -33,13 +34,13 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const speakerData = await GetSpeakerList(1)
-    return { props: { appData, speakers: speakerData.data, totalSpeakers: speakerData.total } }
+    return {props: {appData, speakers: speakerData.data, totalSpeakers: speakerData.total}}
   } catch (er) {
-    return { props: { appData: null, speakers: [], totalSpeakers: 0 } }
+    return {props: {appData: null, speakers: [], totalSpeakers: 0}}
   }
 }
 
-export default function Speakers({ appData, speakers, totalSpeakers }: PageProps) {
+export default function Speakers({appData, speakers, totalSpeakers}: PageProps) {
   const [speakerList, setSpeakerList] = useState<Speaker[]>(speakers || [])
   const [page, setPage] = useState<number>(1)
   const [loading, setLoading] = useState<boolean>(false)
@@ -101,9 +102,12 @@ export default function Speakers({ appData, speakers, totalSpeakers }: PageProps
         title='1 Billion Followers Summit - Speakers'
         description='SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
       />
-
-      <Layout appData={appData}>
-        <ContainerWrapper height={speakerList && speakerList.length > 0  ? '50vh' :'85vh'} src='/static/images/bg-speaker.png'>
+      <div className='bg-linear'>
+        <Layout appData={appData}>
+          {/* <ContainerWrapper
+          height={speakerList && speakerList.length > 0 ? '50vh' : '85vh'}
+          src='/static/images/bg-speaker.png'
+        >
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
@@ -125,18 +129,31 @@ export default function Speakers({ appData, speakers, totalSpeakers }: PageProps
               </Col>
             </Row>
           </Container>
-        </ContainerWrapper>
+        </ContainerWrapper> */}
+          <Container fluid='xl'>
+            <Row>
+              <Col>
+                <NavHeader />
+              </Col>
+            </Row>
+            <Row>
+              <Container className='my-4'>
+                <Row>
+                  {speakerList && speakerList.length > 0 && <SpeakerList speakers={speakerList} />}
 
-        {speakerList && speakerList.length > 0 && <SpeakerList speakers={speakerList} />}
+                  {speakers && speakers.length > 0 && loading && (
+                    <div className='d-flex justify-content-center align-items-center my-4'>
+                      <Spinner className='me-2' animation='grow' size='sm' variant='primary' />
+                    </div>
+                  )}
+                </Row>
+              </Container>
+            </Row>
+          </Container>
 
-        {speakers && speakers.length > 0 && loading && (
-          <div className='d-flex justify-content-center align-items-center my-4'>
-            <Spinner className='me-2' animation='grow' size='sm' variant='primary' />
-          </div>
-        )}
-
-        <FloatingButton />
-      </Layout>
+          <FloatingButton />
+        </Layout>
+      </div>
     </>
   )
 }
