@@ -10,7 +10,9 @@
     }
     .follower-text {
       display: inline-block !important;
-      bottom: 0px;
+      margin-bottom: 11px !important;
+      background: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.8) 100%);
+
       .follower-title {
         font-size: 20px;
         line-height: 3px;
