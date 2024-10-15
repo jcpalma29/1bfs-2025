@@ -73,6 +73,7 @@ export const NavHeader = () => {
             href={'/portal/tickets'}
             className={`${robotoCondensed.className} offcanvas-user-link`}
             active={currentPathName === '/portal/tickets'}
+            aria-label='My Tickets'
           >
             MY TICKETS
           </Nav.Link>
@@ -81,6 +82,7 @@ export const NavHeader = () => {
           href='/sponsors'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/sponsors'}
+          aria-label='Summit Sponsors'
         >
           Sponsors
         </Nav.Link>
@@ -88,6 +90,7 @@ export const NavHeader = () => {
           href='/exhibitors'
           className={`${robotoCondensed.className}`}
           active={currentPathName == '/exhibitors'}
+          aria-label='Summit Exhibitors'
         >
           Exhibitors
         </Nav.Link>
@@ -95,6 +98,7 @@ export const NavHeader = () => {
           href='/speakers'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/speakers'}
+          aria-label='Summit Speakers'
         >
           Apply as a Speaker
         </Nav.Link>
@@ -102,6 +106,7 @@ export const NavHeader = () => {
           href='/1b-pitches'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/1b-pitches'}
+          aria-label='Summit 1 Billion Pitches'
         >
           1B Pitches
         </Nav.Link>
@@ -109,6 +114,7 @@ export const NavHeader = () => {
           href='/faq'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/faq'}
+          aria-label='Summit Frequently Asked Questions'
         >
           FAQ
         </Nav.Link>
@@ -117,12 +123,13 @@ export const NavHeader = () => {
             href='/portal/login'
             className={`${robotoCondensed.className}`}
             active={currentPathName === '/portal/login'}
+            aria-label='Summit Account Login'
           >
             Login
           </Nav.Link>
         )}
         {currentPathName !== '/tickets' && (
-          <Nav.Link href='/tickets'>
+          <Nav.Link href='/tickets' aria-label='Summit Sale Tickets - Book Now'>
             <Button className='nav-booking' size='lg'>
               <span className={`${robotoCondensed.className}`}>BOOK YOUR TICKET</span>
             </Button>
@@ -135,6 +142,7 @@ export const NavHeader = () => {
               className={`${robotoCondensed.className} offcanvas-login-user`}
               onClick={handleShowCanvas}
               aria-controls='offcanvas-login-user'
+              aria-label='Summit Account Profile'
             >
               {user?.photo ? (
                 <Image
@@ -156,6 +164,7 @@ export const NavHeader = () => {
               href={'/'}
               onClick={handleLogout}
               className={`${robotoCondensed.className} mt-5 pt-5 offcanvas-user-link`}
+              aria-label='Summit Account Logout'
             >
               LOGOUT
             </Nav.Link>
@@ -186,6 +195,7 @@ export const NavHeader = () => {
                       'fs-3 text-decoration-none nav-link mb-2',
                       currentPathName === '/portal/tickets' && 'active'
                     )}
+                    aria-label='My Tickets'
                   >
                     MY TICKETS
                   </Link>
@@ -196,6 +206,7 @@ export const NavHeader = () => {
                   href={'/'}
                   onClick={handleLogout}
                   className={clsx('fs-3 text-decoration-none nav-link my-4')}
+                  aria-label='Summit Account Logout'
                 >
                   LOGOUT
                 </Link>
@@ -207,7 +218,7 @@ export const NavHeader = () => {
       <Navbar expand='lg' className='py-3 justify-content-between'>
         <Container fluid='xl'>
           <Navbar.Brand>
-            <Nav.Link href='/' className='w-150px'>
+            <Nav.Link href='/' className='w-150px' aria-label='1 Billion Followers Summit'>
               <KTSVG path='/static/icons/logo.svg' />
             </Nav.Link>
           </Navbar.Brand>
