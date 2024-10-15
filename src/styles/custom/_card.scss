@@ -257,6 +257,10 @@
 .scroll-container {
   scrollbar-width: none;
 }
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
 .card-ticket {
   height: 267px;
   // border-radius: 10px;
