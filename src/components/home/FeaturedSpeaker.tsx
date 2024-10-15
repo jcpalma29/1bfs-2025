@@ -66,7 +66,7 @@ const FeaturedSpeaker = ({speakers}: SectionProps) => {
                 )}
 
                 <div
-                  className='overflow-scroll d-flex align-items-center'
+                  className='overflow-scroll scroll-container d-flex align-items-center'
                   ref={scrollRef}
                   onScroll={handleScroll}
                   style={{

@@ -1,14 +1,15 @@
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import {Col, Container, Row} from 'react-bootstrap'
+import {Col, Container, Row, Spinner} from 'react-bootstrap'
 import SpeakerCard from '../cards/SpeakerCard'
 import {useCallback} from 'react'
 import {Speaker} from '@/data/types/Speaker'
 
 interface SectionProps {
   speakers?: Speaker[]
+  isLoading?: boolean
 }
 
-const SpeakerList = ({speakers}: SectionProps) => {
+const SpeakerList = ({speakers, isLoading}: SectionProps) => {
   const desktopCardContent = useCallback((_speakers: any[]) => {
     return _speakers ? (
       <Row className='g-5'>
@@ -50,6 +51,11 @@ const SpeakerList = ({speakers}: SectionProps) => {
               </Col>
             </Row>
             {speakers && desktopCardContent(speakers)}
+            {isLoading && (
+              <div className='d-flex justify-content-center align-items-center py-3'>
+                <Spinner className='me-2' animation='grow' size='sm' variant='primary' />
+              </div>
+            )}
           </Container>
         </Col>
       </Row>

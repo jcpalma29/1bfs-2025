@@ -44,22 +44,20 @@ const SpeakerCard = ({speaker}: SpeakerProps) => {
               <Row className='px-0 d-flex flex-grow-1'>
                 <Col className='d-flex flex-1 justify-content-end align-items-end'>
                   <Card.Img
-                    className='on-hover-bounce'
                     variant='top'
                     src={imageUrl}
                     height={280}
                     alt={`${speaker?.firstName} ${speaker?.lastName}`}
                   />
+
                   {followersTag ? (
-                    <div className='z-2 px-4 py-0 follower-text justify-content-end flex-grow-1'>
+                    <div className='z-2 px-4 py-0 mb-2 follower-text justify-content-end flex-grow-1'>
                       <h4
-                        className={`py-0 mt-3 mb-0 text-white follower-title ${monumentExtendedBold.className}`}
+                        className={`py-0 mt-3 mb-0  follower-title ${monumentExtendedBold.className}`}
                       >
                         {followersTag}
                       </h4>
-                      <p
-                        className={`py-0 pt-0 mt-1 text-white follower-p ${robotoCondensed.className}`}
-                      >
+                      <p className={`py-0 pt-0 mt-1 mb-2  follower-p ${robotoCondensed.className}`}>
                         Followers
                       </p>
                     </div>

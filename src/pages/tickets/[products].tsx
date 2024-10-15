@@ -199,7 +199,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
               <Col>
                 <Container fluid className='wizard py-3 my-4'>
                   <Row className='gy-4'>
-                    <Col md={4}>
+                    <Col md={5}>
                       <div className='cart d-flex flex-grow pt-2 h-100'>
                         <Container fluid className='d-flex justify-content-between flex-column'>
                           <Row className='d-flex flex-column mb-4'>
