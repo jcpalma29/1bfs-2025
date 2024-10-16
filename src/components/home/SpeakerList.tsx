@@ -1,5 +1,5 @@
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import {Col, Container, Row, Spinner} from 'react-bootstrap'
+import {Col, Container, Row} from 'react-bootstrap'
 import SpeakerCard from '../cards/SpeakerCard'
 import {useCallback} from 'react'
 import {Speaker} from '@/data/types/Speaker'
