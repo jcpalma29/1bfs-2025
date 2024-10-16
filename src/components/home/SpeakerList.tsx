@@ -53,7 +53,7 @@ const SpeakerList = ({speakers, isLoading}: SectionProps) => {
             {speakers && desktopCardContent(speakers)}
             {isLoading && (
               <div className='d-flex justify-content-center align-items-center py-3'>
-                <Spinner className='me-2' animation='grow' size='sm' variant='primary' />
+                <h1 className='circle-loader text-primary' />
               </div>
             )}
           </Container>
