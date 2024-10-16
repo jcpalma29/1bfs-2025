@@ -12,6 +12,7 @@ import {useState, useEffect} from 'react'
 import {GetSpeakerList} from '@/data/api/Speakers'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
+import _ from 'lodash'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -64,10 +65,11 @@ export default function Speakers({appData, speakers, totalSpeakers}: PageProps) 
 
       setSpeakerList((prevList) => {
         const updatedList = [...prevList, ...newSpeakerData.data]
+        const uniqueList = _.uniqBy(updatedList, 'code')
         if (totalSpeakers && updatedList.length >= totalSpeakers) {
           setHasMore(false)
         }
-        return updatedList
+        return uniqueList
       })
 
       setPage(nextPage)
@@ -77,7 +79,6 @@ export default function Speakers({appData, speakers, totalSpeakers}: PageProps) 
 
     setLoading(false)
   }
-
   useEffect(() => {
     const handleScroll = throttle(() => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop
