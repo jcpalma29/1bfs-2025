@@ -39,7 +39,7 @@ const GetSpeakerList = async (page: number): Promise<GlobalSearchModel<Speaker>>
   try {
     const res = await fetchPlus(`/speaker/list`, {
       method: 'POST',
-      body: JSON.stringify({filters: {event: EVENT_CODE}, page, limit: 12}),
+      body: JSON.stringify({filters: {event: EVENT_CODE}, page}),
     })
 
     const data = (await res.json()) as GlobalSearchModel<Speaker>
