@@ -75,9 +75,9 @@ export default function Speakers({appData, speakers, totalSpeakers}: PageProps) 
       setPage(nextPage)
     } catch (error) {
       console.error('err', error)
+    } finally {
+      setLoading(false)
     }
-
-    setLoading(false)
   }
   useEffect(() => {
     const handleScroll = throttle(() => {
@@ -141,7 +141,12 @@ export default function Speakers({appData, speakers, totalSpeakers}: PageProps) 
               <Container className='mt-4'>
                 <Row>
                   {speakerList && speakerList.length > 0 && (
-                    <SpeakerList speakers={speakerList} isLoading={loading} />
+                    <SpeakerList
+                      speakers={speakerList}
+                      isLoading={loading}
+                      hasMore={hasMore}
+                      loadMoreSpeakers={loadMoreSpeakers}
+                    />
                   )}
                 </Row>
               </Container>
