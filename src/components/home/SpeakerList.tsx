@@ -1,5 +1,5 @@
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import {Col, Container, Row} from 'react-bootstrap'
+import {Button, Col, Container, Row} from 'react-bootstrap'
 import SpeakerCard from '../cards/SpeakerCard'
 import {useCallback} from 'react'
 import {Speaker} from '@/data/types/Speaker'
@@ -7,9 +7,11 @@ import {Speaker} from '@/data/types/Speaker'
 interface SectionProps {
   speakers?: Speaker[]
   isLoading?: boolean
+  hasMore?: boolean
+  loadMoreSpeakers?: () => void
 }
 
-const SpeakerList = ({speakers, isLoading}: SectionProps) => {
+const SpeakerList = ({speakers, isLoading, hasMore, loadMoreSpeakers}: SectionProps) => {
   const desktopCardContent = useCallback((_speakers: any[]) => {
     return _speakers ? (
       <Row className='g-5'>
@@ -51,6 +53,17 @@ const SpeakerList = ({speakers, isLoading}: SectionProps) => {
               </Col>
             </Row>
             {speakers && desktopCardContent(speakers)}
+            {hasMore && !isLoading && (
+              <div className='d-flex justify-content-center align-items-center py-3'>
+                <Button
+                  onClick={loadMoreSpeakers}
+                  className='speaker-button border-0 text-white'
+                  size='sm'
+                >
+                  VIEW MORE
+                </Button>
+              </div>
+            )}
             {isLoading && (
               <div className='d-flex justify-content-center align-items-center py-3'>
                 <h1 className='circle-loader text-primary' />

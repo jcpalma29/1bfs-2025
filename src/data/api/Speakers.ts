@@ -1,14 +1,14 @@
-import { EVENT_CODE } from "@/config/env"
-import fetchPlus from "../middleware/FetchPlus"
-import { SpeakerGroup } from "../types/SpeakerGroup"
-import { Speaker } from "../types/Speaker"
-import { GlobalSearchModel } from "@/components/models/GlobalSearchModel"
+import {EVENT_CODE} from '@/config/env'
+import fetchPlus from '../middleware/FetchPlus'
+import {SpeakerGroup} from '../types/SpeakerGroup'
+import {Speaker} from '../types/Speaker'
+import {GlobalSearchModel} from '@/components/models/GlobalSearchModel'
 
 const GetGroupedSpeakers = async (): Promise<SpeakerGroup[]> => {
   try {
     const res = await fetchPlus(`/speaker-group/event/${EVENT_CODE}`, {
-      method: "POST",
-      body: JSON.stringify({ filters: { isFeatured: true } }),
+      method: 'POST',
+      body: JSON.stringify({filters: {isFeatured: true}}),
     })
     const data: SpeakerGroup[] = await res.json()
     return Promise.resolve(data)
@@ -17,14 +17,13 @@ const GetGroupedSpeakers = async (): Promise<SpeakerGroup[]> => {
   }
 }
 
-export { GetGroupedSpeakers }
-
+export {GetGroupedSpeakers}
 
 const GetFeaturedSpeakers = async (): Promise<Speaker[]> => {
   try {
     const res = await fetchPlus(`/speaker/event/${EVENT_CODE}`, {
-      method: "POST",
-      body: JSON.stringify({ filters: { isFeatured: true } }),
+      method: 'POST',
+      body: JSON.stringify({filters: {isFeatured: true}}),
     })
 
     const data = await res.json()
@@ -34,16 +33,16 @@ const GetFeaturedSpeakers = async (): Promise<Speaker[]> => {
   }
 }
 
-export { GetFeaturedSpeakers }
+export {GetFeaturedSpeakers}
 
 const GetSpeakerList = async (page: number): Promise<GlobalSearchModel<Speaker>> => {
   try {
     const res = await fetchPlus(`/speaker/list`, {
-      method: "POST",
-      body: JSON.stringify({ filters: { event: EVENT_CODE }, page }),
+      method: 'POST',
+      body: JSON.stringify({filters: {event: EVENT_CODE}, page}),
     })
 
-    const data = await res.json() as GlobalSearchModel<Speaker>
+    const data = (await res.json()) as GlobalSearchModel<Speaker>
     return Promise.resolve(data)
   } catch (error) {
     return Promise.reject({
@@ -54,4 +53,4 @@ const GetSpeakerList = async (page: number): Promise<GlobalSearchModel<Speaker>>
     })
   }
 }
-export { GetSpeakerList }
+export {GetSpeakerList}
