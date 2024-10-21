@@ -358,3 +358,11 @@
 //       }
 //     }
 //   }
+
+/* Target specific elements like Card Title and Text */
+.no-hover .card-title,
+.no-hover .card-text {
+  opacity: 1 !important; /* Full opacity for title and text */
+  visibility: visible !important; /* Ensure visibility */
+  color: inherit !important; /* No change in color on hover */
+}
