@@ -5,10 +5,11 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {GetNewsByCode} from '@/data/api/News'
 import {News} from '@/data/types/News'
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {monumentExtendedRegular, robotoCondensedBold} from '@/utils/Fonts'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {useMemo} from 'react'
+import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -31,8 +32,6 @@ export const getServerSideProps = async (context: any) => {
 }
 
 const NewsPage = ({appData, news}: PageProps) => {
-  console.log('news news', news)
-
   const imageUrl = useMemo(() => {
     if (news?.thumbnail) {
       return `${PUBLIC_FILE_URL}/${news?.thumbnail.slug}?fit=cover&w=500&h=300`
@@ -59,44 +58,29 @@ const NewsPage = ({appData, news}: PageProps) => {
                   <Container fluid className='px-0 bg-white'>
                     <Row>
                       <Col>
-                        <Container className='p-4 my-5 ps-5' fluid={'xl'}>
-                          <Row className='mb-5'>
+                        <Container className='p-4 my-5' fluid={'xl'}>
+                          <Row className='mb-5 px-5'>
                             <Col className='p-0'>
                               <h1 className={` ${monumentExtendedRegular.className} mb-4`}>NEWS</h1>
                             </Col>
                           </Row>
-                          <Row>
-                            <Col xs={12} md={12} sm={12} lg={12} xl={6} className='p-0'>
-                              {imageUrl && (
-                                <Image
-                                  src={imageUrl}
-                                  alt={`${news?.name}`}
-                                  height={300}
-                                  width={500}
-                                />
-                              )}
+                          <Row className='p-0'>
+                            <Col
+                              lg={5}
+                              xl={5}
+                              className='p-0 justify-content-center d-flex d-lg-block d-xl-block'
+                            >
+                              <Row>
+                                {imageUrl && (
+                                  <Image src={imageUrl} alt={`${news?.name}`} className='ps-5' />
+                                )}
+                              </Row>
                             </Col>
-                            <Col className=' p-0 pt-xl-0 pt-5'>
+                            <Col className='p-0 pt-xl-0 pt-lg-0 pt-5 px-4'>
                               <h3 className={` ${robotoCondensedBold.className} pb-4`}>
                                 {news?.name}
                               </h3>
-                              <span className={` ${robotoCondensed.className}`}>
-                                {`Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more.`}
-                                <br></br>
-                                <br></br>
-                                {` Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more. Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
-                  and creators to discuss trends, creator partnerships, engagement opportunities and more.`}
-                              </span>
+                              <DraftJsRenderer isNews>{news?.description}</DraftJsRenderer>
                             </Col>
                           </Row>
                         </Container>
@@ -107,7 +91,6 @@ const NewsPage = ({appData, news}: PageProps) => {
               </Container>
             </Row>
           </Container>
-
           <FloatingButton />
         </Layout>
       </div>

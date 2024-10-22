@@ -119,7 +119,6 @@ const NewsListPage = ({appData, news, totalNews}: PageProps) => {
               </Container>
             </Row>
           </Container>
-
           <FloatingButton />
         </Layout>
       </div>
