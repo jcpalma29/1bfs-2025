@@ -3,6 +3,7 @@ import {Button, Col, Container, Row} from 'react-bootstrap'
 import {useCallback} from 'react'
 import NewsCard from '../cards/NewsCard'
 import {News} from '@/data/types/News'
+import {KTSVG} from '../icon/KSTVG'
 
 interface SectionProps {
   news?: News[]
@@ -44,23 +45,33 @@ const NewsList = ({news, isLoading, hasMore, loadMoreSpeakers}: SectionProps) =>
                 <h1 className={` ${monumentExtendedRegular.className} mb-4`}>NEWS</h1>
               </Col>
             </Row>
-
-            {news && desktopCardContent(news)}
-            {hasMore && !isLoading && (
-              <div className='d-flex justify-content-center align-items-center py-3'>
-                <Button
-                  onClick={loadMoreSpeakers}
-                  className='speaker-button border-0 text-white'
-                  size='sm'
-                >
-                  VIEW MORE
-                </Button>
-              </div>
-            )}
-            {isLoading && (
-              <div className='d-flex justify-content-center align-items-center py-3'>
-                <h1 className='circle-loader text-primary' />
-              </div>
+            {news && news.length > 0 ? (
+              <>
+                {news && desktopCardContent(news)}
+                {hasMore && !isLoading && (
+                  <div className='d-flex justify-content-center align-items-center py-3'>
+                    <Button
+                      onClick={loadMoreSpeakers}
+                      className='speaker-button border-0 text-white'
+                      size='sm'
+                    >
+                      VIEW MORE
+                    </Button>
+                  </div>
+                )}
+                {isLoading && (
+                  <div className='d-flex justify-content-center align-items-center py-3'>
+                    <h1 className='circle-loader text-primary' />
+                  </div>
+                )}
+              </>
+            ) : (
+              <Row>
+                <Container className='d-flex justify-content-center align-items-center flex-column'>
+                  <KTSVG path='/static/icons/stay-tune.svg' />
+                  <h1 className={`${monumentExtendedRegular.className} mt-5`}>Stay tuned!</h1>
+                </Container>
+              </Row>
             )}
           </Container>
         </Col>

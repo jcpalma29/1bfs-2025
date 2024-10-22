@@ -107,14 +107,12 @@ const NewsListPage = ({appData, news, totalNews}: PageProps) => {
             <Row>
               <Container className='mt-4'>
                 <Row>
-                  {newsList && newsList.length > 0 && (
-                    <NewsList
-                      news={newsList}
-                      isLoading={loading}
-                      hasMore={hasMore}
-                      loadMoreSpeakers={loadMoreNews}
-                    />
-                  )}
+                  <NewsList
+                    news={newsList}
+                    isLoading={loading}
+                    hasMore={hasMore}
+                    loadMoreSpeakers={loadMoreNews}
+                  />
                 </Row>
               </Container>
             </Row>
