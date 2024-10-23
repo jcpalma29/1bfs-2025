@@ -29,7 +29,7 @@ export const getServerSideProps = async (context: any) => {
     }
     return {props: {appData, news: newsData}}
   } catch (er) {
-    return {props: {appData: null, news: {}, title: []}}
+    return {props: {appData: null, news: {}}}
   }
 }
 

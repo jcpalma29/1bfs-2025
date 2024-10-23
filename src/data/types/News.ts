@@ -13,5 +13,5 @@ export interface News {
   buttonName?: string
   shortDescription?: string
   isWeblink: boolean
-  link?: string
+  link: string
 }

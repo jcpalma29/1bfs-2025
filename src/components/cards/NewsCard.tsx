@@ -21,7 +21,7 @@ const NewsCard = ({news}: SpeakerProps) => {
   const onClickCard = (news: News) => {
     const newsTitle = news.name.replaceAll(' ', '-').toLowerCase()
     const newsInfo = `${news.code}-{${newsTitle}}`
-    if (news?.isWeblink && news.link) {
+    if (news.isWeblink) {
       window.open(news.link)
     } else {
       router.push(`/news/${newsInfo}`)
