@@ -19,8 +19,8 @@ const NewsCard = ({news}: SpeakerProps) => {
   }, [news?.thumbnail])
 
   const onClickCard = (news: News) => {
-    const newsTitle = news.name.replaceAll(' ', '-').toLowerCase()
-    const newsInfo = `${news.code}-{${newsTitle}}`
+    const newsTitle = news.name.replaceAll(' ', '-').toLowerCase().trim()
+    const newsInfo = `${news.code}-${newsTitle}`
     if (news.isWeblink) {
       window.open(news.link)
     } else {
