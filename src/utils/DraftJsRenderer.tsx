@@ -21,23 +21,20 @@ interface CellImageProps {
 export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererProps) => {
   const [imageCells, setImageCells] = useState<CellImageProps[]>([])
 
-  const getCellsText = useCallback((rawContentState?: any) => {
-    rawContentState.blocks?.map((block: any) => {
-      switch (block.type) {
-        case 'atomic':
-          const values = Object.values(rawContentState.entityMap) as any
-          if (values && values.length && values[0]?.type === 'IMAGE') {
-            setImageCells(values)
-          }
-          break
-        default:
-          break
+  const getCellsText = (rawContentState?: any) => {
+    return rawContentState.blocks?.map((block: any) => {
+      const values = Object.values(rawContentState.entityMap) as any
+      if (values?.length && values[0]?.type === 'IMAGE') {
+        setImageCells(values)
+        return values
+      } else {
+        return null
       }
     })
-    return 'done'
-  }, [])
+  }
+
   const convertRawToJSX = useCallback(
-    (rawContentState: {blocks: any[]}) => {
+    (rawContentState: {blocks: any[]}, imgCell: CellImageProps[]) => {
       const blocks = rawContentState.blocks.map((block, index) => {
         const fontWeight = block.inlineStyleRanges[0]
           ? block.inlineStyleRanges.some((style: {style: string}) => style.style === 'BOLD')
@@ -81,10 +78,10 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
           switch (block.type) {
             case 'atomic':
               const key = block?.entityRanges.length && block.entityRanges[0].key
-              if (imageCells && imageCells.length) {
-                return imageCells.map((imageCell, idx) => {
+              if (imgCell && imgCell.length > 0) {
+                return imgCell.map((imgCel, idx) => {
                   if (idx === key) {
-                    return <Image key={key} src={imageCell.data.src} />
+                    return <Image key={key} src={imgCel.data.src} />
                   }
                 })
               }
@@ -159,7 +156,6 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
   const html = useMemo(() => {
     if (children) {
       const storedState = EditorState.createWithContent(convertFromRaw(JSON.parse(children)))
-
       try {
         return storedState.getCurrentContent()
       } catch (e) {
@@ -168,15 +164,10 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
     }
   }, [children])
 
-  useEffect(() => {
-    if (html) {
-      getCellsText(convertToRaw(html))
-    }
-  }, [html])
-
   const draftJsContent = useMemo(() => {
     if (html) {
-      return convertRawToJSX(convertToRaw(html))
+      const imgCell = getCellsText(convertToRaw(html))
+      return convertRawToJSX(convertToRaw(html), imgCell[0])
     }
     return null
   }, [convertRawToJSX, html])
