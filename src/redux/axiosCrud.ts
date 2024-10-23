@@ -8,6 +8,7 @@ import {ISOCountryModel} from '@/components/models/ISOCountryModel'
 import {GlobalSearchModel} from '@/components/models/GlobalSearchModel'
 import {TicketListModel, TicketShareModel} from '@/components/models/TicketModel'
 import {FilterModel} from '@/components/models/FilterModel'
+import {VoucherModel} from '@/components/models/VoucherModel'
 
 const AUTH_BASE_PATH = '/auth'
 const TICKET_PATH = '/ticket'
@@ -139,7 +140,7 @@ export const GetTicketByDetail = (code: string) => {
 }
 
 export const GetVoucherDetails = (code: string) => {
-  return axios.get<any>(`voucher/${code}`, {
+  return axios.get<VoucherModel>(`voucher/${code}`, {
     headers: {
       'x-organization': ORGANIZATION_CODE,
       'x-event': EVENT_CODE,

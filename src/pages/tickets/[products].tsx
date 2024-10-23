@@ -20,6 +20,7 @@ import {TextInput} from '@/components/textInput/TextInput'
 import {GetVoucherDetails} from '@/redux/axiosCrud'
 import {useAlerts} from '@/components/alerts/useAlerts'
 import {AxiosError} from 'axios'
+import {VoucherModel} from '@/components/models/VoucherModel'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -54,6 +55,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
   const [discountAmt, setDiscountAmt] = useState<number>(0)
   const [discountType, setDiscountType] = useState<string>('percentage')
   const [loader, setLoader] = useState<boolean>(false)
+  const [voucherDetails, setVoucherDetails] = useState<VoucherModel | null>(null)
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = []
     productsBooked.map((product) => {
@@ -114,17 +116,9 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       try {
         const {data} = await GetVoucherDetails(voucher)
         if (data) {
-          if (data.type === 'percentage') {
-            setDiscountType(data.type)
-            const discountedPrice = (data.amount / 100) * Number(total.toString())
-            setDiscountedPrice(discountedPrice)
-            setDiscountAmt(data.amount)
-          } else {
-            setDiscountType(data.type)
-            const discountedPrice = Number(total.toString()) - data.amount
-            setDiscountedPrice(discountedPrice)
-            setDiscountAmt(data.amount)
-          }
+          setVoucherDetails(data)
+        } else {
+          setVoucherDetails(null)
         }
       } catch (e: any) {
         const responseError: AxiosError<unknown> = e
@@ -143,7 +137,28 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     setDiscountType('')
     setDiscountedPrice(0)
     setVoucher('')
+    setVoucherDetails(null)
   }, [])
+
+  const totalPrice = useMemo(() => {
+    if (voucher && voucherDetails && total) {
+      if (voucherDetails.type === 'percentage') {
+        setDiscountType(voucherDetails.type)
+        const discountedPrice = (voucherDetails.amount / 100) * Number(total.toString())
+        setDiscountedPrice(discountedPrice)
+        setDiscountAmt(voucherDetails.amount)
+        return discountedPrice
+      } else {
+        setDiscountType(voucherDetails.type)
+        const discountedPrice = Number(total.toString()) - voucherDetails.amount
+        setDiscountedPrice(discountedPrice)
+        setDiscountAmt(voucherDetails.amount)
+        return discountedPrice
+      }
+    } else {
+      return 0
+    }
+  }, [voucher, voucherDetails, total])
 
   const renderPrice = (price: number | null | undefined) => {
     return price ? usePriceFormatter(price?.toString()) : null
@@ -351,9 +366,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                               <div className='d-flex flex-row align-items-center'>
                                 <span className='me-1'>AED</span>
                                 <h1>
-                                  {discountedPrice
-                                    ? discountedPrice
-                                    : usePriceFormatter(total.toString())}
+                                  {totalPrice ? totalPrice : usePriceFormatter(total.toString())}
                                 </h1>
                               </div>
                             </Col>
