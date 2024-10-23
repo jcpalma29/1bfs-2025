@@ -14,11 +14,9 @@ import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 interface PageProps {
   appData?: DefaulLayoutDataProps
   news?: News
-  title: string[]
 }
 
 let newsData: News
-let title: string[]
 
 export const getServerSideProps = async (context: any) => {
   try {
@@ -28,16 +26,14 @@ export const getServerSideProps = async (context: any) => {
       const myArray = slug.split('-')
       const code = myArray[0]
       newsData = await GetNewsByCode(code)
-      const REF_CODES_REGEX = /[^{}]+(?=})/g
-      title = slug.match(REF_CODES_REGEX)
     }
-    return {props: {appData, news: newsData, title: title}}
+    return {props: {appData, news: newsData}}
   } catch (er) {
     return {props: {appData: null, news: {}, title: []}}
   }
 }
 
-const NewsPage = ({appData, news, title}: PageProps) => {
+const NewsPage = ({appData, news}: PageProps) => {
   const imageUrl = useMemo(() => {
     if (news?.thumbnail) {
       return `${PUBLIC_FILE_URL}/${news?.thumbnail.slug}?fit=cover&w=500&h=300`
@@ -47,10 +43,10 @@ const NewsPage = ({appData, news, title}: PageProps) => {
   return (
     <>
       <MetaCustomHead
-        title={`1 Billion Followers Summit - News - ${title[0]}`}
+        title={`1 Billion Followers Summit - News - ${news?.name}`}
         description={
-          title.length > 1
-            ? `${title[1]}`
+          news?.shortDescription !== ''
+            ? `${news?.shortDescription}`
             : 'SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
         }
       />
