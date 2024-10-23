@@ -8,6 +8,7 @@ import {monumentExtendedBold} from '@/utils/Fonts'
 import ProductCategoryCard from '@/components/cards/ProductCategoryCard'
 import {useMemo, useState} from 'react'
 import {MetaCustomHead} from '@/components/MetaHead'
+import {BOOK_YOUR_TICKET_REF_CODES} from '@/components/models/ConstantModel'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -17,7 +18,9 @@ interface PageProps {
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const productCategories = await GetProductsGroupByCategory()
+    const productCategories = await GetProductsGroupByCategory({
+      filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
+    })
     return {props: {appData, productCategories}}
   } catch (er) {
     return {}
