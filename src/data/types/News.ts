@@ -8,6 +8,7 @@ export interface News {
   isPinned?: boolean
   thumbnail?: Photo
   updatedAt: Date
+  publishedAt: Date
   slug?: string
   syncedAt?: string
   buttonName?: string
