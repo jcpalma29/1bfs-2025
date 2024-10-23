@@ -18,12 +18,24 @@ const NewsCard = ({news}: SpeakerProps) => {
     }
   }, [news?.thumbnail])
 
-  const onClickCard = (code: string) => {
-    router.push(`/news/${code}`)
+  const onClickCard = (news: News) => {
+    let newsInfo: string
+    const newsTitle = news.name.replaceAll(' ', '-').toLowerCase()
+    if (news?.description) {
+      const newsDesc = news.description.replaceAll(' ', '-').toLowerCase()
+      newsInfo = `${news.code}-{${newsTitle}}-{${newsDesc}}`
+    } else {
+      newsInfo = `${news.code}-{${newsTitle}}`
+    }
+    if (news?.isWeblink && news.link) {
+      window.open(news.link)
+    } else {
+      router.push(`/news/${newsInfo}`)
+    }
   }
 
   return (
-    <Card className='news-card' onClick={() => onClickCard(news.code)}>
+    <Card className='news-card' onClick={() => onClickCard(news)}>
       <Container className='mb-0 px-0 flex-1'>
         <Row>
           <Col>

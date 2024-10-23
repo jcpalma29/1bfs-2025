@@ -12,4 +12,6 @@ export interface News {
   syncedAt?: string
   buttonName?: string
   shortDescription?: string
+  isWeblink: boolean
+  link?: string
 }
