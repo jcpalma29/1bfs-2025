@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import {useCallback, useMemo} from 'react'
+import {useCallback, useEffect, useMemo, useState} from 'react'
 import {convertFromRaw, convertToRaw, EditorState} from 'draft-js'
-import Image from 'next/image'
+import {Image} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed} from './Fonts'
+import _ from 'lodash'
 
 export interface DraftJsRendererProps {
   children?: string | null
@@ -10,9 +11,37 @@ export interface DraftJsRendererProps {
   isNews?: boolean
 }
 
+interface CellImageProps {
+  type: string
+  data: {
+    src: string
+  }
+}
+
 export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererProps) => {
+  const [imageCells, setImageCells] = useState<CellImageProps[]>([])
+
+  const getCellsText = useCallback((rawContentState?: any) => {
+    console.log('first')
+    rawContentState.blocks?.map((block: any) => {
+      console.log('222222222', block.type)
+      switch (block.type) {
+        case 'atomic':
+          const values = Object.values(rawContentState.entityMap) as any
+          if (values && values.length && values[0]?.type === 'IMAGE') {
+            console.log('valuesvalues', values)
+            setImageCells(values)
+          }
+          break
+        default:
+          break
+      }
+    })
+    return 'done'
+  }, [])
   const convertRawToJSX = useCallback(
     (rawContentState: {blocks: any[]}) => {
+      console.log('imageCells', imageCells)
       const blocks = rawContentState.blocks.map((block, index) => {
         const fontWeight = block.inlineStyleRanges[0]
           ? block.inlineStyleRanges.some((style: {style: string}) => style.style === 'BOLD')
@@ -54,6 +83,18 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
           }
         } else {
           switch (block.type) {
+            case 'atomic':
+              console.log('block.type', block.type)
+              const key = block?.entityRanges.length && block.entityRanges[0].key
+              if (imageCells && imageCells.length) {
+                console.log('-=-=-=-=', imageCells)
+                return imageCells.map((imageCell, idx) => {
+                  if (idx === key) {
+                    console.log('/*/**/*/*/*/', imageCell.data.src)
+                    return <Image key={key} src={imageCell.data.src} />
+                  }
+                })
+              }
             case 'header-one':
               return (
                 <h2
@@ -87,7 +128,7 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
                 </span>
               )
 
-            case 'ordered-list-item':
+            // case 'ordered-list-item':
             case 'unordered-list-item':
               return (
                 <span
@@ -124,14 +165,21 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
 
   const html = useMemo(() => {
     if (children) {
+      const storedState = EditorState.createWithContent(convertFromRaw(JSON.parse(children)))
+
       try {
-        const storedState = EditorState.createWithContent(convertFromRaw(JSON.parse(children)))
         return storedState.getCurrentContent()
       } catch (e) {
         return null
       }
     }
   }, [children])
+
+  useEffect(() => {
+    if (html) {
+      getCellsText(convertToRaw(html))
+    }
+  }, [html])
 
   const draftJsContent = useMemo(() => {
     if (html) {

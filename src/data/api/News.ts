@@ -7,7 +7,7 @@ const GetNewsList = async (page: number): Promise<GlobalSearchModel<News>> => {
   try {
     const res = await fetchPlus(`/post/list`, {
       method: 'POST',
-      body: JSON.stringify({filters: {event: EVENT_CODE, postType: 'NEWS'}, page}),
+      body: JSON.stringify({filters: {event: EVENT_CODE, postType: 'NEWS', isActive: true}, page}),
     })
 
     const data = (await res.json()) as GlobalSearchModel<News>

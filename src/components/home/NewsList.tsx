@@ -15,18 +15,10 @@ interface SectionProps {
 const NewsList = ({news, isLoading, hasMore, loadMoreSpeakers}: SectionProps) => {
   const desktopCardContent = useCallback((_news: News[]) => {
     return _news ? (
-      <Row className='g-5'>
+      <Row className='g-5 d-flex'>
         {_news.map((item: any, i: any) => {
           return (
-            <Col
-              key={i}
-              xs={12}
-              md={6}
-              sm={6}
-              lg={4}
-              xl={3}
-              className='py-4 justify-content-center d-flex'
-            >
+            <Col key={i} xs={12} md={6} sm={6} lg={4} xl={3}>
               <NewsCard news={item} />
             </Col>
           )
@@ -36,35 +28,39 @@ const NewsList = ({news, isLoading, hasMore, loadMoreSpeakers}: SectionProps) =>
   }, [])
 
   return (
-    <Container fluid className='px-0 bg-white'>
+    <Container className='px-0 bg-white'>
       <Row>
-        <Col>
+        <Col style={{}}>
           <Container className='p-4 my-5' fluid={'xl'}>
-            <Row className='mb-5'>
+            <Row>
               <Col>
-                <h1 className={` ${monumentExtendedRegular.className} mb-4`}>NEWS</h1>
+                <h1 className={` ${monumentExtendedRegular.className} mb-5`}>NEWS</h1>
               </Col>
             </Row>
             {news && news.length > 0 ? (
-              <>
-                {news && desktopCardContent(news)}
-                {hasMore && !isLoading && (
-                  <div className='d-flex justify-content-center align-items-center py-3'>
-                    <Button
-                      onClick={loadMoreSpeakers}
-                      className='speaker-button border-0 text-white'
-                      size='sm'
-                    >
-                      VIEW MORE
-                    </Button>
-                  </div>
-                )}
-                {isLoading && (
-                  <div className='d-flex justify-content-center align-items-center py-3'>
-                    <h1 className='circle-loader text-primary' />
-                  </div>
-                )}
-              </>
+              <Row className='p-0'>
+                <Col className=''>
+                  <>
+                    {news && desktopCardContent(news)}
+                    {hasMore && !isLoading && (
+                      <div className='d-flex justify-content-center align-items-center py-3'>
+                        <Button
+                          onClick={loadMoreSpeakers}
+                          className='speaker-button border-0 text-white'
+                          size='sm'
+                        >
+                          VIEW MORE
+                        </Button>
+                      </div>
+                    )}
+                    {isLoading && (
+                      <div className='d-flex justify-content-center align-items-center py-3'>
+                        <h1 className='circle-loader text-primary' />
+                      </div>
+                    )}
+                  </>
+                </Col>
+              </Row>
             ) : (
               <Row>
                 <Container className='d-flex justify-content-center align-items-center flex-column'>
