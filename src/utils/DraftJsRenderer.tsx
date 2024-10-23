@@ -22,14 +22,11 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
   const [imageCells, setImageCells] = useState<CellImageProps[]>([])
 
   const getCellsText = useCallback((rawContentState?: any) => {
-    console.log('first')
     rawContentState.blocks?.map((block: any) => {
-      console.log('222222222', block.type)
       switch (block.type) {
         case 'atomic':
           const values = Object.values(rawContentState.entityMap) as any
           if (values && values.length && values[0]?.type === 'IMAGE') {
-            console.log('valuesvalues', values)
             setImageCells(values)
           }
           break
@@ -41,7 +38,6 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
   }, [])
   const convertRawToJSX = useCallback(
     (rawContentState: {blocks: any[]}) => {
-      console.log('imageCells', imageCells)
       const blocks = rawContentState.blocks.map((block, index) => {
         const fontWeight = block.inlineStyleRanges[0]
           ? block.inlineStyleRanges.some((style: {style: string}) => style.style === 'BOLD')
@@ -84,13 +80,10 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
         } else {
           switch (block.type) {
             case 'atomic':
-              console.log('block.type', block.type)
               const key = block?.entityRanges.length && block.entityRanges[0].key
               if (imageCells && imageCells.length) {
-                console.log('-=-=-=-=', imageCells)
                 return imageCells.map((imageCell, idx) => {
                   if (idx === key) {
-                    console.log('/*/**/*/*/*/', imageCell.data.src)
                     return <Image key={key} src={imageCell.data.src} />
                   }
                 })
