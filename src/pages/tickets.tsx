@@ -8,7 +8,7 @@ import {monumentExtendedBold} from '@/utils/Fonts'
 import ProductCategoryCard from '@/components/cards/ProductCategoryCard'
 import {useMemo, useState} from 'react'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {BOOK_YOUR_TICKET_REF_CODES} from '@/components/models/ConstantModel'
+import {BOOK_YOUR_TICKET_REF_CODES} from '@/data/types/Constant'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
