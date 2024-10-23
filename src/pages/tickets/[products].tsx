@@ -9,13 +9,17 @@ import {ProductModel} from '@/data/types/Product'
 import {usePriceFormatter} from '@/hooks/usePriceFormatter'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {GetServerSideProps} from 'next'
-import {useCallback, useMemo, useState} from 'react'
-import {Button, ButtonGroup, Col, Container, Row} from 'react-bootstrap'
+import {ChangeEvent, useCallback, useMemo, useState} from 'react'
+import {Button, ButtonGroup, CloseButton, Col, Container, Row, Spinner} from 'react-bootstrap'
 import Wizard from '@/components/booking/Wizard'
 import {Country} from '@/data/types/Country'
 import {GetCountries} from '@/data/api/AppConfig'
 import {CartItem, FormStep} from '@/data/types/Booking'
 import {MetaCustomHead} from '@/components/MetaHead'
+import {TextInput} from '@/components/textInput/TextInput'
+import {GetVoucherDetails} from '@/redux/axiosCrud'
+import {useAlerts} from '@/components/alerts/useAlerts'
+import {AxiosError} from 'axios'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -42,8 +46,14 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 }
 
 const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
+  const {pushError} = useAlerts()
   const [currentStep, setCurrentStep] = useState(FormStep.REGISTER)
   const [total, setTotal] = useState<number>(_.sumBy(productsBooked, 'price'))
+  const [voucher, setVoucher] = useState<string>('')
+  const [discountedPrice, setDiscountedPrice] = useState<number>(0)
+  const [discountAmt, setDiscountAmt] = useState<number>(0)
+  const [discountType, setDiscountType] = useState<string>('percentage')
+  const [loader, setLoader] = useState<boolean>(false)
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = []
     productsBooked.map((product) => {
@@ -93,6 +103,47 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     },
     [cartItems]
   )
+
+  const handleVocuherChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setVoucher(e.target.value)
+  }, [])
+
+  const handleApplyVoucher = useCallback(async () => {
+    setLoader(true)
+    if (voucher) {
+      try {
+        const {data} = await GetVoucherDetails(voucher)
+        if (data) {
+          if (data.type === 'percentage') {
+            setDiscountType(data.type)
+            const discountedPrice = (data.amount / 100) * Number(total.toString())
+            setDiscountedPrice(discountedPrice)
+            setDiscountAmt(data.amount)
+          } else {
+            setDiscountType(data.type)
+            const discountedPrice = Number(total.toString()) - data.amount
+            setDiscountedPrice(discountedPrice)
+            setDiscountAmt(data.amount)
+          }
+        }
+      } catch (e: any) {
+        const responseError: AxiosError<unknown> = e
+        if (responseError.response?.status) {
+          pushError(e)
+        }
+
+        setVoucher('')
+      } finally {
+        setLoader(false)
+      }
+    }
+  }, [voucher, total, pushError])
+
+  const handleRemoveVoucher = useCallback(() => {
+    setDiscountType('')
+    setDiscountedPrice(0)
+    setVoucher('')
+  }, [])
 
   const renderPrice = (price: number | null | undefined) => {
     return price ? usePriceFormatter(price?.toString()) : null
@@ -215,12 +266,95 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                             </Col>
                           </Row>
 
-                          <Row>
+                          <Row className='d-flex flex-column'>
+                            {discountedPrice ? (
+                              <Col className='d-flex flex-column justify-content-between align-content-baseline cart-total py-2 gap-2'>
+                                <div className='d-flex flex-row justify-content-between'>
+                                  <h5 className={`mt-auto ${robotoCondensed.className}`}>
+                                    Sub Total
+                                  </h5>
+                                  <div className='d-flex flex-row align-items-center'>
+                                    <h5 className={`mt-auto ${robotoCondensed.className}`}>
+                                      {usePriceFormatter(total.toString())}
+                                    </h5>
+                                  </div>
+                                </div>
+
+                                <div className='d-flex flex-row justify-content-between align-content-baseline'>
+                                  <div className=''>
+                                    <h5
+                                      className={`${robotoCondensed.className}`}
+                                    >{`Discount (${discountAmt}${
+                                      discountType === 'percentage' ? '%' : ''
+                                    })`}</h5>
+                                    <div className='d-flex gap-2'>
+                                      <h5 className={`${robotoCondensed.className}`}>
+                                        Voucher Code: {<i>{voucher}</i>}
+                                      </h5>
+                                      <CloseButton
+                                        className='fs-10px close-btn-disc'
+                                        onClick={handleRemoveVoucher}
+                                      />
+                                    </div>
+                                  </div>
+                                  <div className='d-flex flex-column gap-1 align-items-center'>
+                                    <div className='d-flex flex-row align-items-center mb-auto'>
+                                      <h5 className={`${robotoCondensed.className}`}>-</h5>
+                                      <h5 className={`${robotoCondensed.className}`}>
+                                        {discountType === 'percentage'
+                                          ? discountedPrice
+                                          : discountAmt}
+                                      </h5>
+                                    </div>
+                                  </div>
+                                </div>
+                              </Col>
+                            ) : (
+                              <Col className='d-flex flex-row justify-content-between align-content-baseline cart-total py-2 gap-2'>
+                                <div className='flex-fill'>
+                                  <TextInput
+                                    placeholder='Enter Voucher Code'
+                                    label=''
+                                    noMargin
+                                    labelClassName={`${robotoCondensedBold.className}`}
+                                    inputClassName={`border ${robotoCondensed.className} `}
+                                    errorClassName={`${robotoCondensed.className}`}
+                                    onChange={handleVocuherChange}
+                                    value={voucher}
+                                  />
+                                </div>
+                                <div className='flex-fill'>
+                                  <Button
+                                    onClick={handleApplyVoucher}
+                                    disabled={loader || !voucher}
+                                  >
+                                    {/* <LoadingSpinner loading={loader} spinnerOnly /> */}
+                                    {loader && (
+                                      <Spinner
+                                        className='me-2'
+                                        animation='grow'
+                                        size='sm'
+                                        variant='secondary'
+                                      />
+                                    )}
+
+                                    <span className={`${robotoCondensedBold.className} `}>
+                                      APPLY
+                                    </span>
+                                  </Button>
+                                </div>
+                              </Col>
+                            )}
+
                             <Col className='d-flex flex-row justify-content-between align-content-baseline cart-total pt-3'>
                               <h1 className={`${robotoCondensedBold.className}`}>TOTAL</h1>
                               <div className='d-flex flex-row align-items-center'>
                                 <span className='me-1'>AED</span>
-                                <h1>{usePriceFormatter(total.toString())}</h1>
+                                <h1>
+                                  {discountedPrice
+                                    ? discountedPrice
+                                    : usePriceFormatter(total.toString())}
+                                </h1>
                               </div>
                             </Col>
                           </Row>
