@@ -131,7 +131,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
         setLoader(false)
       }
     }
-  }, [voucher, total, pushError])
+  }, [voucher, pushError])
 
   const handleRemoveVoucher = useCallback(() => {
     setDiscountType('')
