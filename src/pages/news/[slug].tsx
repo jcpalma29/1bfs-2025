@@ -5,11 +5,18 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {GetNewsByCode} from '@/data/api/News'
 import {News} from '@/data/types/News'
-import {monumentExtendedRegular, robotoCondensedBold} from '@/utils/Fonts'
+import {
+  monumentExtendedBold,
+  monumentExtendedRegular,
+  robotoCondensed,
+  robotoCondensedBold,
+} from '@/utils/Fonts'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {useMemo} from 'react'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
+import {KTSVG} from '@/components/icon/KSTVG'
+import Link from 'next/link'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -67,11 +74,22 @@ const NewsPage = ({appData, news}: PageProps) => {
                     <Container className='p-4 my-5' fluid={'xl'}>
                       <Row className='mb-5 flex-grow-1 px-4 px-xl-0'>
                         <Col className='p-0'>
-                          <h1 className={` ${monumentExtendedRegular.className} mb-4`}>NEWS</h1>
+                          <Link
+                            href='/news'
+                            className=' d-flex flex-row align-items-center'
+                            style={{
+                              textDecoration: 'none',
+                              color: 'none',
+                              width: 100,
+                            }}
+                          >
+                            <KTSVG path='/static/images/icons/back-black.svg' />
+                            <h4 className={`${robotoCondensed.className} pt-2 news-back`}>NEWS</h4>
+                          </Link>
                         </Col>
                       </Row>
                       <Row className='px-4 px-xl-0 flex-grow-1'>
-                        {imageUrl ? (
+                        {/* {imageUrl ? (
                           <Col
                             lg={5}
                             xl={5}
@@ -81,9 +99,11 @@ const NewsPage = ({appData, news}: PageProps) => {
                               <Image src={imageUrl} alt={`${news?.name}`} />
                             </Row>
                           </Col>
-                        ) : null}
+                        ) : null} */}
                         <Col className='p-0 pt-xl-0 pt-lg-0 pt-5 px-0'>
-                          <h3 className={` ${robotoCondensedBold.className} pb-4`}>{news?.name}</h3>
+                          <h1 className={` ${monumentExtendedBold.className} pb-4`}>
+                            {news?.name}
+                          </h1>
                           <DraftJsRenderer isNews>{news?.description}</DraftJsRenderer>
                         </Col>
                       </Row>
