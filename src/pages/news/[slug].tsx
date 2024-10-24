@@ -1,16 +1,11 @@
 import {Layout} from '@/components/Layout'
-import {Col, Container, Image, Row} from 'react-bootstrap'
+import {Col, Container, Row} from 'react-bootstrap'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {GetNewsByCode} from '@/data/api/News'
 import {News} from '@/data/types/News'
-import {
-  monumentExtendedBold,
-  monumentExtendedRegular,
-  robotoCondensed,
-  robotoCondensedBold,
-} from '@/utils/Fonts'
+import {monumentExtendedBold, robotoCondensed} from '@/utils/Fonts'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {useMemo} from 'react'
