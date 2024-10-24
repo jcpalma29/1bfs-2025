@@ -252,7 +252,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
 
   return (
     <>
-      <MetaCustomHead title={headTitle} description={metaDescription} />
+      <MetaCustomHead ogTitle={headTitle} ogDescription={metaDescription} />
       <main className='bg-linear'>
         <Layout appData={appData}>
           <Container fluid='xl' className='mb-5 pb-5'>

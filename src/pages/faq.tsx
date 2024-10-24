@@ -42,8 +42,8 @@ const FaqPage = ({appData, faq}: PageProps) => {
   return (
     <>
       <MetaCustomHead
-        title={'1 Billion Followers Summit - Frequently Asked Questions'}
-        description={`1B Pitches is an event at the 1 Billion Followers Summit, where content creators and startups in the content creation space have a chance to shine. Think of it as a "Shark Tank" for the creator economy! Twenty-five innovative startups will get the opportunity to participate in the event and pitch their groundbreaking ideas to a panel of top investors and industry experts. The aim is to advance the creator economy by connecting talented creators with the support and investment needed to turn their visions into reality.`}
+        ogTitle={'1 Billion Followers Summit - Frequently Asked Questions'}
+        ogDescription={`1B Pitches is an event at the 1 Billion Followers Summit, where content creators and startups in the content creation space have a chance to shine. Think of it as a "Shark Tank" for the creator economy! Twenty-five innovative startups will get the opportunity to participate in the event and pitch their groundbreaking ideas to a panel of top investors and industry experts. The aim is to advance the creator economy by connecting talented creators with the support and investment needed to turn their visions into reality.`}
       />
       <div className='bg-linear'>
         <Layout appData={appData}>

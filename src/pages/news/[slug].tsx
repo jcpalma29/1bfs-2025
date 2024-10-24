@@ -38,18 +38,19 @@ const NewsPage = ({appData, news}: PageProps) => {
     if (news?.thumbnail) {
       return `${PUBLIC_FILE_URL}/${news?.thumbnail.slug}?fit=cover&w=500&h=300`
     }
+    return null
   }, [news?.thumbnail])
 
   return (
     <>
       <MetaCustomHead
-        title={`1 Billion Followers Summit - News - ${news?.name}`}
-        description={
+        ogTitle={`1 Billion Followers Summit - News - ${news?.name}`}
+        ogDescription={
           news?.shortDescription !== ''
             ? `${news?.shortDescription}`
             : 'SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
         }
-        image={imageUrl}
+        ogImage={imageUrl}
       />
       <Layout appData={appData}>
         <div className='bg-linear'>
@@ -70,7 +71,7 @@ const NewsPage = ({appData, news}: PageProps) => {
                         </Col>
                       </Row>
                       <Row className='px-4 px-xl-0 flex-grow-1'>
-                        {imageUrl !== undefined ? (
+                        {imageUrl ? (
                           <Col
                             lg={5}
                             xl={5}

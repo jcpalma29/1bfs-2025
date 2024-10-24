@@ -50,8 +50,8 @@ const Cancelled = ({appData}: PageProps) => {
       )}
     >
       <MetaCustomHead
-        title={'1 Billion Followers Summit - Payment Failed'}
-        description={`JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI`}
+        ogTitle={'1 Billion Followers Summit - Payment Failed'}
+        ogDescription={`JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI`}
       />
       <Container className='my-5'>
         <Row className='justify-content-center'>

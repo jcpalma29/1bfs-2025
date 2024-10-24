@@ -271,8 +271,8 @@ const TicketPage = ({appData}: PageProps) => {
   return (
     <>
       <MetaCustomHead
-        title={'1 Billion Followers Summit - My Tickets'}
-        description={`The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth.`}
+        ogTitle={'1 Billion Followers Summit - My Tickets'}
+        ogDescription={`The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth.`}
       />
 
       <div className='booking-background-wrapper'>

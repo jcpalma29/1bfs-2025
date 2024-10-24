@@ -93,8 +93,8 @@ const NewsListPage = ({appData, news, totalNews}: PageProps) => {
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit - News'
-        description='SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
+        ogTitle='1 Billion Followers Summit - News'
+        ogDescription='SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
       />
       <Layout appData={appData}>
         <div className='bg-linear'>

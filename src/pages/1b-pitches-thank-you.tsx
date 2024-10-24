@@ -23,8 +23,8 @@ export default function ThankYou({appData}: PageProps) {
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit - 1B-PITCHES - THANK YOU'
-        description='SHOWCASE YOUR BRAND TO A GLOBAL AUDIENCE - Join us at the 1 Billion Followers Summit and take advantage of an unparalleled platform to showcase your brand, products, and services to over 30,000 influencers, content creators, and industry leaders from around the world.'
+        ogTitle='1 Billion Followers Summit - 1B-PITCHES - THANK YOU'
+        ogDescription='SHOWCASE YOUR BRAND TO A GLOBAL AUDIENCE - Join us at the 1 Billion Followers Summit and take advantage of an unparalleled platform to showcase your brand, products, and services to over 30,000 influencers, content creators, and industry leaders from around the world.'
       />
       <div className='bg-linear'>
         <Layout appData={appData}>

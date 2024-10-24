@@ -172,8 +172,8 @@ const LoginPage = ({appData}: PageProps) => {
   return (
     <div className='booking-background-wrapper d-flex align-items-center justify-content-center'>
       <MetaCustomHead
-        title={'1 Billion Followers Summit - Login'}
-        description={`JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI`}
+        ogTitle={'1 Billion Followers Summit - Login'}
+        ogDescription={`JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI`}
       />
       <Container className='my-5'>
         <Row className='justify-content-center'>

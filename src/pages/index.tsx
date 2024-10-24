@@ -6,46 +6,46 @@ import {
   PUBLIC_MOBILE_THUMBNAIL,
   PUBLIC_STREAMING_MOBILE_URL,
   PUBLIC_STREAMING_URL,
-} from "@/config/env";
-import { Button, Col, Container, Row } from "react-bootstrap";
-import { monumentExtendedBold, monumentExtendedRegular } from "@/utils/Fonts";
-import { useBreakpoint } from "@/hooks/useBreakPoints";
-import Link from "next/link";
-import StatsSection from "@/components/home/StatsSection";
-import FloatingButton from "@/components/FloatingButton/FloatingButton";
-import { DefaulLayoutData, DefaulLayoutDataProps } from "@/data";
-import AboutUs from "@/components/home/AboutUs";
-import OurPartners from "@/components/home/OurPartners";
-import { GetPartners } from "@/data/api/Partners";
-import { Partner } from "@/data/types/Partner";
-import FeaturedLocation from "@/components/home/FeaturedLoction";
-import { GetLocations } from "@/data/api/Locations";
-import { Location } from "@/data/types/Location";
-import { GetAboutUs } from "@/data/api/Pages";
-import { PageModel } from "@/data/types/Pages";
-import { GetFeaturedSpeakers } from "@/data/api/Speakers";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { Speaker } from "@/data/types/Speaker";
-import FeaturedSpeaker from "@/components/home/FeaturedSpeaker";
-import { MetaCustomHead } from '@/components/MetaHead';
+} from '@/config/env'
+import {Button, Col, Container, Row} from 'react-bootstrap'
+import {monumentExtendedBold, monumentExtendedRegular} from '@/utils/Fonts'
+import {useBreakpoint} from '@/hooks/useBreakPoints'
+import Link from 'next/link'
+import StatsSection from '@/components/home/StatsSection'
+import FloatingButton from '@/components/FloatingButton/FloatingButton'
+import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import AboutUs from '@/components/home/AboutUs'
+import OurPartners from '@/components/home/OurPartners'
+import {GetPartners} from '@/data/api/Partners'
+import {Partner} from '@/data/types/Partner'
+import FeaturedLocation from '@/components/home/FeaturedLoction'
+import {GetLocations} from '@/data/api/Locations'
+import {Location} from '@/data/types/Location'
+import {GetAboutUs} from '@/data/api/Pages'
+import {PageModel} from '@/data/types/Pages'
+import {GetFeaturedSpeakers} from '@/data/api/Speakers'
+import {gsap} from 'gsap'
+import {ScrollTrigger} from 'gsap/dist/ScrollTrigger'
+import {Speaker} from '@/data/types/Speaker'
+import FeaturedSpeaker from '@/components/home/FeaturedSpeaker'
+import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
-  appData?: DefaulLayoutDataProps;
-  partners?: Partner[];
-  locations?: Location[];
-  aboutUs?: PageModel;
-  speakers?: Speaker[];
+  appData?: DefaulLayoutDataProps
+  partners?: Partner[]
+  locations?: Location[]
+  aboutUs?: PageModel
+  speakers?: Speaker[]
 }
 
 export const getServerSideProps = async () => {
   try {
-    const appData = await DefaulLayoutData();
-    const partners = await GetPartners();
-    const locations = await GetLocations();
-    const aboutUs = await GetAboutUs();
-    const speakers = await GetFeaturedSpeakers();
-    return { props: { appData, partners, locations, speakers, aboutUs } };
+    const appData = await DefaulLayoutData()
+    const partners = await GetPartners()
+    const locations = await GetLocations()
+    const aboutUs = await GetAboutUs()
+    const speakers = await GetFeaturedSpeakers()
+    return {props: {appData, partners, locations, speakers, aboutUs}}
   } catch (er) {
     return {}
   }
@@ -57,8 +57,8 @@ export default function Home({appData, partners, locations, aboutUs, speakers}: 
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit'
-        description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
+        ogTitle='1 Billion Followers Summit'
+        ogDescription='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
       />
 
       <Layout appData={appData}>
@@ -101,12 +101,8 @@ export default function Home({appData, partners, locations, aboutUs, speakers}: 
 
         <StatsSection />
         {aboutUs && <AboutUs content={aboutUs} />}
-        {speakers && speakers.length > 0 && (
-          <FeaturedSpeaker speakers={speakers} />
-        )}
-        {locations && locations?.length > 0 && (
-          <FeaturedLocation locations={locations} />
-        )}
+        {speakers && speakers.length > 0 && <FeaturedSpeaker speakers={speakers} />}
+        {locations && locations?.length > 0 && <FeaturedLocation locations={locations} />}
 
         {partners && partners?.length > 0 && <OurPartners partners={partners} />}
         <FloatingButton />

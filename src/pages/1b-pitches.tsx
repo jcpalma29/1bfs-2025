@@ -24,8 +24,8 @@ export default function OneBPitches({appData}: PageProps) {
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit - 1B Pitches'
-        description='PITCH YOUR IDEAS TO THE WORLD - The 1 Billion Pitches competition is an exciting opportunity for innovators,
+        ogTitle='1 Billion Followers Summit - 1B Pitches'
+        ogDescription='PITCH YOUR IDEAS TO THE WORLD - The 1 Billion Pitches competition is an exciting opportunity for innovators,
                   entrepreneurs, and creators to present their groundbreaking ideas to a global
                   audience. Join us at the 1 Billion Followers Summit 2025 and showcase your vision
                   to top influencers, industry leaders, and potential investors.'
