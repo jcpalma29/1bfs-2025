@@ -15,8 +15,8 @@ export const MetaCustomHead = ({title, description, ogImage}: MetaCustomHeadProp
   return (
     <Head>
       <meta name='viewport' content='width=device-width, initial-scale=1' />
-      <title>{title}</title>
-      <meta name='description' content={description} />
+      <title>{metaTitle}</title>
+      <meta name='description' content={metaDescription} />
       <meta property='og:title' content={metaTitle} />
       <meta property='og:description' content={metaDescription} />
       <meta property='og:image' content={metaImage} />
