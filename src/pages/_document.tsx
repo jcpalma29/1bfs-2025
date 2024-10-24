@@ -4,27 +4,6 @@ export default function Document() {
   return (
     <Html lang='en'>
       <Head>
-        <meta property='og:title' content='1 Billion Followers Summit' />
-        <meta
-          property='og:description'
-          content="The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth."
-        />
-        <meta
-          property='og:image'
-          content='https://www.1billionsummit.com/static/images/og-image.png'
-        />
-        <meta property='og:type' content='Website' />
-        <meta property='og:url' content='https://www.1billionsummit.com' />
-        <meta name='twitter:card' content='summary' />
-        <meta name='twitter:title' content='1 Billion Followers Summit' />
-        <meta
-          name='twitter:description'
-          content="The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth."
-        />
-        <meta
-          name='twitter:image'
-          content='https://www.1billionsummit.com/static/images/og-image.png'
-        />
         <link rel='shortcut icon' href='/favicon.ico' type='image/x-icon' />
         <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
         <link rel='apple-touch-icon' sizes='57x57' href='/apple-touch-icon-57x57.png' />
