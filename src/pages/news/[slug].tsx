@@ -72,7 +72,7 @@ const NewsPage = ({appData, news}: PageProps) => {
                 <Row className='flex-grow-1'>
                   <Col>
                     <Container className='p-4 my-5' fluid={'xl'}>
-                      <Row className='mb-5 flex-grow-1 px-4 px-xl-0'>
+                      <Row className='mb-2 flex-grow-1 px-4 px-xl-0'>
                         <Col className='p-0'>
                           <Link
                             href='/news'
@@ -100,7 +100,7 @@ const NewsPage = ({appData, news}: PageProps) => {
                             </Row>
                           </Col>
                         ) : null} */}
-                        <Col className='p-0 pt-xl-0 pt-lg-0 pt-5 px-0'>
+                        <Col className='p-0 pt-3 px-0'>
                           <h1 className={` ${monumentExtendedBold.className} pb-4`}>
                             {news?.name}
                           </h1>
