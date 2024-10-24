@@ -57,8 +57,8 @@ export default function Home({appData, partners, locations, aboutUs, speakers}: 
   return (
     <>
       <MetaCustomHead
-        ogTitle='1 Billion Followers Summit'
-        ogDescription='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
+        title='1 Billion Followers Summit'
+        description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
       />
 
       <Layout appData={appData}>

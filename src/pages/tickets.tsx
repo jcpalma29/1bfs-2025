@@ -40,8 +40,8 @@ const Tickets = ({appData, productCategories}: PageProps) => {
   return (
     <>
       <MetaCustomHead
-        ogTitle='1 Billion Followers Summit - Tickets'
-        ogDescription='CHOOSE YOUR TICKET'
+        title='1 Billion Followers Summit - Tickets'
+        description='CHOOSE YOUR TICKET'
       />
       <main className='bg-linear'>
         <Layout appData={appData}>
