@@ -81,7 +81,7 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
               if (imgCell && imgCell.length > 0) {
                 return imgCell.map((imgCel, idx) => {
                   if (idx === key) {
-                    return <Image key={key} src={imgCel.data.src} className='img-fluid' />
+                    return <Image key={key} src={imgCel.data.src} className='img-fluid' alt='' />
                   }
                 })
               }
@@ -150,7 +150,7 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
       })
       return blocks.filter(Boolean)
     },
-    [isAboutUs]
+    [isAboutUs, isNews]
   )
 
   const html = useMemo(() => {
