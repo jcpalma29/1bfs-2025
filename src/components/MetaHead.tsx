@@ -10,7 +10,9 @@ export const MetaCustomHead = ({title, description, ogImage}: MetaCustomHeadProp
   const metaDescription = description
     ? description
     : "The 1 Billion Followers Summit is an unparalleled three-day experience, converging the world's top creators and industry experts for entertainment and professional growth."
-  const metaImage = ogImage ? ogImage : 'https://www.1billionsummit.com/static/images/og-image.png'
+  const metaImage = ogImage
+    ? ogImage
+    : 'https://www.1billionsummit.com/static/images/og-image.png?w=360&h=130'
 
   return (
     <Head>

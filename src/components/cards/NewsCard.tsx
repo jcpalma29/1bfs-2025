@@ -49,10 +49,10 @@ const NewsCard = ({news}: SpeakerProps) => {
         </Row>
       </Container>
       <Card.Footer className='bg-white ps-0 h-100 pt-3'>
-        <h5 className={`${robotoCondensedBold.className} mb-1`}>
-          {moment(news?.publishedAt).format('DD MMMM YYYY')}
+        <h5 className={`${robotoCondensedBold.className} mb-2`}>
+          {moment(news?.publishedAt).format('DD MMMM YYYY').toUpperCase()}
         </h5>
-        <h3 className={`${robotoCondensed.className}`}>{`${news?.name}`}</h3>
+        <h3 className={`${robotoCondensed.className} fs-4`}>{`${news?.name}`}</h3>
       </Card.Footer>
     </Card>
   )

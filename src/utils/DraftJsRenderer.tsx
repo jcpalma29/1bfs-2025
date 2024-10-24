@@ -81,7 +81,14 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
               if (imgCell && imgCell.length > 0) {
                 return imgCell.map((imgCel, idx) => {
                   if (idx === key) {
-                    return <Image key={key} src={imgCel.data.src} className='img-fluid' alt='' />
+                    return (
+                      <Image
+                        key={key}
+                        src={imgCel.data.src}
+                        className={`img-fluid ${isNews ? 'mb-3' : ''}`}
+                        alt=''
+                      />
+                    )
                   }
                 })
               }
@@ -112,6 +119,7 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
                     paddingLeft: isNews ? '0' : '28px',
                     display: 'block',
                   }}
+                  className={isNews ? `fs-5 ${robotoCondensed.className}` : ''}
                 >
                   {block.text}
                   <br />
