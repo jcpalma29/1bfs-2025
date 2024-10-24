@@ -63,23 +63,23 @@ const NewsPage = ({appData, news}: PageProps) => {
                 <Row className='flex-grow-1'>
                   <Col>
                     <Container className='p-4 my-5' fluid={'xl'}>
-                      <Row className='mb-5 px-5 flex-grow-1'>
+                      <Row className='mb-5 flex-grow-1 px-4 px-xl-0'>
                         <Col className='p-0'>
                           <h1 className={` ${monumentExtendedRegular.className} mb-4`}>NEWS</h1>
                         </Col>
                       </Row>
-                      <Row className='px-5 flex-grow-1'>
-                        {imageUrl && (
+                      <Row className='px-4 px-xl-0 flex-grow-1'>
+                        {imageUrl !== undefined ? (
                           <Col
                             lg={5}
                             xl={5}
-                            className='p-0 justify-content-center d-flex d-lg-block d-xl-block me-4'
+                            className='px-0 justify-content-center d-flex d-lg-block d-xl-block me-4'
                           >
                             <Row>
                               <Image src={imageUrl} alt={`${news?.name}`} />
                             </Row>
                           </Col>
-                        )}
+                        ) : null}
                         <Col className='p-0 pt-xl-0 pt-lg-0 pt-5 px-0'>
                           <h3 className={` ${robotoCondensedBold.className} pb-4`}>{news?.name}</h3>
                           <DraftJsRenderer isNews>{news?.description}</DraftJsRenderer>

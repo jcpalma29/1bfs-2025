@@ -81,7 +81,7 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
               if (imgCell && imgCell.length > 0) {
                 return imgCell.map((imgCel, idx) => {
                   if (idx === key) {
-                    return <Image key={key} src={imgCel.data.src} />
+                    return <Image key={key} src={imgCel.data.src} className='img-fluid' />
                   }
                 })
               }
