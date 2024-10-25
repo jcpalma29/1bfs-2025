@@ -11,6 +11,7 @@ export interface ProductModel {
   isConsumable: boolean
   isConvertable: boolean
   isTimeslot: boolean
+  emsFile?: File
   isAddon: boolean
   type: ProductTicketType
   isPod: boolean

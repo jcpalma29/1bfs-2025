@@ -1,22 +1,29 @@
-import { ProductCategoryModel } from "./ProductCategoryModel";
+import {Location} from '@/data/types/Location'
+import {FileModel} from './FileModel'
+import {ProductCategoryModel} from './ProductCategoryModel'
 
 export interface ProductModel {
-  code: string;
-  name: string;
-  price?: number | null;
-  qty?: number;
-  startedAt: string;
-  endedAt: string;
-  isSeated: boolean;
-  isConsumable: boolean;
-  isConvertable: boolean;
-  isTimeslot: boolean;
-  isAddon: boolean;
-  type: ProductTicketType;
-  isPod: boolean;
-  isPodc: boolean;
-  productCategory?: ProductCategoryModel;
-  updatedAt: string;
-  order: number;
+  code: string
+  name: string
+  price?: number | null
+  qty?: number
+  slug?: string
+  description?: string
+  startedAt: string
+  endedAt: string
+  isSeated: boolean
+  capacity?: number
+  isConsumable: boolean
+  locations?: Location[]
+  isConvertable: boolean
+  isTimeslot: boolean
+  isAddon: boolean
+  emsFile: FileModel
+  type: ProductTicketType
+  isPod: boolean
+  isPodc: boolean
+  productCategory?: ProductCategoryModel
+  updatedAt: string
+  order: number
 }
-export type ProductTicketType = "card" | "e-ticket" | "sticker" | "bundle";
+export type ProductTicketType = 'card' | 'e-ticket' | 'sticker' | 'bundle'

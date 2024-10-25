@@ -1,0 +1,187 @@
+import {PUBLIC_FILE_URL, UTC_OFFSET} from '@/config/env'
+import React, {useMemo} from 'react'
+import {Button, Col, Container, Image, Row} from 'react-bootstrap'
+import {ProductModel} from '../models/ProductModel'
+import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {Badge} from '../badge/Badge'
+import {KTSVG} from '../icon/KSTVG'
+import moment, {duration} from 'moment'
+
+interface ProductCardProps {
+  product: ProductModel
+  onBookProduct: (value: any) => void
+}
+const ProductCard = ({product}: ProductCardProps) => {
+  const startedAt = moment(product.startedAt).utcOffset(UTC_OFFSET)
+  const endedAt = moment(product.endedAt).utcOffset(UTC_OFFSET)
+  const imageUrl = useMemo(() => {
+    if (product?.emsFile) {
+      return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?w=75&h=75`
+    }
+  }, [product?.emsFile])
+
+  const timeDuration = useMemo(() => {
+    const duration = moment.duration(endedAt.diff(startedAt))
+
+    const durationString =
+      duration.hours() > 0
+        ? duration.hours() > 1
+          ? duration.hours().toString() + ' hours'
+          : duration.hours().toString() + ' hour'
+        : duration.minutes().toString() + ' minutes'
+
+    return durationString
+  }, [])
+
+  const timeslot = useMemo(() => {
+    const startString = startedAt.format('HH:mm')
+    const endString = endedAt.format('HH:mm')
+
+    const timeString = startString + '-' + endString
+    return timeString
+  }, [])
+
+  return (
+    <>
+      <Container fluid className='card-product py-0 px-3 mx-0 gx-0'>
+        <Row className=''>
+          <Col className='d-flex flex-grow-1 mt-3 position-relative px-2'>
+            <Row className=''>
+              <Col
+                className={`h-25px px-2 w-150px  py-0 align-items-center justify-content-end d-flex  bg-${product?.slug?.toLowerCase()}`}
+              >
+                <div className='d-flex flex-row align-items-center '>
+                  <span className='me-1 currency-txt fs-10px mt-1'>AED</span>
+                  <h6 className='mb-0 fs-16px text-white'>{product?.price}</h6>
+                </div>
+              </Col>
+            </Row>
+          </Col>
+        </Row>
+        <Row className=' mt-0 py-1 px-0 gx-0 justify-content-start align-items-end'>
+          <Col
+            xl={4}
+            lg={4}
+            md={3}
+            sm={3}
+            xs={2}
+            className='position-relative  mx-0  py-sm-4 py-lg-0 py-md-4 py-4 mt-4'
+          >
+            <Image
+              src={imageUrl}
+              alt='Speaker'
+              style={{
+                width: '70px',
+                height: '75px',
+                position: 'absolute',
+                zIndex: 1,
+                left: '2px',
+                bottom: '1px',
+                objectFit: 'contain',
+                objectPosition: 'center',
+              }}
+            />
+            <Col
+              style={{
+                position: 'absolute',
+                width: '75px',
+                height: '50px',
+                bottom: 0,
+                left: 0,
+                borderTopRightRadius: '5px',
+                borderTopLeftRadius: '5px',
+              }}
+              className={`bg-${product?.slug?.toLowerCase()}`}
+            />
+          </Col>
+          <Col
+            xl={8}
+            lg={8}
+            md={8}
+            sm={8}
+            xs={10}
+            className='px-xl-3  px-lg-0 px-md-2 px-sm-4 px-3 mx-0 py-1'
+          >
+            <Row>
+              <Col style={{}} className='h-25px px-4 px-lg-0 px-md-1 px-sm-2 px-xl-0 py-3 '>
+                <span
+                  className={`px-2 px-lg-0 px-md-0 px-xl-0 px-sm-1 host-txt ${robotoCondensed.className}`}
+                >
+                  Jay Clouse
+                </span>
+              </Col>
+            </Row>
+            <Row>
+              <Col className='h-45px d-inline px-4 px-lg-0 px-md-1 px-sm-2 px-xl-0 py-2 '>
+                <span
+                  className={`px-2 px-lg-0 px-md-0 px-xl-0 px-sm-1 fs-16px d-block ${robotoCondensedBold.className}`}
+                >
+                  {product?.name}
+                </span>
+              </Col>
+            </Row>
+          </Col>
+        </Row>
+        <Row className='mt-3 mt-lg-3 mt-xl-3 mt-md-3 mt-sm-3'>
+          <Col className=''>
+            <span
+              className={`px-0 text-black fs-12px overflow-hidden ${robotoCondensed.className}`}
+            >
+              {product?.description}
+            </span>
+          </Col>
+        </Row>
+        <Row className='mt-2 g-0 mx-auto'>
+          <Col xl={1} sm={1} xs={1} lg={1} md={1}>
+            <KTSVG path='/static/icons/time.svg' />
+          </Col>
+          <Col xl={11} sm={11} xs={11} lg={11} md={11} className='py-0'>
+            <span className={`px-1 mb-0 fs-12px text-black fs-bold ${robotoCondensed.className}`}>
+              {timeDuration} | {timeslot}
+            </span>
+          </Col>
+        </Row>
+        {product?.locations && product?.locations?.length > 0 && (
+          <Row className='py-0 g-0 mx-auto'>
+            <Col xl={1} sm={1} xs={1} lg={1} md={1}>
+              <KTSVG path='/static/icons/location.svg' />
+            </Col>
+            <Col xl={11} sm={11} xs={11} lg={11} md={11}>
+              <span className={`px-1 mb-0 fs-12px text-black fs-bold ${robotoCondensed.className}`}>
+                {product?.locations[0].name}
+              </span>
+            </Col>
+          </Row>
+        )}
+
+        <Row>
+          <Col className='d-flex justify-content-center  py-4'>
+            <Button className='product-booking px-2' size='sm'>
+              <span
+                className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
+              >
+                BOOK NOW
+              </span>
+            </Button>
+          </Col>
+        </Row>
+      </Container>
+      <Container className={`mx-0 gx-0 px-0  card-product-track`}>
+        <Row className='p-0 g-0'>
+          <Col
+            className={`card-bg-${product?.slug?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
+          >
+            <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
+              {product?.slug?.toLocaleLowerCase()}
+            </span>
+            <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
+              Capacity {product?.capacity}
+            </span>
+          </Col>
+        </Row>
+      </Container>
+    </>
+  )
+}
+
+export default ProductCard
