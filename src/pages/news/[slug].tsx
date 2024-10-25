@@ -75,25 +75,32 @@ const NewsPage = ({appData, news}: PageProps) => {
               <Container fluid className='mt-4 px-0 bg-white'>
                 <Row className='flex-grow-1'>
                   <Col>
-                    <Container className='p-4 my-5' fluid={'xl'}>
-                      <Row className='mb-2 flex-grow-1 px-4 px-xl-0'>
-                        <Col className='p-0'>
-                          <Link
-                            href='/news'
-                            className=' d-flex flex-row align-items-center'
-                            style={{
-                              textDecoration: 'none',
-                              color: 'none',
-                              width: 100,
-                            }}
-                          >
-                            <KTSVG path='/static/images/icons/back-black.svg' />
-                            <h4 className={`${robotoCondensed.className} pt-2 news-back`}>NEWS</h4>
-                          </Link>
-                        </Col>
-                      </Row>
-                      <Row className='px-4 px-xl-0 flex-grow-1'>
-                        {/* {imageUrl ? (
+                    {!news?.code ? (
+                      <div className='d-flex justify-content-center align-items-center py-3'>
+                        <h1 className='circle-loader text-primary' />
+                      </div>
+                    ) : (
+                      <Container className='p-4 my-5' fluid={'xl'}>
+                        <Row className='mb-2 flex-grow-1 px-4 px-xl-0'>
+                          <Col className='p-0'>
+                            <Link
+                              href='/news'
+                              className=' d-flex flex-row align-items-center'
+                              style={{
+                                textDecoration: 'none',
+                                color: 'none',
+                                width: 100,
+                              }}
+                            >
+                              <KTSVG path='/static/images/icons/back-black.svg' />
+                              <h4 className={`${robotoCondensed.className} pt-2 news-back`}>
+                                NEWS
+                              </h4>
+                            </Link>
+                          </Col>
+                        </Row>
+                        <Row className='px-4 px-xl-0 flex-grow-1'>
+                          {/* {imageUrl ? (
                           <Col
                             lg={5}
                             xl={5}
@@ -104,14 +111,15 @@ const NewsPage = ({appData, news}: PageProps) => {
                             </Row>
                           </Col>
                         ) : null} */}
-                        <Col className='p-0 pt-3 px-0'>
-                          <h1 className={` ${monumentExtendedBold.className} pb-4`}>
-                            {news?.name}
-                          </h1>
-                          <DraftJsRenderer isNews>{news?.description}</DraftJsRenderer>
-                        </Col>
-                      </Row>
-                    </Container>
+                          <Col className='p-0 pt-3 px-0'>
+                            <h1 className={` ${monumentExtendedBold.className} pb-4`}>
+                              {news?.name}
+                            </h1>
+                            <DraftJsRenderer isNews>{news?.description}</DraftJsRenderer>
+                          </Col>
+                        </Row>
+                      </Container>
+                    )}
                   </Col>
                 </Row>
               </Container>
