@@ -10,7 +10,7 @@ import {usePriceFormatter} from '@/hooks/usePriceFormatter'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {GetServerSideProps} from 'next'
 import {ChangeEvent, useCallback, useMemo, useState} from 'react'
-import {Button, ButtonGroup, CloseButton, Col, Container, Row, Spinner} from 'react-bootstrap'
+import {Button, ButtonGroup, Col, Container, Row, Spinner} from 'react-bootstrap'
 import Wizard from '@/components/booking/Wizard'
 import {Country} from '@/data/types/Country'
 import {GetCountries} from '@/data/api/AppConfig'
@@ -21,6 +21,7 @@ import {GetVoucherDetails} from '@/redux/axiosCrud'
 import {useAlerts} from '@/components/alerts/useAlerts'
 import {AxiosError} from 'axios'
 import {VoucherModel} from '@/components/models/VoucherModel'
+import {Badge} from '@/components/badge/Badge'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -28,6 +29,8 @@ interface PageProps {
   countries: Country[]
 }
 
+export const refCodeNotIncluded = ['EX.DISCOUNT']
+export const acceptedVouchersType = ['amount', 'percentage']
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
     const appData = await DefaulLayoutData()
@@ -54,8 +57,10 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
   const [discountedPrice, setDiscountedPrice] = useState<number>(0)
   const [discountAmt, setDiscountAmt] = useState<number>(0)
   const [discountType, setDiscountType] = useState<string>('percentage')
+  const [totalDiscountAmt, setTotalDiscountAmt] = useState<number>(0)
   const [loader, setLoader] = useState<boolean>(false)
   const [voucherDetails, setVoucherDetails] = useState<VoucherModel | null>(null)
+
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = []
     productsBooked.map((product) => {
@@ -74,6 +79,61 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
   })
   const maxItem = 5
 
+  const handleRemoveVoucher = useCallback(() => {
+    setDiscountType('')
+    setDiscountedPrice(0)
+    setVoucher('')
+    setVoucherDetails(null)
+    setDiscountAmt(0)
+    setTotalDiscountAmt(0)
+  }, [setVoucherDetails])
+
+  const handleComputeDiscount = useCallback(
+    (voucher: VoucherModel, total: number) => {
+      let vipTotalAmount = 0
+      for (const product of productsBooked) {
+        const refCodes = product.productCategory.refCodes.split(',')
+        if (refCodes.length) {
+          if (product && product.price && refCodes.some((x) => refCodeNotIncluded.includes(x))) {
+            vipTotalAmount = +product.price
+          }
+        } else {
+          if (
+            product &&
+            product.price &&
+            refCodeNotIncluded.includes(product.productCategory.refCodes)
+          ) {
+            vipTotalAmount = +product.price
+          }
+        }
+      }
+      total = total - vipTotalAmount
+      if (voucher.type === 'percentage' && total) {
+        setDiscountType(voucher.type)
+        setDiscountAmt(voucher.remainingAmount)
+        const discountedPrice = (voucher.remainingAmount / 100) * Number(total)
+        setDiscountedPrice(discountedPrice)
+        setTotalDiscountAmt(voucher.remainingAmount)
+      } else if (voucher.type === 'amount' && total) {
+        setDiscountType(voucher.type)
+        if (voucher.remainingAmount > total) {
+          setDiscountAmt(total)
+          setTotalDiscountAmt(voucher.remainingAmount)
+          setDiscountedPrice(0)
+        } else {
+          const discountedPrice = total - Number(voucher.remainingAmount)
+          setDiscountedPrice(discountedPrice)
+          setDiscountAmt(voucher.remainingAmount)
+          setTotalDiscountAmt(voucher.remainingAmount)
+        }
+      } else {
+        handleRemoveVoucher()
+        pushError(new Error('Not applicable for voucher.'))
+      }
+    },
+    [productsBooked, handleRemoveVoucher, pushError]
+  )
+
   const increment = useCallback(
     (cartItem: CartItem) => {
       const _cartItems: CartItem[] = []
@@ -86,8 +146,13 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
 
       setCartItems(_cartItems)
       setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)))
+
+      if (voucherDetails) {
+        const currentTotal = Number(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)))
+        handleComputeDiscount(voucherDetails, currentTotal)
+      }
     },
-    [cartItems]
+    [cartItems, voucherDetails, handleComputeDiscount]
   )
 
   const decrement = useCallback(
@@ -102,8 +167,13 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
 
       setCartItems(_cartItems)
       setTotal(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)))
+
+      if (voucherDetails) {
+        const currentTotal = Number(_.sumBy(_cartItems, (i: CartItem) => i.qty * (i?.price || 0)))
+        handleComputeDiscount(voucherDetails, currentTotal)
+      }
     },
-    [cartItems]
+    [cartItems, voucherDetails, handleComputeDiscount]
   )
 
   const handleVocuherChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
@@ -116,49 +186,38 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       try {
         const {data} = await GetVoucherDetails(voucher)
         if (data) {
-          setVoucherDetails(data)
-        } else {
-          setVoucherDetails(null)
+          if (!acceptedVouchersType.includes(data.type)) {
+            handleRemoveVoucher()
+            pushError(new Error('Invalid voucher code.'))
+          } else {
+            setVoucherDetails(data)
+            handleComputeDiscount(data, total)
+          }
         }
       } catch (e: any) {
         const responseError: AxiosError<unknown> = e
         if (responseError.response?.status) {
           pushError(e)
         }
-
+        setVoucherDetails(null)
         setVoucher('')
       } finally {
         setLoader(false)
       }
     }
-  }, [voucher, pushError])
-
-  const handleRemoveVoucher = useCallback(() => {
-    setDiscountType('')
-    setDiscountedPrice(0)
-    setVoucher('')
-    setVoucherDetails(null)
-  }, [])
+  }, [voucher, total, pushError, handleRemoveVoucher, handleComputeDiscount])
 
   const totalPrice = useMemo(() => {
     if (voucher && voucherDetails && total) {
-      if (voucherDetails.type === 'percentage') {
-        setDiscountType(voucherDetails.type)
-        const discountedPrice = (voucherDetails.amount / 100) * Number(total.toString())
-        setDiscountedPrice(discountedPrice)
-        setDiscountAmt(voucherDetails.amount)
-        return discountedPrice
+      if (discountType === 'percentage') {
+        return total - discountedPrice
       } else {
-        setDiscountType(voucherDetails.type)
-        const discountedPrice = Number(total.toString()) - voucherDetails.amount
-        setDiscountedPrice(discountedPrice)
-        setDiscountAmt(voucherDetails.amount)
         return discountedPrice
       }
     } else {
-      return 0
+      return total
     }
-  }, [voucher, voucherDetails, total])
+  }, [voucher, voucherDetails, total, discountedPrice, discountType])
 
   const renderPrice = (price: number | null | undefined) => {
     return price ? usePriceFormatter(price?.toString()) : null
@@ -282,8 +341,8 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                           </Row>
 
                           <Row className='d-flex flex-column'>
-                            {discountedPrice ? (
-                              <Col className='d-flex flex-column justify-content-between align-content-baseline cart-total py-2 gap-2'>
+                            {voucherDetails ? (
+                              <Col className='d-flex flex-column justify-content-between align-content-baseline cart-total py-4 gap-2'>
                                 <div className='d-flex flex-row justify-content-between'>
                                   <h5 className={`mt-auto ${robotoCondensed.className}`}>
                                     Sub Total
@@ -296,29 +355,37 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                                 </div>
 
                                 <div className='d-flex flex-row justify-content-between align-content-baseline'>
-                                  <div className=''>
-                                    <h5
-                                      className={`${robotoCondensed.className}`}
-                                    >{`Discount (${discountAmt}${
-                                      discountType === 'percentage' ? '%' : ''
-                                    })`}</h5>
-                                    <div className='d-flex gap-2'>
-                                      <h5 className={`${robotoCondensed.className}`}>
+                                  <div className='d-flex gap-2'>
+                                    {/* <h5 className={`${robotoCondensed.className}`}>
                                         Voucher Code: {<i>{voucher}</i>}
-                                      </h5>
-                                      <CloseButton
-                                        className='fs-10px close-btn-disc'
-                                        onClick={handleRemoveVoucher}
-                                      />
+                                      </h5> */}
+                                    <h5 className={`${robotoCondensed.className}`}>{`${
+                                      discountType === 'percentage'
+                                        ? `Discount (${totalDiscountAmt}%)`
+                                        : `Discounted amount (${totalDiscountAmt})`
+                                    }`}</h5>
+                                    {/* <CloseButton
+                                      className='fs-10px close-btn-disc'
+                                      onClick={handleRemoveVoucher}
+                                    /> */}
+                                    <div onClick={handleRemoveVoucher}>
+                                      <Badge
+                                        uppercase
+                                        className='text-center badge-status text-white bg-black'
+                                        variant='danger'
+                                      >
+                                        remove
+                                      </Badge>
                                     </div>
                                   </div>
+
                                   <div className='d-flex flex-column gap-1 align-items-center'>
                                     <div className='d-flex flex-row align-items-center mb-auto'>
-                                      <h5 className={`${robotoCondensed.className}`}>-</h5>
+                                      <h5 className={`${robotoCondensed.className} me-2`}>-</h5>
                                       <h5 className={`${robotoCondensed.className}`}>
                                         {discountType === 'percentage'
-                                          ? discountedPrice
-                                          : discountAmt}
+                                          ? usePriceFormatter(discountedPrice.toString())
+                                          : usePriceFormatter(discountAmt.toString())}
                                       </h5>
                                     </div>
                                   </div>
@@ -326,7 +393,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                               </Col>
                             ) : (
                               <Col className='d-flex flex-row justify-content-between align-content-baseline cart-total py-2 gap-2'>
-                                <div className='flex-fill'>
+                                <div className='flex-grow-1'>
                                   <TextInput
                                     placeholder='Enter Voucher Code'
                                     label=''
@@ -338,10 +405,11 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                                     value={voucher}
                                   />
                                 </div>
-                                <div className='flex-fill'>
+                                <div className=''>
                                   <Button
                                     onClick={handleApplyVoucher}
                                     disabled={loader || !voucher}
+                                    className='px-5'
                                   >
                                     {/* <LoadingSpinner loading={loader} spinnerOnly /> */}
                                     {loader && (
@@ -353,7 +421,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                                       />
                                     )}
 
-                                    <span className={`${robotoCondensedBold.className} `}>
+                                    <span className={`${robotoCondensedBold.className} text-white`}>
                                       APPLY
                                     </span>
                                   </Button>
@@ -366,7 +434,8 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                               <div className='d-flex flex-row align-items-center'>
                                 <span className='me-1'>AED</span>
                                 <h1>
-                                  {totalPrice ? totalPrice : usePriceFormatter(total.toString())}
+                                  {/* {totalPrice ? totalPrice : usePriceFormatter(total.toString())} */}
+                                  {usePriceFormatter(totalPrice.toString())}
                                 </h1>
                               </div>
                             </Col>
@@ -384,6 +453,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                               cartItem={cartItems}
                               currentStep={currentStep}
                               setCurrentStep={setCurrentStep}
+                              voucher={voucher}
                             />
                           </Col>
                         </Row>

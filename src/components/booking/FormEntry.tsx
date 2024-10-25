@@ -12,7 +12,7 @@ import {FormStep} from '@/data/types/Booking'
 import {AxiosError} from 'axios'
 import {Country} from '@/data/types/Country'
 import FormRegister from './FormRegister'
-import { useAppDispatch } from '@/setup/redux/Store'
+import {useAppDispatch} from '@/setup/redux/Store'
 
 interface ComponentProps {
   countries: Country[]
@@ -25,7 +25,7 @@ const FormEntry = ({countries, setCurrentStep, productItems, setAuthToken}: Comp
   const {pushError} = useAlerts()
   const dispatch = useAppDispatch()
   const [isLoading, setIsLoading] = useState(false)
-  const [isRegistration, setRegistration] = useState(false)
+  const [isRegistration, setRegistration] = useState(true)
 
   const regformik = useFormik({
     initialValues: INITIAL_VALUES,
