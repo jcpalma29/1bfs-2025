@@ -31,7 +31,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         }
       }
     }
-  }, [])
+  }, [product?.customFieldValues])
 
   const timings = useMemo(() => {
     if (product.customFieldValues && product.customFieldValues.length > 0) {
@@ -47,7 +47,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         }
       }
     }
-  }, [])
+  }, [product?.customFieldValues])
 
   return (
     <>

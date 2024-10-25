@@ -1,6 +1,5 @@
 import {Layout} from '@/components/Layout'
 import {Col, Container, Row} from 'react-bootstrap'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'

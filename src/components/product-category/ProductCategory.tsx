@@ -7,7 +7,6 @@ import {UTC_OFFSET} from '@/config/env'
 import {ProductModel} from '../models/ProductModel'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
 import ProductCard from '../cards/ProductCard'
-import {KTSVG} from '../icon/KSTVG'
 import {useRouter} from 'next/router'
 
 interface SectionProps {
