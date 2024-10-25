@@ -43,7 +43,7 @@ const NewsPage = ({appData, news}: PageProps) => {
     if (!news?.isActive) {
       router.replace('/news')
     }
-  }, [])
+  }, [news, router])
 
   const imageUrl = useMemo(() => {
     if (news?.thumbnail) {
@@ -100,17 +100,6 @@ const NewsPage = ({appData, news}: PageProps) => {
                           </Col>
                         </Row>
                         <Row className='px-4 px-xl-0 flex-grow-1'>
-                          {/* {imageUrl ? (
-                          <Col
-                            lg={5}
-                            xl={5}
-                            className='px-0 justify-content-center d-flex d-lg-block d-xl-block me-4'
-                          >
-                            <Row>
-                              <Image src={imageUrl} alt={`${news?.name}`} />
-                            </Row>
-                          </Col>
-                        ) : null} */}
                           <Col className='p-0 pt-3 px-0'>
                             <h1 className={` ${monumentExtendedBold.className} pb-4`}>
                               {news?.name}
