@@ -19,10 +19,18 @@ export interface ProductModel {
   updatedAt: string
   order: number
   customFieldValues: CustomFieldCreateValue[]
+  productCategory: productCategory
+  refCodes: string
 }
 export type ProductTicketType = 'card' | 'e-ticket' | 'sticker' | 'bundle'
 
 export interface CustomFieldCreateValue {
   customFieldCode: string
   value: string
+}
+
+export interface productCategory {
+  code: string
+  name: string
+  refCodes: string
 }

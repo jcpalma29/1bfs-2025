@@ -9,15 +9,24 @@ import {RootState} from '@/setup/redux/RootReducer'
 import UserDetail from './UserDetail'
 import {useAppSelector} from '@/setup/redux/Store'
 import {AuthModel} from '../models/AuthModel'
+// import FormRegister from './FormRegister'
 interface SectionProps {
   countries: Country[]
   productItems: number
   setCurrentStep: (value: SetStateAction<FormStep>) => void
   currentStep: FormStep
   cartItem: CartItem[]
+  voucher?: string
 }
 
-const Wizard = ({countries, productItems, setCurrentStep, currentStep, cartItem}: SectionProps) => {
+const Wizard = ({
+  countries,
+  productItems,
+  setCurrentStep,
+  currentStep,
+  cartItem,
+  voucher,
+}: SectionProps) => {
   const [authToken, setAuthToken] = useState<string | undefined>()
   const auth = useAppSelector((state: RootState) => state.auth.auth)
 
@@ -30,11 +39,23 @@ const Wizard = ({countries, productItems, setCurrentStep, currentStep, cartItem}
     if (authState) {
       switch (currentStep) {
         case FormStep.REGISTER: {
-          return <UserDetail auth={authState} productItems={productItems} cartItem={cartItem} />
+          return (
+            <UserDetail
+              auth={authState}
+              productItems={productItems}
+              cartItem={cartItem}
+              voucherCode={voucher}
+            />
+          )
         }
         case FormStep.CONFIRM: {
           return (
-            <FormOTP authToken={authToken} cartItem={cartItem} setCurrentStep={setCurrentStep} />
+            <FormOTP
+              authToken={authToken}
+              cartItem={cartItem}
+              setCurrentStep={setCurrentStep}
+              voucherCode={voucher}
+            />
           )
         }
         case FormStep.PAYMENT: {
@@ -55,7 +76,12 @@ const Wizard = ({countries, productItems, setCurrentStep, currentStep, cartItem}
         }
         case FormStep.CONFIRM: {
           return (
-            <FormOTP authToken={authToken} cartItem={cartItem} setCurrentStep={setCurrentStep} />
+            <FormOTP
+              authToken={authToken}
+              cartItem={cartItem}
+              setCurrentStep={setCurrentStep}
+              voucherCode={voucher}
+            />
           )
         }
         case FormStep.PAYMENT: {
@@ -63,7 +89,16 @@ const Wizard = ({countries, productItems, setCurrentStep, currentStep, cartItem}
         }
       }
     }
-  }, [authState, countries, currentStep, productItems, setCurrentStep, authToken, cartItem])
+  }, [
+    authState,
+    countries,
+    currentStep,
+    productItems,
+    setCurrentStep,
+    authToken,
+    cartItem,
+    voucher,
+  ])
 
   return (
     <Container fluid='xl' className='px-0'>

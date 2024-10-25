@@ -96,17 +96,17 @@ const NewsListPage = ({appData, news, totalNews}: PageProps) => {
         title='1 Billion Followers Summit - News'
         description='SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
       />
-      <div className='bg-linear'>
-        <Layout appData={appData}>
+      <Layout appData={appData}>
+        <div className='bg-linear'>
           <Container fluid>
-            <Row>
+            <Row style={{zIndex: 1}}>
               <Col>
                 <NavHeader />
               </Col>
             </Row>
             <Row>
               <Container className='mt-4'>
-                <Row>
+                <Row className='flex-grow-1'>
                   <NewsList
                     news={newsList}
                     isLoading={loading}
@@ -118,8 +118,8 @@ const NewsListPage = ({appData, news, totalNews}: PageProps) => {
             </Row>
           </Container>
           <FloatingButton />
-        </Layout>
-      </div>
+        </div>
+      </Layout>
     </>
   )
 }

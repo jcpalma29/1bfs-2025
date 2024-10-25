@@ -1,6 +1,6 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {News} from '@/data/types/News'
-import {robotoCondensed} from '@/utils/Fonts'
+import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import moment from 'moment'
 import {useRouter} from 'next/router'
 import React, {useMemo} from 'react'
@@ -13,14 +13,14 @@ interface SpeakerProps {
 const NewsCard = ({news}: SpeakerProps) => {
   const router = useRouter()
   const imageUrl = useMemo(() => {
-    if (news?.thumbnail) {
-      return `${PUBLIC_FILE_URL}/${news?.thumbnail.slug}?fit=crop&w=278&h=160`
-    }
+    return `${PUBLIC_FILE_URL}/${
+      news?.thumbnail ? news?.thumbnail.slug : '1bfs-default.png'
+    }?fit=crop&w=280&h=200`
   }, [news?.thumbnail])
 
   const onClickCard = (news: News) => {
-    const newsTitle = news.name.replaceAll(' ', '-').toLowerCase()
-    const newsInfo = `${news.code}-{${newsTitle}}`
+    const newsTitle = news.name.replaceAll(' ', '-').toLowerCase().trim()
+    const newsInfo = `${news.code}-${newsTitle}`
     if (news.isWeblink) {
       window.open(news.link)
     } else {
@@ -29,33 +29,31 @@ const NewsCard = ({news}: SpeakerProps) => {
   }
 
   return (
-    <Card className='news-card' onClick={() => onClickCard(news)}>
-      <Container className='mb-0 px-0 flex-1'>
+    <Card className='news-card bg-white' onClick={() => onClickCard(news)}>
+      <Container>
         <Row>
-          <Col>
-            <Container className='p-0'>
-              <Row>
-                <Col>
-                  <Card.Img
-                    src={imageUrl}
-                    alt={`${news?.name}`}
-                    style={{
-                      borderTopLeftRadius: '5px',
-                      borderTopRightRadius: '5px',
-                    }}
-                  />
-                </Col>
-              </Row>
-            </Container>
-            <Card.Body className='bg-white ps-0'>
-              <Card.Text className={`${robotoCondensed.className} fs-15px mb-0`}>
-                {moment(news?.updatedAt).format('DD MMMM YYYY')}
-              </Card.Text>
-              <Card.Title className={`${robotoCondensed.className}`}>{`${news?.name}`}</Card.Title>
-            </Card.Body>
+          <Col className='p-0'>
+            <Card.Img
+              src={imageUrl}
+              alt={`${news?.name}`}
+              height={200}
+              width={280}
+              style={{
+                borderTopLeftRadius: '5px',
+                borderTopRightRadius: '5px',
+                borderBottomLeftRadius: 0,
+                borderBottomRightRadius: 0,
+              }}
+            />
           </Col>
         </Row>
       </Container>
+      <Card.Footer className='bg-white ps-0 h-100 pt-3'>
+        <h5 className={`${robotoCondensedBold.className} mb-2`}>
+          {moment(news?.publishedAt).format('DD MMMM YYYY').toUpperCase()}
+        </h5>
+        <h3 className={`${robotoCondensed.className} fs-4`}>{`${news?.name}`}</h3>
+      </Card.Footer>
     </Card>
   )
 }
