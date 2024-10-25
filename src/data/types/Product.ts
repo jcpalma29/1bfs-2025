@@ -19,6 +19,7 @@ export interface ProductModel {
   order: number
   customFieldValues: CustomFieldCreateValue[]
   productCategory: productCategory
+  refCodes: string
 }
 export type ProductTicketType = 'card' | 'e-ticket' | 'sticker' | 'bundle'
 

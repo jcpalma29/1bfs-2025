@@ -91,17 +91,13 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     (voucher: VoucherModel, total: number) => {
       let vipTotalAmount = 0
       for (const product of productsBooked) {
-        const refCodes = product.productCategory.refCodes.split(',')
+        const refCodes = product.refCodes.split(',')
         if (refCodes.length) {
           if (product && product.price && refCodes.some((x) => refCodeNotIncluded.includes(x))) {
             vipTotalAmount = +product.price
           }
         } else {
-          if (
-            product &&
-            product.price &&
-            refCodeNotIncluded.includes(product.productCategory.refCodes)
-          ) {
+          if (product && product.price && refCodeNotIncluded.includes(product.refCodes)) {
             vipTotalAmount = +product.price
           }
         }
