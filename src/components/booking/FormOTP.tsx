@@ -9,15 +9,16 @@ import {CreateBooking, validateMfa, VerifyCustomerBookingAuthToken} from '@/redu
 import {actions} from '@/redux/AuthRedux'
 import {EVENT_CODE} from '@/config/env'
 import {CartItem, FormStep} from '@/data/types/Booking'
-import { useAppDispatch } from '@/setup/redux/Store'
+import {useAppDispatch} from '@/setup/redux/Store'
 
 interface SectionProps {
   authToken?: string
   cartItem: CartItem[]
   setCurrentStep: (value: SetStateAction<FormStep>) => void
+  voucherCode?: string
 }
 
-const FormOTP = ({authToken, cartItem, setCurrentStep}: SectionProps) => {
+const FormOTP = ({authToken, cartItem, setCurrentStep, voucherCode}: SectionProps) => {
   const {pushError} = useAlerts()
   const dispatch = useAppDispatch()
   const otpInputRef = useRef<HTMLInputElement | null>(null)
@@ -61,6 +62,7 @@ const FormOTP = ({authToken, cartItem, setCurrentStep}: SectionProps) => {
                 code: item.code,
                 qty: item.qty,
               })),
+            voucherCode: voucherCode || '',
           }
 
           const response = await CreateBooking(payload, verifiedUserToken)
@@ -78,7 +80,7 @@ const FormOTP = ({authToken, cartItem, setCurrentStep}: SectionProps) => {
 
       bookTicket()
     },
-    [cartItem, formik]
+    [cartItem, formik, voucherCode]
   )
 
   const sendRequestByOTP = useCallback(
@@ -188,6 +190,7 @@ export const otpInitialValues: FormikProps = {
 export interface BookingModelCreateParams {
   eventCode: string
   products: ProductModel[]
+  voucherCode?: string
 }
 
 interface ProductModel {
