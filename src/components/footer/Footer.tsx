@@ -68,8 +68,15 @@ const Footer = ({appData}: FooterProps) => {
         <Col>
           <Container className='px-5'>
             <Row>
-              <Col xs={12} md={6} sm={6} lg={3} xl={3} className='d-flex flex-column text-center'>
-                <Link aria-label='1 Billion Followers Summit' href='/' className='text-start'>
+              <Col
+                xs={12}
+                md={6}
+                sm={6}
+                lg={3}
+                xl={3}
+                className='d-flex flex-column text-center  p-0'
+              >
+                <Link aria-label='1 Billion Followers Summit' href='/' className='text-start p-0'>
                   <KTSVG path='/static/icons/logo.svg' svgClassName='w-150px' />
                 </Link>
               </Col>
@@ -79,9 +86,9 @@ const Footer = ({appData}: FooterProps) => {
                 sm={6}
                 lg={3}
                 xl={3}
-                className='d-flex flex-column text-center pt-5 pt-xl-0 pt-lg-0 pt-md-0 pt-sm-0'
+                className='d-flex flex-column text-center pt-5 pt-xl-0 pt-lg-0 pt-md-0 pt-sm-0  p-0'
               >
-                <Container className='d-flex flex-column text-start'>
+                <Container className='d-flex flex-column text-start p-0'>
                   <Link
                     href='/sponsors'
                     className={`text-white text-decoration-none ${robotoCondensed.className}`}
@@ -118,9 +125,9 @@ const Footer = ({appData}: FooterProps) => {
                 sm={6}
                 lg={3}
                 xl={3}
-                className=' d-flex flex-column text-center pt-5 pt-xl-0 pt-lg-0'
+                className=' d-flex flex-column text-center pt-5 pt-xl-0 pt-lg-0 p-0'
               >
-                <Container className='d-flex flex-column text-start'>
+                <Container className='d-flex flex-column text-start p-0'>
                   <Link
                     href='/agenda'
                     className={`text-white text-decoration-none ${robotoCondensed.className}`}
@@ -157,9 +164,9 @@ const Footer = ({appData}: FooterProps) => {
                 sm={6}
                 lg={3}
                 xl={3}
-                className=' d-flex flex-column text-center pt-5 pt-xl-0 pt-lg-0'
+                className=' d-flex flex-column text-center pt-5 pt-xl-0 pt-lg-0  p-0'
               >
-                <Container className='d-flex flex-column text-start'>
+                <Container className='d-flex flex-column text-start  p-0'>
                   <Link
                     href='/agenda'
                     className={`text-white text-decoration-none ${robotoCondensed.className}`}
@@ -178,7 +185,14 @@ const Footer = ({appData}: FooterProps) => {
               </Col>
             </Row>
             <Row className='mt-5'>
-              <Col xs={12} md={6} sm={6} lg={3} xl={3} className='d-flex flex-column text-center'>
+              <Col
+                xs={12}
+                md={6}
+                sm={6}
+                lg={3}
+                xl={3}
+                className='d-flex flex-column text-center p-0'
+              >
                 <Stack direction='vertical' gap={2} className=' text-start'>
                   <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
                     CONTACT & FOLLOW
@@ -194,7 +208,14 @@ const Footer = ({appData}: FooterProps) => {
                   </div>
                 </Stack>
               </Col>
-              <Col xs={12} md={6} sm={6} lg={3} xl={3} className='d-flex flex-column text-start'>
+              <Col
+                xs={12}
+                md={6}
+                sm={6}
+                lg={3}
+                xl={3}
+                className='d-flex flex-column text-start  p-0'
+              >
                 <Stack direction='horizontal' gap={2} className='text-center'>
                   {appData?.config?.FACEBOOK_LINK && (
                     <Link
@@ -269,7 +290,7 @@ const Footer = ({appData}: FooterProps) => {
                 sm={6}
                 lg={3}
                 xl={3}
-                className=' d-flex flex-column text-start pt-5 pt-xl-0 pt-lg-0'
+                className='d-flex flex-column text-start pt-5 pt-xl-0 pt-lg-0 p-0'
               >
                 <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
                   STAY UP TO DATE
@@ -278,7 +299,14 @@ const Footer = ({appData}: FooterProps) => {
                   SUBSCRIBE TO OUR NEWSLETTER
                 </p>
               </Col>
-              <Col xs={12} md={6} sm={6} lg={3} xl={3} className='text-center pt-5 pt-xl-0 pt-lg-0'>
+              <Col
+                xs={12}
+                md={6}
+                sm={6}
+                lg={3}
+                xl={3}
+                className='text-center pt-5 pt-xl-0 pt-lg-0  p-0'
+              >
                 <Stack direction='vertical' gap={2}>
                   <TextInput
                     style={{
