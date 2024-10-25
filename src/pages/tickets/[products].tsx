@@ -91,18 +91,23 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     (voucher: VoucherModel, total: number) => {
       let vipTotalAmount = 0
       for (const product of productsBooked) {
-        const refCodes = product.refCodes.split(',')
-        if (refCodes.length) {
-          if (product && product.price && refCodes.some((x) => refCodeNotIncluded.includes(x))) {
-            vipTotalAmount = +product.price
-          }
-        } else {
-          if (product && product.price && refCodeNotIncluded.includes(product.refCodes)) {
-            vipTotalAmount = +product.price
+        const refCodes = product.refCodes && product.refCodes.split(',')
+        if (refCodes) {
+          if (refCodes.length) {
+            if (product && product.price && refCodes.some((x) => refCodeNotIncluded.includes(x))) {
+              const productQTY = cartItems.find((item) => item.code === product.code)?.qty
+              if (productQTY) vipTotalAmount = +product.price * productQTY
+            }
+          } else {
+            if (product && product.price && refCodeNotIncluded.includes(product.refCodes)) {
+              const productQTY = cartItems.find((item) => item.code === product.code)?.qty
+              if (productQTY) vipTotalAmount = +product.price * productQTY
+            }
           }
         }
       }
-      total = total - vipTotalAmount
+      const totalDiff = total - vipTotalAmount
+      total = totalDiff
       if (voucher.type === 'percentage' && total) {
         setDiscountType(voucher.type)
         setDiscountAmt(voucher.remainingAmount)
@@ -114,19 +119,32 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
         if (voucher.remainingAmount > total) {
           setDiscountAmt(total)
           setTotalDiscountAmt(voucher.remainingAmount)
-          setDiscountedPrice(0)
+          setDiscountedPrice(vipTotalAmount)
         } else {
           const discountedPrice = total - Number(voucher.remainingAmount)
-          setDiscountedPrice(discountedPrice)
+          const hasExclude = discountedPrice + vipTotalAmount
+          setDiscountedPrice(hasExclude)
           setDiscountAmt(voucher.remainingAmount)
           setTotalDiscountAmt(voucher.remainingAmount)
         }
       } else {
-        handleRemoveVoucher()
+        // handleRemoveVoucher()
+        if (vipTotalAmount) {
+          if (voucher.type === 'percentage') {
+            setDiscountedPrice(0)
+            setDiscountAmt(0)
+          } else if (voucher.type === 'amount') {
+            setDiscountedPrice(vipTotalAmount)
+            setDiscountAmt(0)
+          }
+        } else {
+          setDiscountedPrice(0)
+          setDiscountAmt(0)
+        }
         setErrors('Cannot apply voucher to this product.')
       }
     },
-    [productsBooked, handleRemoveVoucher]
+    [productsBooked, cartItems]
   )
 
   const increment = useCallback(
@@ -178,6 +196,12 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
 
   const handleApplyVoucher = useCallback(async () => {
     setLoader(true)
+    const hasNoQty = cartItems.find((cart) => cart.qty > 0)
+    if (!hasNoQty) {
+      setErrors('No quantity on cart items')
+      setLoader(false)
+      return
+    }
     if (voucher) {
       try {
         const {data} = await GetVoucherDetails(voucher)
@@ -199,7 +223,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
         setLoader(false)
       }
     }
-  }, [voucher, total, handleRemoveVoucher, handleComputeDiscount])
+  }, [voucher, total, handleRemoveVoucher, handleComputeDiscount, cartItems])
 
   const totalPrice = useMemo(() => {
     if (voucher && voucherDetails && total) {
