@@ -8,10 +8,11 @@ import {News} from '@/data/types/News'
 import {monumentExtendedBold, robotoCondensed} from '@/utils/Fonts'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import {useMemo} from 'react'
+import {useEffect, useMemo} from 'react'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 import {KTSVG} from '@/components/icon/KSTVG'
 import Link from 'next/link'
+import {useRouter} from 'next/router'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -36,6 +37,14 @@ export const getServerSideProps = async (context: any) => {
 }
 
 const NewsPage = ({appData, news}: PageProps) => {
+  const router = useRouter()
+
+  useEffect(() => {
+    if (!news?.isActive) {
+      router.replace('/news')
+    }
+  }, [news, router])
+
   const imageUrl = useMemo(() => {
     if (news?.thumbnail) {
       return `${PUBLIC_FILE_URL}/${news?.thumbnail.slug}?fit=cover&w=500&h=300`
@@ -66,43 +75,40 @@ const NewsPage = ({appData, news}: PageProps) => {
               <Container fluid className='mt-4 px-0 bg-white'>
                 <Row className='flex-grow-1'>
                   <Col>
-                    <Container className='p-4 my-5' fluid={'xl'}>
-                      <Row className='mb-2 flex-grow-1 px-4 px-xl-0'>
-                        <Col className='p-0'>
-                          <Link
-                            href='/news'
-                            className=' d-flex flex-row align-items-center'
-                            style={{
-                              textDecoration: 'none',
-                              color: 'none',
-                              width: 100,
-                            }}
-                          >
-                            <KTSVG path='/static/images/icons/back-black.svg' />
-                            <h4 className={`${robotoCondensed.className} pt-2 news-back`}>NEWS</h4>
-                          </Link>
-                        </Col>
-                      </Row>
-                      <Row className='px-4 px-xl-0 flex-grow-1'>
-                        {/* {imageUrl ? (
-                          <Col
-                            lg={5}
-                            xl={5}
-                            className='px-0 justify-content-center d-flex d-lg-block d-xl-block me-4'
-                          >
-                            <Row>
-                              <Image src={imageUrl} alt={`${news?.name}`} />
-                            </Row>
+                    {!news?.code ? (
+                      <div className='d-flex justify-content-center align-items-center py-3'>
+                        <h1 className='circle-loader text-primary' />
+                      </div>
+                    ) : (
+                      <Container className='p-4 my-5' fluid={'xl'}>
+                        <Row className='mb-2 flex-grow-1 px-4 px-xl-0'>
+                          <Col className='p-0'>
+                            <Link
+                              href='/news'
+                              className=' d-flex flex-row align-items-center'
+                              style={{
+                                textDecoration: 'none',
+                                color: 'none',
+                                width: 100,
+                              }}
+                            >
+                              <KTSVG path='/static/images/icons/back-black.svg' />
+                              <h4 className={`${robotoCondensed.className} pt-2 news-back`}>
+                                NEWS
+                              </h4>
+                            </Link>
                           </Col>
-                        ) : null} */}
-                        <Col className='p-0 pt-3 px-0'>
-                          <h1 className={` ${monumentExtendedBold.className} pb-4`}>
-                            {news?.name}
-                          </h1>
-                          <DraftJsRenderer isNews>{news?.description}</DraftJsRenderer>
-                        </Col>
-                      </Row>
-                    </Container>
+                        </Row>
+                        <Row className='px-4 px-xl-0 flex-grow-1'>
+                          <Col className='p-0 pt-3 px-0'>
+                            <h1 className={` ${monumentExtendedBold.className} pb-4`}>
+                              {news?.name}
+                            </h1>
+                            <DraftJsRenderer isNews>{news?.description}</DraftJsRenderer>
+                          </Col>
+                        </Row>
+                      </Container>
+                    )}
                   </Col>
                 </Row>
               </Container>
