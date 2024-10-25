@@ -168,14 +168,14 @@ const Footer = ({appData}: FooterProps) => {
               >
                 <Container className='d-flex flex-column text-start  p-0'>
                   <Link
-                    href='/agenda'
+                    href='/faq'
                     className={`text-white text-decoration-none ${robotoCondensed.className}`}
                     aria-label='Faqs'
                   >
                     FAQS
                   </Link>
                   <Link
-                    href='/workshops'
+                    href='/portal/login'
                     className={`text-white text-decoration-none ${robotoCondensed.className}`}
                     aria-label='Log In'
                   >
