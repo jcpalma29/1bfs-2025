@@ -42,7 +42,7 @@ const WizardSteps = ({currentStep, auth}: ComponentProps) => {
                   svgClassName={`${FormStep.CONFIRM === currentStep && 'active'}`}
                 />
               </div>
-              <span className={`${robotoCondensedBold.className}`}>CONFIRM</span>
+              <span className={`${robotoCondensedBold.className}`}>OTP</span>
             </div>
             <div className='text-center arrow p-2' />
           </>
