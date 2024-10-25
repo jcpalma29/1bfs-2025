@@ -37,7 +37,7 @@ const SpeakerList = ({speakers, isLoading, hasMore, loadMoreSpeakers}: SectionPr
   return (
     <Container fluid className='px-0 bg-white'>
       <Row>
-        <Col lg={4}>
+        <Col>
           <Container className='p-4 my-5' fluid={'xl'}>
             <Row>
               <Col>
