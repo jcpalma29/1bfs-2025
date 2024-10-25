@@ -8,6 +8,7 @@ import {ProductModel} from '../models/ProductModel'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
 import ProductCard from '../cards/ProductCard'
 import {KTSVG} from '../icon/KSTVG'
+import {useRouter} from 'next/router'
 
 interface SectionProps {
   productCategories?: ProductCategoryModel[]
@@ -16,6 +17,7 @@ interface SectionProps {
 
 const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   const [selectedDate, setSelectedDate] = useState<string | undefined>()
+  const router = useRouter()
 
   const [dateRange, setDateRange] = useState<string[] | null>()
   const [filteredProducts, setFilteredProducts] = useState<ProductModel[]>([])
@@ -75,6 +77,12 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
       getDateRange()
     }
   }, [getDateRange, productCategories])
+
+  const bookNow = useCallback((_product: ProductModel) => {
+    let xlink = ''
+    xlink = `${_product.code}-${_product.slug?.replaceAll(' ', '-').toLowerCase()}`
+    router.push(`/tickets/${xlink}`)
+  }, [])
 
   const categoryContent = useCallback(
     (
@@ -173,7 +181,12 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                     key={i}
                     className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-auto'
                   >
-                    <ProductCard product={_p} onBookProduct={() => {}} />
+                    <ProductCard
+                      product={_p}
+                      onBookProduct={() => {
+                        bookNow(_p)
+                      }}
+                    />
                   </Col>
                 )
               })}

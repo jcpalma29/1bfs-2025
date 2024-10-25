@@ -1,44 +1,52 @@
-import {PUBLIC_FILE_URL, UTC_OFFSET} from '@/config/env'
+import {PUBLIC_FILE_URL} from '@/config/env'
 import React, {useMemo} from 'react'
 import {Button, Col, Container, Image, Row} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import {Badge} from '../badge/Badge'
 import {KTSVG} from '../icon/KSTVG'
-import moment, {duration} from 'moment'
+import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_TIMINGS_CODE} from '@/data/types/Constant'
 
 interface ProductCardProps {
   product: ProductModel
   onBookProduct: (value: any) => void
 }
-const ProductCard = ({product}: ProductCardProps) => {
-  const startedAt = moment(product.startedAt).utcOffset(UTC_OFFSET)
-  const endedAt = moment(product.endedAt).utcOffset(UTC_OFFSET)
+const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
       return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?w=75&h=75`
     }
   }, [product?.emsFile])
 
-  const timeDuration = useMemo(() => {
-    const duration = moment.duration(endedAt.diff(startedAt))
-
-    const durationString =
-      duration.hours() > 0
-        ? duration.hours() > 1
-          ? duration.hours().toString() + ' hours'
-          : duration.hours().toString() + ' hour'
-        : duration.minutes().toString() + ' minutes'
-
-    return durationString
+  const hostName = useMemo(() => {
+    if (product.customFieldValues && product.customFieldValues.length > 0) {
+      const customField = product.customFieldValues.filter((_cf) => {
+        if (_cf.customFieldCode === CUSTOM_FIELD_HOST_CODE) {
+          return _cf
+        }
+      })
+      if (customField && customField.length > 0) {
+        const value = customField[0].value
+        if (typeof value === 'string') {
+          return value
+        }
+      }
+    }
   }, [])
 
-  const timeslot = useMemo(() => {
-    const startString = startedAt.format('HH:mm')
-    const endString = endedAt.format('HH:mm')
-
-    const timeString = startString + '-' + endString
-    return timeString
+  const timings = useMemo(() => {
+    if (product.customFieldValues && product.customFieldValues.length > 0) {
+      const customField = product.customFieldValues.filter((_cf) => {
+        if (_cf.customFieldCode === CUSTOM_FIELD_TIMINGS_CODE) {
+          return _cf
+        }
+      })
+      if (customField && customField.length > 0) {
+        const value = customField[0].value
+        if (typeof value === 'string') {
+          return value
+        }
+      }
+    }
   }, [])
 
   return (
@@ -107,7 +115,7 @@ const ProductCard = ({product}: ProductCardProps) => {
                 <span
                   className={`px-2 px-lg-0 px-md-0 px-xl-0 px-sm-1 host-txt ${robotoCondensed.className}`}
                 >
-                  Jay Clouse
+                  {hostName}
                 </span>
               </Col>
             </Row>
@@ -137,7 +145,7 @@ const ProductCard = ({product}: ProductCardProps) => {
           </Col>
           <Col xl={11} sm={11} xs={11} lg={11} md={11} className='py-0'>
             <span className={`px-1 mb-0 fs-12px text-black fs-bold ${robotoCondensed.className}`}>
-              {timeDuration} | {timeslot}
+              {timings}
             </span>
           </Col>
         </Row>
@@ -156,7 +164,7 @@ const ProductCard = ({product}: ProductCardProps) => {
 
         <Row>
           <Col className='d-flex justify-content-center  py-4'>
-            <Button className='product-booking px-2' size='sm'>
+            <Button className='product-booking px-2' size='sm' onClick={onBookProduct}>
               <span
                 className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
               >

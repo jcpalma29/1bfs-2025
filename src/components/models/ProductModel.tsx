@@ -1,6 +1,7 @@
 import {Location} from '@/data/types/Location'
 import {FileModel} from './FileModel'
 import {ProductCategoryModel} from './ProductCategoryModel'
+import {CustomFieldModel} from './CustomFieldModel'
 
 export interface ProductModel {
   code: string
@@ -13,6 +14,7 @@ export interface ProductModel {
   endedAt: string
   isSeated: boolean
   capacity?: number
+  customFieldValues: CustomFieldModel[]
   isConsumable: boolean
   locations?: Location[]
   isConvertable: boolean
