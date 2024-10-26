@@ -19,6 +19,7 @@ interface ComponentProps {
   // setAuthToken: (token: string) => void
   auth: AuthModel
   cartItem: CartItem[]
+  voucherCode?: string
 }
 
 const UserDetail = ({
@@ -27,6 +28,7 @@ const UserDetail = ({
   // setAuthToken,
   auth,
   cartItem,
+  voucherCode,
 }: ComponentProps) => {
   const {pushError} = useAlerts()
   const dispatch = useAppDispatch()
@@ -77,8 +79,8 @@ const UserDetail = ({
                 code: item.code,
                 qty: item.qty,
               })),
+            voucherCode: voucherCode || '',
           }
-
           const response = await CreateBooking(payload, verifiedUserToken)
           if (response.data.sessionUrl) {
             setIsLoading(false)
@@ -94,7 +96,7 @@ const UserDetail = ({
 
       bookTicket()
     },
-    [cartItem]
+    [cartItem, voucherCode]
   )
 
   return (

@@ -358,3 +358,31 @@
 //       }
 //     }
 //   }
+
+/* Target specific elements like Card Title and Text */
+.news-card,
+.news-card .card-body,
+.news-card .card-title,
+.news-card .card-text,
+.news-card img,
+.news-card .card-img,
+.news-card .card-header,
+.news-card .card-footer {
+  opacity: 1 !important; /* Full opacity for title and text */
+  visibility: visible !important; /* Ensure visibility */
+  color: inherit !important; /* No change in color on hover */
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Disable all hover effects and borders on the card */
+.news-card {
+  border: none !important;
+  box-shadow: none !important;
+  border-width: 0 !important;
+  cursor: pointer;
+}
+
+.news-back {
+  color: #333333;
+}
