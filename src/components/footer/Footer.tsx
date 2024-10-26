@@ -64,27 +64,29 @@ const Footer = ({appData}: FooterProps) => {
 
   return (
     <Container fluid className='footer-bg'>
-      <Row className='pt-5 ps-5 mb-3 text-center'>
+      <Row className='pt-5 mb-3 text-center'>
         <Col>
-          <Container className='px-5'>
+          <Container>
             <Row>
               <Col
-                md={10}
+                md={12}
                 lg={3}
                 xl={3}
-                className='text-lg-start text-xl-start text-center p-0 pb-5 pb-xl-0 pb-lg-0 ps-md-4'
+                className='text-lg-start text-xl-start text-center p-0 pb-5 pb-xl-0 pb-lg-0 ps-0'
               >
-                <Link aria-label='1 Billion Followers Summit' href='/' className='text-start p-0'>
+                <Link aria-label='1 Billion Followers Summit' href='/' className='text-start '>
                   <KTSVG path='/static/icons/logo.svg' svgClassName='w-150px' />
                 </Link>
               </Col>
               <Col lg={9} xl={9}>
-                <Row>
+                <Row className='text-center'>
                   <Col
+                    xs={6}
+                    sm={6}
                     md={4}
                     lg={4}
                     xl={4}
-                    className='d-flex flex-column p-0 text-center text-lg-start text-xl-start text-md-start'
+                    className='d-flex flex-column p-0 text-start text-lg-start text-xl-start text-md-start'
                   >
                     <Link
                       href='/sponsors'
@@ -116,10 +118,12 @@ const Footer = ({appData}: FooterProps) => {
                     </Link>
                   </Col>
                   <Col
+                    xs={6}
+                    sm={6}
                     md={4}
                     lg={4}
                     xl={4}
-                    className='d-flex flex-column p-0 text-center text-lg-start text-xl-start text-md-start py-5 py-xl-0 py-lg-0 py-md-0'
+                    className='d-flex flex-column p-0 text-start text-lg-start text-xl-start text-md-start py-0'
                   >
                     <Link
                       href='/agenda'
@@ -151,10 +155,12 @@ const Footer = ({appData}: FooterProps) => {
                     </Link>
                   </Col>
                   <Col
+                    xs={6}
+                    sm={6}
                     md={4}
                     lg={4}
                     xl={4}
-                    className='d-flex flex-column p-0 text-center text-lg-start text-xl-start text-md-start'
+                    className='d-flex flex-column p-0 text-start text-lg-start text-xl-start text-md-start pt-5 pt-xl-0 pt-lg-0 pt-md-0'
                   >
                     <Link
                       href='/faq'
@@ -175,12 +181,7 @@ const Footer = ({appData}: FooterProps) => {
               </Col>
             </Row>
             <Row className='my-5'>
-              <Col
-                md={5}
-                lg={9}
-                xl={9}
-                className='p-0 text-center text-xl-start text-lg-start text-md-start pb-5 pb-xl-0 pb-lg-0 pb-md-0'
-              >
+              <Col md={6} lg={6} xl={6} className='p-0 text-center pb-5 pb-xl-0 pb-lg-0 pb-md-0'>
                 <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
                   CONTACT & FOLLOW
                 </p>
@@ -195,7 +196,7 @@ const Footer = ({appData}: FooterProps) => {
                 <Stack
                   direction='horizontal'
                   gap={2}
-                  className='d-flex justify-content-center justify-content-lg-start justify-content-xl-start justify-content-md-start mt-5'
+                  className='d-flex justify-content-center mt-3'
                 >
                   {appData?.config?.FACEBOOK_LINK && (
                     <Link
@@ -263,13 +264,18 @@ const Footer = ({appData}: FooterProps) => {
                     </Link>
                   )}
                 </Stack>
+                <Container className='text-start ps-0 pt-3 d-none d-lg-none d-xl-none d-md-inline'>
+                  <Link
+                    href='https://solaax.com'
+                    target='_blank'
+                    className='p-0'
+                    aria-label='SolaaX - Event Platform Solution an Experience to Remember'
+                  >
+                    <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />
+                  </Link>
+                </Container>
               </Col>
-              <Col
-                md={7}
-                lg={3}
-                xl={3}
-                className='d-flex flex-column text-center text-xl-start text-lg-start text-md-start p-0'
-              >
+              <Col md={6} lg={6} xl={6} className='d-flex flex-column text-center p-0'>
                 <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
                   STAY UP TO DATE
                 </p>
@@ -277,16 +283,12 @@ const Footer = ({appData}: FooterProps) => {
                   SUBSCRIBE TO OUR NEWSLETTER
                 </p>
 
-                <Stack
-                  direction='vertical'
-                  gap={2}
-                  className='d-flex align-items-center align-items-xl-start align-items-lg-start align-items-md-start'
-                >
+                <Stack direction='vertical' gap={2} className='d-flex align-items-center'>
                   <TextInput
                     style={{
                       borderRadius: 25,
-                      width: 200,
-                      height: 30,
+                      width: 220,
+                      height: 40,
                     }}
                     className={`${robotoCondensed.className}`}
                     inputClassName='py-2 border-0'
@@ -301,8 +303,7 @@ const Footer = ({appData}: FooterProps) => {
                       borderRadius: 25,
                       borderColor: 'white',
                       backgroundColor: 'transparent',
-                      height: 30,
-                      width: 200,
+                      width: 220,
                     }}
                     className={`${monumentExtendedRegular.className} text-white`}
                     onClick={onPressSubscribe}
@@ -314,7 +315,7 @@ const Footer = ({appData}: FooterProps) => {
                         <Spinner animation='border' size='sm' />
                       </span>
                     )}
-                    <span>SUBMIT</span>
+                    <span className='py-0 my-0'>SUBMIT</span>
                   </Button>
                 </Stack>
               </Col>
@@ -323,13 +324,14 @@ const Footer = ({appData}: FooterProps) => {
         </Col>
       </Row>
       <Row className='mt-4'>
-        <Col className='text-center'>
+        <Col className='text-center ps-0'>
           <Link
             href='https://solaax.com'
             target='_blank'
+            className='p-0 d-md-none d-lg-inline d-xl-inline'
             aria-label='SolaaX - Event Platform Solution an Experience to Remember'
           >
-            <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px' />
+            <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />
           </Link>
           <p className={`text-center text-white copyright pt-3 ${robotoCondensedBold.className}`}>
             &copy; {DateYear} - 1 BILLION FOLLOWERS SUMMIT
