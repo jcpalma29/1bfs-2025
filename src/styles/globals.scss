@@ -25,6 +25,7 @@
 @import './custom/wizard';
 @import './custom/loader';
 @import './custom/swal';
+@import './custom/product-category';
 
 html,
 body,
@@ -137,6 +138,9 @@ a:hover {
 .h-25px {
   height: 25px !important;
 }
+.h-30px {
+  height: 30px !important;
+}
 .h-45px {
   height: 45px !important;
 }
@@ -149,9 +153,13 @@ a:hover {
 .h-50px {
   height: 50px !important;
 }
+.mw-100px {
+  max-width: 150px !important;
+}
 .w-100px {
   width: 100px !important;
 }
+
 .w-150px {
   width: 150px !important;
 }
@@ -180,6 +188,9 @@ a:hover {
 .fs-15px {
   font-size: 15px !important;
 }
+.fs-16px {
+  font-size: 16px !important;
+}
 .fs-12px {
   font-size: 12px !important;
 }
@@ -191,6 +202,9 @@ a:hover {
 }
 .fs-10px {
   font-size: 10px !important;
+}
+.fs-14px {
+  font-size: 14px !important;
 }
 
 .bg-gradient {
@@ -297,6 +311,10 @@ video {
 
 .fs-regular {
   font-weight: 300 !important;
+}
+
+.fs-bold {
+  font-weight: 700 !important;
 }
 
 .text-right {
