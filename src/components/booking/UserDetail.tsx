@@ -86,6 +86,8 @@ const UserDetail = ({
             setIsLoading(false)
             window.location.href = response.data.sessionUrl
           } else {
+            router.replace('/successful')
+
             setIsLoading(false)
           }
           // formik.resetForm()
@@ -98,7 +100,7 @@ const UserDetail = ({
 
       bookTicket()
     },
-    [cartItem, voucherCode, pushError]
+    [cartItem, voucherCode, pushError, router]
   )
 
   return (

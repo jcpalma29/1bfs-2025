@@ -11,6 +11,7 @@ import {EVENT_CODE} from '@/config/env'
 import {CartItem, FormStep} from '@/data/types/Booking'
 import {useAppDispatch} from '@/setup/redux/Store'
 import {AxiosError} from 'axios'
+import {useRouter} from 'next/router'
 
 interface SectionProps {
   authToken?: string
@@ -24,6 +25,7 @@ const FormOTP = ({authToken, cartItem, setCurrentStep, voucherCode}: SectionProp
   const dispatch = useAppDispatch()
   const otpInputRef = useRef<HTMLInputElement | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter()
 
   const formik = useFormik({
     initialValues: otpInitialValues,
@@ -71,6 +73,7 @@ const FormOTP = ({authToken, cartItem, setCurrentStep, voucherCode}: SectionProp
             setIsLoading(false)
             window.location.href = response.data.sessionUrl
           } else {
+            router.replace('/successful')
             setIsLoading(false)
           }
           formik.resetForm()
@@ -83,7 +86,7 @@ const FormOTP = ({authToken, cartItem, setCurrentStep, voucherCode}: SectionProp
 
       bookTicket()
     },
-    [cartItem, formik, voucherCode, pushError]
+    [cartItem, formik, voucherCode, pushError, router]
   )
 
   const sendRequestByOTP = useCallback(

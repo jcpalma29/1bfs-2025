@@ -29,6 +29,8 @@ interface PageProps {
 
 export const refCodeNotIncluded = ['EX.DISCOUNT']
 export const acceptedVouchersType = ['amount', 'percentage']
+export const offSummitRefcode = ['PC.OFF.SUMMIT']
+export const workshopRefcode = ['PC.WORKSHOP']
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
     const appData = await DefaulLayoutData()
@@ -66,8 +68,9 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       let usedCapacityPlusQty = 0
       if (product.usedCapacity && product.capacity) {
         usedCapacityPlusQty = product.capacity - product.usedCapacity
+      } else {
+        usedCapacityPlusQty = 1
       }
-
       const cartItem: CartItem = {
         code: product.code,
         name: product.name,
@@ -77,6 +80,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
         capacity: product.capacity,
         usedCapacity: product.usedCapacity,
         isMax: false,
+        isFree: product?.price === 0 && product?.qty === 1 ? true : false,
       }
 
       _cartItems.push(cartItem)
@@ -351,6 +355,14 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     return ''
   }, [cartItems])
 
+  const productIsFree = useMemo(() => {
+    const found = cartItems.find((item) => item.isFree && item.qty === 0)
+    if (found) {
+      return false
+    }
+    return true
+  }, [cartItems])
+
   return (
     <>
       <MetaCustomHead title={headTitle} description={metaDescription} />
@@ -481,7 +493,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                           <Col>
                             <Wizard
                               countries={countries}
-                              productItems={total}
+                              productItems={productIsFree ? 1 : total}
                               cartItem={cartItems}
                               currentStep={currentStep}
                               setCurrentStep={setCurrentStep}
