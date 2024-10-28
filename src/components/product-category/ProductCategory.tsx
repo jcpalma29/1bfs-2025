@@ -55,11 +55,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   const handleDateSelection = useCallback(
     (index: number, dateSelected?: string) => {
       if (dateRange) {
-        if (dateSelected === dateRange[index]) {
-          setSelectedDate(undefined)
-        } else {
-          setSelectedDate(dateRange[index])
-        }
+        setSelectedDate(dateRange[index])
       }
     },
     [dateRange]
@@ -77,11 +73,14 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
     }
   }, [getDateRange, productCategories])
 
-  const bookNow = useCallback((_product: ProductModel) => {
-    let xlink = ''
-    xlink = `${_product.code}-${_product.name?.replaceAll(' ', '-').toLowerCase()}`
-    router.push(`/tickets/${xlink}`)
-  }, [])
+  const bookNow = useCallback(
+    (_product: ProductModel) => {
+      let xlink = ''
+      xlink = `${_product.code}-${_product.name?.replaceAll(' ', '-').toLowerCase()}`
+      router.push(`/tickets/${xlink}`)
+    },
+    [router]
+  )
 
   const categoryContent = useCallback(
     (
@@ -193,7 +192,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
         </Container>
       )
     },
-    [dateRange, handleDateSelection]
+    [dateRange, handleDateSelection, bookNow]
   )
   return (
     <Container fluid className='px-0 bg-white'>
