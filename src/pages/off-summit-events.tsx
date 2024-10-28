@@ -42,14 +42,12 @@ const OffSummitEventsPage = ({appData, productCategories}: PageProps) => {
               </Col>
             </Row>
             <Row>
-              <Container className='mt-4 g-0 flex-grow-1'>
-                <Row>
-                  <Col className='d-flex flex-grow-1'>
-                    <ProductCategory
-                      productCategories={productCategories}
-                      refCodes={OFF_SUMMIT_REF_CODES}
-                    />
-                  </Col>
+              <Container className='mt-4'>
+                <Row className='flex-grow-1'>
+                  <ProductCategory
+                    productCategories={productCategories}
+                    refCodes={OFF_SUMMIT_REF_CODES}
+                  />
                 </Row>
               </Container>
             </Row>

@@ -46,15 +46,17 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   const getDateRange = useCallback(() => {
     const category = productCategories && productCategories[0]
     const dates: string[] = []
-    let currDate = moment(category?.startedAt).utcOffset(UTC_OFFSET).startOf('day')
-    const endDate = moment(category?.endedAt).utcOffset(UTC_OFFSET).startOf('day')
+    if (category?.startedAt && category?.endedAt) {
+      let currDate = moment(category?.startedAt).utcOffset(UTC_OFFSET).startOf('day')
+      const endDate = moment(category?.endedAt).utcOffset(UTC_OFFSET).startOf('day')
 
-    dates.push(currDate.utc().toISOString())
-    while (currDate.diff(endDate, 'd') < 0) {
-      currDate = currDate.add(1, 'd')
       dates.push(currDate.utc().toISOString())
+      while (currDate.diff(endDate, 'd') < 0) {
+        currDate = currDate.add(1, 'd')
+        dates.push(currDate.utc().toISOString())
+      }
+      setDateRange(dates)
     }
-    setDateRange(dates)
   }, [productCategories])
 
   const handleDateSelection = useCallback(
@@ -73,7 +75,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   }, [dateRange, selectedDate])
 
   useEffect(() => {
-    if (productCategories) {
+    if (productCategories && productCategories?.length > 0) {
       getDateRange()
     }
   }, [getDateRange, productCategories])
@@ -95,17 +97,19 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
       _products?: ProductModel[]
     ) => {
       return (
-        <Container className='py-4 px-4 my-5' fluid={'xl'} key={key}>
-          <Row className='mb-0'>
+        <Container className='p-4 my-5' fluid={'xl'} key={key}>
+          <Row className={category?.description ? 'mb-0' : 'mb-4'}>
             <Col>
               <h1 className={` ${monumentExtendedRegular.className} mb-4`}>{category.name}</h1>
             </Col>
           </Row>
-          <Row className='mb-5'>
-            <Col>
-              <h3 className={` ${robotoCondensed.className} mb-4`}>{category?.description}</h3>
-            </Col>
-          </Row>
+          {category.description && (
+            <Row className='mb-5'>
+              <Col>
+                <h3 className={` ${robotoCondensed.className} mb-4`}>{category?.description}</h3>
+              </Col>
+            </Row>
+          )}
           <Row className='mb-5 g-2 mx-auto px-0 d-flex justify-content-start align-items-start flex-grow-1'>
             {dateRange &&
               dateRange.map((_date, i) => {
@@ -208,9 +212,9 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
     [dateRange, handleDateSelection, bookNow, isProductsLoading]
   )
   return (
-    <Container fluid className='px-0 bg-white flex-grow-1'>
+    <Container style={{minHeight: '68vh'}} fluid className='px-0 bg-white '>
       <Row>
-        <Col>
+        <Col className=''>
           {productCategories &&
             productCategories.length > 0 &&
             productCategories.map((_pc, i) => {

@@ -16,6 +16,7 @@ export interface ProductModel {
   capacity?: number
   customFieldValues: CustomFieldModel[]
   isConsumable: boolean
+  refCodes?: string
   locations?: Location[]
   isConvertable: boolean
   isTimeslot: boolean
