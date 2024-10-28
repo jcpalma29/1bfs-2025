@@ -366,7 +366,15 @@
   .bg-technology {
     background-color: var(--solid-bg-technology);
   }
-
+  .product-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    max-height: calc(3 * 1.5 * 14px);
+    height: 90px !important;
+    line-height: 1.5;
+  }
   .currency-txt {
     color: #edececd2;
   }
@@ -378,6 +386,7 @@
     background-color: var(--bg-btn-color) !important;
     color: #fff !important;
     border: none;
+    padding-top: 5px;
     border-radius: 20px !important;
     border-width: 0;
     border-color: transparent !important;
@@ -398,6 +407,10 @@
   }
   .card-bg-economy {
     background: var(--linear-economy-45);
+  }
+
+  .card-bg-default {
+    background: #00232f;
   }
 }
 

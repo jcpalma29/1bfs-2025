@@ -46,15 +46,17 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   const getDateRange = useCallback(() => {
     const category = productCategories && productCategories[0]
     const dates: string[] = []
-    let currDate = moment(category?.startedAt).utcOffset(UTC_OFFSET).startOf('day')
-    const endDate = moment(category?.endedAt).utcOffset(UTC_OFFSET).startOf('day')
+    if (category?.startedAt && category?.endedAt) {
+      let currDate = moment(category?.startedAt).utcOffset(UTC_OFFSET).startOf('day')
+      const endDate = moment(category?.endedAt).utcOffset(UTC_OFFSET).startOf('day')
 
-    dates.push(currDate.utc().toISOString())
-    while (currDate.diff(endDate, 'd') < 0) {
-      currDate = currDate.add(1, 'd')
       dates.push(currDate.utc().toISOString())
+      while (currDate.diff(endDate, 'd') < 0) {
+        currDate = currDate.add(1, 'd')
+        dates.push(currDate.utc().toISOString())
+      }
+      setDateRange(dates)
     }
-    setDateRange(dates)
   }, [productCategories])
 
   const handleDateSelection = useCallback(
@@ -73,7 +75,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   }, [dateRange, selectedDate])
 
   useEffect(() => {
-    if (productCategories) {
+    if (productCategories && productCategories?.length > 0) {
       getDateRange()
     }
   }, [getDateRange, productCategories])
@@ -95,17 +97,19 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
       _products?: ProductModel[]
     ) => {
       return (
-        <Container className='py-4 px-4 my-5' fluid={'xl'} key={key}>
-          <Row className='mb-0'>
+        <Container className='p-4 my-5' fluid={'xl'} key={key}>
+          <Row className={category?.description ? 'mb-0' : 'mb-4'}>
             <Col>
               <h1 className={` ${monumentExtendedRegular.className} mb-4`}>{category.name}</h1>
             </Col>
           </Row>
-          <Row className='mb-5'>
-            <Col>
-              <h3 className={` ${robotoCondensed.className} mb-4`}>{category?.description}</h3>
-            </Col>
-          </Row>
+          {category.description && (
+            <Row className='mb-5'>
+              <Col>
+                <h3 className={` ${robotoCondensed.className} mb-4`}>{category?.description}</h3>
+              </Col>
+            </Row>
+          )}
           <Row className='mb-5 g-2 mx-auto px-0 d-flex justify-content-start align-items-start flex-grow-1'>
             {dateRange &&
               dateRange.map((_date, i) => {
@@ -126,18 +130,18 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                       variant={dateSelected === _date ? 'primary' : 'default'}
                       className={`day-btn mx-1 py-0 px-0 text-left  d-lg-block d-md-block d-sm-block d-xl-block`}
                     >
-                      <Col className=' d-sm-block d-none d-lg-block d-md-block d-xl-block  py-0 d-inline'>
-                        <h6
+                      <Col className=' p-2 d-sm-block d-none d-lg-block d-md-block d-xl-block  d-inline'>
+                        <h3
                           className={`${dateSelected === _date ? 'text-white' : 'text-black'} ${
                             monumentExtendedRegular.className
-                          } mt-1 px-2 mb-1`}
+                          } px-2 mb-0`}
                         >
                           DAY 0{i + 1}
-                        </h6>
+                        </h3>
                         <h6
                           className={`${dateSelected === _date ? 'text-white' : 'text-black '} ${
                             robotoCondensedBold.className
-                          } px-2 mb-2 fs-10px text-uppercase `}
+                          } px-2 mb-0 text-uppercase `}
                         >
                           {moment(_date).utcOffset(UTC_OFFSET).format('dddd, DD MMM')}
                         </h6>
@@ -208,9 +212,9 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
     [dateRange, handleDateSelection, bookNow, isProductsLoading]
   )
   return (
-    <Container fluid className='px-0 bg-white flex-grow-1'>
+    <Container style={{minHeight: '68vh'}} fluid className='px-0 bg-white '>
       <Row>
-        <Col>
+        <Col className=''>
           {productCategories &&
             productCategories.length > 0 &&
             productCategories.map((_pc, i) => {
