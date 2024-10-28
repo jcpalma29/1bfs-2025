@@ -21,6 +21,8 @@ export interface ProductModel {
   customFieldValues: CustomFieldCreateValue[]
   productCategory: productCategory
   refCodes: string
+  capacity?: number | null
+  usedCapacity?: number | null
 }
 export type ProductTicketType = 'card' | 'e-ticket' | 'sticker' | 'bundle'
 
