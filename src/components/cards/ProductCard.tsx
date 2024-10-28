@@ -185,9 +185,11 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
           <Col
             className={`card-bg-${product?.slug?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
           >
-            <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
-              {product?.slug?.toLocaleLowerCase()}
-            </span>
+            {product?.locations && product?.locations?.length > 0 && (
+              <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
+                {product.locations[0].slug}
+              </span>
+            )}
             <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
               Capacity {product?.capacity || 0}
             </span>
