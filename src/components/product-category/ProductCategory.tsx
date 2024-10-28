@@ -20,8 +20,10 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
 
   const [dateRange, setDateRange] = useState<string[] | null>()
   const [filteredProducts, setFilteredProducts] = useState<ProductModel[]>([])
+  const [isProductsLoading, setProductsLoading] = useState<boolean>(false)
 
   const filterProductsByDate = useCallback(async () => {
+    setProductsLoading(true)
     try {
       const productCategories = await GetProductsGroupByCategory({
         filters: {refCodes, day: selectedDate},
@@ -29,7 +31,10 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
       if (productCategories && productCategories?.length > 0) {
         setFilteredProducts(productCategories[0].products)
       }
-    } catch (error) {}
+    } catch (error) {
+    } finally {
+      setProductsLoading(false)
+    }
   }, [refCodes, selectedDate])
 
   useEffect(() => {
@@ -165,37 +170,45 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                 )
               })}
           </Row>
-          <Row className='mb-5 g-3 mx-auto px-0 d-flex justify-content-start align-items-start '>
-            {_products &&
-              _products?.length > 0 &&
-              _products.map((_p, i) => {
-                return (
-                  <Col
-                    xl={3}
-                    sm={6}
-                    xs={12}
-                    md={6}
-                    lg={4}
-                    key={i}
-                    className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-0'
-                  >
-                    <ProductCard
-                      product={_p}
-                      onBookProduct={() => {
-                        bookNow(_p)
-                      }}
-                    />
-                  </Col>
-                )
-              })}
-          </Row>
+          {isProductsLoading ? (
+            <Row>
+              <Col className='justify-content-center d-flex'>
+                <h1 className='circle-loader text-primary' />
+              </Col>
+            </Row>
+          ) : (
+            <Row className='mb-5 g-3 mx-auto px-0 d-flex justify-content-start align-items-start '>
+              {_products &&
+                _products?.length > 0 &&
+                _products.map((_p, i) => {
+                  return (
+                    <Col
+                      xl={3}
+                      sm={6}
+                      xs={12}
+                      md={6}
+                      lg={4}
+                      key={i}
+                      className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-0'
+                    >
+                      <ProductCard
+                        product={_p}
+                        onBookProduct={() => {
+                          bookNow(_p)
+                        }}
+                      />
+                    </Col>
+                  )
+                })}
+            </Row>
+          )}
         </Container>
       )
     },
-    [dateRange, handleDateSelection, bookNow]
+    [dateRange, handleDateSelection, bookNow, isProductsLoading]
   )
   return (
-    <Container fluid className='px-0 bg-white'>
+    <Container fluid className='px-0 bg-white flex-grow-1'>
       <Row>
         <Col>
           {productCategories &&
