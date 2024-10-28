@@ -246,7 +246,7 @@ const Footer = ({appData}: FooterProps) => {
 
                     <Stack
                       direction='horizontal'
-                      gap={4}
+                      gap={2}
                       className='d-flex justify-content-center mt-3'
                     >
                       {appData?.config?.FACEBOOK_LINK && (
