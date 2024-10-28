@@ -130,18 +130,18 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                       variant={dateSelected === _date ? 'primary' : 'default'}
                       className={`day-btn mx-1 py-0 px-0 text-left  d-lg-block d-md-block d-sm-block d-xl-block`}
                     >
-                      <Col className=' d-sm-block d-none d-lg-block d-md-block d-xl-block  py-0 d-inline'>
-                        <h6
+                      <Col className=' p-2 d-sm-block d-none d-lg-block d-md-block d-xl-block  d-inline'>
+                        <h3
                           className={`${dateSelected === _date ? 'text-white' : 'text-black'} ${
                             monumentExtendedRegular.className
-                          } mt-1 px-2 mb-1`}
+                          } px-2 mb-0`}
                         >
                           DAY 0{i + 1}
-                        </h6>
+                        </h3>
                         <h6
                           className={`${dateSelected === _date ? 'text-white' : 'text-black '} ${
                             robotoCondensedBold.className
-                          } px-2 mb-2 fs-10px text-uppercase `}
+                          } px-2 mb-0 text-uppercase `}
                         >
                           {moment(_date).utcOffset(UTC_OFFSET).format('dddd, DD MMM')}
                         </h6>

@@ -193,7 +193,9 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
       <Container className={`mx-0 gx-0 px-0  card-product-track`}>
         <Row className='p-0 g-0'>
           <Col
-            className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
+            className={`${
+              backgroundColor ? `card-bg-${backgroundColor?.toLowerCase()}` : `card-bg-default`
+            } px-3 py-2 justify-content-between d-flex `}
           >
             {product?.locations && product?.locations?.length > 0 && (
               <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
@@ -201,9 +203,16 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
               </span>
             )}
             {product.capacity && product.capacity > 0 && (
-              <span className={`text-capitalize text-white ${robotoCondensed.className}`}>
-                CAPACITY {product?.capacity}
-              </span>
+              <div className='d-flex flex-row justify-content-center align-items-center'>
+                <span
+                  className={`text-capitalize me-1 fs-14px text-center text-white ${robotoCondensed.className}`}
+                >
+                  CAPACITY
+                </span>
+                <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
+                  {product?.capacity}
+                </span>
+              </div>
             )}
           </Col>
         </Row>
