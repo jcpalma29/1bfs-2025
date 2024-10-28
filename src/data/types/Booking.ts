@@ -7,6 +7,7 @@ export interface CartItem {
   capacity: number | null | undefined
   usedCapacity: number | null | undefined
   isMax?: boolean
+  isFree?: boolean
 }
 
 export enum FormStep {
