@@ -149,7 +149,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         <Row className='mt-4 mt-lg-3 mt-xl-3 mt-md-3 mt-sm-3'>
           <Col>
             <span
-              className={`px-0 text-black fs-14px overflow-hidden ${robotoCondensed.className}`}
+              className={`px-0 text-black product-description fs-14px overflow-hidden ${robotoCondensed.className}`}
             >
               {product?.description}
             </span>
