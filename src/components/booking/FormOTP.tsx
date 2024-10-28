@@ -10,6 +10,7 @@ import {actions} from '@/redux/AuthRedux'
 import {EVENT_CODE} from '@/config/env'
 import {CartItem, FormStep} from '@/data/types/Booking'
 import {useAppDispatch} from '@/setup/redux/Store'
+import {AxiosError} from 'axios'
 
 interface SectionProps {
   authToken?: string
@@ -73,14 +74,16 @@ const FormOTP = ({authToken, cartItem, setCurrentStep, voucherCode}: SectionProp
             setIsLoading(false)
           }
           formik.resetForm()
-        } catch (error) {
+        } catch (error: any) {
           setIsLoading(false)
+          const responseError: AxiosError<unknown> = error
+          pushError(responseError)
         }
       }
 
       bookTicket()
     },
-    [cartItem, formik, voucherCode]
+    [cartItem, formik, voucherCode, pushError]
   )
 
   const sendRequestByOTP = useCallback(
