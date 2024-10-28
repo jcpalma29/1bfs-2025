@@ -59,8 +59,14 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
                 className={`h-25px px-2 w-150px  py-0 align-items-center justify-content-end d-flex  bg-${product?.slug?.toLowerCase()}`}
               >
                 <div className='d-flex flex-row align-items-center '>
-                  <span className='me-1 currency-txt fs-10px mt-1'>AED</span>
-                  <h6 className='mb-0 fs-16px text-white'>{product?.price}</h6>
+                  {product.price && product.price > 0 ? (
+                    <>
+                      <span className='me-1 currency-txt fs-10px mt-1'>AED</span>
+                      <h6 className='mb-0 fs-16px text-white'>{product?.price}</h6>
+                    </>
+                  ) : (
+                    <h6 className='mb-0 fs-16px text-white'>Free</h6>
+                  )}
                 </div>
               </Col>
             </Row>
@@ -106,14 +112,14 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
             xl={8}
             lg={8}
             md={8}
-            sm={8}
+            sm={9}
             xs={10}
-            className='px-xl-3  px-lg-0 px-md-2 px-sm-4 px-3 mx-0 py-1'
+            className='px-xl-3  px-lg-0 px-md-2 px-sm-3 px-3 mx-0 py-1'
           >
             <Row>
               <Col style={{}} className='h-25px px-4 px-lg-0 px-md-1 px-sm-2 px-xl-0 py-3 '>
                 <span
-                  className={`px-2 px-lg-0 px-md-0 px-xl-0 px-sm-1 host-txt ${robotoCondensed.className}`}
+                  className={`px-2 px-lg-0 px-md-0 px-xl-0 px-sm-2 host-txt ${robotoCondensed.className}`}
                 >
                   {hostName}
                 </span>
@@ -122,7 +128,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
             <Row>
               <Col className='h-45px d-inline px-4 px-lg-0 px-md-1 px-sm-2 px-xl-0 py-2 '>
                 <span
-                  className={`px-2 px-lg-0 px-md-0 px-xl-0 px-sm-1 fs-16px d-block ${robotoCondensedBold.className}`}
+                  className={`px-2 px-lg-0 px-md-0 px-xl-0 px-sm-2 fs-16px d-block ${robotoCondensedBold.className}`}
                 >
                   {product?.name}
                 </span>
@@ -131,7 +137,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
           </Col>
         </Row>
         <Row className='mt-3 mt-lg-3 mt-xl-3 mt-md-3 mt-sm-3'>
-          <Col className=''>
+          <Col>
             <span
               className={`px-0 text-black fs-12px overflow-hidden ${robotoCondensed.className}`}
             >
@@ -179,12 +185,16 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
           <Col
             className={`card-bg-${product?.slug?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
           >
-            <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
-              {product?.slug?.toLocaleLowerCase()}
-            </span>
-            <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
-              Capacity {product?.capacity}
-            </span>
+            {product?.locations && product?.locations?.length > 0 && (
+              <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
+                {product.locations[0].slug}
+              </span>
+            )}
+            {product.capacity && product.capacity > 0 && (
+              <span className={`text-capitalize text-white ${robotoCondensed.className}`}>
+                CAPACITY {product?.capacity}
+              </span>
+            )}
           </Col>
         </Row>
       </Container>
