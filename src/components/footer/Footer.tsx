@@ -137,7 +137,7 @@ const Footer = ({appData}: FooterProps) => {
                       WORKSHOPS
                     </Link>
                     <Link
-                      href='/off-summit'
+                      href='/off-summit-events'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Off-Summit Events'
                     >
