@@ -20,8 +20,10 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
 
   const [dateRange, setDateRange] = useState<string[] | null>()
   const [filteredProducts, setFilteredProducts] = useState<ProductModel[]>([])
+  const [isProductsLoading, setProductsLoading] = useState<boolean>(false)
 
   const filterProductsByDate = useCallback(async () => {
+    setProductsLoading(true)
     try {
       const productCategories = await GetProductsGroupByCategory({
         filters: {refCodes, day: selectedDate},
@@ -29,7 +31,10 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
       if (productCategories && productCategories?.length > 0) {
         setFilteredProducts(productCategories[0].products)
       }
-    } catch (error) {}
+    } catch (error) {
+    } finally {
+      setProductsLoading(false)
+    }
   }, [refCodes, selectedDate])
 
   useEffect(() => {
@@ -53,13 +58,9 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   }, [productCategories])
 
   const handleDateSelection = useCallback(
-    (index: number, dateSelected?: string) => {
+    (index: number) => {
       if (dateRange) {
-        if (dateSelected === dateRange[index]) {
-          setSelectedDate(undefined)
-        } else {
-          setSelectedDate(dateRange[index])
-        }
+        setSelectedDate(dateRange[index])
       }
     },
     [dateRange]
@@ -77,11 +78,14 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
     }
   }, [getDateRange, productCategories])
 
-  const bookNow = useCallback((_product: ProductModel) => {
-    let xlink = ''
-    xlink = `${_product.code}-${_product.slug?.replaceAll(' ', '-').toLowerCase()}`
-    router.push(`/tickets/${xlink}`)
-  }, [])
+  const bookNow = useCallback(
+    (_product: ProductModel) => {
+      let xlink = ''
+      xlink = `${_product.code}-${_product.name?.replaceAll(' ', '-').toLowerCase()}`
+      router.push(`/tickets/${xlink}`)
+    },
+    [router]
+  )
 
   const categoryContent = useCallback(
     (
@@ -113,11 +117,11 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                     sm={3}
                     xs={2}
                     xl={2}
-                    className={i !== 0 ? 'day-tabs' : 'none'}
+                    className={i !== 0 ? 'day-tabs' : ''}
                   >
                     <Button
                       size='sm'
-                      onClick={() => handleDateSelection(i, dateSelected)}
+                      onClick={() => handleDateSelection(i)}
                       color='default'
                       variant={dateSelected === _date ? 'primary' : 'default'}
                       className={`day-btn mx-1 py-0 px-0 text-left  d-lg-block d-md-block d-sm-block d-xl-block`}
@@ -166,37 +170,45 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                 )
               })}
           </Row>
-          <Row className='mb-5 g-3 mx-auto px-0 d-flex '>
-            {_products &&
-              _products?.length > 0 &&
-              _products.map((_p, i) => {
-                return (
-                  <Col
-                    xl={3}
-                    sm={6}
-                    xs={12}
-                    md={6}
-                    lg={4}
-                    key={i}
-                    className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-auto'
-                  >
-                    <ProductCard
-                      product={_p}
-                      onBookProduct={() => {
-                        bookNow(_p)
-                      }}
-                    />
-                  </Col>
-                )
-              })}
-          </Row>
+          {isProductsLoading ? (
+            <Row>
+              <Col className='justify-content-center d-flex'>
+                <h1 className='circle-loader text-primary' />
+              </Col>
+            </Row>
+          ) : (
+            <Row className='mb-5 g-3 mx-auto px-0 d-flex justify-content-start align-items-start '>
+              {_products &&
+                _products?.length > 0 &&
+                _products.map((_p, i) => {
+                  return (
+                    <Col
+                      xl={3}
+                      sm={6}
+                      xs={12}
+                      md={6}
+                      lg={4}
+                      key={i}
+                      className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-0'
+                    >
+                      <ProductCard
+                        product={_p}
+                        onBookProduct={() => {
+                          bookNow(_p)
+                        }}
+                      />
+                    </Col>
+                  )
+                })}
+            </Row>
+          )}
         </Container>
       )
     },
-    [dateRange, handleDateSelection]
+    [dateRange, handleDateSelection, bookNow, isProductsLoading]
   )
   return (
-    <Container fluid className='px-0 bg-white'>
+    <Container fluid className='px-0 bg-white flex-grow-1'>
       <Row>
         <Col>
           {productCategories &&
