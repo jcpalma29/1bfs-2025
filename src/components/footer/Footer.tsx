@@ -64,29 +64,19 @@ const Footer = ({appData}: FooterProps) => {
 
   return (
     <Container fluid className='footer-bg'>
-      <Row className='pt-5 mb-3 text-center'>
+      <Row className='pt-5 mb-3'>
         <Col>
           <Container>
             <Row>
-              <Col
-                md={12}
-                lg={3}
-                xl={3}
-                className='text-lg-start text-xl-start text-center p-0 pb-5 pb-xl-0 pb-lg-0 ps-0'
-              >
-                <Link aria-label='1 Billion Followers Summit' href='/' className='text-start '>
-                  <KTSVG path='/static/icons/logo.svg' svgClassName='w-150px' />
-                </Link>
-              </Col>
-              <Col lg={9} xl={9}>
-                <Row className='text-center'>
+              <Col>
+                <Row>
                   <Col
                     xs={6}
                     sm={6}
                     md={4}
                     lg={4}
                     xl={4}
-                    className='d-flex flex-column p-0 text-start text-lg-start text-xl-start text-md-start'
+                    className='d-flex flex-column p-0 text-center'
                   >
                     <Link
                       href='/sponsors'
@@ -116,6 +106,13 @@ const Footer = ({appData}: FooterProps) => {
                     >
                       1B PITCHES
                     </Link>
+                    <Link
+                      href='/faq'
+                      className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                      aria-label='Faqs'
+                    >
+                      FAQS
+                    </Link>
                   </Col>
                   <Col
                     xs={6}
@@ -123,7 +120,7 @@ const Footer = ({appData}: FooterProps) => {
                     md={4}
                     lg={4}
                     xl={4}
-                    className='d-flex flex-column p-0 text-start text-lg-start text-xl-start text-md-start py-0'
+                    className='d-flex flex-column p-0 text-center'
                   >
                     <Link
                       href='/agenda'
@@ -153,6 +150,13 @@ const Footer = ({appData}: FooterProps) => {
                     >
                       NEWS
                     </Link>
+                    <Link
+                      href='/portal/login'
+                      className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                      aria-label='Log In'
+                    >
+                      LOG IN
+                    </Link>
                   </Col>
                   <Col
                     xs={6}
@@ -160,7 +164,7 @@ const Footer = ({appData}: FooterProps) => {
                     md={4}
                     lg={4}
                     xl={4}
-                    className='d-flex flex-column p-0 text-start text-lg-start text-xl-start text-md-start pt-5 pt-xl-0 pt-lg-0 pt-md-0'
+                    className='flex-column p-0 text-center d-none d-lg-flex d-xl-flex d-md-flex'
                   >
                     <Link
                       href='/faq'
@@ -178,146 +182,163 @@ const Footer = ({appData}: FooterProps) => {
                     </Link>
                   </Col>
                 </Row>
-              </Col>
-            </Row>
-            <Row className='my-5'>
-              <Col md={6} lg={6} xl={6} className='p-0 text-center pb-5 pb-xl-0 pb-lg-0 pb-md-0'>
-                <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
-                  CONTACT & FOLLOW
-                </p>
-                <Link
-                  href='mailto:Hello@1billionsummit.com'
-                  className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                  aria-label='Hello@1billionsummit.com'
-                >
-                  Hello@1billionsummit.com
-                </Link>
-
-                <Stack
-                  direction='horizontal'
-                  gap={2}
-                  className='d-flex justify-content-center mt-3'
-                >
-                  {appData?.config?.FACEBOOK_LINK && (
-                    <Link
-                      href={appData?.config.FACEBOOK_LINK}
-                      rel='noopener noreferrer'
-                      target='_blank'
-                      aria-label='1 Billion Followers Summit Facebook Profile'
-                    >
-                      <KTSVG path='/static/images/icons/socialMedia/fb.svg' />
-                    </Link>
-                  )}
-
-                  {appData?.config?.INSTAGRAM_LINK && (
-                    <Link
-                      href={appData?.config.INSTAGRAM_LINK}
-                      rel='noopener noreferrer'
-                      target='_blank'
-                      aria-label='1 Billion Followers Summit Instagram Profile'
-                    >
-                      <KTSVG path='/static/images/icons/socialMedia/instagram.svg' />
-                    </Link>
-                  )}
-
-                  {appData?.config?.TWITTER_LINK && (
-                    <Link
-                      href={appData?.config.TWITTER_LINK}
-                      rel='noopener noreferrer'
-                      target='_blank'
-                      aria-label='1 Billion Followers Summit Twitter Profile'
-                    >
-                      <KTSVG path='/static/images/icons/socialMedia/twitter.svg' />
-                    </Link>
-                  )}
-
-                  {appData?.config?.TIKTOK_LINK && (
-                    <Link
-                      href={appData?.config.TIKTOK_LINK}
-                      rel='noopener noreferrer'
-                      target='_blank'
-                      aria-label='1 Billion Followers Summit Tiktok Profile'
-                    >
-                      <KTSVG path='/static/images/icons/socialMedia/tiktok.svg' />
-                    </Link>
-                  )}
-
-                  {appData?.config?.LINKEDIN_LINK && (
-                    <Link
-                      href={appData?.config.LINKEDIN_LINK}
-                      rel='noopener noreferrer'
-                      target='_blank'
-                      aria-label='1 Billion Followers Summit LinkedIn Profile'
-                    >
-                      <KTSVG path='/static/images/icons/socialMedia/linkedIn.svg' />
-                    </Link>
-                  )}
-
-                  {appData?.config?.YOUTUBE_LINK && (
-                    <Link
-                      href={appData?.config.YOUTUBE_LINK}
-                      rel='noopener noreferrer'
-                      target='_blank'
-                      aria-label='1 Billion Followers Summit YouTube Channel'
-                    >
-                      <KTSVG path='/static/images/icons/socialMedia/youtube.svg' />
-                    </Link>
-                  )}
-                </Stack>
-                <Container className='text-start ps-0 pt-3 d-none d-lg-none d-xl-none d-md-inline'>
-                  <Link
-                    href='https://solaax.com'
-                    target='_blank'
-                    className='p-0'
-                    aria-label='SolaaX - Event Platform Solution an Experience to Remember'
+                <Row className='pt-5'>
+                  <Col
+                    xs={12}
+                    sm={12}
+                    md={4}
+                    lg={4}
+                    xl={4}
+                    className='d-flex flex-column p-0 text-center p-0 pb-5 pb-xl-0 pb-lg-0 ps-0'
                   >
-                    <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />
-                  </Link>
-                </Container>
-              </Col>
-              <Col md={6} lg={6} xl={6} className='d-flex flex-column text-center p-0'>
-                <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
-                  STAY UP TO DATE
-                </p>
-                <p className={`text-white ${robotoCondensed.className}`}>
-                  SUBSCRIBE TO OUR NEWSLETTER
-                </p>
-
-                <Stack direction='vertical' gap={2} className='d-flex align-items-center'>
-                  <TextInput
-                    style={{
-                      borderRadius: 25,
-                      width: 220,
-                      height: 40,
-                    }}
-                    className={`${robotoCondensed.className}`}
-                    inputClassName='py-2 border-0'
-                    value={email}
-                    noMargin
-                    placeholder='Enter your email'
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={isLoading}
-                  />
-                  <Button
-                    style={{
-                      borderRadius: 25,
-                      borderColor: 'white',
-                      backgroundColor: 'transparent',
-                      width: 220,
-                    }}
-                    className={`${monumentExtendedRegular.className} text-white`}
-                    onClick={onPressSubscribe}
-                    disabled={validateEmail}
-                    aria-label='Subcribe to 1 Billion Newsletter'
+                    <Link aria-label='1 Billion Followers Summit' href='/'>
+                      <KTSVG path='/static/icons/logo.svg' svgClassName='w-150px' />
+                    </Link>
+                  </Col>
+                  <Col
+                    xs={12}
+                    sm={12}
+                    md={4}
+                    lg={4}
+                    xl={4}
+                    className='d-flex flex-column p-0 text-center pb-5 pb-xl-0 pb-lg-0 pb-md-0'
                   >
-                    {isLoading && (
-                      <span className='pe-1'>
-                        <Spinner animation='border' size='sm' />
-                      </span>
-                    )}
-                    <span className='py-0 my-0'>SUBMIT</span>
-                  </Button>
-                </Stack>
+                    <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
+                      CONTACT & FOLLOW
+                    </p>
+                    <Link
+                      href='mailto:Hello@1billionsummit.com'
+                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                      aria-label='Hello@1billionsummit.com'
+                    >
+                      Hello@1billionsummit.com
+                    </Link>
+
+                    <Stack
+                      direction='horizontal'
+                      gap={2}
+                      className='d-flex justify-content-center mt-3'
+                    >
+                      {appData?.config?.FACEBOOK_LINK && (
+                        <Link
+                          href={appData?.config.FACEBOOK_LINK}
+                          rel='noopener noreferrer'
+                          target='_blank'
+                          aria-label='1 Billion Followers Summit Facebook Profile'
+                        >
+                          <KTSVG path='/static/images/icons/socialMedia/fb.svg' />
+                        </Link>
+                      )}
+
+                      {appData?.config?.INSTAGRAM_LINK && (
+                        <Link
+                          href={appData?.config.INSTAGRAM_LINK}
+                          rel='noopener noreferrer'
+                          target='_blank'
+                          aria-label='1 Billion Followers Summit Instagram Profile'
+                        >
+                          <KTSVG path='/static/images/icons/socialMedia/instagram.svg' />
+                        </Link>
+                      )}
+
+                      {appData?.config?.TWITTER_LINK && (
+                        <Link
+                          href={appData?.config.TWITTER_LINK}
+                          rel='noopener noreferrer'
+                          target='_blank'
+                          aria-label='1 Billion Followers Summit Twitter Profile'
+                        >
+                          <KTSVG path='/static/images/icons/socialMedia/twitter.svg' />
+                        </Link>
+                      )}
+
+                      {appData?.config?.TIKTOK_LINK && (
+                        <Link
+                          href={appData?.config.TIKTOK_LINK}
+                          rel='noopener noreferrer'
+                          target='_blank'
+                          aria-label='1 Billion Followers Summit Tiktok Profile'
+                        >
+                          <KTSVG path='/static/images/icons/socialMedia/tiktok.svg' />
+                        </Link>
+                      )}
+
+                      {appData?.config?.LINKEDIN_LINK && (
+                        <Link
+                          href={appData?.config.LINKEDIN_LINK}
+                          rel='noopener noreferrer'
+                          target='_blank'
+                          aria-label='1 Billion Followers Summit LinkedIn Profile'
+                        >
+                          <KTSVG path='/static/images/icons/socialMedia/linkedIn.svg' />
+                        </Link>
+                      )}
+
+                      {appData?.config?.YOUTUBE_LINK && (
+                        <Link
+                          href={appData?.config.YOUTUBE_LINK}
+                          rel='noopener noreferrer'
+                          target='_blank'
+                          aria-label='1 Billion Followers Summit YouTube Channel'
+                        >
+                          <KTSVG path='/static/images/icons/socialMedia/youtube.svg' />
+                        </Link>
+                      )}
+                    </Stack>
+                  </Col>
+
+                  <Col
+                    xs={12}
+                    sm={12}
+                    md={4}
+                    lg={4}
+                    xl={4}
+                    className='d-flex flex-column text-center p-0'
+                  >
+                    <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
+                      STAY UP TO DATE
+                    </p>
+                    <p className={`text-white ${robotoCondensed.className}`}>
+                      SUBSCRIBE TO OUR NEWSLETTER
+                    </p>
+
+                    <Stack direction='vertical' gap={2} className='d-flex align-items-center'>
+                      <TextInput
+                        style={{
+                          borderRadius: 25,
+                          width: 220,
+                          height: 40,
+                        }}
+                        className={`${robotoCondensed.className}`}
+                        inputClassName='py-2 border-0'
+                        value={email}
+                        noMargin
+                        placeholder='Enter your email'
+                        onChange={(e) => setEmail(e.target.value)}
+                        disabled={isLoading}
+                      />
+                      <Button
+                        style={{
+                          borderRadius: 25,
+                          borderColor: 'white',
+                          backgroundColor: 'transparent',
+                          width: 220,
+                        }}
+                        className={`${monumentExtendedRegular.className} text-white`}
+                        onClick={onPressSubscribe}
+                        disabled={validateEmail}
+                        aria-label='Subcribe to 1 Billion Newsletter'
+                      >
+                        {isLoading && (
+                          <span className='pe-1'>
+                            <Spinner animation='border' size='sm' />
+                          </span>
+                        )}
+                        <span className='py-0 my-0'>SUBMIT</span>
+                      </Button>
+                    </Stack>
+                  </Col>
+                </Row>
               </Col>
             </Row>
           </Container>
@@ -328,7 +349,7 @@ const Footer = ({appData}: FooterProps) => {
           <Link
             href='https://solaax.com'
             target='_blank'
-            className='p-0 d-md-none d-lg-inline d-xl-inline'
+            className='p-0'
             aria-label='SolaaX - Event Platform Solution an Experience to Remember'
           >
             <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />
