@@ -53,7 +53,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   }, [productCategories])
 
   const handleDateSelection = useCallback(
-    (index: number, dateSelected?: string) => {
+    (index: number) => {
       if (dateRange) {
         setSelectedDate(dateRange[index])
       }
@@ -116,7 +116,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                   >
                     <Button
                       size='sm'
-                      onClick={() => handleDateSelection(i, dateSelected)}
+                      onClick={() => handleDateSelection(i)}
                       color='default'
                       variant={dateSelected === _date ? 'primary' : 'default'}
                       className={`day-btn mx-1 py-0 px-0 text-left  d-lg-block d-md-block d-sm-block d-xl-block`}
