@@ -59,8 +59,14 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
                 className={`h-25px px-2 w-150px  py-0 align-items-center justify-content-end d-flex  bg-${product?.slug?.toLowerCase()}`}
               >
                 <div className='d-flex flex-row align-items-center '>
-                  <span className='me-1 currency-txt fs-10px mt-1'>AED</span>
-                  <h6 className='mb-0 fs-16px text-white'>{product?.price}</h6>
+                  {product.price && product.price > 0 ? (
+                    <>
+                      <span className='me-1 currency-txt fs-10px mt-1'>AED</span>
+                      <h6 className='mb-0 fs-16px text-white'>{product?.price}</h6>
+                    </>
+                  ) : (
+                    <h6 className='mb-0 fs-16px text-white'>Free</h6>
+                  )}
                 </div>
               </Col>
             </Row>
@@ -183,7 +189,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
               {product?.slug?.toLocaleLowerCase()}
             </span>
             <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
-              Capacity {product?.capacity}
+              Capacity {product?.capacity || 0}
             </span>
           </Col>
         </Row>

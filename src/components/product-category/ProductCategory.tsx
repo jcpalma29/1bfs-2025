@@ -79,7 +79,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
 
   const bookNow = useCallback((_product: ProductModel) => {
     let xlink = ''
-    xlink = `${_product.code}-${_product.slug?.replaceAll(' ', '-').toLowerCase()}`
+    xlink = `${_product.code}-${_product.name?.replaceAll(' ', '-').toLowerCase()}`
     router.push(`/tickets/${xlink}`)
   }, [])
 
@@ -113,7 +113,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                     sm={3}
                     xs={2}
                     xl={2}
-                    className={i !== 0 ? 'day-tabs' : 'none'}
+                    className={i !== 0 ? 'day-tabs' : ''}
                   >
                     <Button
                       size='sm'
@@ -166,7 +166,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                 )
               })}
           </Row>
-          <Row className='mb-5 g-3 mx-auto px-0 d-flex '>
+          <Row className='mb-5 g-3 mx-auto px-0 d-flex justify-content-start align-items-start '>
             {_products &&
               _products?.length > 0 &&
               _products.map((_p, i) => {
@@ -178,7 +178,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                     md={6}
                     lg={4}
                     key={i}
-                    className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-auto'
+                    className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-0'
                   >
                     <ProductCard
                       product={_p}
