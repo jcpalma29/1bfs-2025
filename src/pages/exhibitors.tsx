@@ -24,7 +24,7 @@ export const getServerSideProps = async () => {
 
 export default function Exhibitors({appData}: PageProps) {
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/bg-exhibit.png?auto=format`
+    return `${PUBLIC_FILE_URL}/bg-exhibit.png?fit=cover&w=360&h=130&auto=format`
   }, [])
   return (
     <>
@@ -34,7 +34,7 @@ export default function Exhibitors({appData}: PageProps) {
         ogImage={imageUrl}
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src={imageUrl}>
+        <ContainerWrapper height='85vh' src={'bg-exhibit.png'}>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

@@ -24,7 +24,7 @@ export const getServerSideProps = async () => {
 
 export default function OneBPitches({appData}: PageProps) {
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/bg-1b-pitches.png?auto=format`
+    return `${PUBLIC_FILE_URL}/bg-1b-pitches.png?fit=cover&w=360&h=130&auto=format`
   }, [])
   return (
     <>
@@ -37,7 +37,7 @@ export default function OneBPitches({appData}: PageProps) {
                   to top influencers, industry leaders, and potential investors.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src={imageUrl}>
+        <ContainerWrapper height='85vh' src={'bg-1b-pitches.png'}>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

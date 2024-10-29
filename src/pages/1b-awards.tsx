@@ -24,7 +24,7 @@ export const getServerSideProps = async () => {
 
 export default function Awards({appData}: PageProps) {
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?auto=format`
+    return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
   }, [])
   return (
     <>
@@ -36,7 +36,7 @@ export default function Awards({appData}: PageProps) {
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src={imageUrl} type='1b-awards'>
+        <ContainerWrapper height='85vh' src={'bg-1m-dollar.jpg'}>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

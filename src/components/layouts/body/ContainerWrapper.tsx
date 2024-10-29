@@ -11,7 +11,6 @@ interface ContainerWrapperProps {
   className?: string
   isVideo?: boolean
   src?: string
-  type?: string
   thumbnail?: string
 }
 
@@ -21,8 +20,10 @@ export const ContainerWrapper = ({
   isVideo,
   src,
   thumbnail,
-  type,
 }: ContainerWrapperProps) => {
+  const imageUrl = useMemo(() => {
+    return `${PUBLIC_FILE_URL}/${src}?auto=format`
+  }, [src])
   return (
     <Container fluid className='p-0 '>
       <Row>
@@ -32,8 +33,8 @@ export const ContainerWrapper = ({
           ) : src ? (
             <div
               style={{
-                backgroundImage: `url(${src})`,
-                backgroundPosition: type === '1b-awards' ? 'bottom' : '',
+                backgroundImage: `url(${imageUrl})`,
+                backgroundPosition: src === 'bg-1m-dollar.jpg' ? 'bottom' : '',
               }}
               className='bg-image'
             />
