@@ -87,6 +87,7 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
                         src={imgCel.data.src}
                         className={`img-fluid ${isNews ? 'mb-3' : ''}`}
                         alt=''
+                        fluid
                       />
                     )
                   }

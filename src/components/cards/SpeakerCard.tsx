@@ -1,6 +1,7 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {Speaker} from '@/data/types/Speaker'
 import {monumentExtendedBold, robotoCondensed} from '@/utils/Fonts'
+import Image from 'next/image'
 import React, {useMemo} from 'react'
 import {Card, Col, Container, Row} from 'react-bootstrap'
 
@@ -11,8 +12,9 @@ interface SpeakerProps {
 const SpeakerCard = ({speaker}: SpeakerProps) => {
   const imageUrl = useMemo(() => {
     if (speaker?.photo) {
-      return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}?fit=crop&w=278&h=280&ar=278:280`
+      return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}?fit=crop&w=278&h=280&ar=278:280&auto=format`
     }
+    return ''
   }, [speaker?.photo])
 
   const followersTag = useMemo(() => {
@@ -43,11 +45,13 @@ const SpeakerCard = ({speaker}: SpeakerProps) => {
             <Container className='px-0 p-0 d-flex speaker-img-container'>
               <Row className='px-0 d-flex flex-grow-1'>
                 <Col className='d-flex flex-1 justify-content-end align-items-end'>
-                  <Card.Img
-                    variant='top'
+                  <Image
                     src={imageUrl}
                     height={280}
+                    width={280}
+                    className='img-fluid card-img-top'
                     alt={`${speaker?.firstName} ${speaker?.lastName}`}
+                    loading='lazy'
                   />
 
                   {followersTag ? (
