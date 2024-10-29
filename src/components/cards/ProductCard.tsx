@@ -142,7 +142,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
             md={imageUrl ? 8 : 12}
             sm={imageUrl ? 9 : 12}
             xs={imageUrl ? 9 : 12}
-            className='px-xl-2 px-lg-0 px-md-2 px-sm-2 px-1 mx-0 py-1'
+            className='px-xl-2 px-lg-2 px-md-2 px-sm-2 px-1 mx-0 py-1'
           >
             <Row>
               <Col
@@ -186,7 +186,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
             </span>
           </Col>
         </Row>
-        {product?.locations && product?.locations?.length > 0 && (
+        {product?.locations && product?.locations?.length > 0 ? (
           <Row className='py-0 g-0 mx-auto'>
             <Col xl={1} sm={1} xs={1} lg={1} md={1}>
               <KTSVG path='/static/icons/location.svg' />
@@ -197,10 +197,11 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
               </span>
             </Col>
           </Row>
+        ) : (
+          <Row className='py-0 g-0 mx-auto' style={{height: '24px'}}></Row>
         )}
-
         <Row>
-          <Col className='d-flex justify-content-center  py-4'>
+          <Col className='d-flex justify-content-center py-4'>
             {isShowBookNow && (
               <Button className='product-booking px-2' size='sm' onClick={onBookProduct}>
                 <span
