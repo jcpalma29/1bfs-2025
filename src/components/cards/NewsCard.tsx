@@ -16,7 +16,7 @@ const NewsCard = ({news}: SpeakerProps) => {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/${
       news?.thumbnail ? news?.thumbnail.slug : '1bfs-default.png'
-    }?fit=crop&w=280&h=200`
+    }?fit=crop&w=280&h=200&auto=format`
   }, [news?.thumbnail])
 
   const onClickCard = (news: News) => {
