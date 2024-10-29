@@ -12,7 +12,7 @@ interface SpeakerProps {
 const SpeakerCard = ({speaker}: SpeakerProps) => {
   const imageUrl = useMemo(() => {
     if (speaker?.photo) {
-      return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}?fit=crop&w=278&h=280&ar=278:280&auto=format`
+      return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}?fit=crop&w=278&h=280&auto=format&ar=278:280`
     }
     return ''
   }, [speaker?.photo])
