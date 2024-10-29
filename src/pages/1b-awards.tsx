@@ -6,6 +6,8 @@ import Link from 'next/link'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
+import {useMemo} from 'react'
+import {PUBLIC_FILE_URL} from '@/config/env'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -21,16 +23,20 @@ export const getServerSideProps = async () => {
 }
 
 export default function Awards({appData}: PageProps) {
+  const imageUrl = useMemo(() => {
+    return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?auto=format`
+  }, [])
   return (
     <>
       <MetaCustomHead
         title='1 Billion Followers Summit - 1B - AWARDS'
+        ogImage={imageUrl}
         description='With a prize of US $1 million, the 1B Award stands as the world’s most 
                   prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src='bg-1m-dollar.jpg'>
+        <ContainerWrapper height='85vh' src={imageUrl} type='1b-awards'>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

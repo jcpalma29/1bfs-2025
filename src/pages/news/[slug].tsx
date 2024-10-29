@@ -47,7 +47,7 @@ const NewsPage = ({appData, news}: PageProps) => {
 
   const imageUrl = useMemo(() => {
     if (news?.thumbnail) {
-      return `${PUBLIC_FILE_URL}/${news?.thumbnail.slug}?fit=cover&w=500&h=300`
+      return `${PUBLIC_FILE_URL}/${news?.thumbnail.slug}?fit=cover&w=500&h=300&auto=format`
     }
     return null
   }, [news?.thumbnail])

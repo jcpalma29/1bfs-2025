@@ -111,7 +111,7 @@ const UserDetail = ({
             <Image
               alt={user.firstName}
               src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=130&h=130&auto=format`}
-              className='img-fluid user-profile-pic'
+              className='img-fluid  user-profile-pic'
               width={130}
               height={130}
               loading='lazy'
