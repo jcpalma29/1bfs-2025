@@ -1,19 +1,19 @@
-import { PUBLIC_FILE_URL } from "@/config/env";
-import { Partner } from "@/data/types/Partner";
-import { monumentExtendedRegular } from "@/utils/Fonts";
-import Link from "next/link";
-import { useMemo } from "react";
-import { Image } from "react-bootstrap";
-import { Col, Container, Row } from "react-bootstrap";
+import {PUBLIC_FILE_URL} from '@/config/env'
+import {Partner} from '@/data/types/Partner'
+import {monumentExtendedRegular} from '@/utils/Fonts'
+import Link from 'next/link'
+import {useMemo} from 'react'
+import Image from 'next/image'
+import {Col, Container, Row} from 'react-bootstrap'
 // import gsap from "gsap";
-import clsx from "clsx";
+import clsx from 'clsx'
 // import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 // import ScrollTrigger from "gsap/dist/ScrollTrigger";
 
 interface SectionProps {
-  partners?: Partner[];
+  partners?: Partner[]
 }
-const OurPartners = ({ partners }: SectionProps) => {
+const OurPartners = ({partners}: SectionProps) => {
   // gsap.registerPlugin(ScrollTrigger);
   // const [partnerContainerRef, setPartnerContainerRef] =
   //   useState<HTMLElement | null>(null);
@@ -21,34 +21,36 @@ const OurPartners = ({ partners }: SectionProps) => {
     return partners?.map((data, index) => (
       <Col
         key={data.code}
-        className="align-content-center align-self-center text-center"
+        className='align-content-center align-self-center text-center'
         sm={2}
         xs={3}
       >
         {data?.link ? (
-          <Link href={data?.link} target="_blank">
+          <Link href={data?.link} target='_blank'>
             <Image
-              alt={data?.name}
-              src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150`}
-              fluid
-              className={clsx(
-                `${index % 2 ? "top-bottom-logo" : "left-right-logo"}`
-              )}
+              alt={data.name}
+              src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150&auto=format`}
+              className={`img-fluid ${clsx(
+                `${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`
+              )}`}
+              width={150}
+              height={150}
+              loading='lazy'
             />
           </Link>
         ) : (
           <Image
-            alt={data?.name}
-            src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150`}
-            fluid
-            className={clsx(
-              `${index % 2 ? "top-bottom-logo" : "left-right-logo"}`
-            )}
+            alt={data.name}
+            src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150&auto=format`}
+            className={`img-fluid ${clsx(`${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`)}`}
+            width={150}
+            height={150}
+            loading='lazy'
           />
         )}
       </Col>
-    ));
-  }, [partners]);
+    ))
+  }, [partners])
 
   // useIsomorphicLayoutEffect(() => {
   //   const timeline = gsap
@@ -116,27 +118,25 @@ const OurPartners = ({ partners }: SectionProps) => {
   return (
     <Container
       fluid
-      className="partner-animation px-0"
+      className='partner-animation px-0'
       // ref={setPartnerContainerRef}
     >
       <Row>
         <Col>
-          <Container fluid="xl" className="p-4 my-5">
+          <Container fluid='xl' className='p-4 my-5'>
             <Row>
               <Col>
-                <h1
-                  className={`${monumentExtendedRegular.className} mb-5 partner-header`}
-                >
+                <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
                   OUR PARTNERS
                 </h1>
               </Col>
             </Row>
-            <Row className=" d-flex">{renderPartners}</Row>
+            <Row className=' d-flex'>{renderPartners}</Row>
           </Container>
         </Col>
       </Row>
     </Container>
-  );
-};
+  )
+}
 
-export default OurPartners;
+export default OurPartners
