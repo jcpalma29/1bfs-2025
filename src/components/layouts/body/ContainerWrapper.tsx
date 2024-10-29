@@ -23,7 +23,7 @@ export const ContainerWrapper = ({
 }: ContainerWrapperProps) => {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/${src}?fit=crop&auto=format`
-  }, [])
+  }, [src])
   return (
     <Container fluid className='p-0 '>
       <Row>
