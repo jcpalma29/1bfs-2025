@@ -27,7 +27,7 @@ if (!ORGANIZATION_CODE) {
 }
 
 if (!UTC_OFFSET) {
-  throw new Error('Undefined NEXT_UTC_OFFSET')
+  throw new Error('Undefined NEXT_PUBLIC_UTC_OFFSET')
 }
 
 export {
