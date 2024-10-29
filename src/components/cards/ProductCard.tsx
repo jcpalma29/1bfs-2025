@@ -56,7 +56,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         .find((_item) => _item.startsWith('BG'))
         ?.split('.')[1]
 
-      return bgColor || '#00232f'
+      return bgColor || 'default'
     }
   }, [product?.refCodes])
 
@@ -217,9 +217,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
       <Container className={`mx-0 gx-0 px-0  card-product-track`}>
         <Row className='p-0 g-0'>
           <Col
-            className={`${
-              backgroundColor ? `card-bg-${backgroundColor?.toLowerCase()}` : `card-bg-default`
-            } px-3 py-2 justify-content-between d-flex `}
+            className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
           >
             {product?.locations && product?.locations?.length > 0 && (
               <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
