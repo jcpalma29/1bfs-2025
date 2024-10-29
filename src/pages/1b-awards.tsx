@@ -25,7 +25,9 @@ export default function Awards({appData}: PageProps) {
     <>
       <MetaCustomHead
         title='1 Billion Followers Summit - 1B - AWARDS'
-        description='SHOWCASE YOUR BRAND TO A GLOBAL AUDIENCE - Join us at the 1 Billion Followers Summit and take advantage of an unparalleled platform to showcase your brand, products, and services to over 30,000 influencers, content creators, and industry leaders from around the world.'
+        description='With a prize of US $1 million, the 1B Award stands as the world’s most 
+                  prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
+                  cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
       <Layout appData={appData}>
         <ContainerWrapper height='85vh' src='bg-1m-dollar.jpg'>
@@ -35,12 +37,12 @@ export default function Awards({appData}: PageProps) {
                 <h1
                   className={`text-white ${monumentExtendedBold.className} mb-5 fs-45px fs-m-23px`}
                 >
-                  ANNOUNCING THE BIGGEST GLOBAL AWARD FOR CONTENT CREATORS
+                  The most prestigious and valuable award in the world for content creators
                 </h1>
                 <h3 className={`text-white ${robotoCondensed.className} mb-4`}>
-                  {`The 1B Award is the world's largest award for content creators, spotlighting storytelling's role in driving positive change.
-                    Content Creators will compete by showcasing impactful projects that aim to uplift their communities, 
-                    with a focus on initiatives seeking funding to grow and thrive.`}
+                  {`With a prize of US $1 million, the 1B Award stands as the world’s most 
+                  prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
+                  cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.`}
                 </h3>
                 <Container className='d-flex gap-2'>
                   <Link
