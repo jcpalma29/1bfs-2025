@@ -86,17 +86,21 @@ const UserDetail = ({
             setIsLoading(false)
             window.location.href = response.data.sessionUrl
           } else {
+            router.replace('/successful')
+
             setIsLoading(false)
           }
           // formik.resetForm()
-        } catch (error) {
+        } catch (error: any) {
           setIsLoading(false)
+          const responseError: AxiosError<unknown> = error
+          pushError(responseError)
         }
       }
 
       bookTicket()
     },
-    [cartItem, voucherCode]
+    [cartItem, voucherCode, pushError, router]
   )
 
   return (

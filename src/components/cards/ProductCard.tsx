@@ -55,12 +55,25 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         .split(',')
         .find((_item) => _item.startsWith('BG'))
         ?.split('.')[1]
-      if (bgColor) {
-        return bgColor
-      }
-      return 'default'
+
+      return bgColor || '#00232f'
     }
-  }, [])
+  }, [product?.refCodes])
+
+  const isShowBookNow = useMemo(() => {
+    if (product.usedCapacity && product.capacity) {
+      if (product.capacity === 0) {
+        return true
+      }
+      if (product.usedCapacity >= product.capacity) {
+        return false
+      }
+      return true
+    } else {
+      return true
+    }
+  }, [product])
+
   return (
     <>
       <Container fluid className='card-product py-0 px-3 mx-0 gx-0'>
@@ -77,7 +90,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
                       <h6 className='mb-0 fs-16px text-white'>{product?.price}</h6>
                     </>
                   ) : (
-                    <h6 className='mb-0 fs-16px text-white'>Free</h6>
+                    <h6 className='mb-0 fs-16px text-white'>FREE</h6>
                   )}
                 </div>
               </Col>
@@ -85,51 +98,57 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
           </Col>
         </Row>
         <Row className=' mt-0 py-1 px-0 gx-4 mx-0 justify-content-start align-items-end'>
-          <Col
-            xl={4}
-            lg={4}
-            md={3}
-            sm={3}
-            xs={3}
-            className='position-relative  mx-0  py-sm-4 py-lg-0 py-md-4 py-4 mt-4'
-          >
-            <Image
-              src={imageUrl}
-              alt='Speaker'
-              style={{
-                width: '70px',
-                height: '75px',
-                position: 'absolute',
-                zIndex: 1,
-                left: '2px',
-                bottom: '0px',
-                objectFit: 'contain',
-                objectPosition: 'center',
-              }}
-            />
+          {imageUrl && (
             <Col
-              style={{
-                position: 'absolute',
-                width: '75px',
-                height: '50px',
-                bottom: 0,
-                left: 0,
-                borderTopRightRadius: '5px',
-                borderTopLeftRadius: '5px',
-              }}
-              className={`bg-${backgroundColor?.toLowerCase()}`}
-            />
-          </Col>
+              xl={4}
+              lg={4}
+              md={3}
+              sm={3}
+              xs={3}
+              className='position-relative  mx-0  py-sm-4 py-lg-0 py-md-4 py-4 mt-4'
+            >
+              <Image
+                src={imageUrl}
+                alt='Speaker'
+                style={{
+                  width: '70px',
+                  height: '75px',
+                  position: 'absolute',
+                  zIndex: 1,
+                  left: '2px',
+                  bottom: '1px',
+                  objectFit: 'contain',
+                  objectPosition: 'center',
+                }}
+              />
+              <Col
+                style={{
+                  position: 'absolute',
+                  width: '75px',
+                  height: '50px',
+                  bottom: '1px',
+                  left: 0,
+                  borderTopRightRadius: '5px',
+                  borderTopLeftRadius: '5px',
+                  paddingBottom: 0,
+                }}
+                className={`bg-${backgroundColor?.toLowerCase()}`}
+              />
+            </Col>
+          )}
           <Col
-            xl={8}
-            lg={8}
-            md={8}
-            sm={9}
-            xs={9}
-            className='px-xl-2 px-lg-0 px-md-2 px-sm-2 px-1 mx-0 py-1'
+            xl={imageUrl ? 8 : 12}
+            lg={imageUrl ? 8 : 12}
+            md={imageUrl ? 8 : 12}
+            sm={imageUrl ? 9 : 12}
+            xs={imageUrl ? 9 : 12}
+            className='px-xl-2 px-lg-2 px-md-2 px-sm-2 px-1 mx-0 py-1'
           >
             <Row>
-              <Col style={{}} className='h-25px px-4 px-lg-0 px-md-1 px-sm-4 px-xl-0 py-3 '>
+              <Col
+                style={{}}
+                className='h-25px d-inline px-4 px-lg-0 px-md-1 px-sm-4 px-xl-0 py-3 '
+              >
                 <span
                   className={`px-0 px-lg-0 px-md-0 px-xl-2 px-sm-0 host-txt ${robotoCondensed.className}`}
                 >
@@ -167,28 +186,31 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
             </span>
           </Col>
         </Row>
-        {product?.locations && product?.locations?.length > 0 && (
+        {product?.locations && product?.locations?.length > 0 ? (
           <Row className='py-0 g-0 mx-auto'>
             <Col xl={1} sm={1} xs={1} lg={1} md={1}>
               <KTSVG path='/static/icons/location.svg' />
             </Col>
             <Col xl={11} sm={11} xs={11} lg={11} md={11}>
               <span className={`px-1 mb-0 fs-12px text-black fs-bold ${robotoCondensed.className}`}>
-                {product?.locations[0].name}
+                {product?.locations[0].name || ' '}
               </span>
             </Col>
           </Row>
+        ) : (
+          <Row className='py-0 g-0 mx-auto' style={{height: '24px'}}></Row>
         )}
-
         <Row>
-          <Col className='d-flex justify-content-center  py-4'>
-            <Button className='product-booking px-2' size='sm' onClick={onBookProduct}>
-              <span
-                className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
-              >
-                BOOK NOW
-              </span>
-            </Button>
+          <Col className='d-flex justify-content-center py-4'>
+            {isShowBookNow && (
+              <Button className='product-booking px-2' size='sm' onClick={onBookProduct}>
+                <span
+                  className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
+                >
+                  BOOK NOW
+                </span>
+              </Button>
+            )}
           </Col>
         </Row>
       </Container>
@@ -202,7 +224,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
                 {product.locations[0].slug}
               </span>
             )}
-            {product.capacity && product.capacity > 0 && (
+            {product.capacity && product.capacity > 0 ? (
               <div className='d-flex flex-row justify-content-center align-items-center'>
                 <span
                   className={`text-capitalize me-1 fs-14px text-center text-white ${robotoCondensed.className}`}
@@ -213,7 +235,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
                   {product?.capacity}
                 </span>
               </div>
-            )}
+            ) : null}
           </Col>
         </Row>
       </Container>

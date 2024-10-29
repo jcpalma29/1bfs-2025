@@ -1,40 +1,39 @@
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import React, {useEffect, useState} from 'react'
+import Link from 'next/link'
 
-import { Button } from "../button/Button";
-import { monumentExtendedRegular } from "@/utils/Fonts";
+import {Button} from '../button/Button'
+import {monumentExtendedRegular} from '@/utils/Fonts'
 
 const FloatingButton = () => {
-  const [showButton, setShowButton] = useState(false);
+  const [showButton, setShowButton] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      const windowHeight = window.innerHeight;
-      const windoscrollY = window.scrollY;
+      const windowHeight = window.innerHeight
+      const windoscrollY = window.scrollY
 
-      const bottom =
-        windowHeight + windoscrollY - document.body.offsetHeight >= 370;
+      const bottom = windowHeight + windoscrollY - document.body.offsetHeight >= 370
 
       if (bottom == true) {
-        setShowButton(true);
+        setShowButton(true)
       } else {
-        setShowButton(false);
+        setShowButton(false)
       }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll, true);
-  }, [showButton]);
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll, true)
+  }, [showButton])
 
   return showButton ? (
-    <Link href={"/tickets"} className={monumentExtendedRegular.className}>
+    <Link href={'/tickets'} className={monumentExtendedRegular.className}>
       <Button
-        className={`d-block d-sm-none position-fixed bottom-0 mb-5 end-0 border-0 text-white ps-5 pe-4 py-2 z-10 btn-booking`}
-        size="sm"
+        className={`d-block d-sm-none position-fixed bottom-0 end-0 border-0 text-white ps-5 pe-4 py-2 z-10 btn-booking floating-btn-placement`}
+        size='sm'
       >
         BOOK YOUR TICKET
       </Button>
     </Link>
-  ) : null;
-};
+  ) : null
+}
 
-export default FloatingButton;
+export default FloatingButton

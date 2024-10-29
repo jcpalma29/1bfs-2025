@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from 'react'
+import React, {useEffect, useMemo, useState} from 'react'
 import Link from 'next/link'
 import {EVENT_CODE} from '@/config/env'
 import {postSubcriptionEmail} from '@/redux/axiosCrud'
@@ -9,6 +9,9 @@ import {TextInput} from '../textInput/TextInput'
 import {Col, Container, Row, Spinner, Stack, Button} from 'react-bootstrap'
 import {robotoCondensed, monumentExtendedRegular, robotoCondensedBold} from '@/utils/Fonts'
 import {DefaulLayoutDataProps} from '@/data'
+import {useAppSelector} from '@/setup/redux/Store'
+import {RootState} from '@/setup/redux/RootReducer'
+import {AuthModel} from '../models/AuthModel'
 
 interface FooterProps {
   appData?: DefaulLayoutDataProps
@@ -16,8 +19,15 @@ interface FooterProps {
 
 const Footer = ({appData}: FooterProps) => {
   const {push} = useAlerts()
+  const auth = useAppSelector((state: RootState) => state.auth.auth)
   const [email, setEmail] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [authState, setAuthState] = useState<AuthModel | undefined>(undefined)
+
+  useEffect(() => {
+    if (auth) setAuthState(auth)
+  }, [setAuthState, auth])
+
   const DateYear = useMemo((): string => {
     return new Date().getFullYear().toString()
   }, [])
@@ -97,7 +107,7 @@ const Footer = ({appData}: FooterProps) => {
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Speakers'
                     >
-                      2025 SPEAKERS
+                      SPEAKERS
                     </Link>
                     <Link
                       href='/1b-pitches'
@@ -150,13 +160,23 @@ const Footer = ({appData}: FooterProps) => {
                     >
                       NEWS
                     </Link>
-                    <Link
-                      href='/portal/login'
-                      className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
-                      aria-label='Log In'
-                    >
-                      LOG IN
-                    </Link>
+                    {authState ? (
+                      <Link
+                        href='/portal/tickets'
+                        className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                        aria-label='Log In'
+                      >
+                        MY TICKETS
+                      </Link>
+                    ) : (
+                      <Link
+                        href='/portal/login'
+                        className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                        aria-label='Log In'
+                      >
+                        LOG IN
+                      </Link>
+                    )}
                   </Col>
                   <Col
                     xs={6}
@@ -173,13 +193,23 @@ const Footer = ({appData}: FooterProps) => {
                     >
                       FAQS
                     </Link>
-                    <Link
-                      href='/portal/login'
-                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Log In'
-                    >
-                      LOG IN
-                    </Link>
+                    {authState ? (
+                      <Link
+                        href='/portal/tickets'
+                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                        aria-label='Log In'
+                      >
+                        MY TICKETS
+                      </Link>
+                    ) : (
+                      <Link
+                        href='/portal/login'
+                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                        aria-label='Log In'
+                      >
+                        LOG IN
+                      </Link>
+                    )}
                   </Col>
                 </Row>
                 <Row className='pt-5'>
@@ -345,11 +375,11 @@ const Footer = ({appData}: FooterProps) => {
         </Col>
       </Row>
       <Row className='mt-4'>
-        <Col className='text-center ps-0'>
+        <Col className='text-center ps-0 mt-4 mt-xl-0 mt-lg-0 mt-md-0'>
           <Link
             href='https://solaax.com'
             target='_blank'
-            className='p-0'
+            className='p-0 mt-5'
             aria-label='SolaaX - Event Platform Solution an Experience to Remember'
           >
             <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />

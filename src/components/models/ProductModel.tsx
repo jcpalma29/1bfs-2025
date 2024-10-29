@@ -28,5 +28,6 @@ export interface ProductModel {
   productCategory?: ProductCategoryModel
   updatedAt: string
   order: number
+  usedCapacity?: number
 }
 export type ProductTicketType = 'card' | 'e-ticket' | 'sticker' | 'bundle'
