@@ -114,6 +114,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
                 className='img-fluid'
                 width={70}
                 height={75}
+                loading='lazy'
                 style={{
                   width: '70px',
                   height: '75px',

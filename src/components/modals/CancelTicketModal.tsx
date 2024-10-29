@@ -65,6 +65,7 @@ export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCa
                       width={70}
                       height={70}
                       className='img-fluid customer-img'
+                      loading='lazy'
                     />
                   ) : (
                     <div

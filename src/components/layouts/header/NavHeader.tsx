@@ -46,6 +46,7 @@ export const NavHeader = () => {
               className='img-fluid avatar-img'
               width={80}
               height={80}
+              loading='lazy'
             />
           ) : (
             <div
@@ -176,6 +177,7 @@ export const NavHeader = () => {
                   width={40}
                   height={40}
                   className='img-fluid avatar-img wh-40px'
+                  loading='lazy'
                 />
               ) : (
                 <div
