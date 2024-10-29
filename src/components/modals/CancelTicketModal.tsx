@@ -8,7 +8,7 @@ import {RecallTicket} from '@/redux/axiosCrud'
 import {useAlerts} from '../alerts/useAlerts'
 import {useLoadingState} from '@/hooks/useLoadingState'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import {Image} from 'react-bootstrap'
+import Image from 'next/image'
 
 export interface TicketCancelModalProps extends TableActionModalProps {
   ticket: TicketListModel
@@ -61,10 +61,10 @@ export const TicketCancelModal = ({isOpen, onClose, ticket, onRefresh}: TicketCa
                   {ticket.childCustomer?.photo ? (
                     <Image
                       alt={ticket.childCustomer?.firstName}
-                      src={`${PUBLIC_FILE_URL}/${ticket.childCustomer?.photo?.slug}?fit=facearea&w=70&h=70`}
-                      fluid
-                      rounded
-                      className='customer-img'
+                      src={`${PUBLIC_FILE_URL}/${ticket.childCustomer?.photo?.slug}?fit=facearea&w=70&h=70&auto=format`}
+                      width={70}
+                      height={70}
+                      className='img-fluid customer-img'
                     />
                   ) : (
                     <div

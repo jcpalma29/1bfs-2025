@@ -1,10 +1,11 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import React, {useMemo} from 'react'
-import {Button, Col, Container, Image, Row} from 'react-bootstrap'
+import {Button, Col, Container, Row} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {KTSVG} from '../icon/KSTVG'
 import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_TIMINGS_CODE} from '@/data/types/Constant'
+import Image from 'next/image'
 
 interface ProductCardProps {
   product: ProductModel
@@ -13,7 +14,7 @@ interface ProductCardProps {
 const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
-      return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?w=75&h=75`
+      return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?w=75&h=75&auto=format`
     }
   }, [product?.emsFile])
 
@@ -109,7 +110,10 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
             >
               <Image
                 src={imageUrl}
-                alt='Speaker'
+                alt={hostName || 'Speaker'}
+                className='img-fluid'
+                width={70}
+                height={75}
                 style={{
                   width: '70px',
                   height: '75px',

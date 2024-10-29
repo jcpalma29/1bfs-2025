@@ -1,16 +1,17 @@
-import { VideoPlayer } from "@/components/video/VideoPlayer";
-import React, { ReactNode } from "react";
-import { Col, Container, Row } from "react-bootstrap";
-import { GradientBackground } from "../header/GradientBackground";
-import { NavHeader } from "../header/NavHeader";
+import {VideoPlayer} from '@/components/video/VideoPlayer'
+import React, {ReactNode, useMemo} from 'react'
+import {Col, Container, Row} from 'react-bootstrap'
+import {GradientBackground} from '../header/GradientBackground'
+import {NavHeader} from '../header/NavHeader'
+import {PUBLIC_FILE_URL} from '@/config/env'
 
 interface ContainerWrapperProps {
-  children: ReactNode;
-  height: string;
-  className?: string;
-  isVideo?: boolean;
-  src?: string;
-  thumbnail?: string;
+  children: ReactNode
+  height: string
+  className?: string
+  isVideo?: boolean
+  src?: string
+  thumbnail?: string
 }
 
 export const ContainerWrapper = ({
@@ -20,37 +21,34 @@ export const ContainerWrapper = ({
   src,
   thumbnail,
 }: ContainerWrapperProps) => {
+  const imageUrl = useMemo(() => {
+    return `${PUBLIC_FILE_URL}/${src}?fit=crop&auto=format`
+  }, [])
   return (
-    <Container fluid className="p-0 ">
+    <Container fluid className='p-0 '>
       <Row>
-        <Col
-          style={{ minHeight: height, overflow: "hidden" }}
-          className={`d-flex position-relative`}
-        >
+        <Col style={{minHeight: height, overflow: 'hidden'}} className={`d-flex position-relative`}>
           {isVideo ? (
-            <VideoPlayer
-              src={src || ""}
-              height={height}
-              thumbnail={thumbnail || ""}
-            />
+            <VideoPlayer src={src || ''} height={height} thumbnail={thumbnail || ''} />
           ) : src ? (
             <div
               style={{
-                backgroundImage: `url(${src})`,
+                backgroundImage: `url(${imageUrl})`,
+                backgroundPosition: src === 'bg-1m-dollar.jpg' ? 'bottom' : '',
               }}
-              className="bg-image"
+              className='bg-image'
             />
           ) : null}
           <GradientBackground>
             <NavHeader />
-            <Container fluid={"xl"}>
-              <Row className="my-5">
-                <Col className="my-5">{children}</Col>
+            <Container fluid={'xl'}>
+              <Row className='my-5'>
+                <Col className='my-5'>{children}</Col>
               </Row>
             </Container>
           </GradientBackground>
         </Col>
       </Row>
     </Container>
-  );
-};
+  )
+}

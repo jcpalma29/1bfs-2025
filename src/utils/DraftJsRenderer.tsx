@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {convertFromRaw, convertToRaw, EditorState} from 'draft-js'
-import {Image} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed} from './Fonts'
 import _ from 'lodash'
+import Image from 'next/image'
 
 export interface DraftJsRendererProps {
   children?: string | null
@@ -87,6 +87,8 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
                         src={imgCel.data.src}
                         className={`img-fluid ${isNews ? 'mb-3' : ''}`}
                         alt=''
+                        width={30}
+                        height={30}
                       />
                     )
                   }
