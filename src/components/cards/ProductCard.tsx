@@ -56,7 +56,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         .find((_item) => _item.startsWith('BG'))
         ?.split('.')[1]
 
-      return bgColor || '#00232f'
+      return bgColor || 'default'
     }
   }, [product?.refCodes])
 
