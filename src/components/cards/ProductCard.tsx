@@ -55,8 +55,10 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         .split(',')
         .find((_item) => _item.startsWith('BG'))
         ?.split('.')[1]
-
-      return bgColor
+      if (bgColor) {
+        return bgColor
+      }
+      return 'default'
     }
   }, [])
   return (
@@ -66,7 +68,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
           <Col className='d-flex flex-grow-1 mt-3 position-relative px-2'>
             <Row className=''>
               <Col
-                className={`h-25px px-2 w-150px  py-0 align-items-center justify-content-end d-flex  bg-${product?.slug?.toLowerCase()}`}
+                className={`h-25px px-2 w-150px  py-0 align-items-center justify-content-end d-flex  bg-${backgroundColor?.toLowerCase()}`}
               >
                 <div className='d-flex flex-row align-items-center '>
                   {product.price && product.price > 0 ? (
@@ -100,7 +102,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
                 position: 'absolute',
                 zIndex: 1,
                 left: '2px',
-                bottom: '1px',
+                bottom: '0px',
                 objectFit: 'contain',
                 objectPosition: 'center',
               }}
@@ -115,7 +117,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
                 borderTopRightRadius: '5px',
                 borderTopLeftRadius: '5px',
               }}
-              className={`bg-${product?.slug?.toLowerCase()}`}
+              className={`bg-${backgroundColor?.toLowerCase()}`}
             />
           </Col>
           <Col
@@ -193,9 +195,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
       <Container className={`mx-0 gx-0 px-0  card-product-track`}>
         <Row className='p-0 g-0'>
           <Col
-            className={`${
-              backgroundColor ? `card-bg-${backgroundColor?.toLowerCase()}` : `card-bg-default`
-            } px-3 py-2 justify-content-between d-flex `}
+            className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
           >
             {product?.locations && product?.locations?.length > 0 && (
               <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
