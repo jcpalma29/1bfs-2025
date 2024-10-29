@@ -7,6 +7,9 @@
     background-image: url('../../../public/static/images/offcanvas-bg.png');
     object-fit: contain;
     background-repeat: no-repeat;
+    .offcanvas-login-user {
+      display: none;
+    }
     &.offcanvas-bottom {
       min-height: 60vh;
     }

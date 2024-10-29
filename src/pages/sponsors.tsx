@@ -28,7 +28,7 @@ export default function Sponsors({appData}: PageProps) {
         description='UNLOCK UNMATCHED OPPORTUNITIES. - Join the world’s most influential gathering of digital content creators, industry pioneers, and thought leaders. Partnering with the 1 Billion Followers Summit places your brand at the forefront of innovation and creativity, offering unparalleled exposure and engagement opportunities.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src='/static/images/bg-partner.png'>
+        <ContainerWrapper height='85vh' src='bg-partner.png'>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

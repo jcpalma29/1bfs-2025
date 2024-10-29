@@ -1,7 +1,6 @@
 import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {useCallback, useState} from 'react'
 import {CartItem} from '@/data/types/Booking'
-import {Image} from 'react-bootstrap'
 import {EVENT_CODE, PUBLIC_FILE_URL} from '@/config/env'
 import {AuthModel} from '../models/AuthModel'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
@@ -12,6 +11,7 @@ import {CreateBooking} from '@/redux/axiosCrud'
 import {BookingModelCreateParams} from './FormOTP'
 import {useAppDispatch} from '@/setup/redux/Store'
 import {useRouter} from 'next/router'
+import Image from 'next/image'
 
 interface ComponentProps {
   // setCurrentStep: (value: SetStateAction<FormStep>) => void
@@ -110,8 +110,11 @@ const UserDetail = ({
           {user?.photo ? (
             <Image
               alt={user.firstName}
-              src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}`}
-              className='user-profile-pic'
+              src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=130&h=130&auto=format`}
+              className='img-fluid user-profile-pic'
+              width={130}
+              height={130}
+              loading='lazy'
             />
           ) : (
             <Col className='user-profile-pic d-inline-grid'>
