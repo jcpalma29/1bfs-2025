@@ -89,20 +89,6 @@ const Footer = ({appData}: FooterProps) => {
                     className='d-flex flex-column p-0 text-center'
                   >
                     <Link
-                      href='/sponsors'
-                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Sponsors'
-                    >
-                      SPONSORS
-                    </Link>
-                    <Link
-                      href='/exhibitors'
-                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Exhibitors'
-                    >
-                      EXHIBITORS
-                    </Link>
-                    <Link
                       href='/speakers'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Speakers'
@@ -110,12 +96,33 @@ const Footer = ({appData}: FooterProps) => {
                       SPEAKERS
                     </Link>
                     <Link
+                      href='/exhibitors'
+                      className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                      aria-label='Exhibitors'
+                    >
+                      EXHIBITORS
+                    </Link>
+                    <Link
+                      href='/1b-pitches'
+                      className={`text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
+                      aria-label='1B Pitches'
+                    >
+                      1B PITCHES
+                    </Link>
+                    {/* <Link
+                      href='/sponsors'
+                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                      aria-label='Sponsors'
+                    >
+                      SPONSORS
+                    </Link> */}
+                    {/* <Link
                       href='/1b-pitches'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='1B Pitches'
                     >
                       1B PITCHES
-                    </Link>
+                    </Link> */}
                     <Link
                       href='/faq'
                       className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
@@ -132,21 +139,43 @@ const Footer = ({appData}: FooterProps) => {
                     xl={4}
                     className='d-flex flex-column p-0 text-center'
                   >
-                    <Link
+                    {/* <Link
                       href='/agenda'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Agenda'
                     >
                       AGENDA
-                    </Link>
+                    </Link> */}
                     <Link
+                      href='/sponsors'
+                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                      aria-label='Sponsors'
+                    >
+                      SPONSORS
+                    </Link>
+                    {/* <Link
                       href='/workshops'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Workshops'
                     >
                       WORKSHOPS
+                    </Link> */}
+                    <Link
+                      href='/1b-pitches'
+                      className={`text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
+                      aria-label='1B Pitches'
+                    >
+                      1B PITCHES
                     </Link>
                     <Link
+                      href='/faq'
+                      className={`text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
+                      aria-label='Faqs'
+                    >
+                      FAQS
+                    </Link>
+
+                    {/* <Link
                       href='/off-summit-events'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Off-Summit Events'
@@ -159,7 +188,7 @@ const Footer = ({appData}: FooterProps) => {
                       aria-label='Sponsors'
                     >
                       NEWS
-                    </Link>
+                    </Link> */}
                     {authState ? (
                       <Link
                         href='/portal/tickets'
@@ -186,12 +215,19 @@ const Footer = ({appData}: FooterProps) => {
                     xl={4}
                     className='flex-column p-0 text-center d-none d-lg-flex d-xl-flex d-md-flex'
                   >
-                    <Link
+                    {/* <Link
                       href='/faq'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Faqs'
                     >
                       FAQS
+                    </Link> */}
+                    <Link
+                      href='/exhibitors'
+                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                      aria-label='Exhibitors'
+                    >
+                      EXHIBITORS
                     </Link>
                     {authState ? (
                       <Link
