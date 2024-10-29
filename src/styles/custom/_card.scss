@@ -261,6 +261,7 @@
 .scroll-container::-webkit-scrollbar {
   display: none;
 }
+
 .card-ticket {
   height: 267px;
   // border-radius: 10px;
@@ -346,6 +347,73 @@
     margin-top: 1px;
   }
   h6 {
+  }
+}
+
+.card-product {
+  background-color: #f3f3f3;
+  border-top-right-radius: 5px;
+  border-top-left-radius: 5px;
+  min-height: 360px !important;
+  margin-right: 20px !important;
+
+  .bg-economy {
+    background-color: var(--solid-bg-economy);
+  }
+  .bg-content {
+    background-color: var(--solid-bg-content);
+  }
+  .bg-technology {
+    background-color: var(--solid-bg-technology);
+  }
+  .bg-default {
+    background: #00232f;
+  }
+  .product-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    max-height: calc(3 * 1.5 * 14px);
+    height: 90px !important;
+    line-height: 1.5;
+  }
+  .currency-txt {
+    color: #edececd2;
+  }
+  .host-txt {
+    color: rgb(48, 48, 48);
+  }
+  .product-booking {
+    --bg-btn-color: #00232f;
+    background-color: var(--bg-btn-color) !important;
+    color: #fff !important;
+    border: none;
+    padding-top: 5px;
+    border-radius: 20px !important;
+    border-width: 0;
+    border-color: transparent !important;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-size: 13px !important;
+    cursor: pointer;
+  }
+}
+
+.card-product-track {
+  .card-bg-content {
+    background: var(--linear-content-45);
+  }
+  .card-bg-technology {
+    background: var(--linear-technology-45);
+  }
+  .card-bg-economy {
+    background: var(--linear-economy-45);
+  }
+
+  .card-bg-default {
+    background: #00232f;
   }
 }
 

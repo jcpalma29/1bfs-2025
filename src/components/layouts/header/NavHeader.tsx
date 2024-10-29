@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react'
-import {Button, Container, Nav, Navbar, Offcanvas, Row, Stack, Col, Image} from 'react-bootstrap'
+import {Button, Container, Nav, Navbar, Offcanvas, Row, Stack, Col} from 'react-bootstrap'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {usePathname, useRouter} from 'next/navigation'
 import {RootState} from '@/setup/redux/RootReducer'
@@ -10,6 +10,7 @@ import {User} from '@/data/types/User'
 import clsx from 'clsx'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {useAppDispatch, useAppSelector} from '@/setup/redux/Store'
+import Image from 'next/image'
 
 export const NavHeader = () => {
   const currentPathName = usePathname()
@@ -41,10 +42,11 @@ export const NavHeader = () => {
           {user?.photo ? (
             <Image
               alt={user?.name}
-              src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=80&h=80`}
-              fluid
-              roundedCircle
-              className='avatar-img'
+              src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=80&h=80&auto=format`}
+              className='img-fluid avatar-img'
+              width={80}
+              height={80}
+              loading='lazy'
             />
           ) : (
             <div
@@ -79,6 +81,14 @@ export const NavHeader = () => {
           </Nav.Link>
         )}
         <Nav.Link
+          href='/speakers'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/speakers'}
+          aria-label='Summit Speakers'
+        >
+          Speakers
+        </Nav.Link>
+        <Nav.Link
           href='/sponsors'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/sponsors'}
@@ -94,14 +104,14 @@ export const NavHeader = () => {
         >
           Exhibitors
         </Nav.Link>
-        <Nav.Link
-          href='/speakers'
+        {/* <Nav.Link
+          href='/off-summit-events'
           className={`${robotoCondensed.className}`}
-          active={currentPathName === '/speakers'}
-          aria-label='Summit Speakers'
+          active={currentPathName === '/off-summit-events'}
+          aria-label='Off Summit Events'
         >
-          Speakers
-        </Nav.Link>
+          Off-Summit Events
+        </Nav.Link> */}
         <Nav.Link
           href='/1b-pitches'
           className={`${robotoCondensed.className}`}
@@ -110,6 +120,14 @@ export const NavHeader = () => {
         >
           1B Pitches
         </Nav.Link>
+        {/* <Nav.Link
+          href='/1b-awards'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/1b-awards'}
+          aria-label='Summit 1 Billion Awards'
+        >
+          1B Awards
+        </Nav.Link> */}
         <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}
@@ -155,10 +173,11 @@ export const NavHeader = () => {
               {user?.photo ? (
                 <Image
                   alt={user?.name}
-                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40`}
-                  fluid
-                  roundedCircle
-                  className='avatar-img wh-40px'
+                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40&auto=format`}
+                  width={40}
+                  height={40}
+                  className='img-fluid avatar-img wh-40px'
+                  loading='lazy'
                 />
               ) : (
                 <div
@@ -187,7 +206,14 @@ export const NavHeader = () => {
       <Offcanvas placement='end' show={loginCanvas} onHide={handleHideCanvas}>
         <Offcanvas.Header closeButton>
           <Offcanvas.Title>
-            <Image alt={user?.name} src='/static/icons/logo-blue.svg' fluid />
+            <Image
+              alt={user?.name || '1BFS'}
+              src='/static/icons/logo-blue.svg'
+              width={100}
+              height={100}
+              loading='lazy'
+              className='img-fluid'
+            />
           </Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body className='align-self-end'>

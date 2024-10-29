@@ -1,16 +1,17 @@
-import { Col, Container, Row } from "react-bootstrap";
-import { PageModel } from "@/data/types/Pages";
-import { DraftJsRenderer } from "@/utils/DraftJsRenderer";
+import {Col, Container, Row} from 'react-bootstrap'
+import {PageModel} from '@/data/types/Pages'
+import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
+import {PUBLIC_FILE_URL} from '@/config/env'
 // import { gsap } from "gsap";
 // import { useState } from "react";
 // import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 // import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 interface SectionProps {
-  content?: PageModel;
+  content?: PageModel
 }
 
-const AboutUs = ({ content }: SectionProps) => {
+const AboutUs = ({content}: SectionProps) => {
   // gsap.registerPlugin(ScrollTrigger);
   // const [aboutUsContainerRef, setAboutUsContainerRef] =
   //   useState<HTMLElement | null>(null);
@@ -67,36 +68,34 @@ const AboutUs = ({ content }: SectionProps) => {
   // }, [aboutUsContainerRef]);
 
   return (
-    <Container fluid className="p-0">
+    <Container fluid className='p-0'>
       <Row>
         <Col
           style={{
-            minHeight: "650px",
-            overflow: "hidden",
-            marginBottom: "-2px",
+            minHeight: '650px',
+            overflow: 'hidden',
+            marginBottom: '-2px',
           }}
-          className="d-flex flex-column position-relative"
+          className='d-flex flex-column position-relative'
         >
           <div
             style={{
-              backgroundImage: "url(/static/images/bg-about-us.png)",
+              backgroundImage: `url(${PUBLIC_FILE_URL}/bg-about-us.png?fit=crop&min-h=650&auto=format)`,
             }}
-            className="img-bg-container about-us-trigger"
+            className='img-bg-container about-us-trigger'
           />
 
           <Container
-            fluid="xl"
-            className="d-flex flex-grow-1 px-4 py-5 my-5 z-2 flex-column justify-content-center text-item"
-            style={{ height: "100%" }}
+            fluid='xl'
+            className='d-flex flex-grow-1 px-4 py-5 my-5 z-2 flex-column justify-content-center text-item'
+            style={{height: '100%'}}
           >
-            <Row className="">
-              <Col className="flex-column">
-                <Container fluid="xl" className="px-0">
-                  <Row className="mb-4">
+            <Row className=''>
+              <Col className='flex-column'>
+                <Container fluid='xl' className='px-0'>
+                  <Row className='mb-4'>
                     <Col md={9} lg={7} sm={8} xs={10}>
-                      <DraftJsRenderer isAboutUs>
-                        {content?.description}
-                      </DraftJsRenderer>
+                      <DraftJsRenderer isAboutUs>{content?.description}</DraftJsRenderer>
                     </Col>
                   </Row>
                 </Container>
@@ -106,7 +105,7 @@ const AboutUs = ({ content }: SectionProps) => {
         </Col>
       </Row>
     </Container>
-  );
-};
+  )
+}
 
-export default AboutUs;
+export default AboutUs

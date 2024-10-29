@@ -47,9 +47,8 @@ $pagination-disabled-color: $gray !default;
 $pagination-disabled-bg: transparent !default;
 $pagination-disabled-border-color: transparent !default;
 
-$pagination-transition: color 0.15s ease-in-out,
-  background-color 0.15s ease-in-out, border-color 0.15s ease-in-out,
-  box-shadow 0.15s ease-in-out !default;
+$pagination-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+  border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !default;
 
 $badge-font-size: 11px !default;
 $badge-font-size-sm: 11px !default;
@@ -64,48 +63,19 @@ $badge-size-sm: 1.5rem !default; // Custom variable
 $badge-size-lg: 2rem !default; // Custom variable
 
 $theme-colors: (
-  "primary": $primary,
-  "secondary": $secondary,
+  'primary': $primary,
+  'secondary': $secondary,
 );
 
 :root {
-  --linear-1b-45: linear-gradient(
-    45deg,
-    #12f92e,
-    #00d3a4 17.18%,
-    #01a9c5 59.06%,
-    #017fe6
-  );
-  --linear-1b-90: linear-gradient(
-    90deg,
-    #12f92e,
-    #00d3a4 17.18%,
-    #01a9c5 59.06%,
-    #017fe6
-  );
-  --linear-1b-180: linear-gradient(
-    180deg,
-    #12f92e,
-    #00d3a4 17.18%,
-    #01a9c5 59.06%,
-    #017fe6
-  );
-  --linear-1b-270: linear-gradient(
-    270deg,
-    #12f92e,
-    #00d3a4 17.18%,
-    #01a9c5 59.06%,
-    #017fe6
-  );
+  --linear-1b-45: linear-gradient(45deg, #12f92e, #00d3a4 17.18%, #01a9c5 59.06%, #017fe6);
+  --linear-1b-90: linear-gradient(90deg, #12f92e, #00d3a4 17.18%, #01a9c5 59.06%, #017fe6);
+  --linear-1b-180: linear-gradient(180deg, #12f92e, #00d3a4 17.18%, #01a9c5 59.06%, #017fe6);
+  --linear-1b-270: linear-gradient(270deg, #12f92e, #00d3a4 17.18%, #01a9c5 59.06%, #017fe6);
 
   --linear-technology-45: linear-gradient(45deg, #01a9c5, #8a2be2 60%, #6f267a);
   --linear-technology-90: linear-gradient(90deg, #01a9c5, #8a2be2 60%, #6f267a);
-  --linear-technology-180: linear-gradient(
-    180deg,
-    #01a9c5,
-    #8a2be2 60%,
-    #6f267a
-  );
+  --linear-technology-180: linear-gradient(180deg, #01a9c5, #8a2be2 60%, #6f267a);
 
   --linear-content-45: linear-gradient(45deg, #f8a71b, #f04f59 50%, #ed1968);
   --linear-content-90: linear-gradient(90deg, #f8a71b, #f04f59 50%, #ed1968);
@@ -118,8 +88,12 @@ $theme-colors: (
   --linear-premium-45: linear-gradient(45deg, #f05a28, #b03780 35%, #4408f5);
   --linear-premium-90: linear-gradient(90deg, #f05a28, #b03780 35%, #4408f5);
   --linear-premium-180: linear-gradient(180deg, #f05a28, #b03780 35%, #4408f5);
-  
+
   --linear-vip-45: linear-gradient(45deg, #856a3d, #ded4c2 26%, #a57832);
   --linear-vip-90: linear-gradient(90deg, #856a3d, #ded4c2 26%, #a57832);
   --linear-vip-180: linear-gradient(180deg, #856a3d, #ded4c2 26%, #a57832);
+
+  --solid-bg-economy: #00ba5d;
+  --solid-bg-technology: #038bd1;
+  --solid-bg-content: #fd8000;
 }

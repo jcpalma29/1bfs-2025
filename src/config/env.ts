@@ -2,6 +2,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL
 const PUBLIC_FILE_URL = process.env.NEXT_PUBLIC_FILE_URL || ''
 const EVENT_CODE = process.env.NEXT_PUBLIC_EVENT_CODE
 const ORGANIZATION_CODE = process.env.NEXT_PUBLIC_ORGANIZATION_CODE
+const UTC_OFFSET = process.env.NEXT_PUBLIC_UTC_OFFSET
 const PUBLIC_STREAMING_URL = process.env.NEXT_PUBLIC_STREAMING_VIDEO
 const AVATAR_WIDTH = process.env.NEXT_PUBLIC_AVATAR_WIDTH
   ? parseInt(process.env.NEXT_PUBLIC_AVATAR_WIDTH)
@@ -25,6 +26,10 @@ if (!ORGANIZATION_CODE) {
   throw new Error('Undefined NEXT_PUBLIC_ORGANIZATION_CODE')
 }
 
+if (!UTC_OFFSET) {
+  throw new Error('Undefined NEXT_PUBLIC_UTC_OFFSET')
+}
+
 export {
   API_URL,
   PUBLIC_FILE_URL,
@@ -37,4 +42,5 @@ export {
   PUBLIC_DESKTOP_THUMBNAIL,
   PUBLIC_MOBILE_THUMBNAIL,
   GTM_CODE,
+  UTC_OFFSET,
 }

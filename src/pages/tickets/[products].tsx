@@ -28,7 +28,9 @@ interface PageProps {
 }
 
 export const refCodeNotIncluded = ['EX.DISCOUNT']
-export const acceptedVouchersType = ['amount', 'percentage']
+export const acceptedVouchersType = ['percentage']
+export const offSummitRefcode = ['PC.OFF.SUMMIT']
+export const workshopRefcode = ['PC.WORKSHOP']
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
     const appData = await DefaulLayoutData()
@@ -61,13 +63,24 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
 
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = []
+
     productsBooked.map((product) => {
+      let usedCapacityPlusQty = 0
+      if (product.usedCapacity && product.capacity) {
+        usedCapacityPlusQty = product.capacity - product.usedCapacity
+      } else {
+        usedCapacityPlusQty = 1
+      }
       const cartItem: CartItem = {
         code: product.code,
         name: product.name,
         description: product?.description,
-        qty: 1,
+        qty: usedCapacityPlusQty ? 1 : 0,
         price: product.price,
+        capacity: product.capacity,
+        usedCapacity: product.usedCapacity,
+        isMax: false,
+        isFree: product?.price === 0 && product?.qty === 1 ? true : false,
       }
 
       _cartItems.push(cartItem)
@@ -106,43 +119,37 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
           }
         }
       }
+      if (total === vipTotalAmount && cartItems.length === 1) {
+        setErrors('Cannot apply voucher to this product.')
+        setVoucherDetails(null)
+        return
+      }
+
       const totalDiff = total - vipTotalAmount
-      total = totalDiff
-      if (voucher.type === 'percentage' && total) {
+      if (voucher.type === 'percentage' && totalDiff) {
         setDiscountType(voucher.type)
         setDiscountAmt(voucher.remainingAmount)
-        const discountedPrice = (voucher.remainingAmount / 100) * Number(total)
+        const discountedPrice = (voucher.remainingAmount / 100) * Number(totalDiff)
         setDiscountedPrice(discountedPrice)
         setTotalDiscountAmt(voucher.remainingAmount)
-      } else if (voucher.type === 'amount' && total) {
-        setDiscountType(voucher.type)
-        if (voucher.remainingAmount > total) {
-          setDiscountAmt(total)
-          setTotalDiscountAmt(voucher.remainingAmount)
-          setDiscountedPrice(vipTotalAmount)
-        } else {
-          const discountedPrice = total - Number(voucher.remainingAmount)
-          const hasExclude = discountedPrice + vipTotalAmount
-          setDiscountedPrice(hasExclude)
-          setDiscountAmt(voucher.remainingAmount)
-          setTotalDiscountAmt(voucher.remainingAmount)
-        }
       } else {
-        // handleRemoveVoucher()
-        if (vipTotalAmount) {
-          if (voucher.type === 'percentage') {
-            setDiscountedPrice(0)
-            setDiscountAmt(0)
-          } else if (voucher.type === 'amount') {
-            setDiscountedPrice(vipTotalAmount)
-            setDiscountAmt(0)
-          }
-        } else {
-          setDiscountedPrice(0)
-          setDiscountAmt(0)
-        }
-        setErrors('Cannot apply voucher to this product.')
+        setDiscountedPrice(0)
+        setTotalDiscountAmt(voucher.remainingAmount)
       }
+      // else if (voucher.type === 'amount' && total) {
+      //   setDiscountType(voucher.type)
+      //   if (voucher.remainingAmount > total) {
+      //     setDiscountAmt(total)
+      //     setTotalDiscountAmt(voucher.remainingAmount)
+      //     setDiscountedPrice(vipTotalAmount)
+      //   } else {
+      //     const discountedPrice = total - Number(voucher.remainingAmount)
+      //     const hasExclude = discountedPrice + vipTotalAmount
+      //     setDiscountedPrice(hasExclude)
+      //     setDiscountAmt(voucher.remainingAmount)
+      //     setTotalDiscountAmt(voucher.remainingAmount)
+      //   }
+      // }
     },
     [productsBooked, cartItems]
   )
@@ -152,7 +159,16 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       const _cartItems: CartItem[] = []
       cartItems.map((item) => {
         if (item.code === cartItem.code && item.qty < maxItem) {
-          item.qty++
+          if (item.usedCapacity && item.capacity) {
+            const usedCapacityPlusQty = item.qty + item.usedCapacity || 0
+            if (usedCapacityPlusQty < item.capacity) {
+              item.qty++
+            } else {
+              item.isMax = true
+            }
+          } else {
+            item.qty++
+          }
         }
         _cartItems.push(item)
       })
@@ -173,6 +189,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       const _cartItems: CartItem[] = []
       cartItems.map((item) => {
         if (item.code === cartItem.code && item.qty != 0) {
+          item.isMax = false
           item.qty--
         }
         _cartItems.push(item)
@@ -274,13 +291,18 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                   {product.qty}
                 </Button>
                 <Button
-                  disabled={currentStep !== FormStep.REGISTER}
+                  disabled={currentStep !== FormStep.REGISTER || product.isMax}
                   variant='outline-dark fs-4'
                   onClick={() => increment(product)}
                 >
                   +
                 </Button>
               </ButtonGroup>
+              {product.isMax && (
+                <span role='alert' className={`ms-1 text-danger ${robotoCondensed.className}`}>
+                  No slots available
+                </span>
+              )}
             </div>
             <div className={`fs-3`}>{renderPrice((product?.price || 0) * product.qty)}</div>
           </div>
@@ -325,6 +347,14 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       return content
     }
     return ''
+  }, [cartItems])
+
+  const productIsFree = useMemo(() => {
+    const found = cartItems.find((item) => item.isFree && item.qty === 0)
+    if (found) {
+      return false
+    }
+    return true
   }, [cartItems])
 
   return (
@@ -457,7 +487,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                           <Col>
                             <Wizard
                               countries={countries}
-                              productItems={total}
+                              productItems={productIsFree ? 1 : total}
                               cartItem={cartItems}
                               currentStep={currentStep}
                               setCurrentStep={setCurrentStep}
