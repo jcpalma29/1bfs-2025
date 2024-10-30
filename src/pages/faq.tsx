@@ -59,7 +59,7 @@ const FaqPage = ({appData, faq}: PageProps) => {
                   <Row className='d-flex faq-col'>
                     <Col md={12} lg={4} className='pe-0 mt-5'>
                       <h4 className={`${monumentExtendedRegular.className} text-start mt-3`}>
-                        ANSWERS TO <br /> 1B PITCHES FAQS
+                        ANSWERS TO <br /> 1B PITCHES AND AWARDS FAQS
                       </h4>
                     </Col>
                     <Col md={12} lg={8} className='my-5 px-0'>
