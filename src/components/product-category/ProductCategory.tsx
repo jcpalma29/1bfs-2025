@@ -23,6 +23,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   const [isProductsLoading, setProductsLoading] = useState<boolean>(false)
 
   const filterProductsByDate = useCallback(async () => {
+    setFilteredProducts([])
     setProductsLoading(true)
     try {
       const productCategories = await GetProductsGroupByCategory({
