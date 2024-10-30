@@ -28,7 +28,7 @@ interface PageProps {
 }
 
 export const refCodeNotIncluded = ['EX.DISCOUNT']
-export const acceptedVouchersType = ['amount', 'percentage']
+export const acceptedVouchersType = ['percentage']
 export const offSummitRefcode = ['PC.OFF.SUMMIT']
 export const workshopRefcode = ['PC.WORKSHOP']
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
@@ -119,43 +119,37 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
           }
         }
       }
+      if (total === vipTotalAmount && cartItems.length === 1) {
+        setErrors('Cannot apply voucher to this product.')
+        setVoucherDetails(null)
+        return
+      }
+
       const totalDiff = total - vipTotalAmount
-      total = totalDiff
-      if (voucher.type === 'percentage' && total) {
+      if (voucher.type === 'percentage' && totalDiff) {
         setDiscountType(voucher.type)
         setDiscountAmt(voucher.remainingAmount)
-        const discountedPrice = (voucher.remainingAmount / 100) * Number(total)
+        const discountedPrice = (voucher.remainingAmount / 100) * Number(totalDiff)
         setDiscountedPrice(discountedPrice)
         setTotalDiscountAmt(voucher.remainingAmount)
-      } else if (voucher.type === 'amount' && total) {
-        setDiscountType(voucher.type)
-        if (voucher.remainingAmount > total) {
-          setDiscountAmt(total)
-          setTotalDiscountAmt(voucher.remainingAmount)
-          setDiscountedPrice(vipTotalAmount)
-        } else {
-          const discountedPrice = total - Number(voucher.remainingAmount)
-          const hasExclude = discountedPrice + vipTotalAmount
-          setDiscountedPrice(hasExclude)
-          setDiscountAmt(voucher.remainingAmount)
-          setTotalDiscountAmt(voucher.remainingAmount)
-        }
       } else {
-        // handleRemoveVoucher()
-        if (vipTotalAmount) {
-          if (voucher.type === 'percentage') {
-            setDiscountedPrice(0)
-            setDiscountAmt(0)
-          } else if (voucher.type === 'amount') {
-            setDiscountedPrice(vipTotalAmount)
-            setDiscountAmt(0)
-          }
-        } else {
-          setDiscountedPrice(0)
-          setDiscountAmt(0)
-        }
-        setErrors('Cannot apply voucher to this product.')
+        setDiscountedPrice(0)
+        setTotalDiscountAmt(voucher.remainingAmount)
       }
+      // else if (voucher.type === 'amount' && total) {
+      //   setDiscountType(voucher.type)
+      //   if (voucher.remainingAmount > total) {
+      //     setDiscountAmt(total)
+      //     setTotalDiscountAmt(voucher.remainingAmount)
+      //     setDiscountedPrice(vipTotalAmount)
+      //   } else {
+      //     const discountedPrice = total - Number(voucher.remainingAmount)
+      //     const hasExclude = discountedPrice + vipTotalAmount
+      //     setDiscountedPrice(hasExclude)
+      //     setDiscountAmt(voucher.remainingAmount)
+      //     setTotalDiscountAmt(voucher.remainingAmount)
+      //   }
+      // }
     },
     [productsBooked, cartItems]
   )
@@ -165,15 +159,13 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       const _cartItems: CartItem[] = []
       cartItems.map((item) => {
         if (item.code === cartItem.code && item.qty < maxItem) {
-          if (item.usedCapacity && item.capacity) {
-            const usedCapacityPlusQty = item.qty + item.usedCapacity || 0
-            if (usedCapacityPlusQty < item.capacity) {
-              item.qty++
-            } else {
-              item.isMax = true
-            }
-          } else {
+          const _capacity = item.capacity || 0
+          const _usedCapacity = item.usedCapacity || 0
+          const usedCapacityPlusQty = item.qty + _usedCapacity
+          if (usedCapacityPlusQty < _capacity) {
             item.qty++
+          } else {
+            item.isMax = true
           }
         }
         _cartItems.push(item)

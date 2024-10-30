@@ -89,37 +89,49 @@ const Footer = ({appData}: FooterProps) => {
                     className='d-flex flex-column p-0 text-center'
                   >
                     <Link
+                      href='/speakers'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                      aria-label='Speakers'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      SPEAKERS
+                    </Link>
+                    <Link
+                      href='/exhibitors'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none d-contents`}
+                      aria-label='Exhibitors'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      EXHIBITORS
+                    </Link>
+                    <Link
+                      href='/1b-pitches'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
+                      aria-label='1B Pitches'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      1B PITCHES
+                    </Link>
+                    <Link
+                      href='/1b-awards'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                      aria-label='1B Awards'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      1B AWARDS
+                    </Link>
+                    {/* <Link
                       href='/sponsors'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Sponsors'
                     >
                       SPONSORS
-                    </Link>
-                    <Link
-                      href='/exhibitors'
-                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Exhibitors'
-                    >
-                      EXHIBITORS
-                    </Link>
-                    <Link
-                      href='/speakers'
-                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Speakers'
-                    >
-                      SPEAKERS
-                    </Link>
-                    <Link
-                      href='/1b-pitches'
-                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='1B Pitches'
-                    >
-                      1B PITCHES
-                    </Link>
+                    </Link> */}
                     <Link
                       href='/faq'
-                      className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
                       aria-label='Faqs'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
                     >
                       FAQS
                     </Link>
@@ -132,47 +144,76 @@ const Footer = ({appData}: FooterProps) => {
                     xl={4}
                     className='d-flex flex-column p-0 text-center'
                   >
-                    <Link
+                    {/* <Link
                       href='/agenda'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Agenda'
                     >
                       AGENDA
-                    </Link>
+                    </Link> */}
                     <Link
+                      href='/sponsors'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                      aria-label='Sponsors'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      SPONSORS
+                    </Link>
+                    {/* <Link
                       href='/workshops'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Workshops'
                     >
                       WORKSHOPS
+                    </Link> */}
+                    <Link
+                      href='/1b-pitches'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
+                      aria-label='1B Pitches'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      1B PITCHES
                     </Link>
                     <Link
+                      href='/exhibitors'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
+                      aria-label='Exhibitors'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      EXHIBITORS
+                    </Link>
+                    <Link
+                      href='/news'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                      aria-label='Sponsors'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      NEWS
+                    </Link>
+
+                    {/* <Link
                       href='/off-summit-events'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Off-Summit Events'
                     >
                       OFF-SUMMIT EVENTS
                     </Link>
-                    <Link
-                      href='/news'
-                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Sponsors'
-                    >
-                      NEWS
-                    </Link>
+                    */}
                     {authState ? (
                       <Link
                         href='/portal/tickets'
-                        className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
                         aria-label='Log In'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         MY TICKETS
                       </Link>
                     ) : (
                       <Link
                         href='/portal/login'
-                        className={`text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
                         aria-label='Log In'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         LOG IN
                       </Link>
@@ -188,24 +229,27 @@ const Footer = ({appData}: FooterProps) => {
                   >
                     <Link
                       href='/faq'
-                      className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Faqs'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
                     >
                       FAQS
                     </Link>
                     {authState ? (
                       <Link
                         href='/portal/tickets'
-                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
                         aria-label='Log In'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         MY TICKETS
                       </Link>
                     ) : (
                       <Link
                         href='/portal/login'
-                        className={`text-white text-decoration-none ${robotoCondensed.className}`}
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
                         aria-label='Log In'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         LOG IN
                       </Link>
@@ -221,7 +265,11 @@ const Footer = ({appData}: FooterProps) => {
                     xl={4}
                     className='d-flex flex-column p-0 text-center p-0 pb-5 pb-xl-0 pb-lg-0 ps-0'
                   >
-                    <Link aria-label='1 Billion Followers Summit' href='/'>
+                    <Link
+                      aria-label='1 Billion Followers Summit'
+                      href='/'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
                       <KTSVG path='/static/icons/logo.svg' svgClassName='w-150px' />
                     </Link>
                   </Col>
@@ -233,13 +281,14 @@ const Footer = ({appData}: FooterProps) => {
                     xl={4}
                     className='d-flex flex-column p-0 text-center pb-5 pb-xl-0 pb-lg-0 pb-md-0'
                   >
-                    <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
+                    <p className={`text-white fs-4 ${robotoCondensedBold.className} mb-0`}>
                       CONTACT & FOLLOW
                     </p>
                     <Link
                       href='mailto:Hello@1billionsummit.com'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Hello@1billionsummit.com'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
                     >
                       Hello@1billionsummit.com
                     </Link>
@@ -325,7 +374,7 @@ const Footer = ({appData}: FooterProps) => {
                     xl={4}
                     className='d-flex flex-column text-center p-0'
                   >
-                    <p className={`text-white fs-13px ${robotoCondensedBold.className} mb-0`}>
+                    <p className={`text-white fs-4 ${robotoCondensedBold.className} mb-0`}>
                       STAY UP TO DATE
                     </p>
                     <p className={`text-white ${robotoCondensed.className}`}>

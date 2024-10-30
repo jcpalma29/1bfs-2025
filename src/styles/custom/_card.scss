@@ -454,3 +454,11 @@
 .news-back {
   color: #333333;
 }
+
+.news-title {
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 4;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
