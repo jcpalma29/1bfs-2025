@@ -55,7 +55,7 @@ const NewsCard = ({news}: SpeakerProps) => {
         <h5 className={`${robotoCondensedBold.className} mb-2`}>
           {moment(news?.publishedAt).format('DD MMMM YYYY').toUpperCase()}
         </h5>
-        <h3 className={`${robotoCondensed.className} fs-4`}>{`${news?.name}`}</h3>
+        <h3 className={`${robotoCondensed.className} fs-4 news-title`}>{`${news?.name}`}</h3>
       </Card.Footer>
     </Card>
   )
