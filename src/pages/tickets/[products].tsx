@@ -159,15 +159,13 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       const _cartItems: CartItem[] = []
       cartItems.map((item) => {
         if (item.code === cartItem.code && item.qty < maxItem) {
-          if (item.usedCapacity && item.capacity) {
-            const usedCapacityPlusQty = item.qty + item.usedCapacity || 0
-            if (usedCapacityPlusQty < item.capacity) {
-              item.qty++
-            } else {
-              item.isMax = true
-            }
-          } else {
+          const _capacity = item.capacity || 0
+          const _usedCapacity = item.usedCapacity || 0
+          const usedCapacityPlusQty = item.qty + _usedCapacity
+          if (usedCapacityPlusQty < _capacity) {
             item.qty++
+          } else {
+            item.isMax = true
           }
         }
         _cartItems.push(item)
