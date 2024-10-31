@@ -96,9 +96,8 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
                 return imgCell.map((imgCel, idx) => {
                   if (idx === key) {
                     return (
-                      <div style={{textAlign: alignMent}}>
+                      <div style={{textAlign: alignMent}} key={key}>
                         <Image
-                          key={key}
                           src={imgCel.data.src}
                           className={`img-fluid ${isNews ? 'mb-3' : ''}`}
                           alt=''
