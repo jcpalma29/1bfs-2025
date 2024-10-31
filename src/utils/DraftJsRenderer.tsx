@@ -36,6 +36,7 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
   const convertRawToJSX = useCallback(
     (rawContentState: {blocks: any[]}, imgCell: CellImageProps[]) => {
       const blocks = rawContentState.blocks.map((block, index) => {
+        let alignMent: any = 'left'
         const fontWeight = block.inlineStyleRanges[0]
           ? block.inlineStyleRanges.some((style: {style: string}) => style.style === 'BOLD')
           : false
@@ -45,13 +46,26 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
         const italic = block.inlineStyleRanges[0]
           ? block.inlineStyleRanges.some((style: {style: string}) => style.style === 'ITALIC')
           : false
+        const right =
+          block.inlineStyleRanges[0] &&
+          block.inlineStyleRanges.some((style: {style: string}) => style.style === 'right')
+        const center =
+          block.inlineStyleRanges[0] &&
+          block.inlineStyleRanges.some((style: {style: string}) => style.style === 'center')
+
+        if (right) {
+          alignMent = 'right'
+        } else if (center) {
+          alignMent = 'center'
+        }
 
         const baseStyles = {
           fontWeight: fontWeight ? 'bold' : 'normal',
           textDecorationLine: underline ? 'underline' : 'none',
           fontStyle: italic ? 'italic' : 'normal',
           fontSize: '12px',
-          textAlign: 'left' as const,
+          // textAlign: 'left' as const,
+          textAlign: alignMent,
         }
 
         const indentLevel = block.depth ? block.depth * 15 : 5
@@ -82,13 +96,14 @@ export const DraftJsRenderer = ({children, isAboutUs, isNews}: DraftJsRendererPr
                 return imgCell.map((imgCel, idx) => {
                   if (idx === key) {
                     return (
-                      <Image
-                        key={key}
-                        src={imgCel.data.src}
-                        className={`img-fluid ${isNews ? 'mb-3' : ''}`}
-                        alt=''
-                        fluid
-                      />
+                      <div style={{textAlign: alignMent}} key={key}>
+                        <Image
+                          src={imgCel.data.src}
+                          className={`img-fluid ${isNews ? 'mb-3' : ''}`}
+                          alt=''
+                          fluid
+                        />
+                      </div>
                     )
                   }
                 })
