@@ -193,7 +193,7 @@ const OurPartners = ({partners}: SectionProps) => {
                 </h1>
               </Col>
             </Row>
-            <Row className=''>
+            <Row>
               <Col className='align-content-center align-self-center text-center' sm={3} xs={6}>
                 <Link href={'https://play.yango.com/'} target='_blank'>
                   <Image
