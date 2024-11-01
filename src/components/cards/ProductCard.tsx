@@ -225,11 +225,11 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
                 </span>
               </Button>
             ) : (
-              <span
-                className={`mb-0 fs-16px px-2 py-1 text-center ${robotoCondensedBold.className}`}
+              <h5
+                className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
               >
                 FULLY BOOKED
-              </span>
+              </h5>
             )}
           </Col>
         </Row>
