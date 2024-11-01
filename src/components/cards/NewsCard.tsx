@@ -2,6 +2,7 @@ import {PUBLIC_FILE_URL} from '@/config/env'
 import {News} from '@/data/types/News'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import moment from 'moment'
+import Image from 'next/image'
 import {useRouter} from 'next/router'
 import React, {useMemo} from 'react'
 import {Card, Col, Container, Row} from 'react-bootstrap'
@@ -15,7 +16,7 @@ const NewsCard = ({news}: SpeakerProps) => {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/${
       news?.thumbnail ? news?.thumbnail.slug : '1bfs-default.png'
-    }?fit=crop&w=280&h=200`
+    }?fit=crop&w=280&h=200&auto=format`
   }, [news?.thumbnail])
 
   const onClickCard = (news: News) => {
@@ -33,11 +34,13 @@ const NewsCard = ({news}: SpeakerProps) => {
       <Container>
         <Row>
           <Col className='p-0'>
-            <Card.Img
+            <Image
               src={imageUrl}
               alt={`${news?.name}`}
               height={200}
               width={280}
+              className='card-img img-fluid'
+              loading='lazy'
               style={{
                 borderTopLeftRadius: '5px',
                 borderTopRightRadius: '5px',
@@ -52,7 +55,7 @@ const NewsCard = ({news}: SpeakerProps) => {
         <h5 className={`${robotoCondensedBold.className} mb-2`}>
           {moment(news?.publishedAt).format('DD MMMM YYYY').toUpperCase()}
         </h5>
-        <h3 className={`${robotoCondensed.className} fs-4`}>{`${news?.name}`}</h3>
+        <h3 className={`${robotoCondensed.className} fs-4 news-title`}>{`${news?.name}`}</h3>
       </Card.Footer>
     </Card>
   )

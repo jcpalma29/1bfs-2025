@@ -1,15 +1,10 @@
 .footer-bg {
-  --gradient-footer-bg: linear-gradient(
-    180deg,
-    #5ee52b,
-    #1ca457 25%,
-    #235a82 70%
-  );
+  --gradient-footer-bg: linear-gradient(180deg, #5ee52b 5%, #1ca457 20%, #235a82 55%);
   background: var(--gradient-footer-bg);
 }
 
 .copyright {
-  font-size: 10px !important;
-  border-top: 1px solid #a9aaa9;
-  color: #a9aaa9;
+  font-size: 11px !important;
+  // border-top: 1px solid #a9aaa9;
+  color: #ffffff;
 }

@@ -9,6 +9,15 @@ const nextConfig = {
   //     hmrRefreshes: true,
   //   },
   // },
-};
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'cdn-1bfs.imgix.net',
+        port: '',
+      },
+    ],
+  },
+}
 
-export default nextConfig;
+export default nextConfig

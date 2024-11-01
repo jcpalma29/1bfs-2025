@@ -1,10 +1,12 @@
 import {EVENT_CODE} from '@/config/env'
 import fetchPlus from '../middleware/FetchPlus'
-import {ProductCategory} from '../types/ProductCategory'
 import {ProductModel} from '../types/Product'
 import {FilterModel} from '@/components/models/FilterModel'
+import {ProductCategoryModel} from '@/components/models/ProductCategoryModel'
 
-const GetProductsGroupByCategory = async ({filters}: FilterModel): Promise<ProductCategory[]> => {
+const GetProductsGroupByCategory = async ({
+  filters,
+}: FilterModel): Promise<ProductCategoryModel[]> => {
   try {
     const productCategories = await fetchPlus(`/product/product-category/${EVENT_CODE}`, {
       method: 'POST',
@@ -13,7 +15,7 @@ const GetProductsGroupByCategory = async ({filters}: FilterModel): Promise<Produ
       }),
     })
 
-    const data: ProductCategory[] = await productCategories.json()
+    const data: ProductCategoryModel[] = await productCategories.json()
     return Promise.resolve(data)
   } catch (error) {
     return Promise.reject([])

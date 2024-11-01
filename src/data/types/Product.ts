@@ -11,6 +11,7 @@ export interface ProductModel {
   isConsumable: boolean
   isConvertable: boolean
   isTimeslot: boolean
+  emsFile?: File
   isAddon: boolean
   type: ProductTicketType
   isPod: boolean
@@ -19,6 +20,9 @@ export interface ProductModel {
   order: number
   customFieldValues: CustomFieldCreateValue[]
   productCategory: productCategory
+  refCodes: string
+  capacity?: number | null
+  usedCapacity?: number | null
 }
 export type ProductTicketType = 'card' | 'e-ticket' | 'sticker' | 'bundle'
 

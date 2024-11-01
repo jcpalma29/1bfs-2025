@@ -18,8 +18,6 @@ import {CartItem, FormStep} from '@/data/types/Booking'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {TextInput} from '@/components/textInput/TextInput'
 import {GetVoucherDetails} from '@/redux/axiosCrud'
-import {useAlerts} from '@/components/alerts/useAlerts'
-import {AxiosError} from 'axios'
 import {VoucherModel} from '@/components/models/VoucherModel'
 import {Badge} from '@/components/badge/Badge'
 
@@ -30,7 +28,9 @@ interface PageProps {
 }
 
 export const refCodeNotIncluded = ['EX.DISCOUNT']
-export const acceptedVouchersType = ['amount', 'percentage']
+export const acceptedVouchersType = ['percentage']
+export const offSummitRefcode = ['PC.OFF.SUMMIT']
+export const workshopRefcode = ['PC.WORKSHOP']
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
     const appData = await DefaulLayoutData()
@@ -50,7 +50,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 }
 
 const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
-  const {pushError} = useAlerts()
   const [currentStep, setCurrentStep] = useState(FormStep.REGISTER)
   const [total, setTotal] = useState<number>(_.sumBy(productsBooked, 'price'))
   const [voucher, setVoucher] = useState<string>('')
@@ -60,16 +59,28 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
   const [totalDiscountAmt, setTotalDiscountAmt] = useState<number>(0)
   const [loader, setLoader] = useState<boolean>(false)
   const [voucherDetails, setVoucherDetails] = useState<VoucherModel | null>(null)
+  const [errors, setErrors] = useState<string>('')
 
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = []
+
     productsBooked.map((product) => {
+      let usedCapacityPlusQty = 0
+      if (product.usedCapacity && product.capacity) {
+        usedCapacityPlusQty = product.capacity - product.usedCapacity
+      } else {
+        usedCapacityPlusQty = 1
+      }
       const cartItem: CartItem = {
         code: product.code,
         name: product.name,
         description: product?.description,
-        qty: 1,
+        qty: usedCapacityPlusQty ? 1 : 0,
         price: product.price,
+        capacity: product.capacity,
+        usedCapacity: product.usedCapacity,
+        isMax: false,
+        isFree: product?.price === 0 && product?.qty === 1 ? true : false,
       }
 
       _cartItems.push(cartItem)
@@ -86,52 +97,61 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     setVoucherDetails(null)
     setDiscountAmt(0)
     setTotalDiscountAmt(0)
+    setErrors('')
   }, [setVoucherDetails])
 
   const handleComputeDiscount = useCallback(
     (voucher: VoucherModel, total: number) => {
       let vipTotalAmount = 0
       for (const product of productsBooked) {
-        const refCodes = product.productCategory.refCodes.split(',')
-        if (refCodes.length) {
-          if (product && product.price && refCodes.some((x) => refCodeNotIncluded.includes(x))) {
-            vipTotalAmount = +product.price
-          }
-        } else {
-          if (
-            product &&
-            product.price &&
-            refCodeNotIncluded.includes(product.productCategory.refCodes)
-          ) {
-            vipTotalAmount = +product.price
+        const refCodes = product.refCodes && product.refCodes.split(',')
+        if (refCodes) {
+          if (refCodes.length) {
+            if (product && product.price && refCodes.some((x) => refCodeNotIncluded.includes(x))) {
+              const productQTY = cartItems.find((item) => item.code === product.code)?.qty
+              if (productQTY) vipTotalAmount = +product.price * productQTY
+            }
+          } else {
+            if (product && product.price && refCodeNotIncluded.includes(product.refCodes)) {
+              const productQTY = cartItems.find((item) => item.code === product.code)?.qty
+              if (productQTY) vipTotalAmount = +product.price * productQTY
+            }
           }
         }
       }
-      total = total - vipTotalAmount
-      if (voucher.type === 'percentage' && total) {
+      if (total === vipTotalAmount && cartItems.length === 1) {
+        setErrors('Cannot apply voucher to this product.')
+        setVoucherDetails(null)
+        return
+      }
+
+      const totalDiff = total - vipTotalAmount
+      if (voucher.type === 'percentage' && totalDiff) {
         setDiscountType(voucher.type)
         setDiscountAmt(voucher.remainingAmount)
-        const discountedPrice = (voucher.remainingAmount / 100) * Number(total)
+        const discountedPrice = (voucher.remainingAmount / 100) * Number(totalDiff)
         setDiscountedPrice(discountedPrice)
         setTotalDiscountAmt(voucher.remainingAmount)
-      } else if (voucher.type === 'amount' && total) {
-        setDiscountType(voucher.type)
-        if (voucher.remainingAmount > total) {
-          setDiscountAmt(total)
-          setTotalDiscountAmt(voucher.remainingAmount)
-          setDiscountedPrice(0)
-        } else {
-          const discountedPrice = total - Number(voucher.remainingAmount)
-          setDiscountedPrice(discountedPrice)
-          setDiscountAmt(voucher.remainingAmount)
-          setTotalDiscountAmt(voucher.remainingAmount)
-        }
       } else {
-        handleRemoveVoucher()
-        pushError(new Error('Not applicable for voucher.'))
+        setDiscountedPrice(0)
+        setTotalDiscountAmt(voucher.remainingAmount)
       }
+      // else if (voucher.type === 'amount' && total) {
+      //   setDiscountType(voucher.type)
+      //   if (voucher.remainingAmount > total) {
+      //     setDiscountAmt(total)
+      //     setTotalDiscountAmt(voucher.remainingAmount)
+      //     setDiscountedPrice(vipTotalAmount)
+      //   } else {
+      //     const discountedPrice = total - Number(voucher.remainingAmount)
+      //     const hasExclude = discountedPrice + vipTotalAmount
+      //     setDiscountedPrice(hasExclude)
+      //     setDiscountAmt(voucher.remainingAmount)
+      //     setTotalDiscountAmt(voucher.remainingAmount)
+      //   }
+      // }
     },
-    [productsBooked, handleRemoveVoucher, pushError]
+    [productsBooked, cartItems]
   )
 
   const increment = useCallback(
@@ -139,7 +159,16 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       const _cartItems: CartItem[] = []
       cartItems.map((item) => {
         if (item.code === cartItem.code && item.qty < maxItem) {
-          item.qty++
+          const _capacity = item.capacity || 0
+          const _usedCapacity = item.usedCapacity || 0
+          const usedCapacityPlusQty = item.qty + _usedCapacity
+          if (_capacity === 0) {
+            item.qty++
+          } else if (_capacity && usedCapacityPlusQty < _capacity) {
+            item.qty++
+          } else {
+            item.isMax = true
+          }
         }
         _cartItems.push(item)
       })
@@ -160,6 +189,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       const _cartItems: CartItem[] = []
       cartItems.map((item) => {
         if (item.code === cartItem.code && item.qty != 0) {
+          item.isMax = false
           item.qty--
         }
         _cartItems.push(item)
@@ -177,35 +207,40 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
   )
 
   const handleVocuherChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setErrors('')
     setVoucher(e.target.value)
   }, [])
 
   const handleApplyVoucher = useCallback(async () => {
     setLoader(true)
+    const hasNoQty = cartItems.find((cart) => cart.qty > 0)
+    if (!hasNoQty) {
+      setErrors('No quantity on cart items')
+      setLoader(false)
+      return
+    }
     if (voucher) {
       try {
         const {data} = await GetVoucherDetails(voucher)
         if (data) {
           if (!acceptedVouchersType.includes(data.type)) {
             handleRemoveVoucher()
-            pushError(new Error('Invalid voucher code.'))
+            setErrors('Invalid voucher code.')
           } else {
+            setErrors('')
             setVoucherDetails(data)
             handleComputeDiscount(data, total)
           }
         }
       } catch (e: any) {
-        const responseError: AxiosError<unknown> = e
-        if (responseError.response?.status) {
-          pushError(e)
-        }
+        setErrors('Invalid voucher code.')
         setVoucherDetails(null)
         setVoucher('')
       } finally {
         setLoader(false)
       }
     }
-  }, [voucher, total, pushError, handleRemoveVoucher, handleComputeDiscount])
+  }, [voucher, total, handleRemoveVoucher, handleComputeDiscount, cartItems])
 
   const totalPrice = useMemo(() => {
     if (voucher && voucherDetails && total) {
@@ -256,13 +291,18 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                   {product.qty}
                 </Button>
                 <Button
-                  disabled={currentStep !== FormStep.REGISTER}
+                  disabled={currentStep !== FormStep.REGISTER || product.isMax}
                   variant='outline-dark fs-4'
                   onClick={() => increment(product)}
                 >
                   +
                 </Button>
               </ButtonGroup>
+              {product.isMax && (
+                <span role='alert' className={`ms-1 text-danger ${robotoCondensed.className}`}>
+                  No slots available
+                </span>
+              )}
             </div>
             <div className={`fs-3`}>{renderPrice((product?.price || 0) * product.qty)}</div>
           </div>
@@ -307,6 +347,14 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       return content
     }
     return ''
+  }, [cartItems])
+
+  const productIsFree = useMemo(() => {
+    const found = cartItems.find((item) => item.isFree && item.qty === 0)
+    if (found) {
+      return false
+    }
+    return true
   }, [cartItems])
 
   return (
@@ -356,18 +404,11 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
 
                                 <div className='d-flex flex-row justify-content-between align-content-baseline'>
                                   <div className='d-flex gap-2'>
-                                    {/* <h5 className={`${robotoCondensed.className}`}>
-                                        Voucher Code: {<i>{voucher}</i>}
-                                      </h5> */}
                                     <h5 className={`${robotoCondensed.className}`}>{`${
                                       discountType === 'percentage'
                                         ? `Discount (${totalDiscountAmt}%)`
                                         : `Discounted amount (${totalDiscountAmt})`
                                     }`}</h5>
-                                    {/* <CloseButton
-                                      className='fs-10px close-btn-disc'
-                                      onClick={handleRemoveVoucher}
-                                    /> */}
                                     <div onClick={handleRemoveVoucher}>
                                       <Badge
                                         uppercase
@@ -403,6 +444,8 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                                     errorClassName={`${robotoCondensed.className}`}
                                     onChange={handleVocuherChange}
                                     value={voucher}
+                                    errorMessage={errors ? errors : ''}
+                                    isTouched={errors ? true : false}
                                   />
                                 </div>
                                 <div className=''>
@@ -411,7 +454,6 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                                     disabled={loader || !voucher}
                                     className='px-5'
                                   >
-                                    {/* <LoadingSpinner loading={loader} spinnerOnly /> */}
                                     {loader && (
                                       <Spinner
                                         className='me-2'
@@ -420,7 +462,6 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                                         variant='secondary'
                                       />
                                     )}
-
                                     <span className={`${robotoCondensedBold.className} text-white`}>
                                       APPLY
                                     </span>
@@ -433,10 +474,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                               <h1 className={`${robotoCondensedBold.className}`}>TOTAL</h1>
                               <div className='d-flex flex-row align-items-center'>
                                 <span className='me-1'>AED</span>
-                                <h1>
-                                  {/* {totalPrice ? totalPrice : usePriceFormatter(total.toString())} */}
-                                  {usePriceFormatter(totalPrice.toString())}
-                                </h1>
+                                <h1>{usePriceFormatter(totalPrice.toString())}</h1>
                               </div>
                             </Col>
                           </Row>
@@ -449,7 +487,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                           <Col>
                             <Wizard
                               countries={countries}
-                              productItems={total}
+                              productItems={productIsFree ? 1 : total}
                               cartItem={cartItems}
                               currentStep={currentStep}
                               setCurrentStep={setCurrentStep}

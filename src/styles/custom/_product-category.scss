@@ -1,0 +1,58 @@
+.day-btn {
+  border-width: 1px !important;
+  border-color: #35d48f !important;
+  width: 190px !important;
+  height: 80px !important;
+  text-align: left !important;
+  justify-content: center;
+  align-items: center;
+}
+
+// Medium devices (tablets, less than 992px)
+@media (max-width: 990px) {
+  .day-btn {
+    width: 190px !important;
+  }
+  .day-tabs {
+    margin-left: 30px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .day-btn {
+    width: 170px !important;
+  }
+  .day-tabs {
+    margin-left: 50px !important;
+  }
+}
+
+// Small devices (landscape phones, less than 768px)
+@media (max-width: 574px) {
+  .day-btn {
+    width: 95px !important;
+  }
+  .day-tabs {
+    margin-left: 50px !important;
+  }
+}
+
+// Large devices (desktops, less than 1200px)
+@media (min-width: 992px) {
+  .day-btn {
+    width: 190px !important;
+  }
+  .day-tabs {
+    margin-left: 30px !important;
+  }
+}
+
+// X-Large devices (large desktops, less than 1400px)
+@media (min-width: 1200px) {
+  .day-btn {
+    width: 190px !important;
+  }
+  .day-tabs {
+    margin-left: 10px !important;
+  }
+}

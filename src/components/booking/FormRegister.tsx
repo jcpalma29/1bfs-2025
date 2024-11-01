@@ -221,6 +221,9 @@ const FormRegister = ({
           </Container>
         </Col>
         <Col xs={12} className='text-center'>
+          <span className={`${robotoCondensed.className} fs-5`}>Already Registered?</span>
+        </Col>
+        <Col xs={12} className='text-center'>
           <Button
             size='lg'
             className='nav-booking px-5 mw-220px'
