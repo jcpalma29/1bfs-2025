@@ -78,7 +78,11 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
 
   return (
     <>
-      <Container fluid className='card-product py-0 px-3 mx-0 gx-0'>
+      <Container
+        fluid
+        style={{opacity: isShowBookNow ? 1 : 0.7}}
+        className='card-product py-0 px-3 mx-0 gx-0'
+      >
         <Row className=''>
           <Col className='d-flex flex-grow-1 mt-3 position-relative px-2'>
             <Row className=''>
@@ -208,7 +212,7 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
         )}
         <Row>
           <Col className='d-flex justify-content-center py-4'>
-            {isShowBookNow && (
+            {isShowBookNow ? (
               <Button
                 className='product-booking px-2'
                 size='sm'
@@ -224,11 +228,20 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
                   BOOK NOW
                 </span>
               </Button>
+            ) : (
+              <h5
+                className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
+              >
+                FULLY BOOKED
+              </h5>
             )}
           </Col>
         </Row>
       </Container>
-      <Container className={`mx-0 gx-0 px-0  card-product-track`}>
+      <Container
+        style={{opacity: isShowBookNow ? 1 : 0.7}}
+        className={`mx-0 gx-0 px-0  card-product-track`}
+      >
         <Row className='p-0 g-0'>
           <Col
             className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
