@@ -162,7 +162,9 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
           const _capacity = item.capacity || 0
           const _usedCapacity = item.usedCapacity || 0
           const usedCapacityPlusQty = item.qty + _usedCapacity
-          if (usedCapacityPlusQty < _capacity) {
+          if (_capacity === 0) {
+            item.qty++
+          } else if (_capacity && usedCapacityPlusQty < _capacity) {
             item.qty++
           } else {
             item.isMax = true
