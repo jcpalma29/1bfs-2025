@@ -137,16 +137,17 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
                             productCategories.length > 0 &&
                             productCategories.map((_pc, i) => {
                               return (
-                                <DateTabs
-                                  key={i}
-                                  productCategory={_pc}
-                                  filteredProducts={filteredProducts}
-                                  handleDateSelection={handleDateSelection}
-                                  dateSelected={selectedDate}
-                                  dateRange={dateRange}
-                                  bookNow={bookNow}
-                                  type='workshops'
-                                />
+                                <div key={i}>
+                                  <DateTabs
+                                    productCategory={_pc}
+                                    filteredProducts={filteredProducts}
+                                    handleDateSelection={handleDateSelection}
+                                    dateSelected={selectedDate}
+                                    dateRange={dateRange}
+                                    bookNow={bookNow}
+                                    type='workshops'
+                                  />
+                                </div>
                               )
                             })}
                         </Col>

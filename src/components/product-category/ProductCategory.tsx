@@ -77,16 +77,17 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
           {productCategories && productCategories.length > 0 ? (
             productCategories.map((_pc, i) => {
               return (
-                <DateTabs
-                  key={i}
-                  productCategory={_pc}
-                  filteredProducts={_pc.products}
-                  dateRange={dateRange}
-                  handleDateSelection={handleDateSelection}
-                  bookNow={bookNow}
-                  dateSelected={moment(selectedDate).format('YYYY-MM-DD')}
-                  type={refCodes === WORKSHOP_REF_CODES ? 'workshops' : 'off-summit'}
-                />
+                <div key={i}>
+                  <DateTabs
+                    productCategory={_pc}
+                    filteredProducts={_pc.products}
+                    dateRange={dateRange}
+                    handleDateSelection={handleDateSelection}
+                    bookNow={bookNow}
+                    dateSelected={moment(selectedDate).format('YYYY-MM-DD')}
+                    type={refCodes === WORKSHOP_REF_CODES ? 'workshops' : 'off-summit'}
+                  />
+                </div>
               )
             })
           ) : (

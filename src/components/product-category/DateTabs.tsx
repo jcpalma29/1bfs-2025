@@ -12,7 +12,6 @@ interface SectionProps {
   filteredProducts?: ProductModel[]
   dateRange?: string[]
   bookNow: (product: ProductModel) => void
-  key: number
   handleDateSelection: (index: number) => void
   dateSelected?: string
   type?: 'workshops' | 'off-summit'
@@ -20,7 +19,6 @@ interface SectionProps {
 
 const DateTabs = ({
   productCategory,
-  key,
   handleDateSelection,
   dateSelected,
   filteredProducts,
@@ -29,7 +27,7 @@ const DateTabs = ({
   type,
 }: SectionProps) => {
   return (
-    <Container className='p-4 my-5' fluid={'xl'} key={key}>
+    <Container className='p-4 my-5' fluid={'xl'}>
       <Row className={productCategory?.description ? 'mb-0' : 'mb-4'}>
         <Col>
           <h1 className={` ${monumentExtendedRegular.className} mb-4`}>{productCategory?.name}</h1>
