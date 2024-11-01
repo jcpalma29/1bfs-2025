@@ -26,28 +26,50 @@ export const getServerSideProps = async (context: any) => {
   try {
     const appData = await DefaulLayoutData()
     const {date} = context.query
-    if (date) {
+    if (moment(date).isValid()) {
       productCategoryData = await GetProductsGroupByCategory({
         filters: {refCodes: WORKSHOP_REF_CODES, day: date},
       })
+      return {
+        props: {
+          appData,
+          productCategories: productCategoryData,
+          filteredProducts: productCategoryData?.[0]?.products,
+          selectedDate: date,
+        },
+      }
     }
-    return {
-      props: {
-        appData,
-        productCategories: productCategoryData,
-        filteredProducts: productCategoryData?.[0]?.products,
-        selectedDate: date,
-      },
-    }
+    return {props: {appData, productCategories: [], selectedDate: null, filteredProducts: []}}
   } catch (er) {
-    return {props: {appData: null, productCategories: []}}
+    return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null}}
   }
 }
 
 const ProductsPage = ({productCategories, filteredProducts, selectedDate, appData}: PageProps) => {
   const router = useRouter()
   const [dateRange, setDateRange] = useState<string[]>()
+  useEffect(() => {
+    if (productCategories && productCategories?.length > 0) {
+      const category = productCategories[0]
+      const currentDate = moment(selectedDate)
+      const categoryStartedAt = moment(category.startedAt).utcOffset(UTC_OFFSET).format('YYYY-MM-D')
+      const categoryEndedAt = moment(category.endedAt).utcOffset(UTC_OFFSET).format('YYYY-MM-DD')
+      if (
+        !(
+          currentDate.isSameOrAfter(categoryStartedAt, 'day') &&
+          currentDate.isSameOrBefore(categoryEndedAt, 'day')
+        )
+      ) {
+        router.push('/workshops')
+      }
+    }
+  }, [productCategories, router, selectedDate])
 
+  useEffect(() => {
+    if (!selectedDate) {
+      router.push('/workshops')
+    }
+  }, [router, selectedDate])
   const getDateRange = useCallback(() => {
     const category = productCategories && productCategories[0]
     const dates: string[] = []
@@ -89,7 +111,9 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit - Workshops'
+        title={`1 Billion Followers Summit - Workshops - ${moment(selectedDate).format(
+          'dddd, MMMM DD, YYYY'
+        )}`}
         isWorkshop
         date={selectedDate}
         description='SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
