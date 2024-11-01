@@ -4,10 +4,10 @@ import {ProductCategoryModel} from '../models/ProductCategoryModel'
 import {useCallback, useEffect, useState} from 'react'
 import moment from 'moment'
 import {UTC_OFFSET} from '@/config/env'
-import {ProductModel} from '../models/ProductModel'
-import {GetProductsGroupByCategory} from '@/data/api/Products'
-import ProductCard from '../cards/ProductCard'
 import {useRouter} from 'next/router'
+import {WORKSHOP_REF_CODES} from '@/data/types/Constant'
+import ProductCard from '../cards/ProductCard'
+import {ProductModel} from '../models/ProductModel'
 
 interface SectionProps {
   productCategories?: ProductCategoryModel[]
@@ -19,30 +19,6 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   const router = useRouter()
 
   const [dateRange, setDateRange] = useState<string[] | null>()
-  const [filteredProducts, setFilteredProducts] = useState<ProductModel[]>([])
-  const [isProductsLoading, setProductsLoading] = useState<boolean>(false)
-
-  const filterProductsByDate = useCallback(async () => {
-    setFilteredProducts([])
-    setProductsLoading(true)
-    try {
-      const productCategories = await GetProductsGroupByCategory({
-        filters: {refCodes, day: selectedDate},
-      })
-      if (productCategories && productCategories?.length > 0) {
-        setFilteredProducts(productCategories[0].products)
-      }
-    } catch (error) {
-    } finally {
-      setProductsLoading(false)
-    }
-  }, [refCodes, selectedDate])
-
-  useEffect(() => {
-    if (selectedDate) {
-      filterProductsByDate()
-    }
-  }, [filterProductsByDate, selectedDate])
 
   const getDateRange = useCallback(() => {
     const category = productCategories && productCategories[0]
@@ -63,10 +39,13 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   const handleDateSelection = useCallback(
     (index: number) => {
       if (dateRange) {
-        setSelectedDate(dateRange[index])
+        const date = moment(dateRange[index]).format('YYYY-MM-DD')
+        const route =
+          refCodes === WORKSHOP_REF_CODES ? `/workshops/${date}` : `/off-summit-events/${date}`
+        router.replace(route)
       }
     },
-    [dateRange]
+    [dateRange, refCodes, router]
   )
 
   useEffect(() => {
@@ -91,12 +70,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   )
 
   const categoryContent = useCallback(
-    (
-      category: ProductCategoryModel,
-      key: number,
-      dateSelected?: string,
-      _products?: ProductModel[]
-    ) => {
+    (category: ProductCategoryModel, key: number, dateSelected?: string) => {
       return (
         <Container className='p-4 my-5' fluid={'xl'} key={key}>
           <Row className={category?.description ? 'mb-0' : 'mb-4'}>
@@ -175,43 +149,36 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                 )
               })}
           </Row>
-          {isProductsLoading ? (
-            <Row>
-              <Col className='justify-content-center d-flex'>
-                <h1 className='circle-loader text-primary' />
-              </Col>
-            </Row>
-          ) : (
-            <Row className='mb-5 g-3 mx-auto px-0 d-flex justify-content-start align-items-start '>
-              {_products &&
-                _products?.length > 0 &&
-                _products.map((_p, i) => {
-                  return (
-                    <Col
-                      xl={3}
-                      sm={6}
-                      xs={12}
-                      md={6}
-                      lg={4}
-                      key={i}
-                      className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-0'
-                    >
-                      <ProductCard
-                        product={_p}
-                        onBookProduct={() => {
-                          bookNow(_p)
-                        }}
-                      />
-                    </Col>
-                  )
-                })}
-            </Row>
-          )}
+          <Row className='mb-5 g-3 mx-auto px-0 d-flex justify-content-start align-items-start '>
+            {category.products &&
+              category.products?.length > 0 &&
+              category.products.map((_p, i) => {
+                return (
+                  <Col
+                    xl={3}
+                    sm={6}
+                    xs={12}
+                    md={6}
+                    lg={4}
+                    key={i}
+                    className='mx-0 mx-lg-0 mx-md-0 mx-sm-0 mx-xl-0'
+                  >
+                    <ProductCard
+                      product={_p}
+                      onBookProduct={() => {
+                        bookNow(_p)
+                      }}
+                    />
+                  </Col>
+                )
+              })}
+          </Row>
         </Container>
       )
     },
-    [dateRange, handleDateSelection, bookNow, isProductsLoading]
+    [bookNow, dateRange, handleDateSelection]
   )
+
   return (
     <Container style={{minHeight: '68vh'}} fluid className='px-0 bg-white '>
       <Row>
@@ -219,7 +186,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
           {productCategories &&
             productCategories.length > 0 &&
             productCategories.map((_pc, i) => {
-              return categoryContent(_pc, i, selectedDate, filteredProducts)
+              return categoryContent(_pc, i, selectedDate)
             })}
         </Col>
       </Row>
