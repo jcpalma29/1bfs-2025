@@ -50,7 +50,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 }
 
 const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
-  console.log('productsBooked', productsBooked)
   const [currentStep, setCurrentStep] = useState(FormStep.REGISTER)
   const [total, setTotal] = useState<number>(_.sumBy(productsBooked, 'price'))
   const [voucher, setVoucher] = useState<string>('')
