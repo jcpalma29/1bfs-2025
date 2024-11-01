@@ -208,7 +208,7 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
         )}
         <Row>
           <Col className='d-flex justify-content-center py-4'>
-            {isShowBookNow && (
+            {isShowBookNow ? (
               <Button
                 className='product-booking px-2'
                 size='sm'
@@ -224,6 +224,12 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
                   BOOK NOW
                 </span>
               </Button>
+            ) : (
+              <span
+                className={`mb-0 fs-16px px-2 py-1 text-center ${robotoCondensedBold.className}`}
+              >
+                FULLY BOOKED
+              </span>
             )}
           </Col>
         </Row>
