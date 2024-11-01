@@ -114,7 +114,7 @@ const Footer = ({appData}: FooterProps) => {
                     </Link>
                     <Link
                       href='/1b-awards'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none`}
                       aria-label='1B Awards'
                       style={{width: 'auto', padding: '0', margin: '0 auto'}}
                     >

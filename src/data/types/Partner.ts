@@ -9,3 +9,12 @@ export interface Partner {
   partnerCategory?: PartnerCategory
   photo?: Photo
 }
+
+export interface PartnerStatic {
+  code?: string
+  name: string
+  link: string
+  isFeatured?: boolean
+  partnerCategory?: PartnerCategory
+  photo?: Photo
+}
