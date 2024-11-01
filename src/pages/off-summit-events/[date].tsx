@@ -49,6 +49,8 @@ export const getServerSideProps = async (context: any) => {
 
 const ProductsPage = ({productCategories, filteredProducts, selectedDate, appData}: PageProps) => {
   const router = useRouter()
+  const [loading, setLoading] = useState<boolean>(false)
+
   const [dateRange, setDateRange] = useState<string[]>()
 
   useEffect(() => {
@@ -105,6 +107,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
   )
   const bookNow = useCallback(
     (_product: ProductModel) => {
+      setLoading(true)
       let xlink = ''
       xlink = `${_product.code}-${_product.name?.replaceAll(' ', '-').toLowerCase()}`
       router.push(`/tickets/${xlink}`)
@@ -145,6 +148,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
                                   <DateTabs
                                     productCategory={_pc}
                                     filteredProducts={filteredProducts}
+                                    loading={loading}
                                     handleDateSelection={handleDateSelection}
                                     dateSelected={selectedDate}
                                     dateRange={dateRange}

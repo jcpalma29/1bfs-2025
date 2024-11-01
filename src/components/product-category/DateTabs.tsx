@@ -14,6 +14,7 @@ interface SectionProps {
   bookNow: (product: ProductModel) => void
   handleDateSelection: (index: number) => void
   dateSelected?: string
+  loading: boolean
   type?: 'workshops' | 'off-summit'
 }
 
@@ -25,6 +26,7 @@ const DateTabs = ({
   bookNow,
   dateRange,
   type,
+  loading,
 }: SectionProps) => {
   return (
     <Container className='p-4 my-5' fluid={'xl'}>
@@ -113,6 +115,7 @@ const DateTabs = ({
               >
                 <ProductCard
                   product={_p}
+                  loading={loading}
                   onBookProduct={() => {
                     bookNow(_p)
                   }}

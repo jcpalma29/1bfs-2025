@@ -1,6 +1,6 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import React, {useMemo} from 'react'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {KTSVG} from '../icon/KSTVG'
@@ -10,8 +10,9 @@ import Image from 'next/image'
 interface ProductCardProps {
   product: ProductModel
   onBookProduct: (value: any) => void
+  loading: boolean
 }
-const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
+const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
       return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?w=75&h=75&auto=format`
@@ -208,7 +209,15 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         <Row>
           <Col className='d-flex justify-content-center py-4'>
             {isShowBookNow && (
-              <Button className='product-booking px-2' size='sm' onClick={onBookProduct}>
+              <Button
+                className='product-booking px-2'
+                size='sm'
+                disabled={loading}
+                onClick={onBookProduct}
+              >
+                {loading && (
+                  <Spinner className='me-0 mb-0' animation='grow' size='sm' variant='secondary' />
+                )}
                 <span
                   className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
                 >
