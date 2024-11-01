@@ -7,6 +7,10 @@ import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {WORKSHOP_REF_CODES} from '@/data/types/Constant'
 import {ProductCategoryModel} from '@/components/models/ProductCategoryModel'
 import ProductCategory from '@/components/product-category/ProductCategory'
+import moment from 'moment'
+import {UTC_OFFSET} from '@/config/env'
+import {ProductModel} from '@/components/models/ProductModel'
+import _ from 'lodash'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -19,7 +23,21 @@ export const getServerSideProps = async () => {
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: WORKSHOP_REF_CODES},
     })
-
+    if (productCategories && productCategories?.length > 0) {
+      const category = productCategories[0]
+      const categoryDate = moment(category.startedAt).utcOffset(UTC_OFFSET)
+      const filteredProducts: ProductModel[] = _.filter(
+        category.products,
+        (_product: ProductModel) => {
+          const startDate = moment(_product.startedAt).utcOffset(UTC_OFFSET)
+          const endDate = moment(_product.endedAt).utcOffset(UTC_OFFSET)
+          if (startDate.isSame(categoryDate, 'day') && endDate.isSame(categoryDate, 'day')) {
+            return _product
+          }
+        }
+      )
+      category.products = filteredProducts
+    }
     return {props: {appData, productCategories}}
   } catch (er) {
     return {props: {appData: null, productCategories: []}}
