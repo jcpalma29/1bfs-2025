@@ -18,6 +18,7 @@ interface SectionProps {
 const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
   const [selectedDate, setSelectedDate] = useState<string | undefined>()
   const router = useRouter()
+  const [loading, setLoading] = useState<boolean>(false)
 
   const [dateRange, setDateRange] = useState<string[]>()
 
@@ -63,6 +64,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
 
   const bookNow = useCallback(
     (_product: ProductModel) => {
+      setLoading(true)
       let xlink = ''
       xlink = `${_product.code}-${_product.name?.replaceAll(' ', '-').toLowerCase()}`
       router.push(`/tickets/${xlink}`)
@@ -80,6 +82,7 @@ const ProductCategory = ({productCategories, refCodes}: SectionProps) => {
                 <div key={i}>
                   <DateTabs
                     productCategory={_pc}
+                    loading={loading}
                     filteredProducts={_pc.products}
                     dateRange={dateRange}
                     handleDateSelection={handleDateSelection}
