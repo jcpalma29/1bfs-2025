@@ -86,6 +86,7 @@ function* fetchDateRangeSaga() {
   if (!currentRange || currentRange.length === 0) {
     try {
       const dateRange: string[] = yield call(GetAgendaDateRange)
+      console.log('dateRange', dateRange);
       yield put(actions.getDateRangeSuccess(dateRange))
     } catch {
       yield put(actions.getDateRangeFailed())

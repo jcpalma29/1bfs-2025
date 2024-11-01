@@ -9,12 +9,14 @@
     color: black !important;
     border: 1px solid $nav-bg !important;
     border-radius: 8px;
-    padding: 2px 30px 2px 15px;
-    margin-right: 12px;
     font-weight: bold;
     transition: background-color 0.3s ease;
     flex: 1 1 auto;
-    min-width: 120px;
+    width: 190px !important;
+    height: 80px !important;
+    text-align: left !important;
+    justify-content: center;
+    align-items: center;
   }
   
   .nav-pills .nav-link.active {
