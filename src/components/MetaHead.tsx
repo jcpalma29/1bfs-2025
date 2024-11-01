@@ -4,8 +4,18 @@ interface MetaCustomHeadProps {
   title?: string
   description: string
   ogImage?: string | null
+  date?: string
+  isWorkshop?: boolean
+  isOffSummit?: boolean
 }
-export const MetaCustomHead = ({title, description, ogImage}: MetaCustomHeadProps) => {
+export const MetaCustomHead = ({
+  title,
+  description,
+  ogImage,
+  date,
+  isOffSummit,
+  isWorkshop,
+}: MetaCustomHeadProps) => {
   const metaTitle = title ? title : '1 Billion Followers Summit'
   const metaDescription = description
     ? description
@@ -18,6 +28,11 @@ export const MetaCustomHead = ({title, description, ogImage}: MetaCustomHeadProp
     <Head>
       <meta name='viewport' content='width=device-width, initial-scale=1' />
       <title>{metaTitle}</title>
+      {isOffSummit ? (
+        <link rel='canonical' href={`https://1billionsummit.com/off-summit-events/${date}`} />
+      ) : isWorkshop ? (
+        <link rel='canonical' href={`https://1billionsummit.com/workshops/${date}`} />
+      ) : null}
       <meta name='description' content={metaDescription} />
       <meta property='og:title' content={metaTitle} />
       <meta property='og:description' content={metaDescription} />
