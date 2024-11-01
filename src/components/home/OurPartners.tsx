@@ -194,7 +194,11 @@ const OurPartners = ({partners}: SectionProps) => {
               </Col>
             </Row>
             <Row>
-              <Col className='align-content-center align-self-center text-center' sm={3} xs={6}>
+              <Col
+                className='align-content-center align-self-center text-center mb-3'
+                sm={3}
+                xs={6}
+              >
                 <Link href={'https://play.yango.com/'} target='_blank'>
                   <Image
                     alt={'Yango Play'}
@@ -213,7 +217,7 @@ const OurPartners = ({partners}: SectionProps) => {
       </Row>
       <Row>
         <Col>
-          <Container fluid='xl' className='p-4 my-5'>
+          <Container fluid='xl' className='p-4 mb-5'>
             <Row>
               <Col>
                 <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
