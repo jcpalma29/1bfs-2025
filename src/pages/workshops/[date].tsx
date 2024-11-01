@@ -1,0 +1,139 @@
+import {Col, Container, Row} from 'react-bootstrap'
+import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import {useRouter} from 'next/router'
+import {GetProductsGroupByCategory} from '@/data/api/Products'
+import {ProductCategoryModel} from '@/components/models/ProductCategoryModel'
+import {useCallback, useEffect, useState} from 'react'
+import moment from 'moment'
+import {UTC_OFFSET} from '@/config/env'
+import {WORKSHOP_REF_CODES} from '@/data/types/Constant'
+import {MetaCustomHead} from '@/components/MetaHead'
+import {Layout} from '@/components/Layout'
+import {NavHeader} from '@/components/layouts/header/NavHeader'
+import {ProductModel} from '@/components/models/ProductModel'
+import DateTabs from '@/components/product-category/DateTabs'
+
+interface PageProps {
+  appData?: DefaulLayoutDataProps
+  productCategories?: ProductCategoryModel[]
+  filteredProducts?: ProductModel[]
+  selectedDate?: string
+}
+
+let productCategoryData: ProductCategoryModel[]
+
+export const getServerSideProps = async (context: any) => {
+  try {
+    const appData = await DefaulLayoutData()
+    const {date} = context.query
+    if (date) {
+      productCategoryData = await GetProductsGroupByCategory({
+        filters: {refCodes: WORKSHOP_REF_CODES, day: date},
+      })
+    }
+    return {
+      props: {
+        appData,
+        productCategories: productCategoryData,
+        filteredProducts: productCategoryData?.[0]?.products,
+        selectedDate: date,
+      },
+    }
+  } catch (er) {
+    return {props: {appData: null, productCategories: []}}
+  }
+}
+
+const ProductsPage = ({productCategories, filteredProducts, selectedDate, appData}: PageProps) => {
+  const router = useRouter()
+  const [dateRange, setDateRange] = useState<string[]>()
+
+  const getDateRange = useCallback(() => {
+    const category = productCategories && productCategories[0]
+    const dates: string[] = []
+    if (category?.startedAt && category?.endedAt) {
+      let currDate = moment(category?.startedAt).utcOffset(UTC_OFFSET).startOf('day')
+      const endDate = moment(category?.endedAt).utcOffset(UTC_OFFSET).startOf('day')
+
+      dates.push(currDate.utc().toISOString())
+      while (currDate.diff(endDate, 'd') < 0) {
+        currDate = currDate.add(1, 'd')
+        dates.push(currDate.utc().toISOString())
+      }
+      setDateRange(dates)
+    }
+  }, [productCategories])
+
+  useEffect(() => {
+    if (productCategories && productCategories?.length > 0) {
+      getDateRange()
+    }
+  }, [getDateRange, productCategories])
+
+  const handleDateSelection = useCallback(
+    (index: number) => {
+      const date = moment(dateRange?.[index]).format('YYYY-MM-DD')
+      router.replace(`/workshops/${date}`)
+    },
+    [dateRange, router]
+  )
+  const bookNow = useCallback(
+    (_product: ProductModel) => {
+      let xlink = ''
+      xlink = `${_product.code}-${_product.name?.replaceAll(' ', '-').toLowerCase()}`
+      router.push(`/tickets/${xlink}`)
+    },
+    [router]
+  )
+
+  return (
+    <>
+      <MetaCustomHead
+        title='1 Billion Followers Summit - Workshops'
+        description='SHARE YOUR VISION WITH THE WORLD - Are you a trailblazer in your field with groundbreaking ideas and insights? The 1 Billion Followers Summit 2025 is your platform to influence and engage with a global community of influencers, content creators, and digital innovators. Join us and leave your mark on the future of digital content and creativity.'
+      />
+      <div className='bg-linear'>
+        <Layout appData={appData}>
+          <Container fluid>
+            <Row>
+              <Col>
+                <NavHeader />
+              </Col>
+            </Row>
+            <Row>
+              <Container fluid className='mt-4 g-0 flex-grow-1'>
+                <Row>
+                  <Col className='d-flex  flex-grow-1'>
+                    <Container style={{minHeight: '68vh'}} fluid className='px-0 bg-white '>
+                      <Row>
+                        <Col className=''>
+                          {productCategories &&
+                            productCategories.length > 0 &&
+                            productCategories.map((_pc, i) => {
+                              return (
+                                <DateTabs
+                                  key={i}
+                                  productCategory={_pc}
+                                  filteredProducts={filteredProducts}
+                                  handleDateSelection={handleDateSelection}
+                                  dateSelected={selectedDate}
+                                  dateRange={dateRange}
+                                  bookNow={bookNow}
+                                />
+                              )
+                            })}
+                        </Col>
+                      </Row>
+                    </Container>
+                  </Col>
+                </Row>
+              </Container>
+            </Row>
+          </Container>
+        </Layout>
+      </div>
+    </>
+  )
+}
+
+export default ProductsPage
