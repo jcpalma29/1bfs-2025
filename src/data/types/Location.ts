@@ -6,3 +6,8 @@ export interface Location {
   isFeatured: boolean;
   slug?: string;
 }
+
+export interface TopicLocationModel {
+  code: string
+  name: string
+}

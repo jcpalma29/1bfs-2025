@@ -1,0 +1,76 @@
+.nav-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .nav-pills .nav-link {
+    color: black !important;
+    border: 1px solid $nav-bg !important;
+    border-radius: 8px;
+    padding: 2px 30px 2px 15px;
+    margin-right: 12px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+  
+  .nav-pills .nav-link.active {
+    background-color: $primary !important; 
+    color: white !important; 
+    border-color: $primary;
+  }
+  
+  .nav-pills .nav-link div {
+    font-size: 12px;
+    font-weight: normal;
+  }
+
+  .nav-pill-adv{
+    cursor: pointer !important;
+    border: none !important;
+    background: none !important;
+    outline: none !important;
+}
+  
+  
+
+  @media (max-width: 768px) {
+    .nav-pills {
+      justify-content: center;
+      gap: 12px;
+    }
+    
+    .nav-pills-search{
+        margin-bottom: 15px;
+    }
+
+    .nav-items{
+        margin: auto;
+    }
+
+    .nav-pill-adv{
+        cursor: pointer !important;
+        margin-bottom: 15px;
+        border: none;
+        background: none;
+        margin-left: 5px;
+    }
+ 
+  }
+  
+
+  @media (min-width: 769px) and (max-width: 1062px) {
+    .nav-pills-search{
+        margin-top: 15px;
+    }
+    .nav-pill-adv{
+      cursor: pointer !important;
+      margin-top: 15px;
+      border: none;
+      background: none;
+      margin-left: 5px;
+  }
+  }

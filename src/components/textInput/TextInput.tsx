@@ -19,6 +19,7 @@ export interface TextInputProps extends InputProps {
   endAdornment?: ReactNode;
   labelClassName?: string;
   errorClassName?: string;
+  isSearch?: boolean;
 }
 
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
@@ -37,6 +38,8 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       isRequired,
       labelClassName,
       errorClassName,
+      isSearch = false,
+      placeholder = "Search...",
       ...inputProps
     },
     ref
@@ -105,6 +108,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           })}
         >
           {startAdornmentNode}
+          {!isSearch}
           <input
             className={clsx(
               "form-control form-control-solid",
@@ -113,6 +117,21 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
             )}
             id={id}
             ref={ref}
+            style={{
+              width: "100%",
+              boxSizing: "border-box",
+              border: "1px solid #ccc",
+              borderRadius: isSearch ? "20px" : "0px",
+              // fontSize: "15px",
+              backgroundColor: "white",
+              backgroundImage: isSearch
+                ? `url('/static/images/icons/search.svg')`
+                : "none",
+              backgroundPosition: "10px 10px",
+              backgroundRepeat: "no-repeat",
+              padding: isSearch ? "12px 20px 12px 40px" : "12px 20px",
+            }}
+            placeholder={placeholder}
             {...inputProps}
           />
           {endAdornmentNode}
