@@ -5,6 +5,7 @@ import moment from 'moment'
 import {UTC_OFFSET} from '@/config/env'
 import {ProductModel} from '../models/ProductModel'
 import ProductCard from '../cards/ProductCard'
+import {KTSVG} from '../icon/KSTVG'
 
 interface SectionProps {
   productCategory: ProductCategoryModel
@@ -14,6 +15,7 @@ interface SectionProps {
   key: number
   handleDateSelection: (index: number) => void
   dateSelected?: string
+  type?: 'workshops' | 'off-summit'
 }
 
 const DateTabs = ({
@@ -24,6 +26,7 @@ const DateTabs = ({
   filteredProducts,
   bookNow,
   dateRange,
+  type,
 }: SectionProps) => {
   return (
     <Container className='p-4 my-5' fluid={'xl'} key={key}>
@@ -98,8 +101,7 @@ const DateTabs = ({
       </Row>
 
       <Row className='mb-5 g-3 mx-auto px-0 d-flex justify-content-start align-items-start '>
-        {filteredProducts &&
-          filteredProducts?.length > 0 &&
+        {filteredProducts && filteredProducts?.length > 0 ? (
           filteredProducts.map((_p, i) => {
             return (
               <Col
@@ -119,7 +121,23 @@ const DateTabs = ({
                 />
               </Col>
             )
-          })}
+          })
+        ) : (
+          <Col className='justify-content-center align-items-center d-flex'>
+            <Row>
+              <Container className='justify-content-center'>
+                <Col className='justify-content-center align-items-center text-center'>
+                  <KTSVG path='/static/icons/empty-ticket.svg' svgClassName='text-center' />
+                </Col>
+                <Col className='justify-content-center align-items-center py-2'>
+                  <h3 className={`${robotoCondensed.className} text-center`}>
+                    {type === 'workshops' ? 'No Workshops Available' : 'No Events Available'}
+                  </h3>
+                </Col>
+              </Container>
+            </Row>
+          </Col>
+        )}
       </Row>
     </Container>
   )

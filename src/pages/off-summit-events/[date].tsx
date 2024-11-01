@@ -149,6 +149,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
                                   dateSelected={selectedDate}
                                   dateRange={dateRange}
                                   bookNow={bookNow}
+                                  type='off-summit'
                                 />
                               )
                             })}

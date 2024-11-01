@@ -106,7 +106,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
               md={3}
               sm={3}
               xs={3}
-              className='position-relative  mx-0  py-sm-4 py-lg-0 py-md-4 py-4 mt-4'
+              className='position-relative  mx-0  py-sm-4 py-lg-0 py-md-4 py-2 mt-4'
             >
               <Image
                 src={imageUrl}
@@ -147,7 +147,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
             md={imageUrl ? 8 : 12}
             sm={imageUrl ? 9 : 12}
             xs={imageUrl ? 9 : 12}
-            className='px-xl-2 px-lg-2 px-md-2 px-sm-2 px-1 mx-0 py-1'
+            className='px-xl-2 px-lg-2 px-md-2 px-sm-2 px-3 mx-0 py-1'
           >
             <Row>
               <Col
