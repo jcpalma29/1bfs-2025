@@ -110,16 +110,6 @@ const FormRegister = ({
                   />
                   <TextInput
                     isRequired
-                    placeholder='Enter Last Name'
-                    label='Last Name'
-                    noMargin
-                    labelClassName={`${robotoCondensedBold.className}`}
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    errorClassName={`${robotoCondensed.className}`}
-                    {...textInputHelpers.getProps('lastName')}
-                  />
-                  <TextInput
-                    isRequired
                     placeholder='Enter a valid Email'
                     label='Email'
                     noMargin
@@ -127,6 +117,20 @@ const FormRegister = ({
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                     errorClassName={`${robotoCondensed.className}`}
                     {...textInputHelpers.getProps('email')}
+                  />
+                </Stack>
+              </Col>
+              <Col xs={12} sm={6}>
+                <Stack gap={3}>
+                  <TextInput
+                    isRequired
+                    placeholder='Enter Last Name'
+                    label='Last Name'
+                    noMargin
+                    labelClassName={`${robotoCondensedBold.className}`}
+                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                    errorClassName={`${robotoCondensed.className}`}
+                    {...textInputHelpers.getProps('lastName')}
                   />
                   <MobileNumberInput
                     isRequired
@@ -140,11 +144,7 @@ const FormRegister = ({
                     {...stringInputHelpers.getProps('mobile')}
                     className={`${robotoCondensed.className}`}
                   />
-                </Stack>
-              </Col>
-              <Col xs={12} sm={6}>
-                <Stack gap={3}>
-                  <SelectInput
+                  {/* <SelectInput
                     noMargin
                     placeholder='Select Nationality'
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
@@ -173,7 +173,7 @@ const FormRegister = ({
                       value={regformik.values.avatar}
                       onChange={handleAvatarChange}
                     />
-                  </div>
+                  </div> */}
                 </Stack>
               </Col>
             </Row>
