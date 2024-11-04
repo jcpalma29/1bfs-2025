@@ -63,6 +63,9 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
   }, [product?.refCodes])
 
   const isShowBookNow = useMemo(() => {
+    if (product?.price === 0) {
+      return false
+    }
     if (product.usedCapacity && product.capacity) {
       if (product.capacity === 0) {
         return true
@@ -80,7 +83,7 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
     <>
       <Container
         fluid
-        style={{opacity: isShowBookNow ? 1 : 0.7}}
+        style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7}}
         className='card-product py-0 px-3 mx-0 gx-0'
       >
         <Row className=''>
@@ -228,7 +231,7 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
                   BOOK NOW
                 </span>
               </Button>
-            ) : (
+            ) : product?.price === 0 ? null : (
               <h5
                 className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
               >
@@ -239,7 +242,7 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
         </Row>
       </Container>
       <Container
-        style={{opacity: isShowBookNow ? 1 : 0.7}}
+        style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7}}
         className={`mx-0 gx-0 px-0  card-product-track`}
       >
         <Row className='p-0 g-0'>
