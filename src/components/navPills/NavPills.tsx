@@ -60,7 +60,7 @@ const NavPills = <T extends Record<string, any>>({
       setSearch('')
     }
   })
-  console.log('itemKEys', itemKeys)
+  
   return (
     <>
       {itemKeys.length > 0 && (
