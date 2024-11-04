@@ -15,7 +15,7 @@ interface ProductCardProps {
 const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
-      return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?w=75&h=75&auto=format`
+      return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?fit=crop?w=75&h=75&auto=format`
     }
   }, [product?.emsFile])
 
@@ -106,15 +106,16 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
             </Row>
           </Col>
         </Row>
-        <Row className=' mt-0 py-1 px-0 gx-4 mx-0 justify-content-start align-items-end'>
+        <Row className=' mt-0 py-3 px-0 gx-4 mx-0 justify-content-start align-items-end'>
           {imageUrl && (
             <Col
+              style={{float: 'left'}}
               xl={4}
               lg={4}
               md={3}
-              sm={3}
-              xs={3}
-              className='position-relative  mx-0  py-sm-4 py-lg-0 py-md-4 py-2 mt-4'
+              sm={4}
+              xs={4}
+              className='position-relative  mx-0 px-0 d-flex flex-grow-1 flex-1 py-sm-4 py-lg-0 py-md-4 py-2 mt-4'
             >
               <Image
                 src={imageUrl}
@@ -153,26 +154,22 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
             xl={imageUrl ? 8 : 12}
             lg={imageUrl ? 8 : 12}
             md={imageUrl ? 8 : 12}
-            sm={imageUrl ? 9 : 12}
-            xs={imageUrl ? 9 : 12}
-            className='px-xl-2 px-lg-2 px-md-2 px-sm-2 px-3 mx-0 py-1'
+            sm={imageUrl ? 8 : 12}
+            xs={imageUrl ? 8 : 12}
+            className='px-0  gx-0 mx-0 py-0'
           >
-            <Row>
-              <Col
-                style={{}}
-                className='h-25px d-inline px-4 px-lg-0 px-md-1 px-sm-4 px-xl-0 py-3 '
-              >
-                <span
-                  className={`px-0 px-lg-0 px-md-0 px-xl-2 px-sm-0 host-txt ${robotoCondensed.className}`}
-                >
+            <Row className='gx-0'>
+              <Col style={{width: '150 !important'}} className='h-25px  d-inline '>
+                <span className={`px-2 d-block host-txt ${robotoCondensed.className}`}>
                   {hostName}
                 </span>
               </Col>
             </Row>
             <Row>
-              <Col className='h-45px d-inline px-4 px-lg-0 px-md-1 px-sm-4 px-xl-2 py-2 '>
+              <Col style={{width: '130px !important'}} className='h-45px  d-inline py-2 '>
                 <span
-                  className={`px-0 px-lg-0 px-md-0 px-xl-0 px-sm-0 fs-16px d-block ${robotoCondensedBold.className}`}
+                  style={{lineHeight: '18px'}}
+                  className={`px-2 fs-16px py-1 d-block ${robotoCondensedBold.className}`}
                 >
                   {product?.name}
                 </span>
