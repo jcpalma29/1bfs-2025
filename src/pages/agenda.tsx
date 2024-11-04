@@ -1,6 +1,5 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { GetServerSideProps } from 'next'
-import { useCallback, useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
 import { Layout } from '@/components/Layout'
 import { Col, Container, Row } from 'react-bootstrap'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
@@ -9,38 +8,34 @@ import { MetaCustomHead } from '@/components/MetaHead'
 import { NavHeader } from '@/components/layouts/header/NavHeader'
 import AgendaList from '@/components/home/AgendaList'
 import { EVENT_CODE } from '@/config/env'
-import { FilterModel } from '@/components/models/FilterModel'
 import { AgendaModel } from '@/data/types/Agenda'
-import { GetAgendaByDay, GetAgendaDateRange } from '@/data/api/Agenda'
-import { useAlerts } from '@/components/alerts/useAlerts'
-import { useRouter } from 'next/router'
+import { GetAgendaByDay } from '@/data/api/Agenda'
+import moment from 'moment'
 
 interface PageProps {
   appData: DefaulLayoutDataProps | undefined
   agendaData: AgendaModel[]
-  dateRangeData: string[]
-  initialFilters: FilterModel
+  initialFilters: any
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
     const appData = await DefaulLayoutData()
-    const dateRangeData = await GetAgendaDateRange()
-    const filtersParam = context.query.filters as string | undefined
-
-    const filters = new URLSearchParams(filtersParam ? decodeURIComponent(filtersParam) : '')
+    const { date, q, location, type } = context.query
 
     const initialFilters: any = {
-      date: filters.get('date') || dateRangeData[0],
-      eventCode: filters.get('eventCode') || EVENT_CODE,
-      location: filters.get('location') || null,
-      topicType: filters.get('topicType') || null,
-      search: filters.get('search') || null,
+      date: date || '2025-01-10T20:00:00.000Z',
+      location: location || null,
+      topicType: type || null,
+      search: q || null,
     }
 
-    const agendaData = await GetAgendaByDay({ filters: initialFilters, isSearchTopic: true })
+    const agendaData = await GetAgendaByDay({
+      filters: { ...initialFilters, event: EVENT_CODE },
+      isSearchTopic: true,
+    })
 
-    return { props: { appData, agendaData, dateRangeData, initialFilters } }
+    return { props: { appData, agendaData, initialFilters } }
   } catch (error) {
     return {
       notFound: true,
@@ -48,68 +43,36 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   }
 }
 
-const Agenda = ({ appData, agendaData, dateRangeData, initialFilters }: PageProps) => {
-  const [selectedDate, setSelectedDate] = useState<string | null>(dateRangeData?.[0] || null)
-  const [currentAgendaData, setCurrentAgendaData] = useState<AgendaModel[]>(agendaData)
-  const [loading, setLoading] = useState(false)
-  const { pushError } = useAlerts()
+const Agenda = ({ appData, agendaData, initialFilters }: PageProps) => {
   const router = useRouter()
 
-  const fetchAgendaData = useCallback(async (newFilters: FilterModel) => {
-    setLoading(true)
-    try {
-      const result = await GetAgendaByDay({ filters: newFilters.filters, isSearchTopic: true })
-      setCurrentAgendaData(result)
-    } catch (error: any) {
-      pushError(error)
-    } finally {
-      setLoading(false)
-    }
-  }, [pushError])
+  const handleFilterChange = (newFilters: any) => {
+    const selectedDate = moment(newFilters.date).format('YYYY-MM-DD')
 
 
-
-  const updateFilter = useCallback((overrideFilter: FilterModel) => {
-    const appliedFilter = {
-      ...overrideFilter,
-      filters: {
-        ...overrideFilter.filters,
-        date: selectedDate || dateRangeData[0],
-        event: EVENT_CODE,
-      },
-      isSearchTopic: true,
+    const query: Record<string, string | undefined> = {
+      date: selectedDate || '2025-01-10T20:00:00.000Z',
+      q: newFilters.search || undefined,
+      location: newFilters.location?.length ? newFilters.location.join(',') : undefined,
+      type: newFilters.topicType?.length ? newFilters.topicType.join(',') : undefined,
     }
 
-    const query = new URLSearchParams()
-    Object.entries(appliedFilter.filters || {}).forEach(([key, value]) => {
-      if (typeof value === 'string' && value) query.set(key, value)
-    })
+    const queryString = Object.entries(query)
+      .filter(([, value]) => value != null && value !== '')
+      .map(([key, value]) => `${key}=${value}`)
+      .join('&')
 
-    router.push(`/agenda?${query.toString()}`, undefined, { shallow: true })
-    fetchAgendaData(appliedFilter)
-  }, [fetchAgendaData, selectedDate, dateRangeData])
-
-  const handleDateSelect = useCallback((currentDate: string | null) => {
-    setSelectedDate(currentDate)
-    updateFilter({ filters: { date: currentDate, event: EVENT_CODE } })
-  }, [updateFilter])
-
-  useEffect(() => {
-    if (selectedDate) {
-      const initialFilter: any = {
-        filters: {
-          date: selectedDate,
-          event: EVENT_CODE,
-        },
-        isSearchTopic: true,
-      }
-      fetchAgendaData(initialFilter)
+    if (router.asPath !== `/agenda?${queryString}`) {
+      router.push(`/agenda?${queryString}`)
     }
-  }, [selectedDate, fetchAgendaData])
+  }
 
   return (
     <>
-      <MetaCustomHead title="1 Billion Followers Summit - Agenda" description="SHARE YOUR VISION WITH THE WORLD..." />
+      <MetaCustomHead
+        title="1 Billion Followers Summit - Agenda"
+        description="SHARE YOUR VISION WITH THE WORLD..."
+      />
       <div className="bg-linear">
         <Layout appData={appData}>
           <Container fluid>
@@ -121,12 +84,9 @@ const Agenda = ({ appData, agendaData, dateRangeData, initialFilters }: PageProp
             <Row>
               <Container className="mt-4 agenda-page-white">
                 <AgendaList
-                  data={currentAgendaData}
-                  eventDates={dateRangeData}
-                  onSelect={handleDateSelect}
+                  data={agendaData}
+                  onFilterChange={handleFilterChange}
                   initialFilters={initialFilters}
-                  onFilter={updateFilter}
-                  isLoading={loading}
                 />
               </Container>
             </Row>

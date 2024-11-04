@@ -1,70 +1,56 @@
-import React, {ChangeEvent, useCallback, useState} from 'react'
-import {Col, Nav, Row, Tab} from 'react-bootstrap'
-import {TextInput} from '../textInput/TextInput'
-import {Button} from '../button/Button'
-import {KTSVG} from '../icon/KSTVG'
+import React, { ChangeEvent, useState } from 'react'
+import { Col, Nav, Row, Tab } from 'react-bootstrap'
+import { TextInput } from '../textInput/TextInput'
+import { Button } from '../button/Button'
 import moment from 'moment'
-import {useFilterState} from '@/hooks/useFilterState'
-import {useOnChange} from '@/hooks/useOnChange'
-import {FilterModel} from '../models/FilterModel'
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import { monumentExtendedRegular, robotoCondensed, robotoCondensedBold } from '@/utils/Fonts'
 import AdvanceFilterOffCanvas from '../offcanvas/AdvanceFilterOffCanvas'
-import {UTC_OFFSET} from '@/config/env'
+import { UTC_OFFSET } from '@/config/env'
+import { KTSVG } from '../icon/KSTVG'
 
 interface NavPillsProps<T> {
   items: T[]
-  itemKeys: string[]
   renderTabContent: (item: T[], index: number) => React.ReactNode
   isLoading?: boolean
-  onFilter: (filter: FilterModel) => void
-  initialFilters?: FilterModel
-  onSelectKey?: (key: string | null) => void
-  label?: string
-  customLabel?: string
+  search: string
+  onSearchChange: (value: string) => void
   advancedFilters?: React.ReactNode
   resetAdvFilter?: () => void
-  handleSubmitFilter?: () => void
-  setAdvancedFilterValue?: (key: string, value: any) => void
+  handleSubmitFilter?: (filters: { date: string | null }) => void
 }
 
 const NavPills = <T extends Record<string, any>>({
   items,
-  itemKeys,
   renderTabContent,
   isLoading,
-  onFilter,
-  initialFilters,
-  onSelectKey,
-  // label,
-  // customLabel,
+  search,
+  onSearchChange,
   advancedFilters,
   resetAdvFilter,
   handleSubmitFilter,
-  setAdvancedFilterValue,
 }: NavPillsProps<T>) => {
-  const filterState = useFilterState(onFilter, {initialFilters})
-  const {setSearch, search} = filterState
-  const [selectedKey, setSelectedKey] = useState<string | null>(itemKeys[0])
+  const [selectedKey, setSelectedKey] = useState<string | null>('2025-01-10T20:00:00.000Z')
+
   const [showOffCanvas, setShowOffCanvas] = useState(false)
+  const itemKeys = [
+    '2025-01-10T20:00:00.000Z',
+    '2025-01-11T20:00:00.000Z',
+    '2025-01-12T20:00:00.000Z',
+  ]
 
-  const handleSelect = useCallback(
-    (key: string | null) => {
-      setSelectedKey(key)
-      onSelectKey?.(key)
-    },
-    [onSelectKey]
-  )
-
-  useOnChange(selectedKey, () => {
-    if (selectedKey) {
-      setSearch('')
+  const handleSelect = (key: string | null) => {
+    setSelectedKey(key)
+    const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
+    if (handleSubmitFilter) {
+      handleSubmitFilter({ date: formattedDate })
     }
-  })
-  
+  }
+
+
   return (
     <>
       {itemKeys.length > 0 && (
-        <Tab.Container activeKey={selectedKey ? selectedKey : itemKeys[0]} onSelect={handleSelect}>
+        <Tab.Container activeKey={selectedKey ? selectedKey : '2025-01-10T20:00:00.000Z'} onSelect={handleSelect}>
           <Row className='d-flex justify-content-start align-items-start flex-grow-1'>
             <Col xs={12} md={4} className='order-1 order-md-2 mb-2 mb-md-0 align-items-center mt-3 '>
               <div className='d-flex justify-content-center'>
@@ -74,7 +60,7 @@ const NavPills = <T extends Record<string, any>>({
                   isSearch
                   className={`nav-pills-search ${robotoCondensed.className} w-100`}
                   value={search}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)}
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => onSearchChange(e.target.value)}
                 />
                 {advancedFilters && (
                   <Button
@@ -126,7 +112,7 @@ const NavPills = <T extends Record<string, any>>({
           </Row>
 
           <Tab.Content>
-            <Tab.Pane eventKey={selectedKey ? selectedKey : itemKeys[0]}>
+            <Tab.Pane eventKey={selectedKey ? selectedKey : '2025-01-10T20:00:00.000Z'}>
               {isLoading && items.length === 0 ? (
                 <div className='d-flex justify-content-center align-items-center py-3'>
                   <h1 className='circle-loader text-primary' />
@@ -144,8 +130,9 @@ const NavPills = <T extends Record<string, any>>({
         show={showOffCanvas}
         onHide={() => setShowOffCanvas(false)}
         onReset={resetAdvFilter || (() => {})}
-        onSubmit={handleSubmitFilter || (() => {})}
-        setAdvancedFilterValue={setAdvancedFilterValue || (() => {})}
+        onSubmit={() =>
+          handleSubmitFilter ? handleSubmitFilter({ date: moment(selectedKey).format('YYYY-MM-DD') }) : undefined
+        }
         filterInputs={advancedFilters}
       />
     </>

@@ -7,7 +7,7 @@ interface AdvanceFilterOffCanvasProps {
   onHide: () => void
   onReset: () => void
   onSubmit: () => void
-  setAdvancedFilterValue: (key: string, value: any) => void
+  // setAdvancedFilterValue: (key: string, value: any) => void
   filterInputs: ReactNode
   title?: string
 }
@@ -17,15 +17,15 @@ const AdvanceFilterOffCanvas = ({
   onHide,
   onReset,
   onSubmit,
-  setAdvancedFilterValue,
+  // setAdvancedFilterValue,
   filterInputs,
   title = 'FILTERS',
 }: AdvanceFilterOffCanvasProps) => {
   const handleReset = useCallback(() => {
     onReset()
-    setAdvancedFilterValue('', null)
+    // setAdvancedFilterValue('', null)
     onHide()
-  }, [onHide, onReset, setAdvancedFilterValue])
+  }, [onHide, onReset])
 
   const handleApply = useCallback(() => {
     onSubmit()
