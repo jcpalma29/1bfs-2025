@@ -67,7 +67,7 @@ const Wizard = ({
         case FormStep.REGISTER: {
           return (
             <FormEntry
-              countries={countries}
+              // countries={countries}
               setCurrentStep={setCurrentStep}
               productItems={productItems}
               setAuthToken={setAuthToken}
