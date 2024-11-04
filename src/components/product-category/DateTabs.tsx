@@ -29,7 +29,7 @@ const DateTabs = ({
   loading,
 }: SectionProps) => {
   return (
-    <Container className='p-4 my-5' fluid={'xl'}>
+    <Container className='px-2 px-sm-4 px-lg-4 px-md-4 px-xl-4 py-4 my-5' fluid={'xl'}>
       <Row className={productCategory?.description ? 'mb-0' : 'mb-4'}>
         <Col>
           <h1 className={` ${monumentExtendedRegular.className} mb-4`}>{productCategory?.name}</h1>
