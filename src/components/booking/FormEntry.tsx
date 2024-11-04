@@ -10,18 +10,18 @@ import {AuthLogin} from '@/redux/axiosCrud'
 import {actions} from '@/redux/AuthRedux'
 import {FormStep} from '@/data/types/Booking'
 import {AxiosError} from 'axios'
-import {Country} from '@/data/types/Country'
+// import {Country} from '@/data/types/Country'
 import FormRegister from './FormRegister'
 import {useAppDispatch} from '@/setup/redux/Store'
 
 interface ComponentProps {
-  countries: Country[]
+  // countries: Country[]
   setCurrentStep: (value: SetStateAction<FormStep>) => void
   productItems: number
   setAuthToken: (token: string) => void
 }
 
-const FormEntry = ({countries, setCurrentStep, productItems, setAuthToken}: ComponentProps) => {
+const FormEntry = ({setCurrentStep, productItems, setAuthToken}: ComponentProps) => {
   const {pushError} = useAlerts()
   const dispatch = useAppDispatch()
   const [isLoading, setIsLoading] = useState(false)
@@ -74,7 +74,7 @@ const FormEntry = ({countries, setCurrentStep, productItems, setAuthToken}: Comp
 
   return isRegistration ? (
     <FormRegister
-      countries={countries}
+      // countries={countries}
       setCurrentStep={setCurrentStep}
       productItems={productItems}
       setAuthToken={setAuthToken}
