@@ -1,78 +1,95 @@
-.nav-pills {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  
-  .nav-pills .nav-link {
-    color: black !important;
+.nav-itemp {
     border: 1px solid $nav-bg !important;
     border-radius: 8px;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-    flex: 1 1 auto;
-    width: 190px !important;
-    height: 80px !important;
-    text-align: left !important;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .nav-pills .nav-link.active {
-    background-color: $primary !important; 
-    color: white !important; 
-    border-color: $primary;
-  }
-  
-  .nav-pills .nav-link div {
-    font-size: 12px;
-    font-weight: normal;
-  }
+    margin: 0 !important;
+    padding: 12px 10px !important;
 
-  .nav-pill-adv{
-    cursor: pointer !important;
-    border: none !important;
-    background: none !important;
-    outline: none !important;
 }
-  
-  
 
-  @media (max-width: 768px) {
-    .nav-pills {
-      justify-content: center;
-      gap: 12px;
-    }
+
+.cnav-btn {
+  border-width: 1px !important;
+  border-color: $primary !important;
+  width: 190px !important;
+  height: 80px !important;
+  text-align: left !important;
+  justify-content: center;
+  align-items: center;
+  color: black !important;
+}
+
+.dav-btn .nav-link.active {
+  background-color: $primary !important; 
+  color: white !important; 
+  border-color: $primary;
+}
+
+.nav-pills {
+  justify-content: start;
+}
+
+
+// Medium devices (tablets, less than 992px)
+@media (max-width: 990px) {
+  .cnav-btn {
+    width: 190px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .nav-pills {
+    justify-content: space-between !important;
+  }
+  .cnav-btn {
+    width: 170px !important;
+  }
+}
+
+// Small devices (landscape phones, less than 768px)
+@media (max-width: 574px) {
+  .nav-pills {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .cnav-btn {
+    width: 95px !important;
     
-    .nav-pills-search{
-        margin-bottom: 15px;
-    }
+  }
+}
 
-    .nav-items{
-        margin: auto;
-    }
 
-    .nav-pill-adv{
-        cursor: pointer !important;
-        margin-bottom: 15px;
-        border: none;
-        background: none;
-        margin-left: 5px;
-    }
- 
+@media (min-width: 575px) and  (max-width: 885px) {
+  .nav-pills {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
   }
   
+  .cnav-btn {
+    width: 150px !important;
+  }
+}
 
-  @media (min-width: 769px) and (max-width: 1062px) {
-    .nav-pills-search{
-        margin-top: 15px;
-    }
-    .nav-pill-adv{
-      cursor: pointer !important;
-      margin-top: 15px;
-      border: none;
-      background: none;
-      margin-left: 5px;
+
+
+@media (min-width: 886px) and (max-width: 975px) {
+  .cnav-btn {
+    width: 170px !important;
   }
+}
+
+
+// Large devices (desktops, less than 1200px)
+@media (min-width: 992px) {
+  .cnav-btn {
+    width: 190px !important;
   }
+}
+
+// X-Large devices (large desktops, less than 1400px)
+@media (min-width: 1200px) {
+  .cnav-btn {
+    width: 190px !important;
+  }
+}
