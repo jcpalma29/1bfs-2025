@@ -200,10 +200,10 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
             className='mx-3 mx-lg-0 ps-xl-0 ps-lg-0 ps-md-0 ps-sm-0 mx-md-0 mx-sm-0 mx-xl-0 ps-3'
           >
             <div className='py-0 ps-5 ps-xl-0 ps-lg-0 ps-md-0 ps-sm-0 '>
-              <span className={`px-0 d-block  host-txt ${robotoCondensed.className}`}>
+              <span className={`px-2 d-block  host-txt ${robotoCondensed.className}`}>
                 {hostName}
               </span>
-              <span className={`px-0 fs-16px mb-0 d-block ${robotoCondensedBold.className}`}>
+              <span className={`px-2 fs-16px mb-0 d-block ${robotoCondensedBold.className}`}>
                 {product?.name}
               </span>
             </div>
