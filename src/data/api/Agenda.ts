@@ -17,16 +17,16 @@ const GetAgendaByDay = async (filter: any): Promise<AgendaModel[]> => {
 
 export {GetAgendaByDay}
 
-const GetAgendaDateRange = async (): Promise<[]> => {
+const GetAgendaDateRange = async (): Promise<string[]> => {
   try {
     const res = await fetchPlus(`/eva/agenda/date-range`, {
       method: 'POST',
-      body: JSON.stringify({eventCode: EVENT_CODE}),
+      body: JSON.stringify({ eventCode: EVENT_CODE }),
     })
     const data = await res.json()
-    return Promise.resolve(data)
+    return Promise.resolve(data as string[]) 
   } catch (error) {
-    return Promise.reject([])
+    return Promise.resolve([])
   }
 }
 

@@ -16,11 +16,10 @@
   align-items: center;
   color: black !important;
 }
-// .dav-btn .nav-link.active {
-//   background-color: $primary !important; 
-//   color: white !important; 
-//   border-color: $primary;
-// }
+
+.nav-link:hover {
+  color: black !important
+}
 
 .nav-pills {
   justify-content: start;
