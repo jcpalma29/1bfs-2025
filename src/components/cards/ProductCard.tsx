@@ -1,6 +1,6 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import React, {useMemo} from 'react'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {KTSVG} from '../icon/KSTVG'
@@ -10,8 +10,9 @@ import Image from 'next/image'
 interface ProductCardProps {
   product: ProductModel
   onBookProduct: (value: any) => void
+  loading: boolean
 }
-const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
+const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
       return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?w=75&h=75&auto=format`
@@ -77,7 +78,11 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
 
   return (
     <>
-      <Container fluid className='card-product py-0 px-3 mx-0 gx-0'>
+      <Container
+        fluid
+        style={{opacity: isShowBookNow ? 1 : 0.7}}
+        className='card-product py-0 px-3 mx-0 gx-0'
+      >
         <Row className=''>
           <Col className='d-flex flex-grow-1 mt-3 position-relative px-2'>
             <Row className=''>
@@ -106,7 +111,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
               md={3}
               sm={3}
               xs={3}
-              className='position-relative  mx-0  py-sm-4 py-lg-0 py-md-4 py-4 mt-4'
+              className='position-relative  mx-0  py-sm-4 py-lg-0 py-md-4 py-2 mt-4'
             >
               <Image
                 src={imageUrl}
@@ -147,7 +152,7 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
             md={imageUrl ? 8 : 12}
             sm={imageUrl ? 9 : 12}
             xs={imageUrl ? 9 : 12}
-            className='px-xl-2 px-lg-2 px-md-2 px-sm-2 px-1 mx-0 py-1'
+            className='px-xl-2 px-lg-2 px-md-2 px-sm-2 px-3 mx-0 py-1'
           >
             <Row>
               <Col
@@ -207,19 +212,36 @@ const ProductCard = ({product, onBookProduct}: ProductCardProps) => {
         )}
         <Row>
           <Col className='d-flex justify-content-center py-4'>
-            {isShowBookNow && (
-              <Button className='product-booking px-2' size='sm' onClick={onBookProduct}>
+            {isShowBookNow ? (
+              <Button
+                className='product-booking px-2'
+                size='sm'
+                disabled={loading}
+                onClick={onBookProduct}
+              >
+                {loading && (
+                  <Spinner className='me-0 mb-0' animation='grow' size='sm' variant='secondary' />
+                )}
                 <span
                   className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
                 >
                   BOOK NOW
                 </span>
               </Button>
+            ) : (
+              <h5
+                className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
+              >
+                FULLY BOOKED
+              </h5>
             )}
           </Col>
         </Row>
       </Container>
-      <Container className={`mx-0 gx-0 px-0  card-product-track`}>
+      <Container
+        style={{opacity: isShowBookNow ? 1 : 0.7}}
+        className={`mx-0 gx-0 px-0  card-product-track`}
+      >
         <Row className='p-0 g-0'>
           <Col
             className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}

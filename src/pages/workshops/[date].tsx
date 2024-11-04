@@ -47,6 +47,8 @@ export const getServerSideProps = async (context: any) => {
 
 const ProductsPage = ({productCategories, filteredProducts, selectedDate, appData}: PageProps) => {
   const router = useRouter()
+  const [loading, setLoading] = useState<boolean>(false)
+
   const [dateRange, setDateRange] = useState<string[]>()
   useEffect(() => {
     if (productCategories && productCategories?.length > 0) {
@@ -101,6 +103,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
   )
   const bookNow = useCallback(
     (_product: ProductModel) => {
+      setLoading(true)
       let xlink = ''
       xlink = `${_product.code}-${_product.name?.replaceAll(' ', '-').toLowerCase()}`
       router.push(`/tickets/${xlink}`)
@@ -137,15 +140,18 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
                             productCategories.length > 0 &&
                             productCategories.map((_pc, i) => {
                               return (
-                                <DateTabs
-                                  key={i}
-                                  productCategory={_pc}
-                                  filteredProducts={filteredProducts}
-                                  handleDateSelection={handleDateSelection}
-                                  dateSelected={selectedDate}
-                                  dateRange={dateRange}
-                                  bookNow={bookNow}
-                                />
+                                <div key={i}>
+                                  <DateTabs
+                                    productCategory={_pc}
+                                    filteredProducts={filteredProducts}
+                                    handleDateSelection={handleDateSelection}
+                                    dateSelected={selectedDate}
+                                    loading={loading}
+                                    dateRange={dateRange}
+                                    bookNow={bookNow}
+                                    type='workshops'
+                                  />
+                                </div>
                               )
                             })}
                         </Col>
