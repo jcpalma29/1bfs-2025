@@ -113,12 +113,12 @@ const Footer = ({appData}: FooterProps) => {
                       1B PITCHES
                     </Link>
                     <Link
-                      href='/1b-awards'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none`}
-                      aria-label='1B Awards'
+                      href='/workshops'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
+                      aria-label='Workshops'
                       style={{width: 'auto', padding: '0', margin: '0 auto'}}
                     >
-                      1B AWARDS
+                      WORKSHOPS
                     </Link>
                     {/* <Link
                       href='/sponsors'
