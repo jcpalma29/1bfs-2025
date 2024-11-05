@@ -35,7 +35,11 @@ export const getServerSideProps = async (context: any) => {
         props: {
           appData,
           productCategories: productCategoryData,
-          filteredProducts: orderBy(productCategoryData?.[0]?.products, ['order', 'name']),
+          filteredProducts: orderBy(
+            productCategoryData?.[0]?.products,
+            ['order', 'price', 'name'],
+            ['ASC', 'DESC', 'ASC']
+          ),
           selectedDate: date,
         },
       }
