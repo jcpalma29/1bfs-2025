@@ -38,7 +38,7 @@ export const getServerSideProps = async (context: any) => {
           filteredProducts: orderBy(
             productCategoryData?.[0]?.products,
             ['order', 'price', 'name'],
-            ['ASC', 'DESC', 'ASC']
+            ['asc', 'desc', 'asc']
           ),
           selectedDate: date,
         },
