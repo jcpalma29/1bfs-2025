@@ -1,8 +1,8 @@
 import {Button, Col, Container, Row, Spinner, Stack} from 'react-bootstrap'
 import {TextInput} from '../textInput/TextInput'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import {MobileNumberInput} from '../inputs/MobileNumberInput'
-import {useFormikStringInputHelpers} from '@/hooks/useFormikStringInputHelpers'
+// import {MobileNumberInput} from '../inputs/MobileNumberInput'
+// import {useFormikStringInputHelpers} from '@/hooks/useFormikStringInputHelpers'
 import {useFormik} from 'formik'
 import {MobileNumberParser} from '@/utils/MobileNumberParser'
 import * as yup from 'yup'
@@ -53,7 +53,7 @@ const FormRegister = ({
     },
     validateOnMount: true,
   })
-  const stringInputHelpers = useFormikStringInputHelpers(regformik)
+  // const stringInputHelpers = useFormikStringInputHelpers(regformik)
   const textInputHelpers = useFormikTextInputHelpers(regformik)
 
   // const countryList = useMemo(() => {
