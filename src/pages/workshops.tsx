@@ -43,7 +43,7 @@ export const getServerSideProps = async () => {
       category.products = _.orderBy(
         filteredProducts,
         ['order', 'price', 'name'],
-        ['ASC', 'DESC', 'ASC']
+        ['asc', 'desc', 'asc']
       )
     }
     return {props: {appData, productCategories}}
