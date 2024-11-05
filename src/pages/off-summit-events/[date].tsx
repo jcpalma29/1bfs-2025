@@ -12,6 +12,7 @@ import {Layout} from '@/components/Layout'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {ProductModel} from '@/components/models/ProductModel'
 import DateTabs from '@/components/product-category/DateTabs'
+import {orderBy} from 'lodash'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -35,7 +36,11 @@ export const getServerSideProps = async (context: any) => {
         props: {
           appData,
           productCategories: productCategoryData,
-          filteredProducts: productCategoryData?.[0]?.products,
+          filteredProducts: orderBy(
+            productCategoryData?.[0]?.products,
+            ['order', 'price', 'name'],
+            ['ASC', 'DESC', 'ASC']
+          ),
           selectedDate: date,
         },
       }

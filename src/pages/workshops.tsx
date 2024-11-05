@@ -26,17 +26,25 @@ export const getServerSideProps = async () => {
     if (productCategories && productCategories?.length > 0) {
       const category = productCategories[0]
       const categoryDate = moment(category.startedAt).utcOffset(UTC_OFFSET)
+      const categoryEndDate = moment(category.endedAt).utcOffset(UTC_OFFSET)
       const filteredProducts: ProductModel[] = _.filter(
         category.products,
         (_product: ProductModel) => {
           const startDate = moment(_product.startedAt).utcOffset(UTC_OFFSET)
           const endDate = moment(_product.endedAt).utcOffset(UTC_OFFSET)
-          if (startDate.isSame(categoryDate, 'day') && endDate.isSame(categoryDate, 'day')) {
+          if (
+            startDate.isSame(categoryDate, 'day') &&
+            endDate.isSameOrBefore(categoryEndDate, 'day')
+          ) {
             return _product
           }
         }
       )
-      category.products = filteredProducts
+      category.products = _.orderBy(
+        filteredProducts,
+        ['order', 'price', 'name'],
+        ['ASC', 'DESC', 'ASC']
+      )
     }
     return {props: {appData, productCategories}}
   } catch (er) {
