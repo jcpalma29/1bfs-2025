@@ -13,6 +13,7 @@ import {useFormikTextInputHelpers} from '@/hooks/useFormikTextInputHelpers'
 import {useAlerts} from '../alerts/useAlerts'
 import {SignUpCustomer} from '@/redux/axiosCrud'
 import {FormStep} from '@/data/types/Booking'
+import {Validators} from '@/utils/Validators'
 
 interface ComponentProps {
   // countries: Country[]
@@ -129,7 +130,7 @@ const FormRegister = ({
                     errorClassName={`${robotoCondensed.className}`}
                     {...textInputHelpers.getProps('lastName')}
                   />
-                  <MobileNumberInput
+                  {/* <MobileNumberInput
                     isRequired
                     noMargin
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
@@ -140,6 +141,16 @@ const FormRegister = ({
                     helperMessage='Ex: +971551234567'
                     {...stringInputHelpers.getProps('mobile')}
                     className={`${robotoCondensed.className}`}
+                  /> */}
+                  <TextInput
+                    isRequired
+                    placeholder='Enter Phone Number'
+                    label='Phone Number'
+                    noMargin
+                    labelClassName={`${robotoCondensedBold.className}`}
+                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                    errorClassName={`${robotoCondensed.className}`}
+                    {...textInputHelpers.getProps('mobile')}
                   />
                   {/* <SelectInput
                     noMargin
@@ -287,6 +298,9 @@ const validationSchema = yup.object().shape({
       if (value) {
         const mobileNumber = new MobileNumberParser(value)
         return mobileNumber.isValidMobileNumber()
+      }
+      if (value) {
+        return Validators.INTERNATIONAL_MOBILE_NUMBER_REGEX.test(value || '')
       }
       return true
     })
