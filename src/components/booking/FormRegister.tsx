@@ -1,4 +1,4 @@
-import {Button, Col, Container, Row, Spinner, Stack} from 'react-bootstrap'
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {TextInput} from '../textInput/TextInput'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 // import {MobileNumberInput} from '../inputs/MobileNumberInput'
@@ -93,32 +93,52 @@ const FormRegister = ({
                 <h1 className={`${robotoCondensedBold.className} mb-4`}>ENTER GUEST DETAILS</h1>
               </Col>
             </Row>
-            <Row className='gy-3'>
+            <Row className='gy-3 mb-3'>
               <Col xs={12} sm={6}>
-                <Stack gap={3}>
-                  <TextInput
-                    isRequired
-                    noMargin
-                    placeholder='Enter First Name'
-                    label='First Name'
-                    labelClassName={`${robotoCondensedBold.className}`}
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    errorClassName={`${robotoCondensed.className}`}
-                    {...textInputHelpers.getProps('firstName')}
-                  />
-                  <TextInput
-                    isRequired
-                    placeholder='Enter a valid Email'
-                    label='Email'
-                    noMargin
-                    labelClassName={`${robotoCondensedBold.className}`}
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    errorClassName={`${robotoCondensed.className}`}
-                    {...textInputHelpers.getProps('email')}
-                  />
-                </Stack>
+                <TextInput
+                  isRequired
+                  noMargin
+                  placeholder='Enter First Name'
+                  label='First Name'
+                  labelClassName={`${robotoCondensedBold.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps('firstName')}
+                />
               </Col>
               <Col xs={12} sm={6}>
+                <TextInput
+                  isRequired
+                  placeholder='Enter Last Name'
+                  label='Last Name'
+                  noMargin
+                  labelClassName={`${robotoCondensedBold.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps('lastName')}
+                />
+              </Col>
+              {/* <Col xs={12} sm={6} className='d-flex'>
+                <TextInput
+                  isRequired
+                  placeholder='Enter a valid Email'
+                  label='Email'
+                  noMargin
+                  labelClassName={`${robotoCondensedBold.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps('email')}
+                />
+                <TextInput
+                  isRequired
+                  placeholder='Enter Phone Number'
+                  label='Phone Number'
+                  noMargin
+                  labelClassName={`${robotoCondensedBold.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps('mobile')}
+                />
                 <Stack gap={3}>
                   <TextInput
                     isRequired
@@ -130,7 +150,7 @@ const FormRegister = ({
                     errorClassName={`${robotoCondensed.className}`}
                     {...textInputHelpers.getProps('lastName')}
                   />
-                  {/* <MobileNumberInput
+                  <MobileNumberInput
                     isRequired
                     noMargin
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
@@ -141,7 +161,7 @@ const FormRegister = ({
                     helperMessage='Ex: +971551234567'
                     {...stringInputHelpers.getProps('mobile')}
                     className={`${robotoCondensed.className}`}
-                  /> */}
+                  />
                   <TextInput
                     isRequired
                     placeholder='Enter Phone Number'
@@ -152,7 +172,7 @@ const FormRegister = ({
                     errorClassName={`${robotoCondensed.className}`}
                     {...textInputHelpers.getProps('mobile')}
                   />
-                  {/* <SelectInput
+                  <SelectInput
                     noMargin
                     placeholder='Select Nationality'
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
@@ -181,8 +201,34 @@ const FormRegister = ({
                       value={regformik.values.avatar}
                       onChange={handleAvatarChange}
                     />
-                  </div> */}
+                  </div>
                 </Stack>
+              </Col> */}
+            </Row>
+            <Row className='gy-3'>
+              <Col xs={12} sm={6}>
+                <TextInput
+                  isRequired
+                  placeholder='Enter a valid Email'
+                  label='Email'
+                  noMargin
+                  labelClassName={`${robotoCondensedBold.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps('email')}
+                />
+              </Col>
+              <Col xs={12} sm={6}>
+                <TextInput
+                  isRequired
+                  placeholder='Enter Phone Number'
+                  label='Phone Number'
+                  noMargin
+                  labelClassName={`${robotoCondensedBold.className}`}
+                  inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                  errorClassName={`${robotoCondensed.className}`}
+                  {...textInputHelpers.getProps('mobile')}
+                />
               </Col>
             </Row>
           </Container>
