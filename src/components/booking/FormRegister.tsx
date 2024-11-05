@@ -341,13 +341,18 @@ const validationSchema = yup.object().shape({
   mobile: yup
     .string()
     .test('is-mobile-number', 'Please enter a valid mobile number', (value) => {
+      if (value && value.indexOf(' ') >= 0) {
+        return false
+      }
       if (value) {
         const mobileNumber = new MobileNumberParser(value)
         return mobileNumber.isValidMobileNumber()
       }
+
       if (value) {
-        return Validators.INTERNATIONAL_MOBILE_NUMBER_REGEX.test(value || '')
+        return Validators.INTERNATIONAL_MOBILE_NUMBER_REGEX.test(value)
       }
+
       return true
     })
     .required('Please enter a valid number'),
