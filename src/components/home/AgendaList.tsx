@@ -1,13 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Col, Container, Row } from 'react-bootstrap'
 import NavPills from '../navPills/NavPills'
 import { AgendaModel } from '@/data/types/Agenda'
-import { TreeSelect } from '../inputs/TreeSelect/TreeSelect'
-import { ApiTree } from '../utils/Tree/ApiTree'
-import { GetTopicLocations, GetTopicTypes } from '@/data/api/Agenda'
 import { TopicTypeModel } from '@/data/types/Topic'
 import { TopicLocationModel } from '@/data/types/Location'
-import { monumentExtendedRegular, robotoCondensedBold } from '@/utils/Fonts'
+import { monumentExtendedRegular } from '@/utils/Fonts'
 import AgendaNavPane from '../navPills/AgendaNavPane'
 
 interface AgendaListProps {
@@ -16,6 +13,8 @@ interface AgendaListProps {
   isLoading?: boolean
   onFilterChange: (filters: any) => void
   initialFilters?: any
+  topicTypes: TopicTypeModel[]
+  locations: TopicLocationModel[]
 }
 
 const AgendaList = ({
@@ -24,76 +23,41 @@ const AgendaList = ({
   initialFilters,
   onFilterChange,
   eventDates,
+  topicTypes,
+  locations,
 }: AgendaListProps) => {
-  const [topicTypes, setTopicTypes] = useState<TopicTypeModel[]>([])
-  const [locations, setLocations] = useState<TopicLocationModel[]>([])
-  const [selectedTypes, setSelectedTypes] = useState<string[]>(initialFilters?.topicType || [])
-  const [selectedLoc, setSelectedLoc] = useState<string[]>(initialFilters?.location || [])
   const [search, setSearch] = useState(initialFilters?.search || '')
   const [selectedDate, setSelectedDate] = useState(initialFilters?.date || '')
-
-
-  // TODOC: Convert to SSR
-  //Move to advfiltercomponent
-  useEffect(() => {
-    const fetchData = async () => {
-      const [topicTypesRes, locationsRes] = await Promise.all([GetTopicTypes(), GetTopicLocations()])
-      setTopicTypes(topicTypesRes)
-      setLocations(locationsRes)
-    }
-    fetchData()
-  }, [])
+  const [location, setLocations] = useState<string[]>([])
+  const [types, setTypes] = useState<string[]>([])
 
   const handleSubmitFilter = useCallback(
-    (date: string) => {
-      setSelectedDate(date)
+    (filters: { date?: string | null; location?: string[] | null; topicType?: string[] | null; }) => {
+      console.log('filters', filters);
+      setLocations(filters.location ?? [])
+      setTypes(filters.topicType ?? [])
+      setSelectedDate(filters.date ?? '')
       onFilterChange({
         search,
-        location: selectedLoc,
-        topicType: selectedTypes,
-        date,
+        location: filters.location || [],
+        topicType: filters.topicType || [],
+        date: filters.date,
       })
     },
-    [search, selectedLoc, selectedTypes, onFilterChange]
+    [search, onFilterChange]
   )
 
   useEffect(() => {
-    handleSubmitFilter(selectedDate)
-  }, [search, selectedLoc, selectedTypes, selectedDate, handleSubmitFilter])
+    handleSubmitFilter({ date: selectedDate, location: location, topicType: types })
+  }, [search, selectedDate, handleSubmitFilter, location, types])
 
   const handleResetFilter = useCallback(() => {
     setSearch('')
-    setSelectedLoc([])
-    setSelectedTypes([])
-    setSelectedDate(initialFilters.date || '') 
+    setLocations([])
+    setTypes([])
+    setSelectedDate(initialFilters.date || '')
     onFilterChange({ date: initialFilters.date, location: [], topicType: [], search: '' })
   }, [initialFilters.date, onFilterChange])
-
-  const locationItems = useMemo(() => new ApiTree(locations).getTreeSelectItems(), [locations])
-  const topicTypeItems = useMemo(() => new ApiTree(topicTypes).getTreeSelectItems(), [topicTypes])
-
-  const advancedFilterInputs = (
-    <>
-      <TreeSelect
-        label='Location'
-        hasNone
-        items={locationItems}
-        onChange={(loc: string[]) => setSelectedLoc(loc)}
-        values={selectedLoc}
-        className='w-100 px-3'
-        radioName='parentCode'
-        labelClassName={`${robotoCondensedBold.className} text-uppercase`}
-      />
-      <TreeSelect
-        label='Topic Types'
-        items={topicTypeItems}
-        onChange={(types: string[]) => setSelectedTypes(types)}
-        values={selectedTypes}
-        className='w-100 px-3'
-        labelClassName={`${robotoCondensedBold.className} text-uppercase`}
-      />
-    </>
-  )
 
   return (
     <Container fluid className='px-0 bg-white'>
@@ -116,9 +80,10 @@ const AgendaList = ({
                   search={search}
                   itemKeys={eventDates}
                   onSearchChange={setSearch}
-                  advancedFilters={advancedFilterInputs}
                   resetAdvFilter={handleResetFilter}
-                  handleSubmitFilter={(filters) => handleSubmitFilter(filters.date ?? '')}
+                  handleSubmitFilter={handleSubmitFilter}
+                  topicTypes={topicTypes}
+                  locations={locations}
                 />
               </Col>
             </Row>

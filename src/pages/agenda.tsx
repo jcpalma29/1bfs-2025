@@ -9,13 +9,17 @@ import { NavHeader } from '@/components/layouts/header/NavHeader'
 import AgendaList from '@/components/home/AgendaList'
 import { EVENT_CODE } from '@/config/env'
 import { AgendaModel } from '@/data/types/Agenda'
-import { GetAgendaByDay, GetAgendaDateRange } from '@/data/api/Agenda'
+import { GetAgendaByDay, GetAgendaDateRange, GetTopicLocations, GetTopicTypes } from '@/data/api/Agenda'
 import moment from 'moment'
+import { TopicTypeModel } from '@/data/types/Topic'
+import { TopicLocationModel } from '@/data/types/Location'
 
 interface PageProps {
   appData: DefaulLayoutDataProps | undefined
   agendaData: AgendaModel[]
   dateRangeData: string[]
+  topicTypeData: TopicTypeModel[]
+  locationData: TopicLocationModel[]
   initialFilters: any
 }
 
@@ -23,12 +27,16 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   try {
     const appData = await DefaulLayoutData()
     const dateRangeData = await GetAgendaDateRange()
+    const topicTypeData = await GetTopicTypes()
+    const locationData = await GetTopicLocations()
     const { date, q, location, type } = context.query
+    
+    const topicType = typeof type === 'string' ? type.split(',') : null
 
     const initialFilters: any = {
       date: date || dateRangeData[0],
       location: location || null,
-      topicType: type || null,
+      topicType: topicType || null,
       search: q || null,
     }
 
@@ -37,7 +45,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       isSearchTopic: true,
     })
 
-    return { props: { appData, agendaData, initialFilters, dateRangeData } }
+    return { props: { appData, agendaData, initialFilters, dateRangeData, topicTypeData, locationData } }
   } catch (error) {
     return {
       notFound: true,
@@ -45,7 +53,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   }
 }
 
-const Agenda = ({ appData, agendaData, initialFilters, dateRangeData }: PageProps) => {
+const Agenda = ({ appData, agendaData, initialFilters, dateRangeData, topicTypeData, locationData }: PageProps) => {
   const router = useRouter()
 
   const handleFilterChange = (newFilters: any) => {
@@ -90,6 +98,8 @@ const Agenda = ({ appData, agendaData, initialFilters, dateRangeData }: PageProp
                   onFilterChange={handleFilterChange}
                   initialFilters={initialFilters}
                   eventDates={dateRangeData}
+                  topicTypes={topicTypeData}
+                  locations={locationData}
                 />
               </Container>
             </Row>

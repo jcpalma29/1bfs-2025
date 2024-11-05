@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { ChangeEvent, useEffect, useState } from 'react'
+import React, { ChangeEvent, useCallback, useEffect, useState } from 'react'
 import { Col, Nav, Row, Tab } from 'react-bootstrap'
 import { TextInput } from '../textInput/TextInput'
 import { Button } from '../button/Button'
@@ -8,6 +8,8 @@ import { monumentExtendedRegular, robotoCondensed, robotoCondensedBold } from '@
 import AdvanceFilterOffCanvas from '../offcanvas/AdvanceFilterOffCanvas'
 import { UTC_OFFSET } from '@/config/env'
 import { KTSVG } from '../icon/KSTVG'
+import { TopicLocationModel } from '@/data/types/Location'
+import { TopicTypeModel } from '@/data/types/Topic'
 
 interface NavPillsProps<T> {
   items: T[]
@@ -16,9 +18,10 @@ interface NavPillsProps<T> {
   isLoading?: boolean
   search: string
   onSearchChange: (value: string) => void
-  advancedFilters?: React.ReactNode
   resetAdvFilter?: () => void
-  handleSubmitFilter?: (filters: { date: string | null }) => void
+  handleSubmitFilter?: (filters: { date?: string | null, location?: string[] | null, topicType?: string[] | null }) => void
+  locations: TopicLocationModel[]
+  topicTypes: TopicTypeModel[]
 }
 
 const NavPills = <T extends Record<string, any>>({
@@ -27,17 +30,22 @@ const NavPills = <T extends Record<string, any>>({
   isLoading,
   search,
   onSearchChange,
-  advancedFilters,
   resetAdvFilter,
   handleSubmitFilter,
   itemKeys,
+  topicTypes,
+  locations
 }: NavPillsProps<T>) => {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
+  const [locationFromParam, setLocationFromParam] = useState<string[] | null>(null)
+  const [typesFromParam, setTypesFromParam] = useState<string[] | null>(null)
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
     const dateParam = urlParams.get('date')
+    const locParam = urlParams.get('location')
+    const typeParam = urlParams.get('type')
 
     if (dateParam) {
       const eventDate = moment(dateParam).utcOffset(UTC_OFFSET).startOf('day').toISOString()
@@ -45,18 +53,44 @@ const NavPills = <T extends Record<string, any>>({
         setSelectedKey(eventDate)
       }
     } else {
-
       setSelectedKey(itemKeys[0])
     }
+    if(locParam){
+      setLocationFromParam([locParam])
+    }
+
+    if (typeParam) {
+      const typesArray = typeParam.split(',');
+      setTypesFromParam(typesArray);
+    }
   }, [itemKeys])
+
+  const handleResetAdvFilter = useCallback(() => {
+    setLocationFromParam(null)
+    setTypesFromParam(null)
+    if (resetAdvFilter) resetAdvFilter()
+  }, [])
 
   const handleSelect = (key: string | null) => {
     setSelectedKey(key)
     const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
     if (handleSubmitFilter) {
-      handleSubmitFilter({ date: formattedDate })
+      handleSubmitFilter({ date: formattedDate, location: locationFromParam ? locationFromParam : null, topicType: typesFromParam ? typesFromParam : null })
     }
   }
+
+  const handleAppliedFilters = useCallback(
+    (filters: { location?: string[]; topicType?: string[] }) => {
+      if (handleSubmitFilter) {
+        handleSubmitFilter({
+          date:  moment(selectedKey).format('YYYY-MM-DD') || null,
+          location: filters.location,
+          topicType: filters.topicType
+        })
+      }
+    },
+    [selectedKey, handleSubmitFilter]
+  )
 
   return (
     <>
@@ -73,7 +107,7 @@ const NavPills = <T extends Record<string, any>>({
                   value={search}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => onSearchChange(e.target.value)}
                 />
-                {advancedFilters && (
+    
                   <Button
                     onClick={() => setShowOffCanvas(true)}
                     tooltip='Advanced filters'
@@ -81,7 +115,7 @@ const NavPills = <T extends Record<string, any>>({
                   >
                     <KTSVG path='/static/images/icons/other1.svg' />
                   </Button>
-                )}
+    
               </div>
             </Col>
 
@@ -140,11 +174,10 @@ const NavPills = <T extends Record<string, any>>({
       <AdvanceFilterOffCanvas
         show={showOffCanvas}
         onHide={() => setShowOffCanvas(false)}
-        onReset={resetAdvFilter || (() => {})}
-        onSubmit={() =>
-          handleSubmitFilter ? handleSubmitFilter({ date: moment(selectedKey).format('YYYY-MM-DD') }) : undefined
-        }
-        filterInputs={advancedFilters}
+        onReset={handleResetAdvFilter || (() => {})}
+        onSubmit={handleAppliedFilters}
+        topicTypes={topicTypes}
+        locations={locations}
       />
     </>
   )
