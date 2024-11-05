@@ -1,4 +1,5 @@
-import React, { ChangeEvent, useState } from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { ChangeEvent, useEffect, useState } from 'react'
 import { Col, Nav, Row, Tab } from 'react-bootstrap'
 import { TextInput } from '../textInput/TextInput'
 import { Button } from '../button/Button'
@@ -29,14 +30,30 @@ const NavPills = <T extends Record<string, any>>({
   resetAdvFilter,
   handleSubmitFilter,
 }: NavPillsProps<T>) => {
-  const [selectedKey, setSelectedKey] = useState<string | null>('2025-01-10T20:00:00.000Z')
-
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
+
   const itemKeys = [
     '2025-01-10T20:00:00.000Z',
     '2025-01-11T20:00:00.000Z',
     '2025-01-12T20:00:00.000Z',
   ]
+
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    const dateParam = urlParams.get('date')
+
+    if (dateParam) {
+      const eventDate = moment(dateParam).utcOffset(UTC_OFFSET).startOf('day').toISOString()
+      if (itemKeys.includes(eventDate)) {
+        setSelectedKey(eventDate)
+      }
+    } else {
+
+      setSelectedKey(itemKeys[0])
+    }
+  }, [itemKeys])
 
   const handleSelect = (key: string | null) => {
     setSelectedKey(key)
@@ -46,11 +63,10 @@ const NavPills = <T extends Record<string, any>>({
     }
   }
 
-
   return (
     <>
       {itemKeys.length > 0 && (
-        <Tab.Container activeKey={selectedKey ? selectedKey : '2025-01-10T20:00:00.000Z'} onSelect={handleSelect}>
+        <Tab.Container activeKey={selectedKey ? selectedKey : itemKeys[0]} onSelect={handleSelect}>
           <Row className='d-flex justify-content-start align-items-start flex-grow-1'>
             <Col xs={12} md={4} className='order-1 order-md-2 mb-2 mb-md-0 align-items-center mt-3 '>
               <div className='d-flex justify-content-center'>
@@ -112,7 +128,7 @@ const NavPills = <T extends Record<string, any>>({
           </Row>
 
           <Tab.Content>
-            <Tab.Pane eventKey={selectedKey ? selectedKey : '2025-01-10T20:00:00.000Z'}>
+            <Tab.Pane eventKey={selectedKey ? selectedKey : itemKeys[0]}>
               {isLoading && items.length === 0 ? (
                 <div className='d-flex justify-content-center align-items-center py-3'>
                   <h1 className='circle-loader text-primary' />

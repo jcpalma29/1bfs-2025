@@ -33,9 +33,7 @@
 }
 
 @media (max-width: 767px) {
-  .nav-pills {
-    justify-content: space-between !important;
-  }
+ 
   .cnav-btn {
     width: 170px !important;
   }
@@ -45,7 +43,6 @@
 @media (max-width: 574px) {
   .nav-pills {
     display: flex;
-    justify-content: space-between;
     flex-wrap: nowrap;
   }
   .cnav-btn {
@@ -58,7 +55,6 @@
 @media (min-width: 575px) and  (max-width: 885px) {
   .nav-pills {
     display: flex;
-    justify-content: space-between;
     flex-wrap: nowrap;
   }
   
