@@ -9,22 +9,24 @@ import { NavHeader } from '@/components/layouts/header/NavHeader'
 import AgendaList from '@/components/home/AgendaList'
 import { EVENT_CODE } from '@/config/env'
 import { AgendaModel } from '@/data/types/Agenda'
-import { GetAgendaByDay } from '@/data/api/Agenda'
+import { GetAgendaByDay, GetAgendaDateRange } from '@/data/api/Agenda'
 import moment from 'moment'
 
 interface PageProps {
   appData: DefaulLayoutDataProps | undefined
   agendaData: AgendaModel[]
+  dateRangeData: string[]
   initialFilters: any
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
     const appData = await DefaulLayoutData()
+    const dateRangeData = await GetAgendaDateRange()
     const { date, q, location, type } = context.query
 
     const initialFilters: any = {
-      date: date || '2025-01-10T20:00:00.000Z',
+      date: date || dateRangeData[0],
       location: location || null,
       topicType: type || null,
       search: q || null,
@@ -35,7 +37,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       isSearchTopic: true,
     })
 
-    return { props: { appData, agendaData, initialFilters } }
+    return { props: { appData, agendaData, initialFilters, dateRangeData } }
   } catch (error) {
     return {
       notFound: true,
@@ -43,7 +45,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   }
 }
 
-const Agenda = ({ appData, agendaData, initialFilters }: PageProps) => {
+const Agenda = ({ appData, agendaData, initialFilters, dateRangeData }: PageProps) => {
   const router = useRouter()
 
   const handleFilterChange = (newFilters: any) => {
@@ -51,7 +53,7 @@ const Agenda = ({ appData, agendaData, initialFilters }: PageProps) => {
 
 
     const query: Record<string, string | undefined> = {
-      date: selectedDate || '2025-01-10T20:00:00.000Z',
+      date: selectedDate || dateRangeData[0],
       q: newFilters.search || undefined,
       location: newFilters.location?.length ? newFilters.location.join(',') : undefined,
       type: newFilters.topicType?.length ? newFilters.topicType.join(',') : undefined,
@@ -87,6 +89,7 @@ const Agenda = ({ appData, agendaData, initialFilters }: PageProps) => {
                   data={agendaData}
                   onFilterChange={handleFilterChange}
                   initialFilters={initialFilters}
+                  eventDates={dateRangeData}
                 />
               </Container>
             </Row>

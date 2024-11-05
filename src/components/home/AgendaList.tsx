@@ -12,6 +12,7 @@ import AgendaNavPane from '../navPills/AgendaNavPane'
 
 interface AgendaListProps {
   data?: AgendaModel[]
+  eventDates: string[]
   isLoading?: boolean
   onFilterChange: (filters: any) => void
   initialFilters?: any
@@ -22,6 +23,7 @@ const AgendaList = ({
   isLoading,
   initialFilters,
   onFilterChange,
+  eventDates,
 }: AgendaListProps) => {
   const [topicTypes, setTopicTypes] = useState<TopicTypeModel[]>([])
   const [locations, setLocations] = useState<TopicLocationModel[]>([])
@@ -30,6 +32,9 @@ const AgendaList = ({
   const [search, setSearch] = useState(initialFilters?.search || '')
   const [selectedDate, setSelectedDate] = useState(initialFilters?.date || '')
 
+
+  // TODOC: Convert to SSR
+  //Move to advfiltercomponent
   useEffect(() => {
     const fetchData = async () => {
       const [topicTypesRes, locationsRes] = await Promise.all([GetTopicTypes(), GetTopicLocations()])
@@ -109,6 +114,7 @@ const AgendaList = ({
                   )}
                   isLoading={isLoading}
                   search={search}
+                  itemKeys={eventDates}
                   onSearchChange={setSearch}
                   advancedFilters={advancedFilterInputs}
                   resetAdvFilter={handleResetFilter}
