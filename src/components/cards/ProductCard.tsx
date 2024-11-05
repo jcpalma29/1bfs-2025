@@ -99,7 +99,7 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
                       <h6 className='mb-0 fs-16px text-white'>{product?.price}</h6>
                     </>
                   ) : (
-                    <h6 className='mb-0 fs-16px text-white'>FREE</h6>
+                    <h6 className='mb-0 fs-16px text-white'>Inclusive</h6>
                   )}
                 </div>
               </Col>
