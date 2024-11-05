@@ -6,11 +6,8 @@ import {useFormikStringInputHelpers} from '@/hooks/useFormikStringInputHelpers'
 import {useFormik} from 'formik'
 import {MobileNumberParser} from '@/utils/MobileNumberParser'
 import * as yup from 'yup'
-import {Country} from '@/data/types/Country'
-import {SelectInput, SelectInputItem} from '../inputs/SelectInput'
-import {SetStateAction, useCallback, useMemo, useState} from 'react'
-import {AvatarImageInput} from '../inputs/AvatarImageInput'
-import clsx from 'clsx'
+// import {Country} from '@/data/types/Country'
+import {SetStateAction, useCallback, useState} from 'react'
 import {ImageInputValue} from '../inputs/FileInput/ImageInputValue'
 import {useFormikTextInputHelpers} from '@/hooks/useFormikTextInputHelpers'
 import {useAlerts} from '../alerts/useAlerts'
@@ -18,7 +15,7 @@ import {SignUpCustomer} from '@/redux/axiosCrud'
 import {FormStep} from '@/data/types/Booking'
 
 interface ComponentProps {
-  countries: Country[]
+  // countries: Country[]
   setCurrentStep: (value: SetStateAction<FormStep>) => void
   productItems: number
   setAuthToken: (token: string) => void
@@ -26,7 +23,7 @@ interface ComponentProps {
 }
 
 const FormRegister = ({
-  countries,
+  // countries,
   setCurrentStep,
   productItems,
   setAuthToken,
@@ -58,28 +55,28 @@ const FormRegister = ({
   const stringInputHelpers = useFormikStringInputHelpers(regformik)
   const textInputHelpers = useFormikTextInputHelpers(regformik)
 
-  const countryList = useMemo(() => {
-    if (countries) {
-      return countries.map<SelectInputItem>((country) => ({
-        label: country.name,
-        value: country.code,
-      }))
-    } else {
-      return [
-        {
-          label: '',
-          value: '',
-        },
-      ]
-    }
-  }, [countries])
+  // const countryList = useMemo(() => {
+  //   if (countries) {
+  //     return countries.map<SelectInputItem>((country) => ({
+  //       label: country.name,
+  //       value: country.code,
+  //     }))
+  //   } else {
+  //     return [
+  //       {
+  //         label: '',
+  //         value: '',
+  //       },
+  //     ]
+  //   }
+  // }, [countries])
 
-  const handleAvatarChange = useCallback(
-    (value: ImageInputValue | null) => {
-      regformik.setFieldValue('avatar', value)
-    },
-    [regformik]
-  )
+  // const handleAvatarChange = useCallback(
+  //   (value: ImageInputValue | null) => {
+  //     regformik.setFieldValue('avatar', value)
+  //   },
+  //   [regformik]
+  // )
 
   const handleClickRegister = useCallback(() => {
     regformik.handleSubmit()
@@ -110,16 +107,6 @@ const FormRegister = ({
                   />
                   <TextInput
                     isRequired
-                    placeholder='Enter Last Name'
-                    label='Last Name'
-                    noMargin
-                    labelClassName={`${robotoCondensedBold.className}`}
-                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
-                    errorClassName={`${robotoCondensed.className}`}
-                    {...textInputHelpers.getProps('lastName')}
-                  />
-                  <TextInput
-                    isRequired
                     placeholder='Enter a valid Email'
                     label='Email'
                     noMargin
@@ -127,6 +114,20 @@ const FormRegister = ({
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                     errorClassName={`${robotoCondensed.className}`}
                     {...textInputHelpers.getProps('email')}
+                  />
+                </Stack>
+              </Col>
+              <Col xs={12} sm={6}>
+                <Stack gap={3}>
+                  <TextInput
+                    isRequired
+                    placeholder='Enter Last Name'
+                    label='Last Name'
+                    noMargin
+                    labelClassName={`${robotoCondensedBold.className}`}
+                    inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
+                    errorClassName={`${robotoCondensed.className}`}
+                    {...textInputHelpers.getProps('lastName')}
                   />
                   <MobileNumberInput
                     isRequired
@@ -140,11 +141,7 @@ const FormRegister = ({
                     {...stringInputHelpers.getProps('mobile')}
                     className={`${robotoCondensed.className}`}
                   />
-                </Stack>
-              </Col>
-              <Col xs={12} sm={6}>
-                <Stack gap={3}>
-                  <SelectInput
+                  {/* <SelectInput
                     noMargin
                     placeholder='Select Nationality'
                     inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
@@ -173,7 +170,7 @@ const FormRegister = ({
                       value={regformik.values.avatar}
                       onChange={handleAvatarChange}
                     />
-                  </div>
+                  </div> */}
                 </Stack>
               </Col>
             </Row>

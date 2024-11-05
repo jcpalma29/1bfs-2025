@@ -97,6 +97,14 @@ export const NavHeader = () => {
           Speaker
         </Nav.Link>
         <Nav.Link
+          href='/workshops'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/workshops'}
+          aria-label='Workshops'
+        >
+          Workshops
+        </Nav.Link>
+        {/* <Nav.Link
           href='/sponsors'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/sponsors'}
@@ -111,7 +119,7 @@ export const NavHeader = () => {
           aria-label='Summit Exhibitors'
         >
           Exhibitors
-        </Nav.Link>
+        </Nav.Link> */}
         {/* <Nav.Link
           href='/off-summit-events'
           className={`${robotoCondensed.className}`}
