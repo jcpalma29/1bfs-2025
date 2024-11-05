@@ -19,14 +19,7 @@ interface SectionProps {
   voucher?: string
 }
 
-const Wizard = ({
-  countries,
-  productItems,
-  setCurrentStep,
-  currentStep,
-  cartItem,
-  voucher,
-}: SectionProps) => {
+const Wizard = ({productItems, setCurrentStep, currentStep, cartItem, voucher}: SectionProps) => {
   const [authToken, setAuthToken] = useState<string | undefined>()
   const auth = useAppSelector((state: RootState) => state.auth.auth)
 
@@ -89,16 +82,7 @@ const Wizard = ({
         }
       }
     }
-  }, [
-    authState,
-    countries,
-    currentStep,
-    productItems,
-    setCurrentStep,
-    authToken,
-    cartItem,
-    voucher,
-  ])
+  }, [authState, currentStep, productItems, setCurrentStep, authToken, cartItem, voucher])
 
   return (
     <Container fluid='xl' className='px-0'>
