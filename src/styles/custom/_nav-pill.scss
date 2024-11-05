@@ -1,8 +1,8 @@
 .nav-itemp {
     border: 1px solid $nav-bg !important;
     border-radius: 8px;
-    margin: 0 !important;
-    padding: 12px 10px !important;
+    margin-right: 20px !important;
+    padding: 12px 0px 12px 15px !important;
 
 }
 
@@ -48,6 +48,9 @@
   .cnav-btn {
     width: 95px !important;
     
+  }
+  .nav-itemp {
+    margin-right: 3px !important;
   }
 }
 

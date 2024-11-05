@@ -1,15 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { ChangeEvent, useCallback, useEffect, useState } from 'react'
-import { Col, Nav, Row, Tab } from 'react-bootstrap'
-import { TextInput } from '../textInput/TextInput'
-import { Button } from '../button/Button'
+import React, {ChangeEvent, useCallback, useEffect, useState} from 'react'
+import {Col, Nav, Row, Tab} from 'react-bootstrap'
+import {TextInput} from '../textInput/TextInput'
+import {Button} from '../button/Button'
 import moment from 'moment'
-import { monumentExtendedRegular, robotoCondensed, robotoCondensedBold } from '@/utils/Fonts'
+import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import AdvanceFilterOffCanvas from '../offcanvas/AdvanceFilterOffCanvas'
-import { UTC_OFFSET } from '@/config/env'
-import { KTSVG } from '../icon/KSTVG'
-import { TopicLocationModel } from '@/data/types/Location'
-import { TopicTypeModel } from '@/data/types/Topic'
+import {UTC_OFFSET} from '@/config/env'
+import {KTSVG} from '../icon/KSTVG'
+import {TopicLocationModel} from '@/data/types/Location'
+import {TopicTypeModel} from '@/data/types/Topic'
 
 interface NavPillsProps<T> {
   items: T[]
@@ -19,7 +19,11 @@ interface NavPillsProps<T> {
   search: string
   onSearchChange: (value: string) => void
   resetAdvFilter?: () => void
-  handleSubmitFilter?: (filters: { date?: string | null, location?: string[] | null, topicType?: string[] | null }) => void
+  handleSubmitFilter?: (filters: {
+    date?: string | null
+    location?: string[] | null
+    topicType?: string[] | null
+  }) => void
   locations: TopicLocationModel[]
   topicTypes: TopicTypeModel[]
 }
@@ -34,7 +38,7 @@ const NavPills = <T extends Record<string, any>>({
   handleSubmitFilter,
   itemKeys,
   topicTypes,
-  locations
+  locations,
 }: NavPillsProps<T>) => {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
@@ -55,13 +59,13 @@ const NavPills = <T extends Record<string, any>>({
     } else {
       setSelectedKey(itemKeys[0])
     }
-    if(locParam){
+    if (locParam) {
       setLocationFromParam([locParam])
     }
 
     if (typeParam) {
-      const typesArray = typeParam.split(',');
-      setTypesFromParam(typesArray);
+      const typesArray = typeParam.split(',')
+      setTypesFromParam(typesArray)
     }
   }, [itemKeys])
 
@@ -75,47 +79,60 @@ const NavPills = <T extends Record<string, any>>({
     setSelectedKey(key)
     const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
     if (handleSubmitFilter) {
-      handleSubmitFilter({ date: formattedDate, location: locationFromParam ? locationFromParam : null, topicType: typesFromParam ? typesFromParam : null })
+      handleSubmitFilter({
+        date: formattedDate,
+        location: locationFromParam ? locationFromParam : null,
+        topicType: typesFromParam ? typesFromParam : null,
+      })
     }
   }
 
   const handleAppliedFilters = useCallback(
-    (filters: { location?: string[]; topicType?: string[] }) => {
+    (filters: {location?: string[]; topicType?: string[]}) => {
       if (handleSubmitFilter) {
         handleSubmitFilter({
-          date:  moment(selectedKey).format('YYYY-MM-DD') || null,
+          date: selectedKey
+            ? moment(selectedKey).format('YYYY-MM-DD')
+            : moment(itemKeys[0]).format('YYYY-MM-DD'),
           location: filters.location,
-          topicType: filters.topicType
+          topicType: filters.topicType,
         })
       }
     },
     [selectedKey, handleSubmitFilter]
   )
+  console.log('itesms', items.length)
+  console.log('isloading', isLoading)
 
   return (
     <>
       {itemKeys && itemKeys.length > 0 && (
-        <Tab.Container activeKey={selectedKey ? selectedKey : itemKeys[0]} onSelect={handleSelect}>
+        <Tab.Container
+          {...(selectedKey && itemKeys.includes(selectedKey) ? {activeKey: selectedKey} : {})}
+          onSelect={handleSelect}
+        >
           <Row className='d-flex justify-content-start align-items-start flex-grow-1'>
-            <Col xs={12} md={4} className='order-1 order-md-2 mb-2 mb-md-0 align-items-center mt-3 '>
+            <Col
+              xs={12}
+              md={4}
+              className='order-1 order-md-2 mb-2 mb-md-0 align-items-center mt-3'
+            >
               <div className='d-flex justify-content-center'>
                 <TextInput
                   noMargin
                   placeholder='Search'
                   isSearch
-                  className={`nav-pills-search ${robotoCondensed.className} w-100`}
+                  className={`${robotoCondensed.className} w-100`}
                   value={search}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => onSearchChange(e.target.value)}
                 />
-    
-                  <Button
-                    onClick={() => setShowOffCanvas(true)}
-                    tooltip='Advanced filters'
-                    className='nav-pill-adv'
-                  >
-                    <KTSVG path='/static/images/icons/other1.svg' />
-                  </Button>
-    
+                <Button
+                  onClick={() => setShowOffCanvas(true)}
+                  tooltip='Advanced filters'
+                  className='nav-pill-adv'
+                >
+                  <KTSVG path='/static/images/icons/other1.svg' />
+                </Button>
               </div>
             </Col>
 
@@ -123,7 +140,7 @@ const NavPills = <T extends Record<string, any>>({
               <Nav variant='pills' className='d-flex flex-row flex-nowrap'>
                 {itemKeys.map((key, index) => (
                   <Nav.Item key={key}>
-                    <Nav.Link eventKey={key} className='cnav-btn nav-itemp mx-1 text-start'>
+                    <Nav.Link eventKey={key} className='cnav-btn nav-itemp text-start'>
                       <Col className='d-sm-block d-none d-lg-block d-md-block d-xl-block'>
                         <h3 className={`${monumentExtendedRegular.className} mb-0`}>
                           DAY 0{index + 1}
@@ -157,11 +174,20 @@ const NavPills = <T extends Record<string, any>>({
           </Row>
 
           <Tab.Content>
-            <Tab.Pane eventKey={selectedKey ? selectedKey : itemKeys[0]}>
-              {isLoading && items.length === 0 ? (
+            <Tab.Pane
+              eventKey={selectedKey && itemKeys.includes(selectedKey) ? selectedKey : undefined}
+            >
+              {isLoading ? (
                 <div className='d-flex justify-content-center align-items-center py-3'>
                   <h1 className='circle-loader text-primary' />
                 </div>
+              ) : Array.isArray(items) &&
+                (items.length === 0 || !selectedKey || !itemKeys.includes(selectedKey)) ? (
+                <Row
+                  className={`mb-2 mx-0 ${robotoCondensed.className} topic-item d-flex justify-content-center`}
+                >
+                  No records found
+                </Row>
               ) : (
                 <Row>
                   <Col>{renderTabContent(items, itemKeys.indexOf(selectedKey!))}</Col>
@@ -171,6 +197,7 @@ const NavPills = <T extends Record<string, any>>({
           </Tab.Content>
         </Tab.Container>
       )}
+
       <AdvanceFilterOffCanvas
         show={showOffCanvas}
         onHide={() => setShowOffCanvas(false)}

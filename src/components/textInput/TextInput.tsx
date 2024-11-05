@@ -121,7 +121,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
               width: "100%",
               boxSizing: "border-box",
               border: "1px solid #ccc",
-              borderRadius: isSearch ? "20px" : "0px",
+              borderRadius: isSearch ? "0.375rem" : "0px",
               // fontSize: "15px",
               backgroundColor: "white",
               backgroundImage: isSearch
