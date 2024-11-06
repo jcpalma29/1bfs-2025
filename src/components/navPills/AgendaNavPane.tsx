@@ -33,6 +33,19 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
     return []
   }, [agenda])
 
+  const getBackgroundColorClass = (topic: Topic) => {
+    switch (topic.topicType?.code.toLowerCase()) {
+      case 'etrack':
+        return 'economy'
+      case 'ttrack':
+        return 'technology'
+      case 'ctrack':
+        return 'content'
+      default:
+        return 'default'
+    }
+  }
+
   return (
     <div className='px-2 mx-1'>
       {topics.length > 0 &&
@@ -52,6 +65,21 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                 </Col>
               </Row>
               <Row>
+                <Col xs={12} md={4} className={`topic-type mb-2 ${robotoCondensed.className}`}>
+                  <Row>
+                    <Col className='topic-type-container'>
+                      <div
+                        className={`d-flex align-items-start topic-bg-${getBackgroundColorClass(
+                          topic
+                        )}`}
+                      >
+                        <h6 className='mt-1 text-uppercase'>{topic.topicType?.name}</h6>
+                      </div>
+                    </Col>
+                  </Row>
+                </Col>
+              </Row>
+              <Row>
                 <Col xs={12} md={4}>
                   {topic.location?.name && (
                     <div className={`topic-location ${robotoCondensed.className}`}>
@@ -66,16 +94,6 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                     </div>
                   )}
                 </Col>
-                <Col xs={12} md={4} className={`topic-type ${robotoCondensed.className}`}>
-                  <Row>
-                    <Col>
-                      <div className='d-flex align-items-start'>
-                        <KTSVG path='/static/icons/component.svg' className='topic-type-svg ' />
-                        <h6 className='mt-1 text-uppercase'> {topic.topicType?.name}</h6>
-                      </div>
-                    </Col>
-                  </Row>
-                </Col>
               </Row>
 
               <h3 className={`${robotoCondensedBold.className} mb-2`}>{topic.title}</h3>
@@ -87,7 +105,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
 
               {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
                 <div className='topic-speaker-list'>
-                  {topic.cmsSpeakers?.map((cmsSpeaker: RetailSpeaker, speakerIndex: number) => (
+                  {topic.cmsSpeakers.map((cmsSpeaker: RetailSpeaker, speakerIndex: number) => (
                     <div key={speakerIndex} className='topic-speaker-item agenda-img-container'>
                       {cmsSpeaker.photo?.slug && (
                         <Image
@@ -99,7 +117,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                     </div>
                   ))}
                   <div className={`topic-speaker-names mt-2 ${robotoCondensed.className}`}>
-                    {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
+                    {topic.cmsSpeakers.length > 0 && (
                       <h6>
                         {topic.cmsSpeakers
                           .map((cmsSpeaker) => `${cmsSpeaker.firstName} ${cmsSpeaker.lastName}`)
@@ -114,7 +132,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
         ))}
       {topics.length === 0 && (
         <Row
-          className={`mb-2 ${robotoCondensed.className} topic-item  d-flex justify-content-center`}
+          className={`mb-2 ${robotoCondensed.className} topic-item d-flex justify-content-center`}
         >
           No records found
         </Row>

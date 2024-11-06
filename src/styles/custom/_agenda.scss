@@ -73,11 +73,39 @@
     font-size: 13px;
 }
 
+.topic-type-container {
+  margin-left: -28px !important;
+}
+
 .topic-type {
-  color: #4d4d4d;
-  white-space: nowrap;
-  overflow: hidden;
+  color: #fff;
   font-size: 13px;
+}
+
+
+.topic-bg-content {
+  background: var(--linear-content-45);
+  padding-top: 4px !important;
+  padding-left: 29px;
+  max-width: 245px;
+}
+.topic-bg-technology {
+  background: var(--linear-technology-45);
+  padding-top: 4px !important;
+  padding-left: 29px;
+  max-width: 245px;
+}
+.topic-bg-economy {
+  background: var(--linear-economy-45);
+  padding-top: 4px !important;
+  padding-left: 29px;
+  max-width: 245px;
+}
+.topic-bg-default {
+  background: var(--solid-bg-technology);
+  padding-top: 4px !important;
+  padding-left: 29px;
+  max-width: 245px;
 }
 
 .topic-description {
