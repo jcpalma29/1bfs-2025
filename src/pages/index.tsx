@@ -7,7 +7,7 @@ import {
   PUBLIC_STREAMING_MOBILE_URL,
   PUBLIC_STREAMING_URL,
 } from '@/config/env'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {monumentExtendedBold, monumentExtendedRegular} from '@/utils/Fonts'
 import {useBreakpoint} from '@/hooks/useBreakPoints'
 import Link from 'next/link'
@@ -29,6 +29,7 @@ import {ScrollTrigger} from 'gsap/dist/ScrollTrigger'
 import {Speaker} from '@/data/types/Speaker'
 import FeaturedSpeaker from '@/components/home/FeaturedSpeaker'
 import {MetaCustomHead} from '@/components/MetaHead'
+import {useState} from 'react'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -53,6 +54,7 @@ export const getServerSideProps = async () => {
 
 export default function Home({appData, partners, locations, aboutUs, speakers}: PageProps) {
   const {isMobile} = useBreakpoint()
+  const [loading, setIsLoading] = useState<boolean>(false)
   gsap.registerPlugin(ScrollTrigger)
   return (
     <>
@@ -90,7 +92,16 @@ export default function Home({appData, partners, locations, aboutUs, speakers}: 
             <Row>
               <Col>
                 <Link href={'/tickets'} className={monumentExtendedRegular.className}>
-                  <Button className='header-button border-0 text-white' size='lg'>
+                  <Button
+                    className='header-button border-0 text-white'
+                    size='lg'
+                    onClick={() => {
+                      setIsLoading(true)
+                    }}
+                  >
+                    {loading && (
+                      <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
+                    )}
                     BOOK YOUR TICKET
                   </Button>
                 </Link>
