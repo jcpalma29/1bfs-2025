@@ -21,17 +21,18 @@ interface AgendaNavPaneProps {
 const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
   const [loaded, setLoaded] = useState(false)
 
-  useEffect(() => {
-    const timer = setTimeout(() => setLoaded(true), 300)
-    return () => clearTimeout(timer)
-  }, [])
-
   const topics = useMemo(() => {
     if (agenda && agenda.length > 0 && agenda[0].topics) {
       return agenda[0].topics
     }
     return []
   }, [agenda])
+
+  useEffect(() => {
+    setLoaded(false)
+    const timer = setTimeout(() => setLoaded(true), 100)
+    return () => clearTimeout(timer)
+  }, [topics]) 
 
   const getBackgroundColorClass = (topic: Topic) => {
     switch (topic.topicType?.code.toLowerCase()) {
@@ -50,15 +51,16 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
     <div className='px-2 mx-1'>
       {topics.length > 0 &&
         topics.map((topic: Topic, index: number) => (
-          <Row
-            key={index}
-            className={`topic-item py-4 my-3 ${loaded ? 'slide-up' : ''} ${montserrat.className}`}
-          >
+          <Row key={index} className={`topic-item py-4 my-3 ${montserrat.className}`}>
             <Col>
               <Row>
                 <Col md={12} className='d-flex align-items-center justify-content-start'>
                   <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start'>
-                    <span className={`agenda-time-period ${monumentExtendedRegular.className}`}>
+                    <span
+                      className={`agenda-time-period ${monumentExtendedRegular.className} ${
+                        loaded ? 'slide-in-left' : ''
+                      }`}
+                    >
                       {moment(topic.startedAt).format('h:mm A')}
                     </span>
                   </h5>
@@ -73,7 +75,9 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                           topic
                         )}`}
                       >
-                        <h6 className='mt-1 text-uppercase'>{topic.topicType?.name}</h6>
+                        <h6 className={`mt-1 text-uppercase ${loaded ? 'slide-in-left' : ''}`}>
+                          {topic.topicType?.name}
+                        </h6>
                       </div>
                     </Col>
                   </Row>
@@ -87,7 +91,13 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                         <Col>
                           <div className='d-flex align-items-start'>
                             <KTSVG className='mt-1' path='/static/icons/location.svg' />
-                            <h6 className='ms-1 mt-1 text-uppercase'>{topic.location?.name}</h6>
+                            <h6
+                              className={`ms-1 mt-1 text-uppercase ${
+                                loaded ? 'slide-in-left-6' : ''
+                              }`}
+                            >
+                              {topic.location?.name}
+                            </h6>
                           </div>
                         </Col>
                       </Row>
@@ -96,9 +106,19 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                 </Col>
               </Row>
 
-              <h3 className={`${robotoCondensedBold.className} mb-2`}>{topic.title}</h3>
+              <h3
+                className={`${robotoCondensedBold.className} mb-2 ${
+                  loaded ? 'slide-in-left-6' : ''
+                }`}
+              >
+                {topic.title}
+              </h3>
               {topic.description && (
-                <h6 className={`topic-description ${robotoCondensed.className}`}>
+                <h6
+                  className={`topic-description ${robotoCondensed.className} ${
+                    loaded ? 'slide-in-left-7' : ''
+                  }`}
+                >
                   {topic.description}
                 </h6>
               )}
@@ -118,7 +138,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                   ))}
                   <div className={`topic-speaker-names mt-2 ${robotoCondensed.className}`}>
                     {topic.cmsSpeakers.length > 0 && (
-                      <h6>
+                      <h6 className={loaded ? 'slide-in-left-8' : ''}>
                         {topic.cmsSpeakers
                           .map((cmsSpeaker) => `${cmsSpeaker.firstName} ${cmsSpeaker.lastName}`)
                           .join(', ')}
