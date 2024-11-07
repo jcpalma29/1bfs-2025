@@ -7,7 +7,7 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import AgendaList from '@/components/home/AgendaList'
-import {EVENT_CODE} from '@/config/env'
+import {EVENT_CODE, UTC_OFFSET} from '@/config/env'
 import {AgendaModel} from '@/data/types/Agenda'
 import {
   GetAgendaByDay,
@@ -39,7 +39,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
-    const defaultDate = moment(dateRangeData[0]).format('YYYY-MM-DD')
+    const defaultDate = moment(dateRangeData[0]).utcOffset(UTC_OFFSET).format('YYYY-MM-DD')
 
     const isValidDate = date && moment(date, 'YYYY-MM-DD', true).isValid()
 
@@ -90,6 +90,7 @@ const Agenda = ({
   useEffect(() => {
     if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
       const initDate = moment(dateRangeData[0]).format('YYYY-MM-DD')
+      console.log('initDate', initDate)
       router.push(`/agenda?date=${initDate}`)
     }
   }, [filters.date, dateRangeData, router])
