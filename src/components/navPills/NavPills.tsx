@@ -47,8 +47,6 @@ const NavPills = <T extends Record<string, any>>({
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
     const dateParam = urlParams.get('date')
-    const locParam = urlParams.get('location')
-    const typeParam = urlParams.get('type')
 
     if (dateParam) {
       const eventDate = moment(dateParam).utcOffset(UTC_OFFSET).startOf('day').toISOString()
