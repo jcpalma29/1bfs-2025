@@ -42,8 +42,7 @@ const NavPills = <T extends Record<string, any>>({
 }: NavPillsProps<T>) => {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
-  const [locationFromParam, setLocationFromParam] = useState<string[] | null>(null)
-  const [typesFromParam, setTypesFromParam] = useState<string[] | null>(null)
+
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
@@ -59,22 +58,10 @@ const NavPills = <T extends Record<string, any>>({
     } else {
       setSelectedKey(itemKeys[0])
     }
-    if (locParam) {
-      setLocationFromParam([locParam])
-    }
 
-    if (typeParam) {
-      const typesArray = typeParam.split(',')
-      setTypesFromParam(typesArray)
-    }
   }, [itemKeys])
 
   const handleResetAdvFilter = useCallback(() => {
-    const urlParams = new URLSearchParams(window.location.search)
-    const locParam = urlParams.get('location')
-    const typeParam = urlParams.get('type')
-    if(locParam) setLocationFromParam(null)
-    if(typeParam) setTypesFromParam(null)
 
     if (resetAdvFilter) resetAdvFilter()
   }, [])
