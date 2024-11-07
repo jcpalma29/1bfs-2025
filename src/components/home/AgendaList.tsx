@@ -33,7 +33,6 @@ const AgendaList = ({
 
   const handleSubmitFilter = useCallback(
     (filters: { date?: string | null; location?: string[] | null; topicType?: string[] | null; }) => {
-      console.log('filters', filters);
       setLocations(filters.location ?? [])
       setTypes(filters.topicType ?? [])
       setSelectedDate(filters.date ?? '')
@@ -56,7 +55,7 @@ const AgendaList = ({
     setLocations([])
     setTypes([])
     setSelectedDate(initialFilters.date || '')
-    onFilterChange({ date: initialFilters.date, location: [], topicType: [], search: '' })
+    onFilterChange({ date: initialFilters.date, location: null, topicType: null, search: '' })
   }, [initialFilters.date, onFilterChange])
 
   return (
