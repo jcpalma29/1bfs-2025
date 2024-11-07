@@ -534,3 +534,12 @@
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
 }
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.inclusive-blink {
+  animation: blink 1s step-start 0s infinite;
+}
