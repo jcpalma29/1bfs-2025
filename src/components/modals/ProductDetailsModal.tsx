@@ -9,7 +9,6 @@ import {
 } from '@/utils/Fonts'
 
 import {Button, Col, Container, Image, Offcanvas, Row, Spinner} from 'react-bootstrap'
-// import {AlertContainer} from '../alerts/AlertContainer'
 import {ProductModel} from '../models/ProductModel'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_TIMINGS_CODE} from '@/data/types/Constant'
