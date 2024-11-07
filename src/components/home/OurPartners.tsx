@@ -60,7 +60,7 @@ const OurPartners = ({partners}: SectionProps) => {
   const renderStrategicPartners = useMemo(() => {
     return STRATEGIC_PARTNERS.map((data, index) => (
       <Col
-        key={data.code}
+        key={data.name}
         className='align-content-center align-self-center text-center'
         sm={2}
         xs={3}
