@@ -11,7 +11,7 @@ const sagaMiddleware = createSagaMiddleware()
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['auth'],
+  whitelist: ['auth', 'agenda'],
 }
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)

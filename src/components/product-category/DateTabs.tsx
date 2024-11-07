@@ -119,6 +119,7 @@ const DateTabs = ({
                   onBookProduct={() => {
                     bookNow(_p)
                   }}
+                  type={type}
                 />
               </Col>
             )

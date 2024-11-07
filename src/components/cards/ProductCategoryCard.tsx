@@ -8,6 +8,7 @@ import {Button, Col, Container, Row, Spinner, Stack} from 'react-bootstrap'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 import {useRouter} from 'next/router'
 import _ from 'lodash'
+import {Validators} from '@/utils/Validators'
 
 interface Props {
   productCategory: ProductCategory
@@ -55,9 +56,30 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
     } else {
       const prd = pc.products[0]
       xlink = `${prd.code}-${prd.name.replaceAll(' ', '-').toLowerCase()}`
+      const {COUPON_CODE} = GetVoucherDetails(prd)
+      if (COUPON_CODE) {
+        xlink += `?code=${COUPON_CODE}`
+      }
     }
 
     router.push(`/tickets/${xlink}`)
+  }
+
+  const GetVoucherDetails = (product?: ProductModel) => {
+    const PRODUCT_REFCODES = product?.refCodes?.split(',') || []
+    let DISCOUNT, COUPON_CODE
+    let PRICE = product?.price || 0
+    for (let i = 0; i < PRODUCT_REFCODES.length; i++) {
+      const value = PRODUCT_REFCODES[i]
+      if (Validators.COUPON_DEFAULT_REGEX.test(value)) {
+        const COUPON = value.split('.')
+        DISCOUNT = parseInt(COUPON[1])
+        COUPON_CODE = COUPON[2]
+        PRICE = PRICE * (1 - DISCOUNT / 100)
+        break
+      }
+    }
+    return {DISCOUNT, COUPON_CODE, PRICE}
   }
 
   const renderSingleProduct = useCallback((product?: ProductModel) => {
@@ -67,6 +89,9 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
     const lastPriceDate = product?.customFieldValues.find(
       (values) => values.customFieldCode === LAST_PRICE_DATE_CODE
     )?.value
+
+    const {PRICE} = GetVoucherDetails(product)
+
     return product ? (
       <Container key={product?.code} fluid className='px-0'>
         <Row className='product align-content-center'>
@@ -94,7 +119,7 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
               </div>
               <div className='d-flex flex-row justify-content-center align-items-baseline'>
                 <h5 className={`${robotoCondensed.className} currency fw-bold me-1`}>AED</h5>
-                <h1 className='mb-0'>{renderPrice(product?.price)}</h1>
+                <h1 className='mb-0'>{renderPrice(PRICE)}</h1>
               </div>
             </div>
           </Col>
