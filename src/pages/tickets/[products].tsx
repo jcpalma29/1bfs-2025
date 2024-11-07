@@ -111,17 +111,18 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
           if (refCodes.length) {
             if (product && product.price && refCodes.some((x) => refCodeNotIncluded.includes(x))) {
               const productQTY = cartItems.find((item) => item.code === product.code)?.qty
-              if (productQTY) vipTotalAmount = +product.price * productQTY
+              if (productQTY) vipTotalAmount += +product.price * productQTY
             }
           } else {
             if (product && product.price && refCodeNotIncluded.includes(product.refCodes)) {
               const productQTY = cartItems.find((item) => item.code === product.code)?.qty
-              if (productQTY) vipTotalAmount = +product.price * productQTY
+              if (productQTY) vipTotalAmount += product.price * productQTY
             }
           }
         }
       }
-      if (total === vipTotalAmount && cartItems.length === 1) {
+      console.log('vipTotalAmount', vipTotalAmount)
+      if (total === vipTotalAmount) {
         setErrors('Cannot apply voucher to this product.')
         setVoucherDetails(null)
         return
@@ -210,7 +211,8 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
 
   const handleVoucherChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     setErrors('')
-    setVoucher(e.target.value)
+    const value = e.target.value
+    setVoucher(value.replace(/\s/g, ''))
   }, [])
 
   const handleApplyVoucher = useCallback(async () => {
@@ -470,11 +472,12 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                                     isTouched={errors ? true : false}
                                   />
                                 </div>
-                                <div className=''>
+                                <div className='align-content-center'>
                                   <Button
                                     onClick={handleApplyVoucher}
                                     disabled={loader || !voucher}
                                     className='px-5'
+                                    size='lg'
                                   >
                                     {loader && (
                                       <Spinner
