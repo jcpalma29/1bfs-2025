@@ -3,16 +3,14 @@ import { Offcanvas, Button } from 'react-bootstrap'
 import { robotoCondensedBold } from '@/utils/Fonts'
 import { TreeSelect } from '../inputs/TreeSelect/TreeSelect'
 import { ApiTree } from '../utils/Tree/ApiTree'
-import { TopicLocationModel } from '@/data/types/Location'
 import { TopicTypeModel } from '@/data/types/Topic'
 
 interface AdvanceFilterOffCanvasProps {
   show: boolean
   onHide: () => void
   onReset: () => void
-  onSubmit: (filters: { location?: string[]; topicType?: string[] }) => void;
+  onSubmit: (filters: {topicType?: string[] }) => void;
   title?: string
-  locations: TopicLocationModel[]
   topicTypes: TopicTypeModel[]
 }
 
@@ -21,45 +19,36 @@ const AdvanceFilterOffCanvas = ({
   onHide,
   onReset,
   onSubmit,
-  locations,
   topicTypes,
   title = 'FILTERS',
 }: AdvanceFilterOffCanvasProps) => {
-  const [tempLocation, setTempLocation] = useState<string[]>([])
   const [tempTopicType, setTempTopicType] = useState<string[]>([])
-  const [selectedLocation, setSelectedLocation] = useState<string[]>([])
   const [selectedTopicType, setSelectedTopicType] = useState<string[]>([])
 
   useEffect(() => {
     if (show) {
-      setTempLocation(selectedLocation)
       setTempTopicType(selectedTopicType)
     }
-  }, [show, selectedLocation, selectedTopicType])
+  }, [show, selectedTopicType])
 
   const handleReset = useCallback(() => {
-    setSelectedLocation([])
     setSelectedTopicType([])
-    setTempLocation([])
     setTempTopicType([])
     onReset()
     onHide()
   }, [onHide, onReset])
 
   const handleApply = useCallback(() => {
-    setSelectedLocation(tempLocation)
     setSelectedTopicType(tempTopicType)
-    onSubmit({ location: tempLocation, topicType: tempTopicType })
+    onSubmit({ topicType: tempTopicType })
     onHide()
-  }, [onHide, onSubmit, tempLocation, tempTopicType])
+  }, [onHide, onSubmit, tempTopicType])
 
   const handleClose = useCallback(() => {
-    setTempLocation(selectedLocation)
     setTempTopicType(selectedTopicType)
     onHide()
-  }, [selectedLocation, selectedTopicType, onHide])
+  }, [selectedTopicType, onHide])
 
-  const locationItems = useMemo(() => new ApiTree(locations).getTreeSelectItems(), [locations])
   const topicTypeItems = useMemo(() => new ApiTree(topicTypes).getTreeSelectItems(), [topicTypes])
 
   return (
@@ -76,16 +65,7 @@ const AdvanceFilterOffCanvas = ({
       >
         <div className='flex-grow-1 overflow-auto'>
           <>
-            <TreeSelect
-              label='Location'
-              hasNone
-              items={locationItems}
-              onChange={(loc: string[]) => setTempLocation(loc)}
-              values={tempLocation}
-              className='w-100 px-3'
-              radioName='parentCode'
-              labelClassName={`${robotoCondensedBold.className} text-uppercase`}
-            />
+    
             <TreeSelect
               label='Topic Types'
               items={topicTypeItems}

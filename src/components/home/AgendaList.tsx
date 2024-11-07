@@ -51,12 +51,9 @@ const AgendaList = ({
   }, [search, selectedDate, handleSubmitFilter, location, types])
 
   const handleResetFilter = useCallback(() => {
-    setSearch('')
-    setLocations([])
     setTypes([])
-    setSelectedDate(initialFilters.date || '')
-    onFilterChange({ date: initialFilters.date, location: null, topicType: null, search: '' })
-  }, [initialFilters.date, onFilterChange])
+    onFilterChange({ date: initialFilters.date, topicType: null, location: initialFilters.location })
+  }, [initialFilters.date, initialFilters.location, onFilterChange])
 
   return (
     <Container fluid className='px-0 bg-white'>
