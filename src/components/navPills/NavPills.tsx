@@ -70,19 +70,27 @@ const NavPills = <T extends Record<string, any>>({
   }, [itemKeys])
 
   const handleResetAdvFilter = useCallback(() => {
-    setLocationFromParam(null)
-    setTypesFromParam(null)
+    const urlParams = new URLSearchParams(window.location.search)
+    const locParam = urlParams.get('location')
+    const typeParam = urlParams.get('type')
+    if(locParam) setLocationFromParam(null)
+    if(typeParam) setTypesFromParam(null)
+
     if (resetAdvFilter) resetAdvFilter()
   }, [])
 
   const handleSelect = (key: string | null) => {
     setSelectedKey(key)
     const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
+    const urlParams = new URLSearchParams(window.location.search)
+    const locParam = urlParams.get('location')
+    const typeParam = urlParams.get('type')
+
     if (handleSubmitFilter) {
       handleSubmitFilter({
         date: formattedDate,
-        location: locationFromParam ? locationFromParam : null,
-        topicType: typesFromParam ? typesFromParam : null,
+        location: locParam ? [locParam] : null,
+        topicType: typeParam ? [typeParam] : null,
       })
     }
   }
@@ -101,9 +109,7 @@ const NavPills = <T extends Record<string, any>>({
     },
     [selectedKey, handleSubmitFilter]
   )
-  console.log('itesms', items.length)
-  console.log('isloading', isLoading)
-
+  
   return (
     <>
       {itemKeys && itemKeys.length > 0 && (
