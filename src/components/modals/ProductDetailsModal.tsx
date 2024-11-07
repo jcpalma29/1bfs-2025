@@ -128,57 +128,21 @@ export const ProductDetailsModal = ({
                     xs={4}
                     className={`position-relative d-flex mt-1 px-0 justify-content-start`}
                   >
-                    {/* <div
-                      style={{
-                        top: '50px',
-                        position: 'absolute',
-                        width: '110px',
-                        height: '60px',
-                        bottom: '0px',
-                        left: '0px',
-                        borderTopRightRadius: '5px',
-                        borderTopLeftRadius: '5px',
-                        paddingBottom: 0,
-                      }}
-                      className={`text-center bg-${backgroundColor?.toLowerCase()}`}
-                    >
-                      {imageUrl && (
-                        <Image
-                          src={imageUrl}
-                          alt={hostName || 'Speaker'}
-                          className='img-fluid'
-                          width={100}
-                          height={100}
-                          loading='lazy'
-                          style={{
-                            top: '0px',
-                            // position: 'absolute',
-                            width: '100px',
-                            height: '100px',
-                            zIndex: 1,
-                            left: '0px',
-                            bottom: '1px',
-                            objectFit: 'contain',
-                            objectPosition: 'center',
-                          }}
-                        />
-                      )}
-                    </div> */}
                     {imageUrl && (
                       <Image
                         src={imageUrl}
                         alt={hostName || 'Speaker'}
-                        className='img-fluid ms-1 sm-ms-2 xs-ms-2'
+                        className='img-fluid'
                         width={100}
                         height={100}
                         loading='lazy'
                         style={{
                           top: '0px',
-                          // position: 'absolute',
-                          width: '110px',
+                          position: 'absolute',
+                          width: '100px',
                           height: '100px',
                           zIndex: 1,
-                          left: '0px',
+                          left: '5px',
                           bottom: '1px',
                           objectFit: 'contain',
                           objectPosition: 'center',
@@ -189,7 +153,7 @@ export const ProductDetailsModal = ({
                       style={{
                         top: '40px',
                         position: 'absolute',
-                        width: '120px',
+                        width: '110px',
                         height: '60px',
                         bottom: '0px',
                         // left: '0px',
@@ -200,22 +164,18 @@ export const ProductDetailsModal = ({
                       className={`bg-${backgroundColor?.toLowerCase()} `}
                     />
                   </Col>
-                  <Col xl={10} lg={10} md={10} sm={10} xs={8} className='ps-sm-0 ps-3'>
-                    <div className=''>
-                      <span className={`px-2 d-block fs-16px ${robotoCondensed.className}`}>
-                        {hostName}
-                      </span>
+                  <Col xl={10} lg={10} md={10} sm={10} xs={8} className='px-xl-0 ps-4 pe-2'>
+                    <span className={`d-block fs-16px ${robotoCondensed.className}`}>
+                      {hostName}
+                    </span>
 
-                      <span
-                        className={`px-2 fs-16px mb-0 d-block ${robotoCondensedBold.className}`}
-                      >
-                        {product?.name}
-                      </span>
-                    </div>
+                    <span className={`fs-16px mb-0 d-block ${robotoCondensedBold.className}`}>
+                      {product?.name}
+                    </span>
                   </Col>
                 </Row>
-                <Row className='mt-3'>
-                  <Col className='px-0'>
+                <Row className='mt-5'>
+                  <Col className='px-0 mt-sm-4 mt-md-4 mt-3'>
                     <h6 className={`${robotoCondensed.className}`}>{product?.description}</h6>
                   </Col>
                 </Row>
@@ -257,7 +217,7 @@ export const ProductDetailsModal = ({
                       <div className='d-flex flex-row align-items-center '>
                         {product.price && product.price > 0 ? (
                           <>
-                            <span className={`me-1 currency-txt text-black mt-2 fs-16px fs-bold`}>
+                            <span className={`me-1 currency text-black mt-2 fs-16px fs-bold`}>
                               AED
                             </span>
                             <h6 className='mb-0 fs-20px text-black'>{product?.price}</h6>
