@@ -1,18 +1,25 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
-import React, {useMemo} from 'react'
+import React, {useCallback, useMemo, useState} from 'react'
 import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {KTSVG} from '../icon/KSTVG'
 import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_TIMINGS_CODE} from '@/data/types/Constant'
 import Image from 'next/image'
+import {ProductDetailsModal} from '../modals/ProductDetailsModal'
 
 interface ProductCardProps {
   product: ProductModel
   onBookProduct: (value: any) => void
   loading: boolean
+  type?: 'workshops' | 'off-summit'
 }
-const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
+const ProductCard = ({product, onBookProduct, loading, type}: ProductCardProps) => {
+  const [isOpen, setIspoen] = useState<boolean>(false)
+
+  const handleCloseModal = useCallback(() => {
+    setIspoen(false)
+  }, [])
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
       return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?fit=clamp&crop=faces&w=70&h=75&auto=format`
@@ -88,10 +95,10 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
       >
         <div style={{height: '300px'}}>
           <Row className='d-block'>
-            <Col className='d-flex flex-grow-1 mt-3 mb-4 mb-md-4 mb-xl-4 mb-lg-4 py-3 position-relative px-2'>
-              <Row className=''>
+            <Col className='d-flex flex-grow-1 mt-3 mb-4 mb-md-4 mb-xl-4 mb-lg-4 py-3 position-relative ps-2 pe-0'>
+              <Row>
                 <Col
-                  className={`h-25px px-2 w-150px  py-0 align-items-center justify-content-end d-flex  bg-${backgroundColor?.toLowerCase()}`}
+                  className={`h-25px px-2 w-150px py-0 align-items-center justify-content-end d-flex bg-${backgroundColor?.toLowerCase()}`}
                 >
                   <div className='d-flex flex-row align-items-center '>
                     {product.price && product.price > 0 ? (
@@ -104,6 +111,17 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
                     )}
                   </div>
                 </Col>
+                {/* <Col className='h-25px pe-0 d-flex justify-content-end ms-auto'>
+                  <MetronicIconButton
+                    variant='default'
+                    path={'/static/icons/Information.svg'}
+                    size='sm'
+                    onClick={() => setIspoen(true)}
+                    tooltip='Read more...'
+                    className='text-end p-0'
+                    style={{width: '27px'}}
+                  />
+                </Col> */}
               </Row>
             </Col>
           </Row>
@@ -177,6 +195,19 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
                 >
                   {product?.description}
                 </span>
+                <div style={{float: 'right'}}>
+                  <span
+                    onClick={() => setIspoen(true)}
+                    style={{
+                      color: '#038bd1',
+                      cursor: 'pointer',
+                      textDecoration: 'underline',
+                    }}
+                    className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
+                  >
+                    Read more...
+                  </span>
+                </div>
               </Col>
             </Row>
           </div>
@@ -280,6 +311,14 @@ const ProductCard = ({product, onBookProduct, loading}: ProductCardProps) => {
           </Col>
         </Row>
       </Container>
+      <ProductDetailsModal
+        loading={loading}
+        onBookProduct={onBookProduct}
+        product={product}
+        isOpen={isOpen}
+        onClose={handleCloseModal}
+        type={type}
+      />
     </>
   )
 }

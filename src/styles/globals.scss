@@ -25,6 +25,8 @@
 @import './custom/wizard';
 @import './custom/loader';
 @import './custom/swal';
+@import './custom/nav-pill';
+@import './custom/agenda';
 @import './custom/product-category';
 
 html,
@@ -163,6 +165,9 @@ a:hover {
 
 .w-150px {
   width: 150px !important;
+}
+.w-180px {
+  width: 180px !important;
 }
 .w-100vw {
   width: 100vw !important;

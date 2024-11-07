@@ -1,0 +1,96 @@
+import React, { useCallback, useEffect, useState } from 'react'
+import { Col, Container, Row } from 'react-bootstrap'
+import NavPills from '../navPills/NavPills'
+import { AgendaModel } from '@/data/types/Agenda'
+import { TopicTypeModel } from '@/data/types/Topic'
+import { TopicLocationModel } from '@/data/types/Location'
+import { monumentExtendedRegular } from '@/utils/Fonts'
+import AgendaNavPane from '../navPills/AgendaNavPane'
+
+interface AgendaListProps {
+  data?: AgendaModel[]
+  eventDates: string[]
+  isLoading?: boolean
+  onFilterChange: (filters: any) => void
+  initialFilters?: any
+  topicTypes: TopicTypeModel[]
+  locations: TopicLocationModel[]
+}
+
+const AgendaList = ({
+  data,
+  isLoading,
+  initialFilters,
+  onFilterChange,
+  eventDates,
+  topicTypes,
+  locations,
+}: AgendaListProps) => {
+  const [search, setSearch] = useState(initialFilters?.search || '')
+  const [selectedDate, setSelectedDate] = useState(initialFilters?.date || '')
+  const [location, setLocations] = useState<string[]>([])
+  const [types, setTypes] = useState<string[]>([])
+
+  const handleSubmitFilter = useCallback(
+    (filters: { date?: string | null; location?: string[] | null; topicType?: string[] | null; }) => {
+      setLocations(filters.location ?? [])
+      setTypes(filters.topicType ?? [])
+      setSelectedDate(filters.date ?? '')
+      onFilterChange({
+        search,
+        location: filters.location || [],
+        topicType: filters.topicType || [],
+        date: filters.date,
+      })
+    },
+    [search, onFilterChange]
+  )
+
+  useEffect(() => {
+    handleSubmitFilter({ date: selectedDate, location: location, topicType: types })
+  }, [search, selectedDate, handleSubmitFilter, location, types])
+
+  const handleResetFilter = useCallback(() => {
+    setSearch('')
+    setLocations([])
+    setTypes([])
+    setSelectedDate(initialFilters.date || '')
+    onFilterChange({ date: initialFilters.date, location: null, topicType: null, search: '' })
+  }, [initialFilters.date, onFilterChange])
+
+  return (
+    <Container fluid className='px-0 bg-white'>
+      <Row>
+        <Col>
+          <Container className='p-4 my-5' fluid='xl'>
+            <Row>
+              <Col>
+                <h3 className={`${monumentExtendedRegular.className} mb-4`}>AGENDA</h3>
+              </Col>
+            </Row>
+            <Row className='mb-5'>
+              <Col>
+                <NavPills
+                  items={data ?? []}
+                  renderTabContent={(item: AgendaModel[], index) => (
+                    <AgendaNavPane agenda={item} idx={index} />
+                  )}
+                  isLoading={isLoading}
+                  search={search}
+                  itemKeys={eventDates}
+                  onSearchChange={setSearch}
+                  resetAdvFilter={handleResetFilter}
+                  handleSubmitFilter={handleSubmitFilter}
+                  topicTypes={topicTypes}
+                  locations={locations}
+                />
+              </Col>
+            </Row>
+          </Container>
+        </Col>
+      </Row>
+    </Container>
+  )
+}
+
+export default AgendaList
