@@ -306,7 +306,7 @@ export const ProductDetailsModal = ({
               </Row>
             </Container>
           </Col>
-          <Col md={6} xs={12} className='d-sm-none d-md-none d-lg-none d-xl-none px-0'>
+          <Col md={6} xs={12} className='d-sm-none d-md-none d-lg-none d-xl-none px-0 pb-3'>
             <Col className='d-flex justify-content-center mb-4'>
               <div className='d-flex flex-row justify-content-center align-items-baseline mt-5'>
                 {product.price && product.price > 0 ? (
