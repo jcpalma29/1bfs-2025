@@ -66,7 +66,7 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
   }
 
   const GetVoucherDetails = (product?: ProductModel) => {
-    const PRODUCT_REFCODES = product?.refCodes.split(',') || []
+    const PRODUCT_REFCODES = product?.refCodes?.split(',') || []
     let DISCOUNT, COUPON_CODE
     let PRICE = product?.price || 0
     for (let i = 0; i < PRODUCT_REFCODES.length; i++) {
