@@ -74,7 +74,6 @@ export default function Speakers({appData, speakers, totalSpeakers}: PageProps) 
 
       setPage(nextPage)
     } catch (error) {
-      console.error('err', error)
     } finally {
       setLoading(false)
     }

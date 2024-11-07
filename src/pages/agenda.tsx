@@ -90,7 +90,7 @@ const Agenda = ({
   useEffect(() => {
     if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
       const initDate = moment(dateRangeData[0]).format('YYYY-MM-DD')
-      console.log('initDate', initDate)
+
       router.push(`/agenda?date=${initDate}`)
     }
   }, [filters.date, dateRangeData, router])
