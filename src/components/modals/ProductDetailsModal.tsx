@@ -9,7 +9,6 @@ import {
 } from '@/utils/Fonts'
 
 import {Button, Col, Container, Image, Offcanvas, Row, Spinner} from 'react-bootstrap'
-import {AlertContainer} from '../alerts/AlertContainer'
 import {ProductModel} from '../models/ProductModel'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_TIMINGS_CODE} from '@/data/types/Constant'
@@ -110,250 +109,247 @@ export const ProductDetailsModal = ({
         </Container>
       </Offcanvas.Header>
       <Offcanvas.Body className='mt-0'>
-        <Container className='card-product-details h-100'>
-          <Row className='mb-3'>
-            <Col
-              lg={8}
-              xl={8}
-              md={10}
-              sm={10}
-              xs={12}
-              className={`mx-auto mt-3 px-sm-0 px-md-0 px-lg-0 px-xl-0 ps-3 d-flex`}
-            >
-              <div
-                style={{width: '230px', height: '25px'}}
-                className={`d-flex flex-row justify-content-center card-bg-${backgroundColor?.toLowerCase()}`}
-              >
-                <h6 className='mb-0 fs-16px align-content-center text-white'>
-                  {product.locations && product.locations[0].slug}
-                </h6>
-              </div>
-
-              {product.price && product.price > 0 ? null : (
-                <h5
-                  style={{
-                    color: '#e73030',
-                  }}
-                  className={`mb-0 ms-3 fs-16px align-content-center inclusive-blink ${robotoCondensedBold.className}`}
+        <Row className='card-product-details justify-content-between h-100'>
+          <Col>
+            <Container className='card-product-details'>
+              <Row className='mb-3'>
+                <Col
+                  lg={8}
+                  xl={8}
+                  md={10}
+                  sm={10}
+                  xs={12}
+                  className={`mx-auto mt-3 px-sm-0 px-md-0 px-lg-0 px-xl-0 ps-3 d-flex`}
                 >
-                  INCLUSIVE
+                  <div
+                    style={{width: '230px', height: '25px'}}
+                    className={`d-flex flex-row justify-content-center card-bg-${backgroundColor?.toLowerCase()}`}
+                  >
+                    <h6 className='mb-0 fs-16px align-content-center text-white'>
+                      {product.locations && product.locations[0].slug}
+                    </h6>
+                  </div>
+
+                  {product.price && product.price > 0 ? null : (
+                    <h5
+                      style={{
+                        color: '#e73030',
+                      }}
+                      className={`mb-0 ms-3 fs-16px align-content-center inclusive-blink ${robotoCondensedBold.className}`}
+                    >
+                      INCLUSIVE
+                    </h5>
+                  )}
+                </Col>
+              </Row>
+              <Row className='p-0 h-100'>
+                <Col lg={8} md={10} sm={10} xs={10} xl={8} className='mx-auto'>
+                  <Container className='card-product-details gx-0 h-100 d-flex flex-column'>
+                    <Row className=''>
+                      <Col
+                        style={{float: 'left'}}
+                        xl={2}
+                        lg={2}
+                        md={2}
+                        sm={2}
+                        xs={4}
+                        className={`position-relative mt-1 px-0 justify-content-start`}
+                      >
+                        {imageUrl && (
+                          <Image
+                            src={imageUrl}
+                            alt={hostName || 'Speaker'}
+                            className='img-fluid'
+                            width={100}
+                            height={100}
+                            loading='lazy'
+                            style={{
+                              top: '0px',
+                              position: 'absolute',
+                              width: '100px',
+                              height: '100px',
+                              zIndex: 1,
+                              left: '5px',
+                              bottom: '1px',
+                              objectFit: 'contain',
+                              objectPosition: 'center',
+                            }}
+                          />
+                        )}
+                        <Col
+                          style={{
+                            top: '40px',
+                            position: 'absolute',
+                            width: '110px',
+                            height: '60px',
+                            bottom: '0px',
+                            // left: '0px',
+                            borderTopRightRadius: '5px',
+                            borderTopLeftRadius: '5px',
+                            paddingBottom: 0,
+                          }}
+                          className={`bg-${backgroundColor?.toLowerCase()} `}
+                        />
+                      </Col>
+                      <Col xl={10} lg={10} md={10} sm={10} xs={8} className='px-xl-0 ps-4 pe-2'>
+                        <span
+                          className={`d-block fs-16px px-xl-0 ps-2 ${robotoCondensed.className}`}
+                        >
+                          {hostName}
+                        </span>
+
+                        <span
+                          className={`fs-16px mb-0 px-xl-0 ps-2 d-block ${robotoCondensedBold.className}`}
+                        >
+                          {product?.name}
+                        </span>
+                      </Col>
+                    </Row>
+                    <Row className='mt-5'>
+                      <Col className='px-0 mt-sm-4 mt-md-4 mt-3'>
+                        <h6 className={`${robotoCondensed.className}`}>{product?.description}</h6>
+                      </Col>
+                    </Row>
+                    <Row className='mt-4 px-0 h-100'>
+                      <Col md={6} xs={12} className='px-0'>
+                        <div className='py-0 d-flex align-items-center'>
+                          <div className='mb-1 me-2'>
+                            <KTSVG path='/static/icons/time.svg' />
+                          </div>
+                          <h6
+                            className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
+                          >
+                            {timings}
+                          </h6>
+                        </div>
+                        <div className='py-0 d-flex align-items-center'>
+                          <div className='mb-1 me-2'>
+                            <KTSVG path='/static/icons/location.svg' />
+                          </div>
+                          <h6
+                            className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
+                          >
+                            {(product?.locations && product?.locations[0].name) || ''}
+                          </h6>
+                        </div>
+                        <div className='py-0 d-flex align-items-center'>
+                          <div className='mb-1 me-2'>
+                            <KTSVG path='/static/icons/users.svg' className='' />
+                          </div>
+                          <h6
+                            className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
+                          >
+                            Capacity
+                          </h6>
+                          <span className={`fs-16px mb-0 d-block ${robotoCondensedBold.className}`}>
+                            ({product?.capacity})
+                          </span>
+                        </div>
+                      </Col>
+                      <Col
+                        md={6}
+                        xs={12}
+                        className='d-none d-sm-block d-md-block d-lg-block d-xl-block'
+                      >
+                        <Col className='d-flex justify-content-end mb-2 w-100'>
+                          <div className='d-flex flex-row align-items-center'>
+                            {product.price && product.price > 0 ? (
+                              <>
+                                <span
+                                  className={`${monumentExtendedRegular.className} currency-txt text-black me-1 mt-2 mb-0`}
+                                >
+                                  AED
+                                </span>
+                                <h1 className={`${monumentExtendedBold.className} mb-0 `}>
+                                  {product?.price}
+                                </h1>
+                              </>
+                            ) : null}
+                          </div>
+                        </Col>
+                        <Col className='d-flex justify-content-end'>
+                          {isShowBookNow ? (
+                            <Button
+                              className='product-booking px-2 w-60p'
+                              size='sm'
+                              disabled={loading}
+                              onClick={onBookProduct}
+                            >
+                              {loading && (
+                                <Spinner
+                                  className='me-0 mb-0'
+                                  animation='grow'
+                                  size='sm'
+                                  variant='secondary'
+                                />
+                              )}
+                              <span
+                                className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
+                              >
+                                BOOK NOW
+                              </span>
+                            </Button>
+                          ) : product?.price === 0 ? (
+                            <div className='py-1 px-2' />
+                          ) : (
+                            <h5
+                              className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
+                            >
+                              FULLY BOOKED
+                            </h5>
+                          )}
+                        </Col>
+                      </Col>
+                    </Row>
+                  </Container>
+                </Col>
+              </Row>
+            </Container>
+          </Col>
+          <Col md={6} xs={12} className='d-sm-none d-md-none d-lg-none d-xl-none px-0 pb-3'>
+            <Col className='d-flex justify-content-center mb-4'>
+              <div className='d-flex flex-row justify-content-center align-items-baseline mt-5'>
+                {product.price && product.price > 0 ? (
+                  <>
+                    <span
+                      className={`${monumentExtendedRegular.className} currency-txt text-black fw-bold me-1 mb-0`}
+                    >
+                      AED
+                    </span>
+                    <h1 className={`${monumentExtendedBold.className}`}>{product?.price}</h1>
+                  </>
+                ) : null}
+              </div>
+            </Col>
+            <Col className='d-flex justify-content-center h-50px'>
+              {isShowBookNow ? (
+                <Button
+                  className='product-booking px-2 w-180px h-100'
+                  size='sm'
+                  disabled={loading}
+                  onClick={onBookProduct}
+                >
+                  {loading && (
+                    <Spinner className='me-0 mb-0' animation='grow' size='sm' variant='secondary' />
+                  )}
+                  <span
+                    className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
+                  >
+                    BOOK NOW
+                  </span>
+                </Button>
+              ) : product?.price === 0 ? (
+                <div className='py-1 px-2' />
+              ) : (
+                <h5
+                  className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
+                >
+                  FULLY BOOKED
                 </h5>
               )}
             </Col>
-          </Row>
-          <Row className='p-0 h-100'>
-            <Col lg={8} md={10} sm={10} xs={10} xl={8} className='mx-auto'>
-              <Container className='card-product-details gx-0 h-100 d-flex flex-column'>
-                <Row className=''>
-                  <Col
-                    style={{float: 'left'}}
-                    xl={2}
-                    lg={2}
-                    md={2}
-                    sm={2}
-                    xs={4}
-                    className={`position-relative mt-1 px-0 justify-content-start`}
-                  >
-                    {imageUrl && (
-                      <Image
-                        src={imageUrl}
-                        alt={hostName || 'Speaker'}
-                        className='img-fluid'
-                        width={100}
-                        height={100}
-                        loading='lazy'
-                        style={{
-                          top: '0px',
-                          position: 'absolute',
-                          width: '100px',
-                          height: '100px',
-                          zIndex: 1,
-                          left: '5px',
-                          bottom: '1px',
-                          objectFit: 'contain',
-                          objectPosition: 'center',
-                        }}
-                      />
-                    )}
-                    <Col
-                      style={{
-                        top: '40px',
-                        position: 'absolute',
-                        width: '110px',
-                        height: '60px',
-                        bottom: '0px',
-                        // left: '0px',
-                        borderTopRightRadius: '5px',
-                        borderTopLeftRadius: '5px',
-                        paddingBottom: 0,
-                      }}
-                      className={`bg-${backgroundColor?.toLowerCase()} `}
-                    />
-                  </Col>
-                  <Col xl={10} lg={10} md={10} sm={10} xs={8} className='px-xl-0 ps-4 pe-2'>
-                    <span className={`d-block fs-16px px-xl-0 ps-2 ${robotoCondensed.className}`}>
-                      {hostName}
-                    </span>
-
-                    <span
-                      className={`fs-16px mb-0 px-xl-0 ps-2 d-block ${robotoCondensedBold.className}`}
-                    >
-                      {product?.name}
-                    </span>
-                  </Col>
-                </Row>
-                <Row className='mt-5'>
-                  <Col className='px-0 mt-sm-4 mt-md-4 mt-3'>
-                    <h6 className={`${robotoCondensed.className}`}>{product?.description}</h6>
-                  </Col>
-                </Row>
-                <Row className='mt-4 px-0 h-100'>
-                  <Col md={6} xs={12} className='px-0'>
-                    <div className='py-0 d-flex align-items-center'>
-                      <div className='mb-1 me-2'>
-                        <KTSVG path='/static/icons/time.svg' />
-                      </div>
-                      <h6
-                        className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
-                      >
-                        {timings}
-                      </h6>
-                    </div>
-                    <div className='py-0 d-flex align-items-center'>
-                      <div className='mb-1 me-2'>
-                        <KTSVG path='/static/icons/location.svg' />
-                      </div>
-                      <h6
-                        className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
-                      >
-                        {(product?.locations && product?.locations[0].name) || ''}
-                      </h6>
-                    </div>
-                    <div className='py-0 d-flex align-items-center'>
-                      <div className='mb-1 me-2'>
-                        <KTSVG path='/static/icons/users.svg' className='' />
-                      </div>
-                      <h6
-                        className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
-                      >
-                        Capacity
-                      </h6>
-                      <span className={`fs-16px mb-0 d-block ${robotoCondensedBold.className}`}>
-                        ({product?.capacity})
-                      </span>
-                    </div>
-                  </Col>
-                  <Col
-                    md={6}
-                    xs={12}
-                    className='d-none d-sm-block d-md-block d-lg-block d-xl-block'
-                  >
-                    <Col className='d-flex justify-content-end mb-2 w-100'>
-                      <div className='d-flex flex-row align-items-center'>
-                        {product.price && product.price > 0 ? (
-                          <>
-                            <span
-                              className={`${monumentExtendedRegular.className} currency-txt text-black me-1 mt-2 mb-0`}
-                            >
-                              AED
-                            </span>
-                            <h1 className={`${monumentExtendedBold.className} mb-0 `}>
-                              {product?.price}
-                            </h1>
-                          </>
-                        ) : null}
-                      </div>
-                    </Col>
-                    <Col className='d-flex justify-content-end'>
-                      {isShowBookNow ? (
-                        <Button
-                          className='product-booking px-2 w-60p'
-                          size='sm'
-                          disabled={loading}
-                          onClick={onBookProduct}
-                        >
-                          {loading && (
-                            <Spinner
-                              className='me-0 mb-0'
-                              animation='grow'
-                              size='sm'
-                              variant='secondary'
-                            />
-                          )}
-                          <span
-                            className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
-                          >
-                            BOOK NOW
-                          </span>
-                        </Button>
-                      ) : product?.price === 0 ? (
-                        <div className='py-1 px-2' />
-                      ) : (
-                        <h5
-                          className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
-                        >
-                          FULLY BOOKED
-                        </h5>
-                      )}
-                    </Col>
-                  </Col>
-                  {/* Mobile */}
-                  <Col md={6} xs={12} className='d-sm-none d-md-none d-lg-none d-xl-none px-0'>
-                    <Col className='d-flex justify-content-center mb-4'>
-                      <div className='d-flex flex-row justify-content-center align-items-baseline mt-5'>
-                        {product.price && product.price > 0 ? (
-                          <>
-                            <span
-                              className={`${monumentExtendedRegular.className} currency-txt text-black fw-bold me-1 mb-0`}
-                            >
-                              AED
-                            </span>
-                            <h1 className={`${monumentExtendedBold.className}`}>
-                              {product?.price}
-                            </h1>
-                          </>
-                        ) : null}
-                      </div>
-                    </Col>
-                    <Col className='d-flex justify-content-center h-50px'>
-                      {isShowBookNow ? (
-                        <Button
-                          className='product-booking px-2 w-180px h-100'
-                          size='sm'
-                          disabled={loading}
-                          onClick={onBookProduct}
-                        >
-                          {loading && (
-                            <Spinner
-                              className='me-0 mb-0'
-                              animation='grow'
-                              size='sm'
-                              variant='secondary'
-                            />
-                          )}
-                          <span
-                            className={`mb-0 fs-12px px-2 py-1 text-center ${monumentExtendedRegular.className}`}
-                          >
-                            BOOK NOW
-                          </span>
-                        </Button>
-                      ) : product?.price === 0 ? (
-                        <div className='py-1 px-2' />
-                      ) : (
-                        <h5
-                          className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
-                        >
-                          FULLY BOOKED
-                        </h5>
-                      )}
-                    </Col>
-                  </Col>
-                </Row>
-              </Container>
-            </Col>
-          </Row>
-          <AlertContainer />
-        </Container>
+          </Col>
+        </Row>
       </Offcanvas.Body>
     </Offcanvas>
   )
