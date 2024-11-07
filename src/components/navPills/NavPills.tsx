@@ -1,0 +1,219 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, {ChangeEvent, useCallback, useEffect, useState} from 'react'
+import {Col, Nav, Row, Tab} from 'react-bootstrap'
+import {TextInput} from '../textInput/TextInput'
+import {Button} from '../button/Button'
+import moment from 'moment'
+import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import AdvanceFilterOffCanvas from '../offcanvas/AdvanceFilterOffCanvas'
+import {UTC_OFFSET} from '@/config/env'
+import {KTSVG} from '../icon/KSTVG'
+import {TopicLocationModel} from '@/data/types/Location'
+import {TopicTypeModel} from '@/data/types/Topic'
+
+interface NavPillsProps<T> {
+  items: T[]
+  itemKeys: string[]
+  renderTabContent: (item: T[], index: number) => React.ReactNode
+  isLoading?: boolean
+  search: string
+  onSearchChange: (value: string) => void
+  resetAdvFilter?: () => void
+  handleSubmitFilter?: (filters: {
+    date?: string | null
+    location?: string[] | null
+    topicType?: string[] | null
+  }) => void
+  locations: TopicLocationModel[]
+  topicTypes: TopicTypeModel[]
+}
+
+const NavPills = <T extends Record<string, any>>({
+  items,
+  renderTabContent,
+  isLoading,
+  search,
+  onSearchChange,
+  resetAdvFilter,
+  handleSubmitFilter,
+  itemKeys,
+  topicTypes,
+  locations,
+}: NavPillsProps<T>) => {
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const [showOffCanvas, setShowOffCanvas] = useState(false)
+  const [locationFromParam, setLocationFromParam] = useState<string[] | null>(null)
+  const [typesFromParam, setTypesFromParam] = useState<string[] | null>(null)
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    const dateParam = urlParams.get('date')
+    const locParam = urlParams.get('location')
+    const typeParam = urlParams.get('type')
+
+    if (dateParam) {
+      const eventDate = moment(dateParam).utcOffset(UTC_OFFSET).startOf('day').toISOString()
+      if (itemKeys.includes(eventDate)) {
+        setSelectedKey(eventDate)
+      }
+    } else {
+      setSelectedKey(itemKeys[0])
+    }
+    if (locParam) {
+      setLocationFromParam([locParam])
+    }
+
+    if (typeParam) {
+      const typesArray = typeParam.split(',')
+      setTypesFromParam(typesArray)
+    }
+  }, [itemKeys])
+
+  const handleResetAdvFilter = useCallback(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    const locParam = urlParams.get('location')
+    const typeParam = urlParams.get('type')
+    if(locParam) setLocationFromParam(null)
+    if(typeParam) setTypesFromParam(null)
+
+    if (resetAdvFilter) resetAdvFilter()
+  }, [])
+
+  const handleSelect = (key: string | null) => {
+    setSelectedKey(key)
+    const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
+    const urlParams = new URLSearchParams(window.location.search)
+    const locParam = urlParams.get('location')
+    const typeParam = urlParams.get('type')
+
+    if (handleSubmitFilter) {
+      handleSubmitFilter({
+        date: formattedDate,
+        location: locParam ? [locParam] : null,
+        topicType: typeParam ? [typeParam] : null,
+      })
+    }
+  }
+
+  const handleAppliedFilters = useCallback(
+    (filters: {location?: string[]; topicType?: string[]}) => {
+      if (handleSubmitFilter) {
+        handleSubmitFilter({
+          date: selectedKey
+            ? moment(selectedKey).format('YYYY-MM-DD')
+            : moment(itemKeys[0]).format('YYYY-MM-DD'),
+          location: filters.location,
+          topicType: filters.topicType,
+        })
+      }
+    },
+    [selectedKey, handleSubmitFilter]
+  )
+  
+  return (
+    <>
+      {itemKeys && itemKeys.length > 0 && (
+        <Tab.Container
+          {...(selectedKey && itemKeys.includes(selectedKey) ? {activeKey: selectedKey} : {})}
+          onSelect={handleSelect}
+        >
+          <Row className='d-flex justify-content-start align-items-start flex-grow-1'>
+            <Col
+              xs={12}
+              md={4}
+              className='order-1 order-md-2 mb-2 mb-md-0 align-items-center mt-3'
+            >
+              <div className='d-flex justify-content-center'>
+                <TextInput
+                  noMargin
+                  placeholder='Search'
+                  isSearch
+                  className={`${robotoCondensed.className} w-100`}
+                  value={search}
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => onSearchChange(e.target.value)}
+                />
+                <Button
+                  onClick={() => setShowOffCanvas(true)}
+                  tooltip='Advanced filters'
+                  className='nav-pill-adv'
+                >
+                  <KTSVG path='/static/images/icons/other1.svg' />
+                </Button>
+              </div>
+            </Col>
+
+            <Col lg={8} md={8} sm={12} xs={12} className='order-2 order-md-1'>
+              <Nav variant='pills' className='d-flex flex-row flex-nowrap'>
+                {itemKeys.map((key, index) => (
+                  <Nav.Item key={key}>
+                    <Nav.Link eventKey={key} className='cnav-btn nav-itemp text-start'>
+                      <Col className='d-sm-block d-none d-lg-block d-md-block d-xl-block'>
+                        <h3 className={`${monumentExtendedRegular.className} mb-0`}>
+                          DAY 0{index + 1}
+                        </h3>
+                        <h6 className={`${robotoCondensedBold.className} mb-0 text-uppercase`}>
+                          {moment(key).utcOffset(UTC_OFFSET).format('dddd, DD MMM')}
+                        </h6>
+                      </Col>
+                      <Col className='d-lg-none d-md-none d-xl-none d-block d-sm-none'>
+                        <h6
+                          className={`${monumentExtendedRegular.className} mb-0 text-center px-0 fs-14px`}
+                        >
+                          DAY
+                        </h6>
+                        <h4
+                          className={`${monumentExtendedRegular.className} mb-0 text-center px-0`}
+                        >
+                          0{index + 1}
+                        </h4>
+                        <h6
+                          className={`${robotoCondensed.className} text-center mb-0 fs-10px text-uppercase`}
+                        >
+                          {moment(key).utcOffset(UTC_OFFSET).format('ddd, DD MMM')}
+                        </h6>
+                      </Col>
+                    </Nav.Link>
+                  </Nav.Item>
+                ))}
+              </Nav>
+            </Col>
+          </Row>
+
+          <Tab.Content>
+            <Tab.Pane
+              eventKey={selectedKey && itemKeys.includes(selectedKey) ? selectedKey : undefined}
+            >
+              {isLoading ? (
+                <div className='d-flex justify-content-center align-items-center py-3'>
+                  <h1 className='circle-loader text-primary' />
+                </div>
+              ) : Array.isArray(items) &&
+                (items.length === 0 || !selectedKey || !itemKeys.includes(selectedKey)) ? (
+                <Row
+                  className={`mb-2 mx-0 ${robotoCondensed.className} topic-item d-flex justify-content-center`}
+                >
+                  No records found
+                </Row>
+              ) : (
+                <Row>
+                  <Col>{renderTabContent(items, itemKeys.indexOf(selectedKey!))}</Col>
+                </Row>
+              )}
+            </Tab.Pane>
+          </Tab.Content>
+        </Tab.Container>
+      )}
+
+      <AdvanceFilterOffCanvas
+        show={showOffCanvas}
+        onHide={() => setShowOffCanvas(false)}
+        onReset={handleResetAdvFilter || (() => {})}
+        onSubmit={handleAppliedFilters}
+        topicTypes={topicTypes}
+        locations={locations}
+      />
+    </>
+  )
+}
+
+export default NavPills

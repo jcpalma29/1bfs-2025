@@ -10,7 +10,10 @@ export abstract class Validators {
 
   public static DUTCH_MOBILE_NUMBER_REGEX =
     /(^\+[0-9]{2}|^\+[0-9]{2}\(0\)|^\(\+[0-9]{2}\)\(0\)|^00[0-9]{2}|^0)([0-9]{9}$|[0-9\-\s]{10}$)/
+
   public static REF_CODES_REGEX = /^[0-9A-Za-z,.\s]*$/
+
+  public static COUPON_DEFAULT_REGEX = /COUPON.{2}\d.[A-Z0-9]*$/
 
   /**
    * Fractional numbers

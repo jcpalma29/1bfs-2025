@@ -9,7 +9,7 @@ import {ProductModel} from '@/data/types/Product'
 import {usePriceFormatter} from '@/hooks/usePriceFormatter'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {GetServerSideProps} from 'next'
-import {ChangeEvent, useCallback, useMemo, useState} from 'react'
+import {ChangeEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {Button, ButtonGroup, Col, Container, Row, Spinner} from 'react-bootstrap'
 import Wizard from '@/components/booking/Wizard'
 import {Country} from '@/data/types/Country'
@@ -20,6 +20,7 @@ import {TextInput} from '@/components/textInput/TextInput'
 import {GetVoucherDetails} from '@/redux/axiosCrud'
 import {VoucherModel} from '@/components/models/VoucherModel'
 import {Badge} from '@/components/badge/Badge'
+import {useSearchParams} from 'next/navigation'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -60,6 +61,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
   const [loader, setLoader] = useState<boolean>(false)
   const [voucherDetails, setVoucherDetails] = useState<VoucherModel | null>(null)
   const [errors, setErrors] = useState<string>('')
+  const initVoucher = useRef(false)
 
   const [cartItems, setCartItems] = useState<CartItem[]>((): CartItem[] => {
     const _cartItems: CartItem[] = []
@@ -206,7 +208,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     [cartItems, voucherDetails, handleComputeDiscount]
   )
 
-  const handleVocuherChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+  const handleVoucherChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     setErrors('')
     setVoucher(e.target.value)
   }, [])
@@ -357,6 +359,26 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     return true
   }, [cartItems])
 
+  const searchParams = useSearchParams()
+  const voucherCode = searchParams.get('code')
+
+  useEffect(() => {
+    let timeOut: any
+    if (voucherCode) {
+      if (!initVoucher.current) {
+        setVoucher(voucherCode)
+        timeOut = setTimeout(() => {
+          handleApplyVoucher()
+          initVoucher.current = true
+        }, 1000)
+      }
+    }
+
+    return () => {
+      if (timeOut) clearTimeout(timeOut)
+    }
+  }, [handleApplyVoucher, voucherCode])
+
   return (
     <>
       <MetaCustomHead title={headTitle} description={metaDescription} />
@@ -442,7 +464,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
                                     labelClassName={`${robotoCondensedBold.className}`}
                                     inputClassName={`border ${robotoCondensed.className} `}
                                     errorClassName={`${robotoCondensed.className}`}
-                                    onChange={handleVocuherChange}
+                                    onChange={handleVoucherChange}
                                     value={voucher}
                                     errorMessage={errors ? errors : ''}
                                     isTouched={errors ? true : false}
