@@ -42,40 +42,24 @@ const NavPills = <T extends Record<string, any>>({
 }: NavPillsProps<T>) => {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
-  const [locationFromParam, setLocationFromParam] = useState<string[] | null>(null)
   const [typesFromParam, setTypesFromParam] = useState<string[] | null>(null)
+  const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
     const dateParam = urlParams.get('date')
-    const locParam = urlParams.get('location')
-    const typeParam = urlParams.get('type')
 
     if (dateParam) {
       const eventDate = moment(dateParam).utcOffset(UTC_OFFSET).startOf('day').toISOString()
+      console.log('init val', dateParam)
       if (itemKeys.includes(eventDate)) {
         setSelectedKey(eventDate)
       }
-    } else {
-      setSelectedKey(itemKeys[0])
-    }
-    if (locParam) {
-      setLocationFromParam([locParam])
-    }
-
-    if (typeParam) {
-      const typesArray = typeParam.split(',')
-      setTypesFromParam(typesArray)
     }
   }, [itemKeys])
 
   const handleResetAdvFilter = useCallback(() => {
-    const urlParams = new URLSearchParams(window.location.search)
-    const locParam = urlParams.get('location')
-    const typeParam = urlParams.get('type')
-    if(locParam) setLocationFromParam(null)
-    if(typeParam) setTypesFromParam(null)
-
+    setTypesFromParam(null)
     if (resetAdvFilter) resetAdvFilter()
   }, [])
 
@@ -96,18 +80,42 @@ const NavPills = <T extends Record<string, any>>({
   }
 
   const handleAppliedFilters = useCallback(
-    (filters: {location?: string[]; topicType?: string[]}) => {
+    (filters: { location?: string[]; topicType?: string[] }) => {
+      if (filters.topicType) setTypesFromParam(filters.topicType)
+      
+      const newSelectedLocation = selectedLocation ? [selectedLocation] : []
+      
       if (handleSubmitFilter) {
         handleSubmitFilter({
           date: selectedKey
             ? moment(selectedKey).format('YYYY-MM-DD')
             : moment(itemKeys[0]).format('YYYY-MM-DD'),
-          location: filters.location,
-          topicType: filters.topicType,
+          location: newSelectedLocation,
+          topicType: filters.topicType || typesFromParam || [],
         })
       }
     },
-    [selectedKey, handleSubmitFilter]
+    [selectedKey, selectedLocation, typesFromParam, handleSubmitFilter]
+  )
+  
+  const handleLocationChange = useCallback(
+    (code: string) => {
+      const newSelectedLocation = selectedLocation === code ? null : code
+      setSelectedLocation(newSelectedLocation)
+  
+      const newLocationArray = newSelectedLocation ? [newSelectedLocation] : []
+  
+      if (handleSubmitFilter) {
+        handleSubmitFilter({
+          date: selectedKey
+            ? moment(selectedKey).format('YYYY-MM-DD')
+            : moment(itemKeys[0]).format('YYYY-MM-DD'),
+          location: newLocationArray,
+          topicType: typesFromParam || [],
+        })
+      }
+    },
+    [selectedLocation, selectedKey, typesFromParam, handleSubmitFilter, itemKeys]
   )
   
   return (
@@ -118,11 +126,7 @@ const NavPills = <T extends Record<string, any>>({
           onSelect={handleSelect}
         >
           <Row className='d-flex justify-content-start align-items-start flex-grow-1'>
-            <Col
-              xs={12}
-              md={4}
-              className='order-1 order-md-2 mb-2 mb-md-0 align-items-center mt-3'
-            >
+            <Col xs={12} md={4} className='order-1 order-md-2 mb-2 mb-md-0 align-items-center mt-3'>
               <div className='d-flex justify-content-center'>
                 <TextInput
                   noMargin
@@ -178,6 +182,20 @@ const NavPills = <T extends Record<string, any>>({
               </Nav>
             </Col>
           </Row>
+          <Row className='location-buttons-container mt-3 overflow-auto'>
+            <Col>
+              {locations.map((location: any, i: any) => (
+                <Button
+                  key={i}
+                  size='sm'
+                  onClick={() => handleLocationChange(location.code)}
+                  className={`location-btn ${selectedLocation === location.code ? 'active' : ''}`}
+                >
+                  <Col>{location.name}</Col>
+                </Button>
+              ))}
+            </Col>
+          </Row>
 
           <Tab.Content>
             <Tab.Pane
@@ -210,7 +228,6 @@ const NavPills = <T extends Record<string, any>>({
         onReset={handleResetAdvFilter || (() => {})}
         onSubmit={handleAppliedFilters}
         topicTypes={topicTypes}
-        locations={locations}
       />
     </>
   )
