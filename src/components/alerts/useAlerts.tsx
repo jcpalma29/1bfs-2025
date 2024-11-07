@@ -1,12 +1,12 @@
-import { AxiosError } from 'axios'
-import { useCallback, useMemo } from 'react'
-import { RootState } from '../../setup'
-import { ApiFormValidationError } from './ApiValidationException'
-import { actions } from '../../redux/GlobalRedux'
-import { ApiValidationException } from './ApiValidationException'
-import { BlobUtils } from '../../utils/BlobUtils'
-import { AlertCreateOptions, AlertData } from './alert'
-import { useAppDispatch, useAppSelector } from '@/setup/redux/Store'
+import {AxiosError} from 'axios'
+import {useCallback, useMemo} from 'react'
+import {RootState} from '../../setup'
+import {ApiFormValidationError} from './ApiValidationException'
+import {actions} from '../../redux/GlobalRedux'
+import {ApiValidationException} from './ApiValidationException'
+import {BlobUtils} from '../../utils/BlobUtils'
+import {AlertCreateOptions, AlertData} from './alert'
+import {useAppDispatch, useAppSelector} from '@/setup/redux/Store'
 
 export const useAlerts = () => {
   const alertState = useAppSelector((state: RootState) => state.global.alerts)
@@ -34,7 +34,7 @@ export const useAlerts = () => {
       } else if (error.error) {
         return error.error
       }
-      return '' 
+      return ''
     },
     [getValidationErrorMessage]
   )
@@ -50,9 +50,7 @@ export const useAlerts = () => {
             if (message) {
               return message
             }
-          } catch (err) {
-            console.error(err)
-          }
+          } catch (err) {}
         } else if (e.response) {
           const message = getMessageFromGenericError(e.response.data)
           if (message) {

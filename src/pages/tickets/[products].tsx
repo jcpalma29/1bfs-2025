@@ -121,7 +121,6 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
           }
         }
       }
-      console.log('vipTotalAmount', vipTotalAmount)
       if (total === vipTotalAmount) {
         setErrors('Cannot apply voucher to this product.')
         setVoucherDetails(null)
