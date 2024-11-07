@@ -27,16 +27,38 @@
     }
 }
 
+.nav-pills {
+  justify-content: start;
+}
 
 .nav-link:active {
   color: white !important;
 }
 
 
-
-.nav-pills {
-  justify-content: start;
+.location-buttons-container {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  white-space: nowrap; 
+  -webkit-overflow-scrolling: touch; 
 }
+
+.location-btn {
+  border: 1px solid $gray !important;
+  color: black;
+  background-color: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-right: 10px;
+}
+
+.location-btn.active {
+  border: 1px solid $primary !important;
+  background: $primary !important;
+  color: white !important;
+}
+
 
 // Medium devices (tablets, less than 992px)
 @media (max-width: 990px) {
@@ -49,6 +71,14 @@
  
   .cnav-btn {
     width: 170px !important;
+  }
+  .location-buttons-container {
+    gap: 8px; 
+  }
+
+  .location-btn {
+    padding: 8px 10px;
+    font-size: 14px;
   }
 }
 
@@ -102,3 +132,8 @@
     width: 190px !important;
   }
 }
+
+
+
+
+
