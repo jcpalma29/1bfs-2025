@@ -130,7 +130,7 @@ const ProductCard = ({product, onBookProduct, loading, type}: ProductCardProps) 
               style={{float: 'left'}}
               xl={4}
               lg={4}
-              md={3}
+              md={4}
               sm={4}
               xs={3}
               className='position-relative  mx-0 px-0 py-2 mt-5'
@@ -199,13 +199,11 @@ const ProductCard = ({product, onBookProduct, loading, type}: ProductCardProps) 
                   <span
                     onClick={() => setIspoen(true)}
                     style={{
-                      color: '#038bd1',
                       cursor: 'pointer',
-                      textDecoration: 'underline',
                     }}
                     className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
                   >
-                    Read more...
+                    READ MORE &#8594;
                   </span>
                 </div>
               </Col>

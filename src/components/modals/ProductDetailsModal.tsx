@@ -1,7 +1,12 @@
 import {TableActionModalProps} from '@/hooks/useTableActionModal'
 import {useMemo} from 'react'
 
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {
+  monumentExtendedRegular,
+  robotoCondensed,
+  robotoCondensedBold,
+  monumentExtendedBold,
+} from '@/utils/Fonts'
 
 import {Button, Col, Container, Image, Offcanvas, Row, Spinner} from 'react-bootstrap'
 import {AlertContainer} from '../alerts/AlertContainer'
@@ -95,13 +100,26 @@ export const ProductDetailsModal = ({
     <Offcanvas className={'py-0'} show={isOpen} placement='bottom' onHide={onClose}>
       <Offcanvas.Header closeButton className='py-0'>
         <Container className='mt-sm-5 mt-md-3 mt-3'>
-          <Row className='card-product-details p-0'>
+          <Row className='p-0'>
             <Col lg={8} xl={8} md={10} sm={10} xs={12} className='mx-auto'>
               <h1 className={`mb-0 pt-1 ${robotoCondensedBold.className}`}>
                 {type === 'workshops' ? 'WORKSHOPS' : 'OFF-SUMMIT'}
               </h1>
             </Col>
-            <Col lg={8} xl={8} md={10} sm={10} xs={12} className={`mx-auto mt-3`}>
+          </Row>
+        </Container>
+      </Offcanvas.Header>
+      <Offcanvas.Body className='mt-0'>
+        <Container className='card-product-details h-100'>
+          <Row className='mb-3'>
+            <Col
+              lg={8}
+              xl={8}
+              md={10}
+              sm={10}
+              xs={12}
+              className={`mx-auto mt-3 px-sm-0 px-md-0 px-lg-0 px-xl-0 ps-3`}
+            >
               <div
                 style={{width: '230px', height: '25px'}}
                 className={`d-flex flex-row justify-content-center card-bg-${backgroundColor?.toLowerCase()}`}
@@ -112,21 +130,18 @@ export const ProductDetailsModal = ({
               </div>
             </Col>
           </Row>
-        </Container>
-      </Offcanvas.Header>
-      <Offcanvas.Body className='mt-0 '>
-        <Container className='p-0 '>
-          <Row className='p-0'>
+          <Row className='p-0 h-100'>
             <Col lg={8} md={10} sm={10} xs={10} xl={8} className='mx-auto'>
-              <Container className='card-product-details gx-0'>
-                <Row className='align-items-start justify-content-center'>
+              <Container className='card-product-details gx-0 h-100 d-flex flex-column'>
+                <Row className=''>
                   <Col
+                    style={{float: 'left'}}
                     xl={2}
                     lg={2}
                     md={2}
                     sm={2}
                     xs={4}
-                    className={`position-relative d-flex mt-1 px-0 justify-content-start`}
+                    className={`position-relative mt-1 px-0 justify-content-start`}
                   >
                     {imageUrl && (
                       <Image
@@ -165,11 +180,13 @@ export const ProductDetailsModal = ({
                     />
                   </Col>
                   <Col xl={10} lg={10} md={10} sm={10} xs={8} className='px-xl-0 ps-4 pe-2'>
-                    <span className={`d-block fs-16px ${robotoCondensed.className}`}>
+                    <span className={`d-block fs-16px px-xl-0 ps-2 ${robotoCondensed.className}`}>
                       {hostName}
                     </span>
 
-                    <span className={`fs-16px mb-0 d-block ${robotoCondensedBold.className}`}>
+                    <span
+                      className={`fs-16px mb-0 px-xl-0 ps-2 d-block ${robotoCondensedBold.className}`}
+                    >
                       {product?.name}
                     </span>
                   </Col>
@@ -179,7 +196,7 @@ export const ProductDetailsModal = ({
                     <h6 className={`${robotoCondensed.className}`}>{product?.description}</h6>
                   </Col>
                 </Row>
-                <Row className='mt-4 px-0'>
+                <Row className='mt-4 px-0 h-100'>
                   <Col md={6} xs={12} className='px-0'>
                     <div className='py-0 d-flex align-items-center'>
                       <div className='mb-1 me-2'>
@@ -202,35 +219,46 @@ export const ProductDetailsModal = ({
                       </h6>
                     </div>
                     <div className='py-0 d-flex align-items-center'>
-                      <div className='mb-1'>
-                        <KTSVG path='/static/icons/users.svg' />
+                      <div className='mb-1 me-2'>
+                        <KTSVG path='/static/icons/users.svg' className='' />
                       </div>
                       <h6
                         className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
                       >
-                        CAPACITY ({product?.capacity})
+                        Capacity
                       </h6>
+                      <span className={`fs-16px mb-0 d-block ${robotoCondensedBold.className}`}>
+                        ({product?.capacity})
+                      </span>
                     </div>
                   </Col>
-                  <Col md={6} xs={12} className='d-none d-sm-block d-md-block d-lg-block'>
-                    <Col className='d-flex justify-content-end mt-2'>
+                  <Col
+                    md={6}
+                    xs={12}
+                    className='d-none d-sm-block d-md-block d-lg-block d-xl-block'
+                  >
+                    <Col className='d-flex justify-content-end mb-2'>
                       <div className='d-flex flex-row align-items-center '>
                         {product.price && product.price > 0 ? (
                           <>
-                            <span className={`me-1 currency text-black mt-2 fs-16px fs-bold`}>
+                            <span
+                              className={`${monumentExtendedRegular.className} currency-txt text-black me-1 mt-2 mb-0`}
+                            >
                               AED
                             </span>
-                            <h6 className='mb-0 fs-20px text-black'>{product?.price}</h6>
+                            <h1 className={`${monumentExtendedBold.className} mb-0 `}>
+                              {product?.price}
+                            </h1>
                           </>
                         ) : (
                           <h6 className='mb-0 fs-16px text-black mt-2 fs-bold'>INCLUSIVE</h6>
                         )}
                       </div>
                     </Col>
-                    <Col className='d-flex justify-content-end mt-2 '>
+                    <Col className='d-flex justify-content-end'>
                       {isShowBookNow ? (
                         <Button
-                          className='product-booking px-2'
+                          className='product-booking px-2 w-60p'
                           size='sm'
                           disabled={loading}
                           onClick={onBookProduct}
@@ -260,25 +288,30 @@ export const ProductDetailsModal = ({
                       )}
                     </Col>
                   </Col>
-                  <Col md={6} xs={12} className='d-sm-none d-md-none d-lg-none mt-4'>
-                    <Col className='d-flex justify-content-center'>
-                      <div className='d-flex flex-row align-items-center '>
+                  {/* Mobile */}
+                  <Col md={6} xs={12} className='d-sm-none d-md-none d-lg-none d-xl-none px-0'>
+                    <Col className='d-flex justify-content-center mb-4'>
+                      <div className='d-flex flex-row justify-content-center align-items-baseline mt-5'>
                         {product.price && product.price > 0 ? (
                           <>
-                            <span className={`me-1 currency-txt text-black mt-2 fs-16px fs-bold`}>
+                            <span
+                              className={`${monumentExtendedRegular.className} currency-txt text-black fw-bold me-1 mb-0`}
+                            >
                               AED
                             </span>
-                            <h6 className='mb-0 fs-20px text-black'>{product?.price}</h6>
+                            <h1 className={`${monumentExtendedBold.className}`}>
+                              {product?.price}
+                            </h1>
                           </>
                         ) : (
                           <h6 className='mb-0 fs-16px text-black mt-2 fs-bold'>INCLUSIVE</h6>
                         )}
                       </div>
                     </Col>
-                    <Col className='d-flex justify-content-center'>
+                    <Col className='d-flex justify-content-center h-50px'>
                       {isShowBookNow ? (
                         <Button
-                          className='product-booking px-2'
+                          className='product-booking px-2 w-180px h-100'
                           size='sm'
                           disabled={loading}
                           onClick={onBookProduct}
