@@ -118,7 +118,7 @@ export const ProductDetailsModal = ({
               md={10}
               sm={10}
               xs={12}
-              className={`mx-auto mt-3 px-sm-0 px-md-0 px-lg-0 px-xl-0 ps-3`}
+              className={`mx-auto mt-3 px-sm-0 px-md-0 px-lg-0 px-xl-0 ps-3 d-flex`}
             >
               <div
                 style={{width: '230px', height: '25px'}}
@@ -128,6 +128,17 @@ export const ProductDetailsModal = ({
                   {product.locations && product.locations[0].slug}
                 </h6>
               </div>
+
+              {product.price && product.price > 0 ? null : (
+                <h5
+                  style={{
+                    color: '#e73030',
+                  }}
+                  className={`mb-0 ms-3 fs-16px align-content-center inclusive-blink ${robotoCondensedBold.className}`}
+                >
+                  INCLUSIVE
+                </h5>
+              )}
             </Col>
           </Row>
           <Row className='p-0 h-100'>
@@ -237,8 +248,8 @@ export const ProductDetailsModal = ({
                     xs={12}
                     className='d-none d-sm-block d-md-block d-lg-block d-xl-block'
                   >
-                    <Col className='d-flex justify-content-end mb-2'>
-                      <div className='d-flex flex-row align-items-center '>
+                    <Col className='d-flex justify-content-end mb-2 w-100'>
+                      <div className='d-flex flex-row align-items-center'>
                         {product.price && product.price > 0 ? (
                           <>
                             <span
@@ -250,9 +261,7 @@ export const ProductDetailsModal = ({
                               {product?.price}
                             </h1>
                           </>
-                        ) : (
-                          <h6 className='mb-0 fs-16px text-black mt-2 fs-bold'>INCLUSIVE</h6>
-                        )}
+                        ) : null}
                       </div>
                     </Col>
                     <Col className='d-flex justify-content-end'>
@@ -303,9 +312,7 @@ export const ProductDetailsModal = ({
                               {product?.price}
                             </h1>
                           </>
-                        ) : (
-                          <h6 className='mb-0 fs-16px text-black mt-2 fs-bold'>INCLUSIVE</h6>
-                        )}
+                        ) : null}
                       </div>
                     </Col>
                     <Col className='d-flex justify-content-center h-50px'>
