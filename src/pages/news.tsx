@@ -65,7 +65,6 @@ const NewsListPage = ({appData, news, totalNews}: PageProps) => {
       })
       setPage(nextPage)
     } catch (error) {
-      console.error('err', error)
     } finally {
       setLoading(false)
     }

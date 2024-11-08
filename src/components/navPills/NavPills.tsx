@@ -51,7 +51,6 @@ const NavPills = <T extends Record<string, any>>({
 
     if (dateParam) {
       const eventDate = moment(dateParam).utcOffset(UTC_OFFSET).startOf('day').toISOString()
-      console.log('init val', dateParam)
       if (itemKeys.includes(eventDate)) {
         setSelectedKey(eventDate)
       }
@@ -80,11 +79,11 @@ const NavPills = <T extends Record<string, any>>({
   }
 
   const handleAppliedFilters = useCallback(
-    (filters: { location?: string[]; topicType?: string[] }) => {
+    (filters: {location?: string[]; topicType?: string[]}) => {
       if (filters.topicType) setTypesFromParam(filters.topicType)
-      
+
       const newSelectedLocation = selectedLocation ? [selectedLocation] : []
-      
+
       if (handleSubmitFilter) {
         handleSubmitFilter({
           date: selectedKey
@@ -97,14 +96,14 @@ const NavPills = <T extends Record<string, any>>({
     },
     [selectedKey, selectedLocation, typesFromParam, handleSubmitFilter]
   )
-  
+
   const handleLocationChange = useCallback(
     (code: string) => {
       const newSelectedLocation = selectedLocation === code ? null : code
       setSelectedLocation(newSelectedLocation)
-  
+
       const newLocationArray = newSelectedLocation ? [newSelectedLocation] : []
-  
+
       if (handleSubmitFilter) {
         handleSubmitFilter({
           date: selectedKey
@@ -117,7 +116,7 @@ const NavPills = <T extends Record<string, any>>({
     },
     [selectedLocation, selectedKey, typesFromParam, handleSubmitFilter, itemKeys]
   )
-  
+
   return (
     <>
       {itemKeys && itemKeys.length > 0 && (
