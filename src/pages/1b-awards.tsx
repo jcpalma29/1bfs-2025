@@ -9,6 +9,8 @@ import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import PrestigiousSection from '@/components/1b-awards/PrestigiousSection'
+import SeekingSection from '@/components/1b-awards/SeekingSection'
+import JourneySection from '@/components/1b-awards/JourneySection'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -72,6 +74,8 @@ export default function Awards({appData}: PageProps) {
           </Container>
         </ContainerWrapper>
         <PrestigiousSection />
+        <SeekingSection />
+        <JourneySection />
         <FloatingButton />
       </Layout>
     </>
