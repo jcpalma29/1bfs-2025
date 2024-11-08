@@ -40,7 +40,7 @@ const ClosingCardsSection = () => {
                 src={card.imageUrl}
                 width={400}
                 height={300}
-                className="img-fluid"
+                className="img-fluid rounded"
               />
               <div className={`closing-card-description ${robotoCondensed.className}`}>
                 <h5>{card.description}</h5>

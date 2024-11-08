@@ -26,7 +26,7 @@ const ClosingStatsSection = ({date, time, location}: Props) => {
               <Col xs={4} sm={4} md={4} lg={4} className=''>
                 <Row>
                   <Col>
-                    <div className='d-flex align-items-start'>
+                    <div className='d-flex justify-content-center align-items-start'>
                       <KTSVG className='mt-1' path='/static/icons/calendar-outline.svg' />
 
                       <h3
@@ -41,7 +41,7 @@ const ClosingStatsSection = ({date, time, location}: Props) => {
               <Col xs={4} md={4} sm={4} lg={3}>
                 <Row>
                   <Col>
-                    <div className='d-flex align-items-start'>
+                    <div className='d-flex justify-content-center align-items-start'>
                       <KTSVG className='mt-1' path='/static/icons/time-outline.svg' />
 
                       <h3
@@ -56,7 +56,7 @@ const ClosingStatsSection = ({date, time, location}: Props) => {
               <Col xs={4} md={4} sm={4} lg={4}>
                 <Row>
                   <Col>
-                    <div className='d-flex align-items-start'>
+                    <div className='d-flex justify-content-center align-items-start'>
                       <KTSVG className='mt-1' path='/static/icons/location-outline.svg' />
 
                       <h3

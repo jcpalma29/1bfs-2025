@@ -94,11 +94,8 @@ export default function ClosingCeremony({appData, product}: PageProps) {
         </ContainerWrapper>
         <ClosingStatsSection date={product?.startedAt} time={time} location={location} />
         <ClosingCardsSection />
-        <Row>
-          <Col className='dclosing'>
-            <ClosingDiscountSection />
-          </Col>
-        </Row>
+        <ClosingDiscountSection />
+
         <FloatingButton />
       </Layout>
     </>
