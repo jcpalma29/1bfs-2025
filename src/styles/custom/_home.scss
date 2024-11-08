@@ -282,6 +282,47 @@
     padding-left: 0px !important;
   }
   
+  
+}
+
+@media(max-width: 1299px){
+  .dclosing-gradient-background {
+    background: linear-gradient(to right, #8fde57, #4e93f5);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 53px;
+    width: 40% !important; 
+  }
+}
+@media(max-width: 1130px){
+  .dclosing-gradient-background {
+    background: linear-gradient(to right, #8fde57, #4e93f5);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 63px;
+    width: 40% !important; 
+  }
+}
+@media(max-width: 931px){
+  .dclosing-gradient-background {
+    background: linear-gradient(to right, #8fde57, #4e93f5);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 73px;
+    width: 40% !important; 
+  }
 }
 @media (max-width: 767px) {
   .dclosing-discount-container {

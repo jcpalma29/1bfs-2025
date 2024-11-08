@@ -5,7 +5,7 @@ import {Container, Row, Col} from 'react-bootstrap'
 const ClosingDiscountSection = () => {
   return (
     <Container fluid className='my-5 dclosing-discount-container'>
-      <Row className='align-items-center'>
+      <Row className='align-items-center p-0'>
         <Col md={5} className='dclosing-gradient-background d-flex align-items-end'>
           <div className='dclosing-left-text text-white'>
             <Row>
