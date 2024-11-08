@@ -1,0 +1,106 @@
+import {Layout} from '@/components/Layout'
+import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
+import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
+import FloatingButton from '@/components/FloatingButton/FloatingButton'
+import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import {MetaCustomHead} from '@/components/MetaHead'
+import {useCallback, useMemo, useState} from 'react'
+import {PUBLIC_FILE_URL} from '@/config/env'
+import {CLOSING_REF_CODES} from '@/data/types/Constant'
+import {GetProductsGroupByCategory} from '@/data/api/Products'
+import {useRouter} from 'next/router'
+import {ProductModel} from '@/components/models/ProductModel'
+import ClosingStatsSection from '@/components/home/ClosingStatsSection'
+import ClosingCardsSection from '@/components/home/ClosingCardsSection'
+import ClosingDiscountSection from '@/components/home/ClosingDiscountSection'
+
+interface PageProps {
+  appData?: DefaulLayoutDataProps
+  product: ProductModel
+}
+
+export const getServerSideProps = async () => {
+  try {
+    const appData = await DefaulLayoutData()
+    const productCategories = await GetProductsGroupByCategory({
+      filters: {refCodes: CLOSING_REF_CODES},
+    })
+
+    const product =
+      productCategories && productCategories.length > 0 && productCategories[0].products.length > 0
+        ? productCategories[0].products[0]
+        : null
+
+    return {props: {appData, product}}
+  } catch (error) {
+    return {props: {appData: null, product: null}}
+  }
+}
+
+export default function ClosingCeremony({appData, product}: PageProps) {
+  const [loading, setLoading] = useState<boolean>(false)
+  const router = useRouter()
+
+  const imageUrl = useMemo(() => {
+    return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?fit=cover&w=360&h=130&auto=format`
+  }, [product?.emsFile.slug])
+
+  const time =
+    product?.customFieldValues.find((field) => field.customFieldCode === 'TIMINGS')?.value || ''
+
+  const location = product?.locations?.[0]?.name || ''
+
+  const bookNow = useCallback(() => {
+    setLoading(true)
+    let xlink = ''
+    if (product) xlink = `${product.code}-${product.name?.replaceAll(' ', '-').toLowerCase()}`
+    router.push(`/tickets/${xlink}`)
+  }, [product, router])
+
+  return (
+    <>
+      <MetaCustomHead
+        title='1 Billion Followers Summit - Closing Ceremony'
+        ogImage={imageUrl}
+        description='Closing Ceremony'
+      />
+      <Layout appData={appData}>
+        <ContainerWrapper height='0' src={'bg-1b-pitches.png'}>
+          <Container className='mb-5'>
+            <Row>
+              <Col md={8} lg={8} sm={10} xs={12}>
+                <h1 className={`text-white ${monumentExtendedBold.className} mb-5 fs-45px`}>
+                  {product?.name}
+                </h1>
+                <h3 className={`text-white ${robotoCondensed.className} mb-4`}>
+                  {product?.description}
+                </h3>
+
+                <Button
+                  className={`pitches-ticket-button border-0 text-white ${monumentExtendedRegular.className}`}
+                  size='lg'
+                  disabled={loading}
+                  onClick={bookNow}
+                >
+                  {loading && (
+                    <Spinner className='me-0 mb-0' animation='grow' size='sm' variant='secondary' />
+                  )}
+                  BOOK YOUR TICKET
+                </Button>
+              </Col>
+            </Row>
+          </Container>
+        </ContainerWrapper>
+        <ClosingStatsSection date={product?.startedAt} time={time} location={location} />
+        <ClosingCardsSection />
+        <Row>
+          <Col className='dclosing'>
+            <ClosingDiscountSection />
+          </Col>
+        </Row>
+        <FloatingButton />
+      </Layout>
+    </>
+  )
+}
