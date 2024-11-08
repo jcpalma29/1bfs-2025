@@ -8,6 +8,7 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
+import PrestigiousSection from '@/components/1b-awards/PrestigiousSection'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -70,6 +71,7 @@ export default function Awards({appData}: PageProps) {
             </Row>
           </Container>
         </ContainerWrapper>
+        <PrestigiousSection />
         <FloatingButton />
       </Layout>
     </>
