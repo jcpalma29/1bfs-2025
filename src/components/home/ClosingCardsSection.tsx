@@ -41,7 +41,6 @@ const ClosingCardsSection = () => {
                 width={400}
                 height={300}
                 className='img-fluid rounded'
-                layout='img-fluid'
               />
               <h5 className={`pt-3 ${robotoCondensed.className}`}>{card.description}</h5>
             </div>

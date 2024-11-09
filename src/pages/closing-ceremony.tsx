@@ -5,7 +5,7 @@ import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {useCallback, useMemo, useState} from 'react'
+import {useCallback, useEffect, useMemo, useState} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {CLOSING_REF_CODES} from '@/data/types/Constant'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
@@ -41,6 +41,7 @@ export const getServerSideProps = async () => {
 
 export default function ClosingCeremony({appData, product}: PageProps) {
   const [loading, setLoading] = useState<boolean>(false)
+  const [xlink, setXlink] = useState<string | undefined>(undefined)
   const router = useRouter()
 
   const imageUrl = useMemo(() => {
@@ -53,11 +54,17 @@ export default function ClosingCeremony({appData, product}: PageProps) {
   const location = product?.locations?.[0]?.name || ''
 
   const bookNow = useCallback(() => {
-    setLoading(true)
-    let xlink = ''
-    if (product) xlink = `${product.code}-${product.name?.replaceAll(' ', '-').toLowerCase()}`
-    router.push(`/tickets/${xlink}`)
-  }, [product, router])
+    if (xlink) {
+      setLoading(true)
+      router.push(xlink)
+    }
+  }, [router, xlink])
+
+  useEffect(() => {
+    if (product) {
+      setXlink(`/tickets/${product.code}-${product.name?.replaceAll(' ', '-').toLowerCase()}`)
+    }
+  }, [product])
 
   return (
     <>
@@ -87,7 +94,7 @@ export default function ClosingCeremony({appData, product}: PageProps) {
                   >
                     {loading && (
                       <Spinner
-                        className='me-0 mb-0'
+                        className='me-2 mb-0'
                         animation='grow'
                         size='sm'
                         variant='secondary'
@@ -104,7 +111,7 @@ export default function ClosingCeremony({appData, product}: PageProps) {
         <ClosingCardsSection />
         <ClosingDiscountSection />
 
-        <FloatingButton />
+        <FloatingButton url={xlink} />
       </Layout>
     </>
   )
