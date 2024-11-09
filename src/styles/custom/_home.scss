@@ -110,6 +110,21 @@
   background-image: linear-gradient(to right, #3b8cd8b7 25%, #12b7b7c4 60%, #59d790df 100%);
   background-color: transparent;
 }
+.closing-stats-container {
+  background-image: linear-gradient(to left, #3b8cd8b7 25%, #12b7b7c4 60%, #59d790df 100%);
+  background-color: transparent;
+}
+
+.closing-stat-text{
+  font-size: 25px
+}
+
+@media(max-width: 991px) {
+  .closing-stat-text{
+    padding-top: 5px;
+    font-size: 16px !important;
+  }
+}
 
 .section-heading {
   font-size: calc(3rem + 1.5vw) !important;
@@ -181,6 +196,195 @@
     }
   }
 }
+
+.closing-card {
+  width: 100%;
+  max-width: 410px;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.closing-card-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background-color: transparent;
+  border-radius: 8px;
+}
+
+.closing-card-description {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+  padding: 12px;
+  background-color: transparent;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.dclosing {
+  padding-bottom: 80px;
+}
+.dclosing-discount-container {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  display: flex;
+  align-items: stretch;
+  padding: 0px 0;
+}
+
+.dclosing-gradient-background {
+  background: linear-gradient(to right, #8fde57, #4e93f5);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 40px;
+  width: 40% !important; 
+}
+.dclosing-left-text {
+  padding: 20px;
+  padding-left: 90px !important;
+}
+
+.dclosing-left-text h3 {
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.dclosing-left-text h4 {
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+
+.dclosing-text {
+  font-size: 1rem;
+  max-width: 620px;
+  color: #333;
+}
+
+.dclosing-discount-item {
+  margin-bottom: 10px;
+  line-height: 1.5;
+  align-items: start !important;
+}
+
+.dclosing-discount-item strong {
+  font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1130px) {
+  .dclosing-left-text {
+    padding: 20px;
+    padding-left: 0px !important;
+  }
+  
+  
+}
+
+@media(max-width: 1299px){
+  .dclosing-gradient-background {
+    background: linear-gradient(to right, #8fde57, #4e93f5);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 53px;
+    width: 40% !important; 
+  }
+}
+@media(max-width: 1130px){
+  .dclosing-gradient-background {
+    background: linear-gradient(to right, #8fde57, #4e93f5);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 63px;
+    width: 40% !important; 
+  }
+}
+@media(max-width: 931px){
+  .dclosing-gradient-background {
+    background: linear-gradient(to right, #8fde57, #4e93f5);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 L100 50 L80 100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 73px;
+    width: 40% !important; 
+  }
+}
+@media (max-width: 767px) {
+  .dclosing-discount-container {
+    flex-direction: column;
+    padding: 0px;
+  }
+
+  .dclosing-gradient-background {
+    background: linear-gradient(to bottom, #8fde57, #4e93f5);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H100 V80 L50 100 L0 80 Z' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H100 V80 L50 100 L0 80 Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 40px;
+    height: 100%;
+    width: 100% !important; 
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+  }
+
+  .dclosing-left-text {
+    text-align: center;
+    padding: 10px;
+  }
+
+  .dclosing-left-text h3 {
+    font-size: 1.5rem;
+  }
+
+  .dclosing-left-text h4 {
+    font-size: 1rem;
+    text-align: start;
+  }
+
+  .dclosing-text {
+    padding-top: 20px;
+    font-size: 0.9rem;
+    text-align: start;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .dclosing-left-text h3 {
+    font-size: 1.3rem;
+  }
+
+  .dclosing-left-text h4 {
+    font-size: 0.9rem;
+  }
+
+  .dclosing-text {
+    font-size: 0.8rem;
+    padding-left: 0px !important;
+
+  }
+}
+
+
 
 @media (max-width: 576px) {
   .title-text {
