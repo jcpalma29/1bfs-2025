@@ -14,6 +14,7 @@ import {ProductModel} from '@/components/models/ProductModel'
 import ClosingStatsSection from '@/components/home/ClosingStatsSection'
 import ClosingCardsSection from '@/components/home/ClosingCardsSection'
 import ClosingDiscountSection from '@/components/home/ClosingDiscountSection'
+import Link from 'next/link'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -66,7 +67,7 @@ export default function ClosingCeremony({appData, product}: PageProps) {
         description='Closing Ceremony'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='0' src={'bg-1b-pitches.png'}>
+        <ContainerWrapper height='0' src={product?.emsFile.slug}>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
@@ -77,17 +78,24 @@ export default function ClosingCeremony({appData, product}: PageProps) {
                   {product?.description}
                 </h3>
 
-                <Button
-                  className={`pitches-ticket-button border-0 text-white ${monumentExtendedRegular.className}`}
-                  size='lg'
-                  disabled={loading}
-                  onClick={bookNow}
-                >
-                  {loading && (
-                    <Spinner className='me-0 mb-0' animation='grow' size='sm' variant='secondary' />
-                  )}
-                  BOOK YOUR TICKET
-                </Button>
+                <Link href={''} passHref className={monumentExtendedRegular.className}>
+                  <Button
+                    className={`header-button border-0 text-white`}
+                    size='lg'
+                    disabled={loading}
+                    onClick={bookNow}
+                  >
+                    {loading && (
+                      <Spinner
+                        className='me-0 mb-0'
+                        animation='grow'
+                        size='sm'
+                        variant='secondary'
+                      />
+                    )}
+                    BOOK YOUR TICKET
+                  </Button>
+                </Link>
               </Col>
             </Row>
           </Container>
