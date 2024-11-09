@@ -1,7 +1,7 @@
 import {Col, Container, Row} from 'react-bootstrap'
 import moment from 'moment'
 import {KTSVG} from '../icon/KSTVG'
-import { robotoCondensedBold } from '@/utils/Fonts'
+import {robotoCondensedBold} from '@/utils/Fonts'
 
 interface Props {
   date: string
@@ -11,9 +11,7 @@ interface Props {
 
 const ClosingStatsSection = ({date, time, location}: Props) => {
   const _date = moment(date).format('MMM DD, YYYY')
-
   const _time = time as string
-
   return (
     <Container
       fluid
@@ -21,52 +19,25 @@ const ClosingStatsSection = ({date, time, location}: Props) => {
     >
       <Row className='justify-content-center flex-grow-1 align-items-center'>
         <Col>
-          <Container>
+          <Container fluid='xl'>
             <Row className='justify-content-center'>
-              <Col xs={4} sm={4} md={4} lg={4} className=''>
-                <Row>
-                  <Col>
-                    <div className='d-flex justify-content-center align-items-start'>
-                      <KTSVG className='mt-1' path='/static/icons/calendar-outline.svg' />
-
-                      <h3
-                        className={`all-ctr closing-stat-text text-center text-white ms-2 mt-1 ls-3 ${robotoCondensedBold.className}`}
-                      >
-                        <span className='ctr-creators ls-3'>{_date}</span>
-                      </h3>
-                    </div>
-                  </Col>
-                </Row>
+              <Col xs={7} sm={6} md={4} className='px-0'>
+                <h1 className={`mb-0 text-center text-white ${robotoCondensedBold.className}`}>
+                  <KTSVG svgClassName='mb-sm-2 mb-1' path='/static/icons/calendar-outline.svg' />
+                  <span className='ms-1 ms-sm-2 text-uppercase'>{_date}</span>
+                </h1>
               </Col>
-              <Col xs={4} md={4} sm={4} lg={3}>
-                <Row>
-                  <Col>
-                    <div className='d-flex justify-content-center align-items-start'>
-                      <KTSVG className='mt-1' path='/static/icons/time-outline.svg' />
-
-                      <h3
-                        className={`all-ctr closing-stat-text text-center text-white ms-2 mt-1  ls-3 ${robotoCondensedBold.className}`}
-                      >
-                        <span className='ctr-creators ls-3'>{_time}</span>
-                      </h3>
-                    </div>
-                  </Col>
-                </Row>
+              <Col xs={5} sm={6} md={4} className='px-0'>
+                <h1 className={`mb-0 text-center text-white ${robotoCondensedBold.className}`}>
+                  <KTSVG svgClassName='mb-sm-2 mb-1' path='/static/icons/time-outline.svg' />
+                  <span className='ms-1 ms-sm-2 text-uppercase'>{_time}</span>
+                </h1>
               </Col>
-              <Col xs={4} md={4} sm={4} lg={4}>
-                <Row>
-                  <Col>
-                    <div className='d-flex justify-content-center align-items-start'>
-                      <KTSVG className='mt-1' path='/static/icons/location-outline.svg' />
-
-                      <h3
-                        className={`all-ctr closing-stat-text text-center text-white ms-1 mt-1 ls-3 ${robotoCondensedBold.className}`}
-                      >
-                        <span className='ctr-creators ls-3'>{location}</span>
-                      </h3>
-                    </div>
-                  </Col>
-                </Row>
+              <Col xs={12} sm={12} md={4} className='pt-3 pt-md-0'>
+                <h1 className={`mb-0 text-center text-white ${robotoCondensedBold.className}`}>
+                  <KTSVG svgClassName='mb-sm-2 mb-1' path='/static/icons/location-outline.svg' />
+                  <span className='ms-1 ms-sm-2 text-uppercase'>{location}</span>
+                </h1>
               </Col>
             </Row>
           </Container>
