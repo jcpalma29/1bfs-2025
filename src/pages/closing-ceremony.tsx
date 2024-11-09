@@ -35,11 +35,16 @@ export const getServerSideProps = async () => {
 
     return {props: {appData, product}}
   } catch (error) {
-    return {props: {appData: null, product: null}}
+    return {
+      redirect: {
+        destination: `/tickets`,
+        permanent: false,
+      },
+    }
   }
 }
 
-export default function ClosingCeremony({appData, product}: PageProps) {
+const ClosingCeremony = ({appData, product}: PageProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [xlink, setXlink] = useState<string | undefined>(undefined)
   const router = useRouter()
@@ -116,3 +121,5 @@ export default function ClosingCeremony({appData, product}: PageProps) {
     </>
   )
 }
+
+export default ClosingCeremony

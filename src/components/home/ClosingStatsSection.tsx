@@ -10,7 +10,7 @@ interface Props {
 }
 
 const ClosingStatsSection = ({date, time, location}: Props) => {
-  const _date = moment(date).format('MMM DD, YYYY')
+  const _date = date ? moment(date).format('MMM DD, YYYY') : ''
   const _time = time as string
   return (
     <Container
