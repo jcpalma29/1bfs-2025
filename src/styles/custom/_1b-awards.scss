@@ -23,6 +23,22 @@
   background: linear-gradient(to right, #02301c 10%, #00232f 100%);
 }
 
+.bg-slider {
+  background: linear-gradient(
+    98.84deg,
+    #0ac286 0.35%,
+    #059dbc 27.35%,
+    #0183e3 53.5%,
+    #76349a 80.92%
+  );
+  transform: skewY(-1deg);
+}
+@media (max-width: 700px) {
+  .cs-pad-60 {
+    padding-top: 60px;
+  }
+}
+
 .border-dsh {
   border-style: dashed;
   border-color: #7d7f82;
