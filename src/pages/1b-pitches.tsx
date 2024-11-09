@@ -60,11 +60,11 @@ export default function OneBPitches({appData}: PageProps) {
                       APPLY NOW
                     </Button>
                   </Link>
-                  <Link href='/faq'>
+                  {/* <Link href='/faq'>
                     <Button className='faq-ticket-button' size='lg'>
                       <span className={`${monumentExtendedRegular.className}`}>FAQ</span>
                     </Button>
-                  </Link>
+                  </Link> */}
                 </Container>
               </Col>
             </Row>
