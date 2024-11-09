@@ -19,7 +19,11 @@ const ClosingDiscountSection = () => {
           </div>
         </Col>
 
-        <Col md={12} lg={7} className={`p-5 dclosing-text  ${robotoCondensed.className}`}>
+        <Col
+          md={12}
+          lg={7}
+          className={`py-5 px-sm-5 px-4 dclosing-text  ${robotoCondensed.className}`}
+        >
           <h3 className={`mb-3 ${robotoCondensedBold.className}`}>
             If you've already secured your spot at the summit, we’ve got some exciting news for you!
             Here’s how you can enjoy exclusive savings for the Closing Ceremony:
