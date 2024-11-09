@@ -30,7 +30,7 @@ const ClosingCardsSection = () => {
   )
 
   return (
-    <Container className='my-5 px-0'>
+    <Container className='my-5'>
       <Row className='justify-content-center'>
         {cardsData.map((card, index) => (
           <Col key={index} md={4} xs={12} className='mb-2 d-flex justify-content-center'>
