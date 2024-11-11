@@ -38,8 +38,6 @@ const DateTabs = ({
   fromTicketPage,
 }: SectionProps) => {
   const router = useRouter()
-
-  console.log('new ', fromTicketPage)
   const [activeTab, setActiveTab] = useState('WORKSHOP')
 
   const handleSelectTab = useCallback(
