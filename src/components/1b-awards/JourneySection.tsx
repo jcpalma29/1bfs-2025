@@ -3,8 +3,12 @@ import {Col, Container, Row} from 'react-bootstrap'
 import JorneyScrollingSection from './JorneyScrollingSection'
 import UnlockCardSection from './UnlockCardSection'
 import FaqSection from './Faq'
+import {FaqModel} from '@/data/types/Faq'
+interface JourneySectionProps {
+  faq?: FaqModel[]
+}
 
-const JourneySection = () => {
+const JourneySection = ({faq}: JourneySectionProps) => {
   return (
     <Container
       data-spy='scroll'
@@ -34,9 +38,68 @@ const JourneySection = () => {
             <Row className='d-sm-none d-md-none d-lg-none d-xl-block d-none'>
               <Col className='px-0'>
                 <Container className='border-dsh'>
-                  <Row>
-                    <Col>
-                      <div className='d-flex py-5'>
+                  <div className='d-flex'>
+                    <div className='py-5'>
+                      <div className='px-5'>
+                        <div className='text-center'>
+                          <h3
+                            className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
+                          >
+                            10
+                          </h3>
+                        </div>
+                        <span style={{color: '#a3a8af'}} className={`${robotoCondensed.className}`}>
+                          {`Content creators to be chosen for their impactful 'Content for Good'
+                            project`}
+                        </span>
+                      </div>
+                    </div>
+                    <div className='justify-content-center align-items-center h-100'>
+                      <h1 className='text-white'>&#8594;</h1>
+                    </div>
+                    <div className='d-flex py-5'>
+                      <div className='px-5'>
+                        <div className='text-center'>
+                          <h3
+                            className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
+                          >
+                            5
+                          </h3>
+                        </div>
+                        <span
+                          style={{color: '#a3a8af'}}
+                          className={`${robotoCondensed.className} text-center`}
+                        >
+                          Highest-voted projects will be announce online, gaining recognition on a
+                          global scale
+                        </span>
+                      </div>
+                    </div>
+                    <div className='d-flex justify-content-center align-items-center h-100'>
+                      <h1 className='text-white'>&#8594;</h1>
+                    </div>
+                    <div className='d-flex py-5'>
+                      <div className='px-5'>
+                        <div className='text-center'>
+                          <h3
+                            className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
+                          >
+                            1
+                          </h3>
+                        </div>
+                        <span
+                          style={{color: '#a3a8af'}}
+                          className={`${robotoCondensed.className} text-center`}
+                        >
+                          The judges will select the ultimate winner to be celebrated at the
+                          1Billion Followers Summit.
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  {/* <Row className=''>
+                    <Col className='' style={{width: '30%'}}>
+                      <div className='py-5'>
                         <div className='px-5'>
                           <div className='text-center'>
                             <h3
@@ -53,9 +116,11 @@ const JourneySection = () => {
                             project`}
                           </span>
                         </div>
-                        <div className='align-content-center'>
-                          <h1 className='text-white'>&#8594;</h1>
-                        </div>
+                      </div>
+                    </Col>
+                    <Col>
+                      <div className='d-flex justify-content-center align-items-center h-100'>
+                        <h1 className='text-white'>&#8594;</h1>
                       </div>
                     </Col>
                     <Col>
@@ -76,9 +141,11 @@ const JourneySection = () => {
                             global scale
                           </span>
                         </div>
-                        <div className='align-content-center'>
-                          <h1 className='text-white'>&#8594;</h1>
-                        </div>
+                      </div>
+                    </Col>
+                    <Col>
+                      <div className='d-flex justify-content-center align-items-center h-100'>
+                        <h1 className='text-white'>&#8594;</h1>
                       </div>
                     </Col>
                     <Col>
@@ -101,7 +168,7 @@ const JourneySection = () => {
                         </div>
                       </div>
                     </Col>
-                  </Row>
+                  </Row> */}
                 </Container>
               </Col>
             </Row>
@@ -109,18 +176,23 @@ const JourneySection = () => {
         </Col>
       </Row>
       <Row>
-        <Col>
+        <Col className=''>
           <JorneyScrollingSection />
         </Col>
       </Row>
-      <Row>
+      <Row id='sectionx-sixth'>
         <Col>
           <UnlockCardSection />
         </Col>
       </Row>
       <Row>
         <Col>
-          <FaqSection />
+          <div className='px-0 bg-white' style={{height: '200px', marginBottom: '-5px'}}></div>
+        </Col>
+      </Row>
+      <Row className=''>
+        <Col className='px-0'>
+          <FaqSection faq={faq} />
         </Col>
       </Row>
     </Container>
