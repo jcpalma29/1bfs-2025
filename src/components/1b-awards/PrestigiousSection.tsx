@@ -5,10 +5,7 @@ import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
 
-interface PageProps {
-  appData?: DefaulLayoutDataProps
-}
-const PrestigiousSection = ({appData}: PageProps) => {
+const PrestigiousSection = () => {
   return (
     <Container fluid className='px-0 bg-track-color'>
       <Row>

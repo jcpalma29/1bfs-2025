@@ -8,10 +8,10 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import PrestigiousSection from '@/components/1b-awards/PrestigiousSection'
-import SeekingSection from '@/components/1b-awards/SeekingSection'
-import JourneySection from '@/components/1b-awards/JourneySection'
-import {indexOf} from 'lodash'
+// import PrestigiousSection from '@/components/1b-awards/PrestigiousSection'
+// import SeekingSection from '@/components/1b-awards/SeekingSection'
+// import JourneySection from '@/components/1b-awards/JourneySection'
+// import {indexOf} from 'lodash'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
