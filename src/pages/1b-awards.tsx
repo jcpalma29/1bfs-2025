@@ -74,9 +74,9 @@ export default function Awards({appData}: PageProps) {
             </Row>
           </Container>
         </ContainerWrapper>
-        <PrestigiousSection />
-        <SeekingSection />
-        <JourneySection />
+        {/* <PrestigiousSection /> */}
+        {/* <SeekingSection /> */}
+        {/* <JourneySection /> */}
         <FloatingButton />
       </Layout>
     </>

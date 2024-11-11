@@ -1,6 +1,5 @@
 import {monumentExtendedRegular} from '@/utils/Fonts'
 import Image from 'next/image'
-import {relative} from 'path'
 import {Col, Container, Row} from 'react-bootstrap'
 
 const UnlockCardSection = () => {
@@ -8,7 +7,10 @@ const UnlockCardSection = () => {
     <Container>
       <Row>
         <Col>
-          <Container style={{background: '#04121d', borderRadius: '15px'}} className='p-5 my-5'>
+          <Container
+            style={{background: '#04121d', borderRadius: '15px'}}
+            className='p-5 my-5 h-100 w-100'
+          >
             <Row className='text-center'>
               <Col>
                 <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
@@ -23,20 +25,22 @@ const UnlockCardSection = () => {
                 </h3>
               </Col>
             </Row>
-            <Row>
+            <Row className='d-flex'>
               <Col xl={5} className='px-0'>
-                <div className='image-scale text-center h-100 position-relative'>
+                <div
+                  className='image-scale text-center position-relative'
+                  // style={{height: 'auto'}}
+                >
                   <Image
                     style={{
                       borderRadius: '15px',
-                      width: '250px',
-                      height: '100%',
-                      objectFit: 'cover',
+                      maxWidth: '100%',
+                      height: 'auto%',
                     }}
                     src={`/static/images/1b-awards/unlock-image1.png`}
                     height={500}
                     width={500}
-                    className='img-fluid card-img-top'
+                    className='img-fluid'
                     alt={`Inspire`}
                     loading='lazy'
                   />
@@ -51,8 +55,8 @@ const UnlockCardSection = () => {
                       // zIndex: '5',
                     }}
                   >
-                    GLOBAL <br />
-                    RECOGNIZATION
+                    FUNDING & GROWTH <br />
+                    OPPORTUNITIES
                   </span>
                 </div>
               </Col>
@@ -63,15 +67,17 @@ const UnlockCardSection = () => {
                       <Image
                         style={{
                           borderRadius: '15px',
-                          width: '700px',
-                          height: '150px',
-                          objectFit: 'cover',
-                          objectPosition: '0% 85%',
+                          height: '100%',
+                          width: '100%',
+                          // width: '700px',
+                          // height: '150px',
+                          // objectFit: 'cover',
+                          // objectPosition: '0% 85%',
                         }}
                         src={`/static/images/1b-awards/unlock-image3.png`}
                         height={500}
                         width={500}
-                        className='img-fluid card-img-top'
+                        className='img-fluid'
                         alt={`Inspire`}
                         loading='lazy'
                       />
@@ -96,18 +102,16 @@ const UnlockCardSection = () => {
                 </Row>
                 <Row>
                   <Col xl={6}>
-                    <div className='mt-4 position-relative'>
+                    <div className='mt-4 position-relative' style={{height: '100%'}}>
                       <Image
                         style={{
                           borderRadius: '15px',
-                          width: '3500px',
-                          height: '400px',
-                          objectFit: 'cover',
+                          height: '100%',
                         }}
                         src={`/static/images/1b-awards/unlock-image2.png`}
                         height={500}
                         width={500}
-                        className='img-fluid card-img-top'
+                        className='img-fluid'
                         alt={`Inspire`}
                         loading='lazy'
                       />
@@ -121,18 +125,16 @@ const UnlockCardSection = () => {
                     </div>
                   </Col>
                   <Col xl={6}>
-                    <div className='mt-4 position-relative'>
+                    <div className='mt-4 position-relative' style={{height: '100%'}}>
                       <Image
                         style={{
                           borderRadius: '15px',
-                          width: '350px',
-                          height: '400px',
-                          objectFit: 'cover',
+                          height: '100%',
                         }}
                         src={`/static/images/1b-awards/unlock-image4.png`}
                         height={500}
                         width={500}
-                        className='img-fluid card-img-top'
+                        className='img-fluid'
                         alt={`Inspire`}
                         loading='lazy'
                       />
