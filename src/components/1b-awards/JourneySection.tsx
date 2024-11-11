@@ -4,6 +4,8 @@ import JorneyScrollingSection from './JorneyScrollingSection'
 import UnlockCardSection from './UnlockCardSection'
 import FaqSection from './Faq'
 import {FaqModel} from '@/data/types/Faq'
+import {PUBLIC_FILE_URL} from '@/config/env'
+import {KTSVG} from '../icon/KSTVG'
 interface JourneySectionProps {
   faq?: FaqModel[]
 }
@@ -15,8 +17,12 @@ const JourneySection = ({faq}: JourneySectionProps) => {
       data-target='#list-example'
       data-offset='50'
       fluid
-      className='px-0 journey-bg-technology'
+      className='px-0 bg-awards-color'
       id='leave-scroll-area'
+      style={{
+        backgroundImage: `url(${PUBLIC_FILE_URL}/prestigious-bg.png?duotone=06141E,06141E&duotone-alpha=60)`,
+        backgroundRepeat: 'repeat',
+      }}
     >
       <Row>
         <Col>
@@ -37,11 +43,14 @@ const JourneySection = ({faq}: JourneySectionProps) => {
             </Row>
             <Row className='d-sm-none d-md-none d-lg-none d-xl-block d-none'>
               <Col className='px-0'>
-                <Container className='border-dsh'>
+                <Container className='border-dsh h-100 px-0'>
                   <div className='d-flex'>
                     <div className='py-5'>
                       <div className='px-5'>
-                        <div className='text-center'>
+                        <div className='d-flex justify-content-center'>
+                          <div className='mb-3 me-2'>
+                            <KTSVG path='/static/icons/step-1.svg' />
+                          </div>
                           <h3
                             className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
                           >
@@ -54,14 +63,17 @@ const JourneySection = ({faq}: JourneySectionProps) => {
                         </span>
                       </div>
                     </div>
-                    <div className='justify-content-center align-items-center h-100'>
+                    <div className='py-5 align-content-center'>
                       <h1 className='text-white'>&#8594;</h1>
                     </div>
                     <div className='d-flex py-5'>
                       <div className='px-5'>
-                        <div className='text-center'>
+                        <div className='d-flex justify-content-center'>
+                          <div className='mb-3 me-2'>
+                            <KTSVG path='/static/icons/step-2.svg' />
+                          </div>
                           <h3
-                            className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
+                            className={`${monumentExtendedRegular.className} mb-0 journey-heading`}
                           >
                             5
                           </h3>
@@ -75,14 +87,17 @@ const JourneySection = ({faq}: JourneySectionProps) => {
                         </span>
                       </div>
                     </div>
-                    <div className='d-flex justify-content-center align-items-center h-100'>
+                    <div className='py-5 align-content-center'>
                       <h1 className='text-white'>&#8594;</h1>
                     </div>
                     <div className='d-flex py-5'>
                       <div className='px-5'>
-                        <div className='text-center'>
+                        <div className='d-flex justify-content-center'>
+                          <div className='mb-3 me-2'>
+                            <KTSVG path='/static/icons/step-3.svg' />
+                          </div>
                           <h3
-                            className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
+                            className={`${monumentExtendedRegular.className} mb-0 journey-heading`}
                           >
                             1
                           </h3>
@@ -180,7 +195,7 @@ const JourneySection = ({faq}: JourneySectionProps) => {
           <JorneyScrollingSection />
         </Col>
       </Row>
-      <Row id='sectionx-sixth'>
+      <Row style={{position: 'relative', marginBottom: '-150px', zIndex: 1}}>
         <Col>
           <UnlockCardSection />
         </Col>

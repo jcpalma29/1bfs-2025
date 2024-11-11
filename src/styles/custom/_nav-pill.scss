@@ -41,7 +41,13 @@
   gap: 10px;
   overflow-x: auto;
   white-space: nowrap; 
-  -webkit-overflow-scrolling: touch; 
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  scrollbar-width: none;
 }
 
 .location-btn {
@@ -106,7 +112,11 @@
   }
   
   .cnav-btn {
-    width: 150px !important;
+    width: 145px !important;
+  }
+
+  .nav-itemp{
+    padding: 12px 0px 12px 10px !important;
   }
 }
 

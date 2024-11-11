@@ -1,3 +1,4 @@
+import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular} from '@/utils/Fonts'
 import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
@@ -7,16 +8,7 @@ const UnlockCardSection = () => {
     <Container>
       <Row>
         <Col>
-          <Container
-            style={{
-              position: 'relative',
-              zIndex: 999,
-              background: '#04121d',
-              borderRadius: '15px',
-              marginBottom: '-11rem',
-            }}
-            className='p-5 mt-5'
-          >
+          <Container style={{background: '#04121d', borderRadius: '15px'}} className='p-5 mt-5'>
             <Row className='text-center'>
               <Col>
                 <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
@@ -31,83 +23,124 @@ const UnlockCardSection = () => {
                 </h3>
               </Col>
             </Row>
-            <Row className='px-5'>
-              <Col xl={4} className='ps-5'>
-                <div className='h-100 position-relative'>
+            <Row className='d-flex '>
+              <Col xl={5} className='px-0'>
+                <div className='image-scale text-center position-relative'>
                   <Image
                     style={{
                       borderRadius: '15px',
-                      height: '100%',
+                      maxWidth: '100%',
+                      height: 'auto%',
+                      maxHeight: '450px',
                     }}
-                    src={`/static/images/1b-awards/unlock-1st.png`}
-                    height={250}
-                    width={200}
-                    className='img-fluid card-img-top'
+                    src={`${PUBLIC_FILE_URL}/unlock-image1.png`}
+                    height={500}
+                    width={500}
+                    className='img-fluid'
                     alt={`Inspire`}
                     loading='lazy'
                   />
                   <span
-                    style={{bottom: '8px'}}
-                    className='d-block economy-gradient-txt text-center position-absolute w-100'
+                    className='d-block unlock-gradient-txt text-center position-absolute w-100'
+                    style={{
+                      position: 'absolute',
+                      right: '50%',
+                      left: '0%',
+                      bottom: '6%',
+                      textAlign: 'center',
+                      // zIndex: '5',
+                    }}
                   >
                     FUNDING & GROWTH <br />
                     OPPORTUNITIES
                   </span>
                 </div>
               </Col>
-              <Col xl={8}>
+              <Col xl={7}>
                 <Row>
                   <Col xl={12}>
-                    <div className='text-center w-100 pb-2'>
+                    <div className='position-relative'>
                       <Image
                         style={{
                           borderRadius: '15px',
+                          height: '100%',
                           width: '100%',
-                          height: '200px',
+                          // width: '700px',
+                          // height: '150px',
+                          // objectFit: 'cover',
+                          // objectPosition: '0% 85%',
                         }}
-                        src={`/static/images/1b-awards/global-recognition.png`}
-                        height={250}
-                        width={200}
-                        className='img-fluid card-img-top'
+                        src={`${PUBLIC_FILE_URL}/unlock-image3.png`}
+                        height={500}
+                        width={500}
+                        className='img-fluid'
                         alt={`Inspire`}
                         loading='lazy'
                       />
+                      <div>
+                        <span
+                          className='d-block unlock-gradient-txt text-center position-absolute w-100'
+                          style={{
+                            position: 'absolute',
+                            right: '50%',
+                            left: '30%',
+                            bottom: '25%',
+                            textAlign: 'center',
+                            // zIndex: '5',
+                          }}
+                        >
+                          GLOBAL <br />
+                          RECOGNIZATION
+                        </span>
+                      </div>
                     </div>
                   </Col>
                 </Row>
                 <Row>
-                  <Col xl={6} className='pe-2 pt-2'>
-                    <div className='align-content-center w-100'>
+                  <Col xl={6}>
+                    <div className='mt-4 position-relative' style={{height: '100%'}}>
                       <Image
                         style={{
                           borderRadius: '15px',
-                          width: '100%',
-                          height: '200px',
+                          height: '100%',
                         }}
-                        src={`/static/images/1b-awards/community-connections.png`}
-                        height={250}
-                        width={200}
-                        className='img-fluid card-img-top'
+                        src={`${PUBLIC_FILE_URL}/unlock-image2.png`}
+                        height={500}
+                        width={500}
+                        className='img-fluid'
                         alt={`Inspire`}
                         loading='lazy'
                       />
+                      <span
+                        style={{bottom: '10%'}}
+                        className='d-block unlock-gradient-txt text-center position-absolute w-100'
+                      >
+                        COMMUNITY & <br />
+                        CONNECTIONS
+                      </span>
                     </div>
                   </Col>
-                  <Col xl={6} className='ps-2 pt-2'>
-                    <div className='text-center w-100'>
+                  <Col xl={6}>
+                    <div className='mt-4 position-relative' style={{height: '100%'}}>
                       <Image
                         style={{
                           borderRadius: '15px',
-                          width: '100%',
-                          height: '200px',
+                          height: '100%',
                         }}
-                        src={`/static/images/1b-awards/unlock-1st.png`}
-                        height={250}
-                        width={200}
-                        className='img-fluid card-img-top'
+                        src={`${PUBLIC_FILE_URL}/unlock-image4.png`}
+                        height={500}
+                        width={500}
+                        className='img-fluid'
                         alt={`Inspire`}
                         loading='lazy'
                       />
+                      <span
+                        style={{bottom: '10%'}}
+                        className='d-block unlock-gradient-txt text-center position-absolute w-100'
+                      >
+                        EXCLUSIVE SUMMIT <br />
+                        EXPERIENCE
+                      </span>
                     </div>
                   </Col>
                 </Row>

@@ -70,39 +70,67 @@ const FaqSection = ({faq}: FaqSectionProps) => {
                 <Accordion className=' mb-5'>{renderAccordionItems}</Accordion>
               </Col>
             </Row>
-            <Row style={{marginBottom: '-100px'}} className='position-relative mt-5'>
-              <Col xl={9} style={{zIndex: 1}} className='postion-absolute'>
-                <div style={{borderRadius: '15px'}} className='bg-bottom-card p-5'>
-                  <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
-                    NOMINATE YOUR CONTENT!
-                  </h3>
-                  <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
-                    GET GLOBAL RECOGNIZATION
-                  </h3>
-                  <Button
-                    type='button'
-                    onClick={() => {}}
-                    style={{
-                      background: 'linear-gradient(90deg, #3F3F85 0%, #8D58B8 92.74%)',
-                      borderRadius: '20px',
-                      border: 'none',
-                    }}
-                    className={`${monumentExtendedRegular.className} text-white px-4 my-auto h-50px`}
-                  >
-                    SUBMIT NOMINATION NOW
-                  </Button>
+            <Row style={{marginBottom: '-100px', zIndex: 1}} className='position-relative mt-5'>
+              <Col style={{borderRadius: '15px'}} xl={12} className='ms-2 bg-bottom-card'>
+                <div
+                  style={{
+                    borderRadius: '15px',
+                    justifyContent: 'space-between',
+                  }}
+                  className='d-flex'
+                >
+                  <div className='p-5'>
+                    <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
+                      NOMINATE YOUR CONTENT!
+                    </h3>
+                    <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
+                      GET GLOBAL RECOGNIZATION
+                    </h3>
+                    <Button
+                      type='button'
+                      onClick={() => {}}
+                      style={{
+                        background: 'linear-gradient(90deg, #3F3F85 0%, #8D58B8 92.74%)',
+                        borderRadius: '20px',
+                        border: 'none',
+                      }}
+                      className={`${monumentExtendedRegular.className} text-white px-4 my-auto h-50px`}
+                    >
+                      SUBMIT NOMINATION NOW
+                    </Button>
+                  </div>
+                  <div className='d-none d-sm-block d-lg-block d-md-block d-xl-block'>
+                    <Image
+                      style={{
+                        borderTopRightRadius: '15px',
+                        borderBottomRightRadius: '15px',
+                        //   width: '40%',
+                        //   position: 'absolute',
+                        height: '100%',
+                        width: '100%',
+                        right: '0px',
+                        // height: 'auto',
+                        top: '0px',
+                      }}
+                      // src={`/static/images/1b-awards/nominate-bottom-img.png`}
+                      src={`${PUBLIC_FILE_URL}/nominate-bottom-img.png`}
+                      height={250}
+                      width={200}
+                      className='img-fluid '
+                      alt={`Inspire`}
+                      loading='lazy'
+                    />
+                  </div>
                 </div>
-              </Col>
-              <Col xl={3} className=' align-content-center'>
-                <div className='' style={{float: 'right'}}>
+                {/* <div className='' style={{float: 'right'}}>
                   <Image
                     style={{
                       borderTopRightRadius: '15px',
                       borderBottomRightRadius: '15px',
-                      width: '40%',
-                      position: 'absolute',
+                      //   width: '40%',
+                      //   position: 'absolute',
                       right: '0px',
-                      height: '260px',
+                      height: 'auto',
                       top: '0px',
                     }}
                     // src={`/static/images/1b-awards/nominate-bottom-img.png`}
@@ -113,8 +141,9 @@ const FaqSection = ({faq}: FaqSectionProps) => {
                     alt={`Inspire`}
                     loading='lazy'
                   />
-                </div>
+                </div> */}
               </Col>
+              {/* <Col xl={3} className='position-relative align-content-center'></Col> */}
             </Row>
           </Container>
         </Col>

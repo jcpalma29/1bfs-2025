@@ -47,7 +47,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       return {
         redirect: {
           destination: `/agenda?date=${defaultDate}`,
-          permanent: false,
+          permanent: true,
         },
       }
     }

@@ -12,6 +12,14 @@
   //   display: inline-block;
 }
 
+.unlock-gradient-txt {
+  background: linear-gradient(to right, #4fbe8d 60%, #4fbe8d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: larger;
+  //   display: inline-block;
+}
+
 .economy-gradient-head {
   background: linear-gradient(to right, #4fbe8d 60%, #246fe6 100%);
   -webkit-background-clip: text;
@@ -27,6 +35,32 @@
 
 .journey-bg-technology {
   background: #011e28;
+}
+
+.text-color-blue {
+  color: #28e7f2 !important;
+}
+
+.text-color-blue-gradient {
+  background: linear-gradient(to right, #ffffff 5%, #28e7f2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-slider {
+  background: linear-gradient(
+    98.84deg,
+    #0ac286 0.35%,
+    #059dbc 27.35%,
+    #0183e3 53.5%,
+    #76349a 80.92%
+  );
+  transform: skewY(-1deg);
+}
+@media (max-width: 700px) {
+  .cs-pad-60 {
+    padding-top: 60px;
+  }
 }
 
 .border-dsh {
@@ -266,4 +300,15 @@
     #1276b1 94.15%,
     #19909b 123.34%
   );
+}
+
+.seeking-cards {
+  &:hover {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    .economy-gradient-txt {
+      background: linear-gradient(to right, #4fbe8d 10%, #246fe6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
 }

@@ -5,7 +5,11 @@ import {Button} from '../button/Button'
 import {monumentExtendedRegular} from '@/utils/Fonts'
 import {Spinner} from 'react-bootstrap'
 
-const FloatingButton = () => {
+interface Props {
+  url?: string
+  btnText?: string
+}
+const FloatingButton = ({url, btnText}: Props) => {
   const [showButton, setShowButton] = useState(false)
   const [loading, setIsLoading] = useState<boolean>(false)
   useEffect(() => {
@@ -26,7 +30,7 @@ const FloatingButton = () => {
   }, [showButton])
 
   return showButton ? (
-    <Link href={'/tickets'} className={monumentExtendedRegular.className}>
+    <Link href={url || '/tickets'} className={monumentExtendedRegular.className}>
       <Button
         className={`d-block d-sm-none position-fixed bottom-0 end-0 border-0 text-white ps-5 pe-4 py-2 z-10 btn-booking floating-btn-placement`}
         size='sm'
@@ -35,7 +39,7 @@ const FloatingButton = () => {
         }}
       >
         {loading && <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />}
-        BOOK YOUR TICKET
+        {btnText || `BOOK YOUR TICKET`}
       </Button>
     </Link>
   ) : null

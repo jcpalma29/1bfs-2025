@@ -81,9 +81,9 @@ const TicketDetailCard = ({ticket, isSharedTab, isCancelModal}: TicketDetailProp
                     : ticket.product?.name?.toLowerCase().replace(/\s+/g, '-')
                 } align-items-center justify-content-center align-content-center d-flex`}
               >
-                <h5 className={`text-white mb-0 mt-3 pt-1 ${robotoCondensedBold.className}`}>
+                <h6 className={`text-white mb-0 mt-3 pt-1 ${robotoCondensedBold.className}`}>
                   {ticket?.productCategoryName || ticket?.product?.productCategory?.name}
-                </h5>
+                </h6>
               </Col>
             </Row>
           </Container>
