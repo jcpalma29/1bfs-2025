@@ -37,6 +37,16 @@
   background: #011e28;
 }
 
+.text-color-blue {
+  color: #28e7f2 !important;
+}
+
+.text-color-blue-gradient {
+  background: linear-gradient(to right, #ffffff 5%, #28e7f2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .bg-slider {
   background: linear-gradient(
     98.84deg,
