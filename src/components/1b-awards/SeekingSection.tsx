@@ -2,6 +2,7 @@ import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/u
 import Image from 'next/image'
 import {useMemo} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
+import {PUBLIC_FILE_URL} from '@/config/env'
 
 export const CARDS_DATA: any[] = [
   {
@@ -24,27 +25,29 @@ const SeekingSection = () => {
   const renderCards = useMemo(() => {
     return CARDS_DATA.map((item, index) => {
       return (
-        <Col sm={4} md={6} lg={6} xl={4} xs={12} className='mb-3' key={`${item.title}-${index}`}>
-          <div className='shadow p-4' style={{borderRadius: '20px'}}>
-            <div className='mb-5'>
+        <Col sm={6} md={4} xs={12} className='mb-3' key={`${item.title}-${index}`}>
+          <div className='seeking-cards border p-4' style={{borderRadius: '20px'}}>
+            <div>
               <h4
-                className={`${robotoCondensedBold.className} text-center mb-3 ${
+                className={`${robotoCondensedBold.className} text-center mb-0 mh-60px ${
                   index === 0 ? 'economy-gradient-head' : 'economy-gradient-txt'
                 }`}
               >
                 {item.title}
               </h4>
-              <h5 style={{color: '#a3a8af'}} className={`${robotoCondensed.className} text-center`}>
+              <h5
+                style={{color: '#a3a8af'}}
+                className={`${robotoCondensed.className} text-center mh-150px`}
+              >
                 {item.description}
               </h5>
             </div>
-            <div className='text-center'>
+            <div className='flex-end'>
               <Image
                 style={{
                   borderRadius: '15px',
-                  width: '350px',
                 }}
-                src={`/static/images/1b-awards/${item.image}`}
+                src={`${PUBLIC_FILE_URL}/${item.image}`}
                 height={250}
                 width={200}
                 className='img-fluid card-img-top'
