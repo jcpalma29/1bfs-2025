@@ -1,4 +1,9 @@
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {
+  monumentExtendedBold,
+  monumentExtendedRegular,
+  robotoCondensed,
+  robotoCondensedBold,
+} from '@/utils/Fonts'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {ProductCategoryModel} from '../models/ProductCategoryModel'
 import moment from 'moment'
@@ -6,6 +11,8 @@ import {UTC_OFFSET} from '@/config/env'
 import {ProductModel} from '../models/ProductModel'
 import ProductCard from '../cards/ProductCard'
 import {KTSVG} from '../icon/KSTVG'
+import {useCallback, useState} from 'react'
+import {useRouter} from 'next/router'
 
 interface SectionProps {
   productCategory: ProductCategoryModel
@@ -16,6 +23,7 @@ interface SectionProps {
   dateSelected?: string
   loading: boolean
   type?: 'workshops' | 'off-summit'
+  fromTicketPage?: boolean
 }
 
 const DateTabs = ({
@@ -27,14 +35,65 @@ const DateTabs = ({
   dateRange,
   type,
   loading,
+  fromTicketPage,
 }: SectionProps) => {
+  const router = useRouter()
+
+  console.log('new ', fromTicketPage)
+  const [activeTab, setActiveTab] = useState('WORKSHOP')
+
+  const handleSelectTab = useCallback(
+    (tab: any) => {
+      setActiveTab(tab.code)
+      if (tab.isLink && tab.link) {
+        router.push(tab.link)
+      }
+    },
+    [router]
+  )
   return (
-    <Container className='px-2 px-sm-4 px-lg-4 px-md-4 px-xl-4 py-4 my-5' fluid={'xl'}>
-      <Row className={productCategory?.description ? 'mb-0' : 'mb-4'}>
-        <Col>
-          <h1 className={` ${monumentExtendedRegular.className} mb-4`}>{productCategory?.name}</h1>
-        </Col>
-      </Row>
+    <Container className='px-2 px-sm-4 px-lg-4 px-md-4 px-xl-4 my-5' fluid={'xl'}>
+      {!fromTicketPage && (
+        <Row className={productCategory?.description ? 'mb-0' : 'mb-4'}>
+          <Col>
+            <h1 className={` ${monumentExtendedRegular.className} mb-4`}>
+              {productCategory?.name}
+            </h1>
+          </Col>
+        </Row>
+      )}
+
+      {fromTicketPage && (
+        <>
+          <Row className='justify-content-center mt-5'>
+            <Col xs='auto'>
+              <h1
+                className={`text-white text-center ls-3 p-3 my-3 ${monumentExtendedBold.className}`}
+              >
+                CHOOSE YOUR TICKET
+              </h1>
+            </Col>
+          </Row>
+
+          <Row className='ticket-tabs-container justify-content-start pb-3'>
+            {workshopTabs
+              .filter((tab) => tab.isShown)
+              .map((tab, i) => (
+                <Col key={i} lg={2} md={3} sm={3} xs={1} xl={2}>
+                  <Container>
+                    <Button
+                      size='sm'
+                      onClick={() => handleSelectTab(tab)}
+                      className={`ticket-btn py-2 ${activeTab === tab.code ? 'active' : ''} `}
+                    >
+                      <h5 className={`${monumentExtendedRegular.className} pt-2 ticket-text`}>{tab.name}</h5>
+                    </Button>
+                  </Container>
+                </Col>
+              ))}
+          </Row>
+        </>
+      )}
       {productCategory.description && (
         <Row className='mb-5'>
           <Col>
@@ -52,7 +111,10 @@ const DateTabs = ({
                   size='sm'
                   onClick={() => handleDateSelection(i)}
                   color='default'
-                  variant={dateSelected === date ? 'primary' : 'default'}
+                  style={{
+                    backgroundColor: dateSelected === date ? '#69bc45' : 'white',
+                    color: dateSelected === date ? 'white' : 'black',
+                  }}
                   className={`day-btn mx-1 py-0 px-0 text-left  d-lg-block d-md-block d-sm-block d-xl-block`}
                 >
                   <Col className=' p-2 d-sm-block d-none d-lg-block d-md-block d-xl-block  d-inline'>
@@ -146,3 +208,27 @@ const DateTabs = ({
 }
 
 export default DateTabs
+
+export const workshopTabs = [
+  {
+    code: 'TICKETS',
+    name: 'TICKETS',
+    isShown: true,
+    isLink: true,
+    link: '/tickets',
+  },
+  {
+    code: 'WORKSHOP',
+    name: 'WORKSHOP',
+    isShown: true,
+    isLink: false,
+    link: '/workshops?q=true',
+  },
+  {
+    code: 'OSEVENTS',
+    name: 'OFF-SUMMIT EVENTS',
+    isShown: false,
+    isLink: true,
+    link: '/off-summit-events?q=true',
+  },
+]

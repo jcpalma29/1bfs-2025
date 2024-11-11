@@ -1,14 +1,15 @@
 import {Layout} from '@/components/Layout'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
-import {Col, Container, Row} from 'react-bootstrap'
+import {Button, Col, Container, Row} from 'react-bootstrap'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {ProductCategory} from '@/data/types/ProductCategory'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
-import {monumentExtendedBold} from '@/utils/Fonts'
+import {monumentExtendedBold, monumentExtendedRegular} from '@/utils/Fonts'
 import ProductCategoryCard from '@/components/cards/ProductCategoryCard'
-import {useMemo, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {BOOK_YOUR_TICKET_REF_CODES} from '@/data/types/Constant'
+import {useRouter} from 'next/router'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -28,7 +29,19 @@ export const getServerSideProps = async () => {
 }
 
 const Tickets = ({appData, productCategories}: PageProps) => {
+  const router = useRouter()
+  const [activeTab, setActiveTab] = useState('TICKETS')
   const [loading, setLoading] = useState(false)
+
+  const handleSelectTab = useCallback(
+    (tab: any) => {
+      setActiveTab(tab.code)
+      if (tab.isLink && tab.link) {
+        router.push(tab.link)
+      }
+    },
+    [router]
+  )
 
   const renderProductCategory = useMemo(() => {
     return productCategories?.map((data, idx) => (
@@ -37,6 +50,7 @@ const Tickets = ({appData, productCategories}: PageProps) => {
       </Col>
     ))
   }, [loading, productCategories])
+
   return (
     <>
       <MetaCustomHead
@@ -60,6 +74,23 @@ const Tickets = ({appData, productCategories}: PageProps) => {
                 </h1>
               </Col>
             </Row>
+            <Row className='ticket-tabs-container justify-content-start pb-5'>
+              {ticketTabs
+                .filter((tab) => tab.isShown)
+                .map((tab, i) => (
+                  <Col key={i} lg={2} md={3} sm={3} xs={2} xl={2}>
+                    <Button
+                      size='sm'
+                      onClick={() => handleSelectTab(tab)}
+                      className={`ticket-btn py-2 ${activeTab === tab.code ? 'active' : ''}`}
+                    >
+                      <h5 className={`${monumentExtendedRegular.className} pt-2 ticket-text`}>
+                        {tab.name}
+                      </h5>
+                    </Button>
+                  </Col>
+                ))}
+            </Row>
             <Row>
               <Col>
                 <Container fluid='xl' className='px-0'>
@@ -75,3 +106,26 @@ const Tickets = ({appData, productCategories}: PageProps) => {
 }
 
 export default Tickets
+
+const ticketTabs = [
+  {
+    code: 'TICKETS',
+    name: 'TICKETS',
+    isShown: true,
+    isLink: false,
+  },
+  {
+    code: 'WORKSHOP',
+    name: 'WORKSHOP',
+    isShown: true,
+    isLink: true,
+    link: '/workshops?q=true',
+  },
+  {
+    code: 'OSEVENTS',
+    name: 'OFF-SUMMIT EVENTS',
+    isShown: false,
+    isLink: true,
+    link: '/off-summit-events?q=true',
+  },
+]

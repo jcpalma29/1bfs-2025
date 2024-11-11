@@ -19,6 +19,7 @@ interface PageProps {
   productCategories?: ProductCategoryModel[]
   filteredProducts?: ProductModel[]
   selectedDate?: string
+  fromTicketPage?: boolean
 }
 
 let productCategoryData: ProductCategoryModel[]
@@ -26,10 +27,11 @@ let productCategoryData: ProductCategoryModel[]
 export const getServerSideProps = async (context: any) => {
   try {
     const appData = await DefaulLayoutData()
-    const {date} = context.query
+    const {date, q} = context.query
+    const fromTicketPage = q === 'true'
     if (moment(date).isValid()) {
       productCategoryData = await GetProductsGroupByCategory({
-        filters: {refCodes: WORKSHOP_REF_CODES, day: date},
+        filters: {refCodes: WORKSHOP_REF_CODES, day: date, excludeFree: fromTicketPage},
       })
       return {
         props: {
@@ -41,20 +43,21 @@ export const getServerSideProps = async (context: any) => {
             ['asc', 'desc', 'asc']
           ),
           selectedDate: date,
+          fromTicketPage
         },
       }
     }
-    return {props: {appData, productCategories: [], selectedDate: null, filteredProducts: []}}
+    return {props: {appData, productCategories: [], selectedDate: null, filteredProducts: [], fromTicketPage}}
   } catch (er) {
     return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null}}
   }
 }
 
-const ProductsPage = ({productCategories, filteredProducts, selectedDate, appData}: PageProps) => {
+const ProductsPage = ({productCategories, filteredProducts, selectedDate, appData, fromTicketPage}: PageProps) => {
   const router = useRouter()
   const [loading, setLoading] = useState<boolean>(false)
-
   const [dateRange, setDateRange] = useState<string[]>()
+
   useEffect(() => {
     if (productCategories && productCategories?.length > 0) {
       const category = productCategories[0]
@@ -101,11 +104,16 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
 
   const handleDateSelection = useCallback(
     (index: number) => {
-      const date = moment(dateRange?.[index]).format('YYYY-MM-DD')
-      router.replace(`/workshops/${date}`)
+      const date = moment(dateRange?.[index]).format('YYYY-MM-DD');
+      const route = `/workshops/${date}`;
+      
+      const finalRoute = fromTicketPage ? `${route}?q=true` : route;
+      
+      router.replace(finalRoute);
     },
-    [dateRange, router]
+    [dateRange, router, fromTicketPage]
   )
+
   const bookNow = useCallback(
     (_product: ProductModel) => {
       setLoading(true)
@@ -135,10 +143,10 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
               </Col>
             </Row>
             <Row>
-              <Container fluid className='mt-4 g-0 flex-grow-1'>
+              <Container fluid className='mt-1 g-0 flex-grow-1'>
                 <Row>
                   <Col className='d-flex  flex-grow-1'>
-                    <Container style={{minHeight: '68vh'}} fluid className='px-0 bg-white '>
+                    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0' : 'px-0 bg-white'}>
                       <Row>
                         <Col className=''>
                           {productCategories &&
@@ -155,6 +163,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
                                     dateRange={dateRange}
                                     bookNow={bookNow}
                                     type='workshops'
+                                    fromTicketPage={fromTicketPage}
                                   />
                                 </div>
                               )
