@@ -73,7 +73,7 @@ const DateTabs = ({
             </Col>
           </Row>
 
-          <Row className='ticket-tabs-container justify-content-start pb-3'>
+          <Row className='ticket-tabs-container ws-container justify-content-start pb-3'>
             {workshopTabs
               .filter((tab) => tab.isShown)
               .map((tab, i) => (

@@ -21,6 +21,7 @@
 
   .ticket-tabs-container {
     gap: 3px; 
+    margin-left: -15px !important
   }
   
   @media (max-width: 1399px) {
@@ -98,6 +99,13 @@
   @media (min-width: 1400px) {
     .ticket-tabs-container {
         gap: 3px; 
+    margin-left: -11px !important
+
+    }
+    .ws-container {
+        gap: 3px; 
+    margin-left: -15px !important
+
     }
   }
   
