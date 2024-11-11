@@ -25,10 +25,12 @@ const SeekingSection = () => {
     return CARDS_DATA.map((item, index) => {
       return (
         <Col sm={4} md={6} lg={6} xl={4} xs={12} className='mb-3' key={`${item.title}-${index}`}>
-          <div className='shadow p-4' style={{borderRadius: '20px', background: '#1c24407d'}}>
+          <div className='shadow p-4' style={{borderRadius: '20px'}}>
             <div className='mb-5'>
               <h4
-                className={`${robotoCondensedBold.className} economy-gradient-txt text-center mb-3`}
+                className={`${robotoCondensedBold.className} text-center mb-3 ${
+                  index === 0 ? 'economy-gradient-head' : 'economy-gradient-txt'
+                }`}
               >
                 {item.title}
               </h4>
@@ -57,7 +59,7 @@ const SeekingSection = () => {
   }, [])
 
   return (
-    <Container fluid className='px-0 bg-track-color'>
+    <Container fluid className='px-0 bg-white'>
       <Row>
         <Col>
           <Container className='p-4 my-5' fluid='xl'>
@@ -72,7 +74,7 @@ const SeekingSection = () => {
             </Row>
             <Row className='text-center mb-xl-5 mb-3'>
               <Col>
-                <h1 className={`${monumentExtendedRegular.className} text-white mb-4`}>
+                <h1 className={`${monumentExtendedRegular.className} text-black mb-4`}>
                   WE WANT TO SEE IT!
                 </h1>
               </Col>
@@ -83,7 +85,7 @@ const SeekingSection = () => {
                   style={{color: '#a3a8af'}}
                   className={`${monumentExtendedRegular.className} mb-5`}
                 >
-                  WE'RE SEEKING CONTENT CREATORS WHO:
+                  {`WE'RE SEEKING CONTENT CREATORS WHO:`}
                 </h3>
               </Col>
             </Row>

@@ -1,16 +1,26 @@
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import {Col, Container, Row} from 'react-bootstrap'
+import JorneyScrollingSection from './JorneyScrollingSection'
+import UnlockCardSection from './UnlockCardSection'
+import FaqSection from './Faq'
 
 const JourneySection = () => {
   return (
-    <Container fluid className='px-0 journey-bg-technology'>
+    <Container
+      data-spy='scroll'
+      data-target='#list-example'
+      data-offset='50'
+      fluid
+      className='px-0 journey-bg-technology'
+      id='leave-scroll-area'
+    >
       <Row>
         <Col>
           <Container className='p-4 my-5'>
             <Row className='text-center'>
               <Col>
                 <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
-                  YOUR JOURNET TO THE
+                  YOUR JOURNEY TO THE
                 </h3>
               </Col>
             </Row>
@@ -21,13 +31,13 @@ const JourneySection = () => {
                 </h3>
               </Col>
             </Row>
-            <Row>
+            <Row className='d-sm-none d-md-none d-lg-none d-xl-block d-none'>
               <Col className='px-0'>
                 <Container className='border-dsh'>
                   <Row>
                     <Col>
-                      <div className='d-flex p-5'>
-                        <div className=''>
+                      <div className='d-flex py-5'>
+                        <div className='px-5'>
                           <div className='text-center'>
                             <h3
                               className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
@@ -39,8 +49,8 @@ const JourneySection = () => {
                             style={{color: '#a3a8af'}}
                             className={`${robotoCondensed.className}`}
                           >
-                            Content creators to be chosen for their impactful 'Content for Good'
-                            project
+                            {`Content creators to be chosen for their impactful 'Content for Good'
+                            project`}
                           </span>
                         </div>
                         <div className='align-content-center'>
@@ -49,28 +59,68 @@ const JourneySection = () => {
                       </div>
                     </Col>
                     <Col>
-                      <span
-                        style={{color: '#a3a8af'}}
-                        className={`${robotoCondensed.className} text-center`}
-                      >
-                        Highest-voted projects will be announce online, gaining recognition on a
-                        global scale
-                      </span>
+                      <div className='d-flex py-5'>
+                        <div className='px-5'>
+                          <div className='text-center'>
+                            <h3
+                              className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
+                            >
+                              5
+                            </h3>
+                          </div>
+                          <span
+                            style={{color: '#a3a8af'}}
+                            className={`${robotoCondensed.className} text-center`}
+                          >
+                            Highest-voted projects will be announce online, gaining recognition on a
+                            global scale
+                          </span>
+                        </div>
+                        <div className='align-content-center'>
+                          <h1 className='text-white'>&#8594;</h1>
+                        </div>
+                      </div>
                     </Col>
                     <Col>
-                      <span
-                        style={{color: '#a3a8af'}}
-                        className={`${robotoCondensed.className} text-center`}
-                      >
-                        The judges will select the ultimate winner to be celebrated at the 1Billion
-                        Followers Summit.
-                      </span>
+                      <div className='d-flex py-5'>
+                        <div className='px-5'>
+                          <div className='text-center'>
+                            <h3
+                              className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
+                            >
+                              1
+                            </h3>
+                          </div>
+                          <span
+                            style={{color: '#a3a8af'}}
+                            className={`${robotoCondensed.className} text-center`}
+                          >
+                            The judges will select the ultimate winner to be celebrated at the
+                            1Billion Followers Summit.
+                          </span>
+                        </div>
+                      </div>
                     </Col>
                   </Row>
                 </Container>
               </Col>
             </Row>
           </Container>
+        </Col>
+      </Row>
+      <Row>
+        <Col>
+          <JorneyScrollingSection />
+        </Col>
+      </Row>
+      <Row>
+        <Col>
+          <UnlockCardSection />
+        </Col>
+      </Row>
+      <Row>
+        <Col>
+          <FaqSection />
         </Col>
       </Row>
     </Container>

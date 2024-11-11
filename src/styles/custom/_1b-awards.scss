@@ -12,6 +12,12 @@
   //   display: inline-block;
 }
 
+.economy-gradient-head {
+  background: linear-gradient(to right, #4fbe8d 60%, #246fe6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .journey-heading {
   background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
   -webkit-background-clip: text;
@@ -20,7 +26,7 @@
 }
 
 .journey-bg-technology {
-  background: linear-gradient(to right, #02301c 10%, #00232f 100%);
+  background: #011e28;
 }
 
 .bg-slider {
@@ -44,4 +50,27 @@
   border-color: #7d7f82;
   border-width: 1px;
   border-radius: 10px;
+}
+
+.journey-bg-green {
+  background: #1b2e27;
+}
+
+.journey-bg-blue {
+  background: #00163b;
+}
+
+.list-group-item-action:active {
+  color: blue !important;
+  background-color: blue !important;
+}
+
+.list-group-item-action:hover,
+.list-group-item-action:focus {
+  background-color: red !important;
+}
+
+.active-scroll-spy {
+  background-color: yellowgreen;
+  border-radius: 15px;
 }
