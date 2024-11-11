@@ -26,6 +26,7 @@ export const getServerSideProps = async () => {
 }
 
 export default function Awards({appData}: PageProps) {
+  const BTN_TEXT: string = 'SUBMIT NOMINATION NOW'
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
   }, [])
@@ -59,8 +60,8 @@ export default function Awards({appData}: PageProps) {
                   target='_blank'
                   className={monumentExtendedRegular.className}
                 >
-                  <Button className='pitches-ticket-button border-0 text-white' size='lg'>
-                    SUMIT NOMINATION NOW
+                  <Button className='pitches-ticket-button border-0 text-white fs-16px' size='lg'>
+                    {BTN_TEXT}
                   </Button>
                 </Link>
               </Col>
@@ -70,7 +71,7 @@ export default function Awards({appData}: PageProps) {
         <PrestigiousSection />
         <SeekingSection />
         {/* <JourneySection /> */}
-        <FloatingButton />
+        <FloatingButton btnText={BTN_TEXT} />
       </Layout>
     </>
   )
