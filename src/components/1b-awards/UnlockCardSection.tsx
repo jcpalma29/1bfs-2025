@@ -1,3 +1,4 @@
+import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular} from '@/utils/Fonts'
 import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
@@ -37,7 +38,7 @@ const UnlockCardSection = () => {
                       maxWidth: '100%',
                       height: 'auto%',
                     }}
-                    src={`/static/images/1b-awards/unlock-image1.png`}
+                    src={`${PUBLIC_FILE_URL}/unlock-image1.png`}
                     height={500}
                     width={500}
                     className='img-fluid'
@@ -74,7 +75,7 @@ const UnlockCardSection = () => {
                           // objectFit: 'cover',
                           // objectPosition: '0% 85%',
                         }}
-                        src={`/static/images/1b-awards/unlock-image3.png`}
+                        src={`${PUBLIC_FILE_URL}/unlock-image3.png`}
                         height={500}
                         width={500}
                         className='img-fluid'
@@ -108,7 +109,7 @@ const UnlockCardSection = () => {
                           borderRadius: '15px',
                           height: '100%',
                         }}
-                        src={`/static/images/1b-awards/unlock-image2.png`}
+                        src={`${PUBLIC_FILE_URL}/unlock-image2.png`}
                         height={500}
                         width={500}
                         className='img-fluid'
@@ -131,7 +132,7 @@ const UnlockCardSection = () => {
                           borderRadius: '15px',
                           height: '100%',
                         }}
-                        src={`/static/images/1b-awards/unlock-image4.png`}
+                        src={`${PUBLIC_FILE_URL}/unlock-image4.png`}
                         height={500}
                         width={500}
                         className='img-fluid'

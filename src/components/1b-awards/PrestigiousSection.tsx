@@ -1,3 +1,4 @@
+import {PUBLIC_FILE_URL} from '@/config/env'
 import {DefaulLayoutDataProps} from '@/data'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Image from 'next/image'
@@ -64,7 +65,7 @@ const PrestigiousSection = ({appData}: PageProps) => {
                         objectFit: 'cover',
                         borderRadius: '70px',
                       }}
-                      src={`/static/images/1b-awards/capsule-img1.png`}
+                      src={`${PUBLIC_FILE_URL}/capsule-img1.png`}
                       height={500}
                       width={500}
                       className='img-fluid card-img-top'
@@ -80,7 +81,7 @@ const PrestigiousSection = ({appData}: PageProps) => {
                         objectFit: 'cover',
                         borderRadius: '70px',
                       }}
-                      src={`/static/images/1b-awards/capsule-img2.png`}
+                      src={`${PUBLIC_FILE_URL}/capsule-img2.png`}
                       height={500}
                       width={500}
                       className='img-fluid card-img-top mb-3'
@@ -94,7 +95,7 @@ const PrestigiousSection = ({appData}: PageProps) => {
                         objectFit: 'cover',
                         borderRadius: '70px',
                       }}
-                      src={`/static/images/1b-awards/capsule-img3.png`}
+                      src={`${PUBLIC_FILE_URL}/capsule-img3.png`}
                       height={500}
                       width={500}
                       className='img-fluid card-img-top'
@@ -111,7 +112,7 @@ const PrestigiousSection = ({appData}: PageProps) => {
                         borderRadius: '70px',
                         objectPosition: '40%',
                       }}
-                      src={`/static/images/1b-awards/capsule-img4.png`}
+                      src={`${PUBLIC_FILE_URL}/capsule-img4.png`}
                       height={500}
                       width={500}
                       className='img-fluid card-img-top mb-3'
@@ -126,7 +127,7 @@ const PrestigiousSection = ({appData}: PageProps) => {
                         borderRadius: '70px',
                         objectPosition: '43%',
                       }}
-                      src={`/static/images/1b-awards/capsule-img5.png`}
+                      src={`${PUBLIC_FILE_URL}/capsule-img5.png`}
                       height={500}
                       width={500}
                       className='img-fluid card-img-top'
@@ -143,7 +144,7 @@ const PrestigiousSection = ({appData}: PageProps) => {
                         borderRadius: '70px',
                         objectPosition: '50%',
                       }}
-                      src={`/static/images/1b-awards/capsule-img6.png`}
+                      src={`${PUBLIC_FILE_URL}/capsule-img6.png`}
                       height={500}
                       width={500}
                       className='img-fluid card-img-top mb-3'
@@ -158,7 +159,7 @@ const PrestigiousSection = ({appData}: PageProps) => {
                         borderRadius: '70px',
                         objectPosition: '45%',
                       }}
-                      src={`/static/images/1b-awards/capsule-img7.png`}
+                      src={`${PUBLIC_FILE_URL}/capsule-img7.png`}
                       height={500}
                       width={500}
                       className='img-fluid card-img-top'
