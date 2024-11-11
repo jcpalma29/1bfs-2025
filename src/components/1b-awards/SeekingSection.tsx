@@ -29,9 +29,7 @@ const SeekingSection = () => {
           <div className='seeking-cards border p-4' style={{borderRadius: '20px'}}>
             <div>
               <h4
-                className={`${robotoCondensedBold.className} text-center mb-0 mh-60px ${
-                  index === 0 ? 'economy-gradient-head' : 'economy-gradient-txt'
-                }`}
+                className={`${robotoCondensedBold.className} text-center mb-0 mh-60px economy-gradient-txt`}
               >
                 {item.title}
               </h4>

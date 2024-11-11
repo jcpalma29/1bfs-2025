@@ -7,8 +7,9 @@ import {Spinner} from 'react-bootstrap'
 
 interface Props {
   url?: string
+  btnText?: string
 }
-const FloatingButton = ({url}: Props) => {
+const FloatingButton = ({url, btnText}: Props) => {
   const [showButton, setShowButton] = useState(false)
   const [loading, setIsLoading] = useState<boolean>(false)
   useEffect(() => {
@@ -38,7 +39,7 @@ const FloatingButton = ({url}: Props) => {
         }}
       >
         {loading && <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />}
-        BOOK YOUR TICKET
+        {btnText || `BOOK YOUR TICKET`}
       </Button>
     </Link>
   ) : null
