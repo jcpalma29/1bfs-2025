@@ -12,6 +12,14 @@
   //   display: inline-block;
 }
 
+.unlock-gradient-txt {
+  background: linear-gradient(to right, #4fbe8d 60%, #4fbe8d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: larger;
+  //   display: inline-block;
+}
+
 .economy-gradient-head {
   background: linear-gradient(to right, #4fbe8d 60%, #246fe6 100%);
   -webkit-background-clip: text;
@@ -73,4 +81,8 @@
 .active-scroll-spy {
   background-color: yellowgreen;
   border-radius: 15px;
+}
+
+.image-scale {
+  // transform: scale(8);
 }

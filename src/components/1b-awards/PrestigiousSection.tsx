@@ -14,7 +14,11 @@ const PrestigiousSection = ({appData}: PageProps) => {
         <Col style={{zIndex: '9', marginTop: '-20px'}}>
           <div className='bg-slider text-black pt-2 h-30'>
             <Marquee autoFill={true} speed={70}>
-              <h5> * 1B AWARDS * STORYTELLING * INOVATION * IMPACTFUL CONTENT </h5>
+              <h5>
+                {' '}
+                &#10023; 1B AWARDS &#10023; STORYTELLING &#10023; INOVATION &#10023; IMPACTFUL
+                CONTENT&#160;
+              </h5>
             </Marquee>
           </div>
 
