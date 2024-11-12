@@ -73,6 +73,9 @@
   background: linear-gradient(100deg, #2b1b3460 0.38%, #2b1b3490 98.77%);
 }
 
+.unlock-unlimited {
+  background-color: #0e1f29;
+}
 .nomination-img {
   width: 250px;
   height: 250px;
@@ -90,6 +93,30 @@
     #76349a 80.92%
   );
   transform: skewY(-1deg);
+}
+
+.unlock-img {
+  background-position: center;
+}
+.unlock-backdrop {
+  background: linear-gradient(180deg, #00000010 50%, #00000080 80%);
+}
+.unlock-long {
+  min-height: 200px;
+}
+.unlock-wide {
+  min-height: 200px;
+}
+.unlock-short {
+  min-height: 300px;
+}
+
+@media (max-width: 767px) {
+  .unlock-long,
+  .unlock-wide,
+  .unlock-short {
+    min-height: 200px;
+  }
 }
 @media (max-width: 700px) {
   .cs-pad-60 {
@@ -361,9 +388,9 @@
   background: linear-gradient(
     270.72deg,
     rgba(0, 0, 0, 0) 10.52%,
-    rgba(57, 59, 134, 0.8) 29.88%,
-    #393b86 46.65%,
-    #2a5196 75.17%,
+    rgba(57, 59, 134, 0.8) 30.88%,
+    hsla(238, 40%, 37%, 0.98) 46.65%,
+    #2a5196 65.17%,
     #1276b1 94.15%,
     #19909b 123.34%
   );

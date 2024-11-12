@@ -34,7 +34,7 @@ const JourneySection = ({faq}: JourneySectionProps) => {
                 </h1>
               </Col>
             </Row>
-            <Row className='text-center mb-xl-5'>
+            <Row className='text-center'>
               <Col>
                 <h1 className={`${monumentExtendedRegular.className} mb-4 journey-heading`}>
                   1 BILLION AWARDS
@@ -104,7 +104,7 @@ const JourneySection = ({faq}: JourneySectionProps) => {
         </Col>
       </Row>
       <Row>
-        <Col className=''>
+        <Col>
           <JorneyScrollingSection />
         </Col>
       </Row>

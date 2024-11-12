@@ -3,7 +3,6 @@ import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Link from 'next/link'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
@@ -64,7 +63,7 @@ export default function Awards({appData, faq}: PageProps) {
                   target='_blank'
                   className={monumentExtendedRegular.className}
                 >
-                  <Button className='pitches-ticket-button border-0 text-white fs-16px' size='lg'>
+                  <Button className='pitches-ticket-button border-0 text-white fs-14px' size='lg'>
                     {BTN_TEXT}
                   </Button>
                 </Link>
@@ -75,7 +74,6 @@ export default function Awards({appData, faq}: PageProps) {
         <PrestigiousSection />
         <SeekingSection />
         <JourneySection faq={faq} />
-        <FloatingButton btnText={BTN_TEXT} url={'https://1bfs.typeform.com/to/rblNM6cC'} />
       </Layout>
     </>
   )

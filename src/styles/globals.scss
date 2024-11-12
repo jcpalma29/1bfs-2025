@@ -442,9 +442,18 @@ video {
     object-position: 60% top;
   }
 }
+@media (max-width: 390px) {
+  .btn-booking {
+    font-size: 14px !important;
+  }
+}
 
 .floating-btn-placement {
   margin-bottom: 100px;
+}
+
+.accordion-button:focus {
+  box-shadow: none !important;
 }
 
 @import '../../node_modules/bootstrap/scss/bootstrap.scss';
