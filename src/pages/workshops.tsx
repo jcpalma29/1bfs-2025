@@ -29,6 +29,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       filters: {
         refCodes: WORKSHOP_REF_CODES,
         excludeFree: fromTicketPage,
+        isFree: !fromTicketPage,
       },
     })
 
@@ -80,17 +81,17 @@ const WorkshopPage = ({appData, productCategories, fromTicketPage}: PageProps) =
               </Col>
             </Row>
             <Row>
-                <Container fluid className='mt-4 g-0 flex-grow-1'>
-                  <Row>
-                    <Col className='d-flex flex-grow-1'>
-                      <ProductCategory
-                        productCategories={productCategories}
-                        refCodes={WORKSHOP_REF_CODES}
-                        fromTicketPage={fromTicketPage}
-                      />
-                    </Col>
-                  </Row>
-                </Container>
+              <Container fluid className='mt-4 g-0 flex-grow-1'>
+                <Row>
+                  <Col className='d-flex flex-grow-1'>
+                    <ProductCategory
+                      productCategories={productCategories}
+                      refCodes={WORKSHOP_REF_CODES}
+                      fromTicketPage={fromTicketPage}
+                    />
+                  </Col>
+                </Row>
+              </Container>
             </Row>
           </Container>
         </Layout>

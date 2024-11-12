@@ -44,7 +44,7 @@ export default function Awards({appData, faq}: PageProps) {
       />
       <Layout appData={appData}>
         <ContainerWrapper height='60vh' src={'bg-1m-dollar.jpg'}>
-          <Container className='mb-5'>
+          <Container fluid='xl' className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
                 <h1
