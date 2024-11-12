@@ -1,7 +1,12 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {FaqModel} from '@/data/types/Faq'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
-import {montserrat, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
+import {
+  montserrat,
+  monumentExtendedRegular,
+  robotoCondensed,
+  robotoCondensedBold,
+} from '@/utils/Fonts'
 import Link from 'next/link'
 import {useMemo} from 'react'
 import {Accordion, Button, Col, Container, Row} from 'react-bootstrap'
@@ -87,7 +92,11 @@ const FaqSection = ({faq}: FaqSectionProps) => {
                     <h3 className={`${robotoCondensed.className} text-white mb-4`}>
                       GET GLOBAL RECOGNIZATION
                     </h3>
-                    <Link href={'https://1bfs.typeform.com/to/rblNM6cC'} target='_blank'>
+                    <Link
+                      href={'https://1bfs.typeform.com/to/rblNM6cC'}
+                      target='_blank'
+                      className={`${robotoCondensedBold.className} inclusive-blink`}
+                    >
                       <Button
                         type='button'
                         onClick={() => {}}
@@ -96,7 +105,7 @@ const FaqSection = ({faq}: FaqSectionProps) => {
                           borderRadius: '25px',
                           border: 'none',
                         }}
-                        className={`${monumentExtendedRegular.className} text-white px-4 my-auto h-50px`}
+                        className={`text-white px-4 my-auto h-50px`}
                       >
                         SUBMIT NOMINATION NOW
                       </Button>
