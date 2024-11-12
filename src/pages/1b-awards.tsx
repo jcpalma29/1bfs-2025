@@ -75,8 +75,7 @@ export default function Awards({appData, faq}: PageProps) {
         <PrestigiousSection />
         <SeekingSection />
         <JourneySection faq={faq} />
-        <FloatingButton />
-        <FloatingButton btnText={BTN_TEXT} />
+        <FloatingButton btnText={BTN_TEXT} url={'https://1bfs.typeform.com/to/rblNM6cC'} />
       </Layout>
     </>
   )

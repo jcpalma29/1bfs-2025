@@ -17,173 +17,86 @@ const JourneySection = ({faq}: JourneySectionProps) => {
       data-target='#list-example'
       data-offset='50'
       fluid
-      className='px-0 bg-awards-color'
+      className='px-0 pt-5 bg-awards-color'
       id='leave-scroll-area'
       style={{
-        backgroundImage: `url(${PUBLIC_FILE_URL}/prestigious-bg.png?duotone=06141E,06141E&duotone-alpha=60)`,
+        backgroundImage: `url(${PUBLIC_FILE_URL}/prestigious-bg.png)`,
         backgroundRepeat: 'repeat',
       }}
     >
       <Row>
         <Col>
-          <Container className='p-4 my-5'>
+          <Container fluid='xl' className='p-4'>
             <Row className='text-center'>
               <Col>
-                <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
+                <h1 className={`${monumentExtendedRegular.className} text-white my-4`}>
                   YOUR JOURNEY TO THE
-                </h3>
+                </h1>
               </Col>
             </Row>
-            <Row className='text-center mb-xl-5 mb-3'>
+            <Row className='text-center mb-xl-5'>
               <Col>
-                <h3 className={`${monumentExtendedRegular.className} mb-2 journey-heading`}>
+                <h1 className={`${monumentExtendedRegular.className} mb-4 journey-heading`}>
                   1 BILLION AWARDS
-                </h3>
+                </h1>
               </Col>
             </Row>
-            <Row className='d-sm-none d-md-none d-lg-none d-xl-block d-none'>
-              <Col className='px-0'>
-                <Container className='border-dsh h-100 px-0'>
-                  <div className='d-flex'>
-                    <div className='py-5'>
-                      <div className='px-5'>
-                        <div className='d-flex justify-content-center'>
-                          <div className='mb-3 me-2'>
-                            <KTSVG path='/static/icons/step-1.svg' />
-                          </div>
-                          <h3
-                            className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
-                          >
-                            10
-                          </h3>
-                        </div>
-                        <span style={{color: '#a3a8af'}} className={`${robotoCondensed.className}`}>
-                          {`Content creators to be chosen for their impactful 'Content for Good'
-                            project`}
-                        </span>
+            <Row>
+              <Col>
+                <Container fluid className='border-dsh p-5 p-md-5 p-sm-3 my-5'>
+                  <Row>
+                    <Col xs={12} sm={3}>
+                      <div className='d-flex align-content-center justify-content-center mb-3'>
+                        <KTSVG path='/static/icons/step-1.svg' className='me-3' />
+                        <h1 className={`${monumentExtendedRegular.className} mb-0 journey-heading`}>
+                          10
+                        </h1>
                       </div>
-                    </div>
-                    <div className='py-5 align-content-center'>
-                      <h1 className='text-white'>&#8594;</h1>
-                    </div>
-                    <div className='d-flex py-5'>
-                      <div className='px-5'>
-                        <div className='d-flex justify-content-center'>
-                          <div className='mb-3 me-2'>
-                            <KTSVG path='/static/icons/step-2.svg' />
-                          </div>
-                          <h3
-                            className={`${monumentExtendedRegular.className} mb-0 journey-heading`}
-                          >
-                            5
-                          </h3>
-                        </div>
-                        <span
-                          style={{color: '#a3a8af'}}
-                          className={`${robotoCondensed.className} text-center`}
-                        >
-                          Highest-voted projects will be announce online, gaining recognition on a
-                          global scale
-                        </span>
-                      </div>
-                    </div>
-                    <div className='py-5 align-content-center'>
-                      <h1 className='text-white'>&#8594;</h1>
-                    </div>
-                    <div className='d-flex py-5'>
-                      <div className='px-5'>
-                        <div className='d-flex justify-content-center'>
-                          <div className='mb-3 me-2'>
-                            <KTSVG path='/static/icons/step-3.svg' />
-                          </div>
-                          <h3
-                            className={`${monumentExtendedRegular.className} mb-0 journey-heading`}
-                          >
-                            1
-                          </h3>
-                        </div>
-                        <span
-                          style={{color: '#a3a8af'}}
-                          className={`${robotoCondensed.className} text-center`}
-                        >
-                          The judges will select the ultimate winner to be celebrated at the
-                          1Billion Followers Summit.
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  {/* <Row className=''>
-                    <Col className='' style={{width: '30%'}}>
-                      <div className='py-5'>
-                        <div className='px-5'>
-                          <div className='text-center'>
-                            <h3
-                              className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
-                            >
-                              10
-                            </h3>
-                          </div>
-                          <span
-                            style={{color: '#a3a8af'}}
-                            className={`${robotoCondensed.className}`}
-                          >
-                            {`Content creators to be chosen for their impactful 'Content for Good'
-                            project`}
-                          </span>
-                        </div>
-                      </div>
+                      <span className={`${robotoCondensed.className} text-color-gray`}>
+                        {`Content creators to be chosen for their impactful 'Content for Good' project`}
+                      </span>
                     </Col>
-                    <Col>
-                      <div className='d-flex justify-content-center align-items-center h-100'>
-                        <h1 className='text-white'>&#8594;</h1>
-                      </div>
+                    <Col className='align-content-center'>
+                      <h1 className='text-white text-center mb-0 py-5 d-none d-sm-block'>
+                        &#8594;
+                      </h1>
+                      <h1 className='text-white text-center mb-0 py-5 d-block d-sm-none fs-h-45px'>
+                        &#8681;
+                      </h1>
                     </Col>
-                    <Col>
-                      <div className='d-flex py-5'>
-                        <div className='px-5'>
-                          <div className='text-center'>
-                            <h3
-                              className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
-                            >
-                              5
-                            </h3>
-                          </div>
-                          <span
-                            style={{color: '#a3a8af'}}
-                            className={`${robotoCondensed.className} text-center`}
-                          >
-                            Highest-voted projects will be announce online, gaining recognition on a
-                            global scale
-                          </span>
-                        </div>
+                    <Col xs={12} sm={3}>
+                      <div className='d-flex align-content-center justify-content-center mb-3'>
+                        <KTSVG path='/static/icons/step-2.svg' className='me-3' />
+                        <h1 className={`${monumentExtendedRegular.className} mb-0 journey-heading`}>
+                          5
+                        </h1>
                       </div>
+                      <span className={`${robotoCondensed.className} text-color-gray`}>
+                        Highest-voted projects will be announce online, gaining recognition on a
+                        global scale
+                      </span>
                     </Col>
-                    <Col>
-                      <div className='d-flex justify-content-center align-items-center h-100'>
-                        <h1 className='text-white'>&#8594;</h1>
+                    <Col className='align-content-center'>
+                      <h1 className='text-white text-center mb-0 py-5 d-none d-sm-block'>
+                        &#8594;
+                      </h1>
+                      <h1 className='text-white text-center mb-0 py-5 d-block d-sm-none fs-h-45px'>
+                        &#8681;
+                      </h1>
+                    </Col>
+                    <Col xs={12} sm={3}>
+                      <div className='d-flex align-content-center justify-content-center mb-3'>
+                        <KTSVG path='/static/icons/step-3.svg' className='me-3' />
+                        <h1 className={`${monumentExtendedRegular.className} mb-0 journey-heading`}>
+                          1
+                        </h1>
                       </div>
+                      <span className={`${robotoCondensed.className} text-color-gray`}>
+                        The judges will select the ultimate winner to be celebrated at the 1Billion
+                        Followers Summit.
+                      </span>
                     </Col>
-                    <Col>
-                      <div className='d-flex py-5'>
-                        <div className='px-5'>
-                          <div className='text-center'>
-                            <h3
-                              className={`${monumentExtendedRegular.className} mb-2 journey-heading`}
-                            >
-                              1
-                            </h3>
-                          </div>
-                          <span
-                            style={{color: '#a3a8af'}}
-                            className={`${robotoCondensed.className} text-center`}
-                          >
-                            The judges will select the ultimate winner to be celebrated at the
-                            1Billion Followers Summit.
-                          </span>
-                        </div>
-                      </div>
-                    </Col>
-                  </Row> */}
+                  </Row>
                 </Container>
               </Col>
             </Row>
