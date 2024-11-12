@@ -109,15 +109,70 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
         const refCodes = product.refCodes && product.refCodes.split(',')
         if (refCodes) {
           if (refCodes.length) {
-            if (product && product.price && refCodes.some((x) => refCodeNotIncluded.includes(x))) {
-              const productQTY = cartItems.find((item) => item.code === product.code)?.qty
-              if (productQTY) vipTotalAmount += +product.price * productQTY
+            if (voucher?.template) {
+              if (voucher.consumed >= voucher.maximumAllowedUsage || 0) {
+                if (product && product.price) {
+                  const productQTY = cartItems.find((item) => item.code === product.code)?.qty
+                  if (productQTY) vipTotalAmount += product.price * productQTY
+                  continue
+                }
+              }
+              const templateRefCodes = voucher.template.refCodes.split(',')
+
+              if (templateRefCodes.length) {
+                if (refCodes.some((t) => templateRefCodes.includes(t))) {
+                  continue
+                }
+              } else {
+                if (refCodes.some((t) => t === voucher?.template?.refCodes)) {
+                  continue
+                }
+              }
             }
-          } else {
-            if (product && product.price && refCodeNotIncluded.includes(product.refCodes)) {
+
+            if (
+              product &&
+              product.price &&
+              (refCodes.some((x) => refCodeNotIncluded.includes(x)) || voucher.template)
+            ) {
               const productQTY = cartItems.find((item) => item.code === product.code)?.qty
               if (productQTY) vipTotalAmount += product.price * productQTY
             }
+          } else {
+            if (voucher?.template) {
+              if (voucher.consumed >= voucher.maximumAllowedUsage || 0) {
+                if (product && product.price) {
+                  const productQTY = cartItems.find((item) => item.code === product.code)?.qty
+                  if (productQTY) vipTotalAmount += product.price * productQTY
+                  continue
+                }
+              }
+
+              const templateRefCodes = voucher.template.refCodes.split(',')
+              if (templateRefCodes.length) {
+                if (templateRefCodes.includes(product.refCodes)) {
+                  continue
+                }
+              } else {
+                if (product.refCodes === voucher?.template?.refCodes) {
+                  continue
+                }
+              }
+            }
+
+            if (
+              product &&
+              product.price &&
+              (refCodes.some((x) => refCodeNotIncluded.includes(x)) || voucher.template)
+            ) {
+              const productQTY = cartItems.find((item) => item.code === product.code)?.qty
+              if (productQTY) vipTotalAmount += product.price * productQTY
+            }
+          }
+        } else {
+          if (product && product.price && voucher.template) {
+            const productQTY = cartItems.find((item) => item.code === product.code)?.qty
+            if (productQTY) vipTotalAmount += product.price * productQTY
           }
         }
       }
@@ -130,28 +185,14 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
       const totalDiff = total - vipTotalAmount
       if (voucher.type === 'percentage' && totalDiff) {
         setDiscountType(voucher.type)
-        setDiscountAmt(voucher.remainingAmount)
-        const discountedPrice = (voucher.remainingAmount / 100) * Number(totalDiff)
+        setDiscountAmt(voucher.amount)
+        const discountedPrice = (voucher.amount / 100) * Number(totalDiff)
         setDiscountedPrice(discountedPrice)
-        setTotalDiscountAmt(voucher.remainingAmount)
+        setTotalDiscountAmt(voucher.amount)
       } else {
         setDiscountedPrice(0)
-        setTotalDiscountAmt(voucher.remainingAmount)
+        setTotalDiscountAmt(voucher.amount)
       }
-      // else if (voucher.type === 'amount' && total) {
-      //   setDiscountType(voucher.type)
-      //   if (voucher.remainingAmount > total) {
-      //     setDiscountAmt(total)
-      //     setTotalDiscountAmt(voucher.remainingAmount)
-      //     setDiscountedPrice(vipTotalAmount)
-      //   } else {
-      //     const discountedPrice = total - Number(voucher.remainingAmount)
-      //     const hasExclude = discountedPrice + vipTotalAmount
-      //     setDiscountedPrice(hasExclude)
-      //     setDiscountAmt(voucher.remainingAmount)
-      //     setTotalDiscountAmt(voucher.remainingAmount)
-      //   }
-      // }
     },
     [productsBooked, cartItems]
   )
