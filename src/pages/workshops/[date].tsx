@@ -31,7 +31,12 @@ export const getServerSideProps = async (context: any) => {
     const fromTicketPage = tab === 'true'
     if (moment(date).isValid()) {
       productCategoryData = await GetProductsGroupByCategory({
-        filters: {refCodes: WORKSHOP_REF_CODES, day: date, excludeFree: fromTicketPage},
+        filters: {
+          refCodes: WORKSHOP_REF_CODES,
+          day: date,
+          excludeFree: fromTicketPage,
+          isFree: !fromTicketPage,
+        },
       })
       return {
         props: {
@@ -43,17 +48,31 @@ export const getServerSideProps = async (context: any) => {
             ['asc', 'desc', 'asc']
           ),
           selectedDate: date,
-          fromTicketPage
+          fromTicketPage,
         },
       }
     }
-    return {props: {appData, productCategories: [], selectedDate: null, filteredProducts: [], fromTicketPage}}
+    return {
+      props: {
+        appData,
+        productCategories: [],
+        selectedDate: null,
+        filteredProducts: [],
+        fromTicketPage,
+      },
+    }
   } catch (er) {
     return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null}}
   }
 }
 
-const ProductsPage = ({productCategories, filteredProducts, selectedDate, appData, fromTicketPage}: PageProps) => {
+const ProductsPage = ({
+  productCategories,
+  filteredProducts,
+  selectedDate,
+  appData,
+  fromTicketPage,
+}: PageProps) => {
   const router = useRouter()
   const [loading, setLoading] = useState<boolean>(false)
   const [dateRange, setDateRange] = useState<string[]>()
@@ -104,12 +123,12 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
 
   const handleDateSelection = useCallback(
     (index: number) => {
-      if(dateRange){ 
+      if (dateRange) {
         setLoading(true)
-        const date = moment(dateRange?.[index]).format('YYYY-MM-DD');
-        const route = `/workshops/${date}`;
-        const finalRoute = fromTicketPage ? `${route}?tab=true` : route;
-        router.replace(finalRoute);
+        const date = moment(dateRange?.[index]).format('YYYY-MM-DD')
+        const route = `/workshops/${date}`
+        const finalRoute = fromTicketPage ? `${route}?tab=true` : route
+        router.replace(finalRoute)
       }
     },
     [dateRange, router, fromTicketPage]
@@ -147,7 +166,11 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
               <Container fluid className='mt-1 g-0 flex-grow-1'>
                 <Row>
                   <Col className='d-flex  flex-grow-1'>
-                    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0 my-5' : 'px-0 pb-5 bg-white'}>
+                    <Container
+                      style={{minHeight: '68vh'}}
+                      fluid
+                      className={fromTicketPage ? 'px-0 my-5' : 'px-0 pb-5 bg-white'}
+                    >
                       <Row>
                         <Col className=''>
                           {productCategories &&
