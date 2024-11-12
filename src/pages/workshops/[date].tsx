@@ -114,7 +114,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
     },
     [dateRange, router, fromTicketPage]
   )
-  
+
   const bookNow = useCallback(
     (_product: ProductModel) => {
       setLoading(true)
@@ -147,7 +147,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
               <Container fluid className='mt-1 g-0 flex-grow-1'>
                 <Row>
                   <Col className='d-flex  flex-grow-1'>
-                    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0 my-5' : 'px-0 bg-white'}>
+                    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0 my-5' : 'px-0 pb-5 bg-white'}>
                       <Row>
                         <Col className=''>
                           {productCategories &&

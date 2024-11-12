@@ -80,7 +80,7 @@ const ProductCategory = ({productCategories, refCodes, fromTicketPage}: SectionP
   )
 
   return (
-    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0 pt-3' : 'px-0 bg-white'}>
+    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0 pt-3 pb-5' : 'px-0 pb-5 bg-white'}>
       <Row>
         <Col className=''>
           {productCategories && productCategories.length > 0 ? (
