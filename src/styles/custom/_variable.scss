@@ -5,6 +5,7 @@ $dark: #333;
 $info: #d6be1e;
 $gray: #989899;
 $danger: #ca4855;
+$white: #ffffff;
 
 // Pagination
 
@@ -69,6 +70,7 @@ $theme-colors: (
 
 :root {
   --linear-1b-45: linear-gradient(45deg, #12f92e, #00d3a4 17.18%, #01a9c5 59.06%, #017fe6);
+  --linear-1b-60: linear-gradient(60deg, #12f92e 7%, #00d3a4 20.18%, #01a9c5 59.06%, #017fe6);
   --linear-1b-90: linear-gradient(90deg, #12f92e, #00d3a4 17.18%, #01a9c5 59.06%, #017fe6);
   --linear-1b-180: linear-gradient(180deg, #12f92e, #00d3a4 17.18%, #01a9c5 59.06%, #017fe6);
   --linear-1b-130: linear-gradient(130deg, #12f92e 7%, #00d3a4 20.18%, #01a9c5 59.06%, #017fe6);

@@ -12,9 +12,10 @@ interface ProductCardProps {
   product: ProductModel
   onBookProduct: (value: any) => void
   loading: boolean
+  tabLoading?: boolean
   type?: 'workshops' | 'off-summit'
 }
-const ProductCard = ({product, onBookProduct, loading, type}: ProductCardProps) => {
+const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: ProductCardProps) => {
   const [isOpen, setIspoen] = useState<boolean>(false)
 
   const handleCloseModal = useCallback(() => {
@@ -248,7 +249,7 @@ const ProductCard = ({product, onBookProduct, loading, type}: ProductCardProps) 
                       <Button
                         className='product-booking px-2'
                         size='sm'
-                        disabled={loading}
+                        disabled={loading || tabLoading}
                         onClick={onBookProduct}
                       >
                         {loading && (

@@ -3,7 +3,7 @@ import {montserrat, monumentExtendedRegular, robotoCondensed} from '@/utils/Font
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {Accordion, Col, Container, Row} from 'react-bootstrap'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
-import {GetFaqByEventCode} from '@/data/api/Faqs'
+import {GetGlobalFaq} from '@/data/api/Faqs'
 import {FaqModel} from '@/data/types/Faq'
 import {useMemo} from 'react'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
@@ -18,7 +18,7 @@ interface PageProps {
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const faq = await GetFaqByEventCode()
+    const faq = await GetGlobalFaq()
     return {props: {appData, faq}}
   } catch (er) {
     return {}
