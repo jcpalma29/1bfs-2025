@@ -96,7 +96,16 @@
     padding-top: 60px;
   }
 }
+@media (max-width: 820px) {
+  .nomination-img {
+    width: 220px;
+    height: 220px;
+  }
+}
 @media (max-width: 575px) {
+  .nomination {
+    min-height: 330px;
+  }
   .nomination-img {
     width: 175px;
     height: 175px;
@@ -115,7 +124,12 @@
     height: 150px;
   }
 }
-
+@media (max-width: 320px) {
+  .nomination-img {
+    width: 135px;
+    height: 135px;
+  }
+}
 .border-dsh {
   border-style: dashed;
   border-color: #7d7f82;
