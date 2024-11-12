@@ -42,12 +42,13 @@ const ProductCategory = ({productCategories, refCodes, fromTicketPage}: SectionP
   const handleDateSelection = useCallback(
     (index: number) => {
       if (dateRange) {
+        setLoading(true)
         const date = moment(dateRange[index]).format('YYYY-MM-DD')
         const route = refCodes === WORKSHOP_REF_CODES
           ? `/workshops/${date}`
           : `/off-summit-events/${date}`
           
-        const finalRoute = fromTicketPage ? `${route}?q=true` : route
+        const finalRoute = fromTicketPage ? `${route}?tab=true` : route
         
         router.replace(finalRoute)
       }
@@ -79,7 +80,7 @@ const ProductCategory = ({productCategories, refCodes, fromTicketPage}: SectionP
   )
 
   return (
-    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0' : 'px-0 bg-white'}>
+    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0 pt-3' : 'px-0 bg-white'}>
       <Row>
         <Col className=''>
           {productCategories && productCategories.length > 0 ? (

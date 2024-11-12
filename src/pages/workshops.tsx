@@ -20,8 +20,8 @@ interface PageProps {
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
-  const {q} = context.query
-  const fromTicketPage = q === 'true'
+  const {tab} = context.query
+  const fromTicketPage = tab === 'true'
 
   try {
     const appData = await DefaulLayoutData()
@@ -80,7 +80,7 @@ const WorkshopPage = ({appData, productCategories, fromTicketPage}: PageProps) =
               </Col>
             </Row>
             <Row>
-                <Container fluid className='mt-4 g-0 flex-grow-1'>
+                <Container fluid className='mt-4 pb-5 g-0 flex-grow-1'>
                   <Row>
                     <Col className='d-flex flex-grow-1'>
                       <ProductCategory

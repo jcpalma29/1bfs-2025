@@ -12,31 +12,37 @@
     color: #000 !important; 
     transition: all 0.3s ease;
     border-radius: 5px; 
+    border-color: #ccc !important; 
   }
   
   .ticket-btn.active {
     background: var(--linear-1b-60) !important;
     color: #fff !important;
+    border-color: #ccc !important; 
   }
 
   .ticket-tabs-container {
-    gap: 3px; 
-    margin-left: -15px !important
+    // gap: 3px; 
+    // margin-left: -15px !important;
+    justify-content: center;
   }
   
   @media (max-width: 1399px) {
     .ticket-tabs-container {
-        gap: 6px; 
+        gap: 34px; 
     }
   }
   @media (max-width: 1199px) {
     .ticket-tabs-container {
         gap: 23px; 
     }
+    .ws-container{
+        gap: 53px
+    }
   }
   @media (max-width: 1044px) {
     .ticket-tabs-container {
-        gap: 30px; 
+        gap: 55px; 
     }
   }
 
@@ -47,51 +53,80 @@
   }
   @media (max-width: 990px) {
     .ticket-tabs-container {
-        gap: 20px; 
+        gap: 10px; 
+    }
+  }
+  @media (max-width: 790px) {
+    .ticket-tabs-container {
+        gap: 40px; 
     }
   }
   @media (max-width: 767px) {
     .ticket-tabs-container {
         gap: 41px; 
+        margin-left: -45px !important;
     }
     .ticket-btn {
-        width: 170px !important;
-      }
+        width: 190px !important;
+    }
+    .ws-container {
+        margin-left: -90px !important
+    }
   }
 
   @media (max-width: 574px) {
     .ticket-btn  {
-      width: 170px !important;
+      width: 190px !important;
     }
     .ticket-tabs-container {
-        gap: 140px; 
+        gap: 150px; 
+        margin-left: -140px !important;
+    }
+    .ws-container {
+        margin-left: -180px !important
     }
   }
+
   @media (max-width: 498px) {
     .ticket-btn  {
-        width: 180px !important;
+        width: 190px !important;
     }
     .ticket-tabs-container {
-        gap: 170px; 
+        gap: 100px; 
+        margin-left: -140px !important;
+    }
+    .ws-container {
+        gap: 150px; 
+        margin-left: -180px !important
     }
   }
   @media (max-width: 409px) {
     .ticket-btn  {
-        width: 175px !important;
+        width: 190px !important;
     }
     .ticket-tabs-container {
-        gap: 155px; 
+        gap: 100px; 
+    }
+    .ws-container {
+        gap: 150px; 
+    margin-left: -190px !important
+
     }
   }
   @media (max-width: 389px) {
     .ticket-btn  {
-        width: 140px !important;
+        width: 150px !important;
     }
     .ticket-tabs-container {
-        gap: 120px; 
+        gap: 82px; 
+        margin-left: -120px !important
     }
     .ticket-text{
-        font-size: 15px !important;
+        font-size: 12px !important;
+    }
+    .ws-container {
+        gap: 115px; 
+        margin-left: -160px !important
     }
    
   }

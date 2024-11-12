@@ -27,8 +27,8 @@ let productCategoryData: ProductCategoryModel[]
 export const getServerSideProps = async (context: any) => {
   try {
     const appData = await DefaulLayoutData()
-    const {date, q} = context.query
-    const fromTicketPage = q === 'true'
+    const {date, tab} = context.query
+    const fromTicketPage = tab === 'true'
     if (moment(date).isValid()) {
       productCategoryData = await GetProductsGroupByCategory({
         filters: {refCodes: WORKSHOP_REF_CODES, day: date, excludeFree: fromTicketPage},
@@ -104,16 +104,17 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
 
   const handleDateSelection = useCallback(
     (index: number) => {
-      const date = moment(dateRange?.[index]).format('YYYY-MM-DD');
-      const route = `/workshops/${date}`;
-      
-      const finalRoute = fromTicketPage ? `${route}?q=true` : route;
-      
-      router.replace(finalRoute);
+      if(dateRange){ 
+        setLoading(true)
+        const date = moment(dateRange?.[index]).format('YYYY-MM-DD');
+        const route = `/workshops/${date}`;
+        const finalRoute = fromTicketPage ? `${route}?tab=true` : route;
+        router.replace(finalRoute);
+      }
     },
     [dateRange, router, fromTicketPage]
   )
-
+  
   const bookNow = useCallback(
     (_product: ProductModel) => {
       setLoading(true)
@@ -146,7 +147,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
               <Container fluid className='mt-1 g-0 flex-grow-1'>
                 <Row>
                   <Col className='d-flex  flex-grow-1'>
-                    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0' : 'px-0 bg-white'}>
+                    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0 my-5' : 'px-0 bg-white'}>
                       <Row>
                         <Col className=''>
                           {productCategories &&
@@ -160,6 +161,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
                                     handleDateSelection={handleDateSelection}
                                     dateSelected={selectedDate}
                                     loading={loading}
+                                    setLoading={setLoading}
                                     dateRange={dateRange}
                                     bookNow={bookNow}
                                     type='workshops'

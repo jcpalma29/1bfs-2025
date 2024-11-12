@@ -13,10 +13,11 @@ import {Validators} from '@/utils/Validators'
 interface Props {
   productCategory: ProductCategory
   loading: boolean
+  tabLoading?: boolean
   setLoading: (loading: boolean) => void
 }
 
-const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
+const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}: Props) => {
   const [total, setTotal] = useState<number>(0)
   const [maxTracked] = useState<number>(2)
   const productRef = useRef(false)
@@ -251,7 +252,7 @@ const ProductCategoryCard = ({productCategory, loading, setLoading}: Props) => {
                   (productCategory?.products &&
                     productCategory?.products.length > 1 &&
                     trackSelected.length === 0) ||
-                  loading
+                  loading || tabLoading
                 }
               >
                 {loading && (

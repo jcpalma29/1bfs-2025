@@ -1,6 +1,6 @@
 import {Layout} from '@/components/Layout'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {ProductCategory} from '@/data/types/ProductCategory'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
@@ -32,24 +32,25 @@ const Tickets = ({appData, productCategories}: PageProps) => {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState('TICKETS')
   const [loading, setLoading] = useState(false)
+  const [tabLoading, setTabLoading] = useState(false)
 
   const handleSelectTab = useCallback(
     (tab: any) => {
       setActiveTab(tab.code)
       if (tab.isLink && tab.link) {
+        setTabLoading(true)
         router.push(tab.link)
       }
     },
     [router]
   )
-
   const renderProductCategory = useMemo(() => {
     return productCategories?.map((data, idx) => (
       <Col key={idx} lg={4} sm={6} xs={12} className='align-content-stretch'>
-        <ProductCategoryCard productCategory={data} loading={loading} setLoading={setLoading} />
+        <ProductCategoryCard productCategory={data} loading={loading} tabLoading={tabLoading} setLoading={setLoading} />
       </Col>
     ))
-  }, [loading, productCategories])
+  }, [loading, productCategories, tabLoading])
 
   return (
     <>
@@ -68,13 +69,13 @@ const Tickets = ({appData, productCategories}: PageProps) => {
             <Row>
               <Col>
                 <h1
-                  className={`text-white text-center ls-3 p-3 my-5 ${monumentExtendedBold.className}`}
+                  className={`text-white text-center ls-3 p-3 my-5 pt-5 ${monumentExtendedBold.className}`}
                 >
                   CHOOSE YOUR TICKET
                 </h1>
               </Col>
             </Row>
-            <Row className='ticket-tabs-container justify-content-start pb-5'>
+            <Row className={`${monumentExtendedRegular.className} ticket-tabs-container pb-5`}>
               {ticketTabs
                 .filter((tab) => tab.isShown)
                 .map((tab, i) => (
@@ -82,18 +83,23 @@ const Tickets = ({appData, productCategories}: PageProps) => {
                     <Button
                       size='sm'
                       onClick={() => handleSelectTab(tab)}
-                      className={`ticket-btn py-2 ${activeTab === tab.code ? 'active' : ''}`}
+                      disabled={tabLoading}
+                      className={`ticket-btn py-2 d-flex align-items-center me-5 ticket-text ${
+                        activeTab === tab.code ? 'active' : ''
+                      }`}
                     >
-                      <h5 className={`${monumentExtendedRegular.className} pt-2 ticket-text`}>
-                        {tab.name}
-                      </h5>
+                      {tabLoading && activeTab === tab.code && (
+                        <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
+                      )}
+
+                      {tab.name}
                     </Button>
                   </Col>
                 ))}
             </Row>
             <Row>
               <Col>
-                <Container fluid='xl' className='px-0'>
+                <Container fluid='xl' className='px-0 pt-5'>
                   <Row className='align-content-stretch gx-3 gy-3'>{renderProductCategory}</Row>
                 </Container>
               </Col>
@@ -116,16 +122,16 @@ const ticketTabs = [
   },
   {
     code: 'WORKSHOP',
-    name: 'WORKSHOP',
+    name: 'WORKSHOPS',
     isShown: true,
     isLink: true,
-    link: '/workshops?q=true',
+    link: '/workshops?tab=true',
   },
   {
     code: 'OSEVENTS',
     name: 'OFF-SUMMIT EVENTS',
     isShown: false,
     isLink: true,
-    link: '/off-summit-events?q=true',
+    link: '/off-summit-events?tab=true',
   },
 ]

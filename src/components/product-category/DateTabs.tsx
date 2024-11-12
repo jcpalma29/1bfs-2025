@@ -1,17 +1,18 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import {
   monumentExtendedBold,
   monumentExtendedRegular,
   robotoCondensed,
   robotoCondensedBold,
 } from '@/utils/Fonts'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {ProductCategoryModel} from '../models/ProductCategoryModel'
 import moment from 'moment'
 import {UTC_OFFSET} from '@/config/env'
 import {ProductModel} from '../models/ProductModel'
 import ProductCard from '../cards/ProductCard'
 import {KTSVG} from '../icon/KSTVG'
-import {useCallback, useState} from 'react'
+import {useCallback, useEffect, useState} from 'react'
 import {useRouter} from 'next/router'
 
 interface SectionProps {
@@ -20,6 +21,7 @@ interface SectionProps {
   dateRange?: string[]
   bookNow: (product: ProductModel) => void
   handleDateSelection: (index: number) => void
+  setLoading?: (load: boolean) => void
   dateSelected?: string
   loading: boolean
   type?: 'workshops' | 'off-summit'
@@ -36,21 +38,38 @@ const DateTabs = ({
   type,
   loading,
   fromTicketPage,
+  setLoading,
 }: SectionProps) => {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState('WORKSHOP')
+  const [tabLoading, setTabLoading] = useState(false)
 
   const handleSelectTab = useCallback(
     (tab: any) => {
       setActiveTab(tab.code)
       if (tab.isLink && tab.link) {
+        setTabLoading(true)
         router.push(tab.link)
       }
     },
     [router]
   )
+  useEffect(() => {
+    setTabLoading(false)
+    if (setLoading) {
+      setLoading(false)
+    }
+  }, [dateSelected])
+
   return (
-    <Container className='px-2 px-sm-4 px-lg-4 px-md-4 px-xl-4 my-5' fluid={'xl'}>
+    <Container
+      className={
+        fromTicketPage
+          ? 'px-2 px-sm-4 px-lg-4 px-md-4 px-xl-4 my-4'
+          : 'px-2 px-sm-4 px-lg-4 px-md-4 px-xl-4 my-5 pt-3'
+      }
+      fluid={'xl'}
+    >
       {!fromTicketPage && (
         <Row className={productCategory?.description ? 'mb-0' : 'mb-4'}>
           <Col>
@@ -63,17 +82,19 @@ const DateTabs = ({
 
       {fromTicketPage && (
         <>
-          <Row className='justify-content-center mt-5'>
+          <Row className='justify-content-center'>
             <Col xs='auto'>
               <h1
-                className={`text-white text-center ls-3 p-3 my-3 ${monumentExtendedBold.className}`}
+                className={`text-white text-center ls-3 p-3 my-2 ${monumentExtendedBold.className}`}
               >
                 CHOOSE YOUR TICKET
               </h1>
             </Col>
           </Row>
 
-          <Row className='ticket-tabs-container ws-container justify-content-start pb-3'>
+          <Row
+            className={`${monumentExtendedRegular.className} ticket-tabs-container ws-container pb-5`}
+          >
             {workshopTabs
               .filter((tab) => tab.isShown)
               .map((tab, i) => (
@@ -82,9 +103,15 @@ const DateTabs = ({
                     <Button
                       size='sm'
                       onClick={() => handleSelectTab(tab)}
-                      className={`ticket-btn py-2 ${activeTab === tab.code ? 'active' : ''} `}
+                      disabled={tabLoading || loading}
+                      className={`ticket-btn py-2 d-flex align-items-center ticket-text me-5 ${
+                        activeTab === tab.code ? 'active' : ''
+                      }`}
                     >
-                      <h5 className={`${monumentExtendedRegular.className} pt-2 ticket-text`}>{tab.name}</h5>
+                      {tabLoading && activeTab === tab.code && (
+                        <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
+                      )}
+                      {tab.name}
                     </Button>
                   </Container>
                 </Col>
@@ -99,7 +126,13 @@ const DateTabs = ({
           </Col>
         </Row>
       )}
-      <Row className='mb-5 g-2 mx-auto px-0 d-flex justify-content-start align-items-start flex-grow-1'>
+      <Row
+        className={
+          fromTicketPage
+            ? 'mb-5 g-2 px-0 d-flex justify-content-center align-items-start flex-grow-1 day-ticket'
+            : 'mb-5 g-2 mx-auto px-0 d-flex justify-content-start align-items-start flex-grow-1'
+        }
+      >
         {dateRange &&
           dateRange.map((_date, i) => {
             const date = moment(_date).format('YYYY-MM-DD')
@@ -108,14 +141,16 @@ const DateTabs = ({
                 <Button
                   size='sm'
                   onClick={() => handleDateSelection(i)}
+                  disabled={tabLoading || loading}
                   color='default'
                   style={{
                     backgroundColor: dateSelected === date ? '#69bc45' : 'white',
                     color: dateSelected === date ? 'white' : 'black',
                   }}
-                  className={`day-btn mx-1 py-0 px-0 text-left  d-lg-block d-md-block d-sm-block d-xl-block`}
+                  className={`day-btn mx-1 py-0 px-0 text-left   d-lg-block d-md-block d-sm-block d-xl-block d-flex align-items-center `}
                 >
-                  <Col className=' p-2 d-sm-block d-none d-lg-block d-md-block d-xl-block  d-inline'>
+            
+                  <Col className='p-2 d-sm-block d-none d-lg-block d-md-block d-xl-block  d-inline'>
                     <h3
                       className={`${dateSelected === date ? 'text-white' : 'text-black'} ${
                         monumentExtendedRegular.className
@@ -176,6 +211,7 @@ const DateTabs = ({
                 <ProductCard
                   product={_p}
                   loading={loading}
+                  tabLoading={tabLoading}
                   onBookProduct={() => {
                     bookNow(_p)
                   }}
@@ -217,16 +253,16 @@ export const workshopTabs = [
   },
   {
     code: 'WORKSHOP',
-    name: 'WORKSHOP',
+    name: 'WORKSHOPS',
     isShown: true,
     isLink: false,
-    link: '/workshops?q=true',
+    link: '/workshops?tab=true',
   },
   {
     code: 'OSEVENTS',
     name: 'OFF-SUMMIT EVENTS',
     isShown: false,
     isLink: true,
-    link: '/off-summit-events?q=true',
+    link: '/off-summit-events?tab=true',
   },
 ]
