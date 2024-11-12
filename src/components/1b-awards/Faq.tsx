@@ -44,7 +44,7 @@ const FaqSection = ({faq}: FaqSectionProps) => {
         </Accordion.Body>
       </Accordion.Item>
     ))
-  }, [])
+  }, [faq])
 
   return (
     <Container fluid className='px-0 bg-white'>

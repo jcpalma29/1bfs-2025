@@ -33,6 +33,12 @@
   display: inline-block;
 }
 
+.bg-awards-color {
+  // --linear-bg-awards: linear-gradient(180deg, #06141e 0%, #06141e 100%);
+  // background: var(--linear-bg-awards);
+  background-color: #06141e;
+}
+
 .journey-bg-technology {
   background: #011e28;
 }
@@ -41,10 +47,38 @@
   color: #28e7f2 !important;
 }
 
+.text-color-gray {
+  color: #a3a8af;
+}
+
 .text-color-blue-gradient {
   background: linear-gradient(to right, #ffffff 5%, #28e7f2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.nomination-step-1 {
+  background: linear-gradient(100deg, #c6fca610 0.38%, #a7fcee30 98.77%);
+}
+.nomination-step-2 {
+  background: linear-gradient(100deg, #1d3b4860 0.38%, #1d3b4890 98.77%);
+}
+.nomination-step-3 {
+  background: linear-gradient(100deg, #1e2e4a60 0.38%, #1e2e4a90 98.77%);
+}
+.nomination-step-4 {
+  background: linear-gradient(100deg, #241f3b60 0.38%, #241f3b90 98.77%);
+}
+.nomination-step-5 {
+  background: linear-gradient(100deg, #2b1b3460 0.38%, #2b1b3490 98.77%);
+}
+
+.nomination-img {
+  width: 250px;
+  height: 250px;
+  transform: rotate(-10deg);
+  right: -2px;
+  bottom: -55px;
 }
 
 .bg-slider {
@@ -60,6 +94,25 @@
 @media (max-width: 700px) {
   .cs-pad-60 {
     padding-top: 60px;
+  }
+}
+@media (max-width: 575px) {
+  .nomination-img {
+    width: 175px;
+    height: 175px;
+    bottom: -60px;
+  }
+}
+@media (max-width: 375px) {
+  .nomination {
+    min-height: 390px;
+  }
+  .nomination-hashtag {
+    width: 70% !important;
+  }
+  .nomination-img {
+    width: 150px;
+    height: 150px;
   }
 }
 

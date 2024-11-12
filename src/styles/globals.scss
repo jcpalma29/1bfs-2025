@@ -233,6 +233,14 @@ a:hover {
   background-color: var(--gradient-bg);
 }
 
+.rotate-90deg {
+  rotate: 90deg;
+}
+
+.br-15px {
+  border-radius: 15px !important;
+}
+
 video {
   object-fit: cover;
 }
@@ -398,12 +406,6 @@ video {
   object-fit: cover;
   object-position: 50% center;
   border-radius: 70px;
-}
-
-.bg-awards-color {
-  --linear-bg-awards: linear-gradient(360deg, #06141e 0%, #06141e 100%);
-  // background: var(--linear-bg-awards);
-  background-color: #06141e;
 }
 
 @media (max-width: 991px) {
