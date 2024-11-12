@@ -36,6 +36,11 @@
     margin-left: 50px !important;
   }
 }
+@media (max-width: 389px) {
+  .day-ticket {
+    margin-left: -37px !important;
+  }
+}
 
 // Large devices (desktops, less than 1200px)
 @media (min-width: 992px) {

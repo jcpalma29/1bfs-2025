@@ -11,48 +11,60 @@ import moment from 'moment'
 import {UTC_OFFSET} from '@/config/env'
 import {ProductModel} from '@/components/models/ProductModel'
 import _ from 'lodash'
+import {GetServerSideProps} from 'next'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   productCategories?: ProductCategoryModel[]
+  fromTicketPage?: boolean
 }
 
-export const getServerSideProps = async () => {
+export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
+  const {tab} = context.query
+  const fromTicketPage = tab === 'true'
+
   try {
     const appData = await DefaulLayoutData()
     const productCategories = await GetProductsGroupByCategory({
-      filters: {refCodes: WORKSHOP_REF_CODES},
+      filters: {
+        refCodes: WORKSHOP_REF_CODES,
+        excludeFree: fromTicketPage,
+      },
     })
-    if (productCategories && productCategories?.length > 0) {
+
+    if (productCategories && productCategories.length > 0) {
       const category = productCategories[0]
       const categoryDate = moment(category.startedAt).utcOffset(UTC_OFFSET)
       const categoryEndDate = moment(category.endedAt).utcOffset(UTC_OFFSET)
+
       const filteredProducts: ProductModel[] = _.filter(
         category.products,
         (_product: ProductModel) => {
           const startDate = moment(_product.startedAt).utcOffset(UTC_OFFSET)
           const endDate = moment(_product.endedAt).utcOffset(UTC_OFFSET)
-          if (
-            startDate.isSame(categoryDate, 'day') &&
-            endDate.isSameOrBefore(categoryEndDate, 'day')
-          ) {
-            return _product
-          }
+
+          return (
+            startDate.isSame(categoryDate, 'day') && endDate.isSameOrBefore(categoryEndDate, 'day')
+          )
         }
       )
+
       category.products = _.orderBy(
         filteredProducts,
         ['order', 'price', 'name'],
         ['asc', 'desc', 'asc']
       )
     }
-    return {props: {appData, productCategories}}
-  } catch (er) {
-    return {props: {appData: null, productCategories: []}}
+
+    return {props: {appData, productCategories, fromTicketPage}}
+  } catch (error) {
+    return {
+      notFound: true,
+    }
   }
 }
 
-const WorkshopPage = ({appData, productCategories}: PageProps) => {
+const WorkshopPage = ({appData, productCategories, fromTicketPage}: PageProps) => {
   return (
     <>
       <MetaCustomHead
@@ -68,16 +80,17 @@ const WorkshopPage = ({appData, productCategories}: PageProps) => {
               </Col>
             </Row>
             <Row>
-              <Container fluid className='mt-4 g-0 flex-grow-1'>
-                <Row>
-                  <Col className='d-flex  flex-grow-1'>
-                    <ProductCategory
-                      productCategories={productCategories}
-                      refCodes={WORKSHOP_REF_CODES}
-                    />
-                  </Col>
-                </Row>
-              </Container>
+                <Container fluid className='mt-4 g-0 flex-grow-1'>
+                  <Row>
+                    <Col className='d-flex flex-grow-1'>
+                      <ProductCategory
+                        productCategories={productCategories}
+                        refCodes={WORKSHOP_REF_CODES}
+                        fromTicketPage={fromTicketPage}
+                      />
+                    </Col>
+                  </Row>
+                </Container>
             </Row>
           </Container>
         </Layout>
