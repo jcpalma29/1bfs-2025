@@ -14,4 +14,16 @@ export interface VoucherModel {
   isTemplate: boolean
   status: string
   statusPortal: string
+  template?: templateModel
+  consumed: number
+  maximumAllowedUsage: number
+}
+
+export interface templateModel {
+  name: string
+  code: string
+  refCodes: string
+  tpye: string
+  consumed: number
+  amount: number
 }
