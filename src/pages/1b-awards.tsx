@@ -10,22 +10,26 @@ import {useMemo} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import PrestigiousSection from '@/components/1b-awards/PrestigiousSection'
 import SeekingSection from '@/components/1b-awards/SeekingSection'
-// import JourneySection from '@/components/1b-awards/JourneySection'
+import JourneySection from '@/components/1b-awards/JourneySection'
+import {GetFaqByEventCode} from '@/data/api/Faqs'
+import {FaqModel} from '@/data/types/Faq'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
+  faq?: FaqModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    return {props: {appData}}
+    const faq = await GetFaqByEventCode()
+    return {props: {appData, faq}}
   } catch (er) {
     return {}
   }
 }
 
-export default function Awards({appData}: PageProps) {
+export default function Awards({appData, faq}: PageProps) {
   const BTN_TEXT: string = 'SUBMIT NOMINATION NOW'
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
@@ -70,7 +74,8 @@ export default function Awards({appData}: PageProps) {
         </ContainerWrapper>
         <PrestigiousSection />
         <SeekingSection />
-        {/* <JourneySection /> */}
+        <JourneySection faq={faq} />
+        <FloatingButton />
         <FloatingButton btnText={BTN_TEXT} />
       </Layout>
     </>

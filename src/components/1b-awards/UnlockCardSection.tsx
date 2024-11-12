@@ -8,10 +8,7 @@ const UnlockCardSection = () => {
     <Container>
       <Row>
         <Col>
-          <Container
-            style={{background: '#04121d', borderRadius: '15px'}}
-            className='p-5 my-5 h-100 w-100'
-          >
+          <Container style={{background: '#04121d', borderRadius: '15px'}} className='p-5 mt-5'>
             <Row className='text-center'>
               <Col>
                 <h3 className={`${monumentExtendedRegular.className} text-white mb-4`}>
@@ -26,17 +23,15 @@ const UnlockCardSection = () => {
                 </h3>
               </Col>
             </Row>
-            <Row className='d-flex'>
+            <Row className='d-flex '>
               <Col xl={5} className='px-0'>
-                <div
-                  className='image-scale text-center position-relative'
-                  // style={{height: 'auto'}}
-                >
+                <div className='image-scale text-center position-relative'>
                   <Image
                     style={{
                       borderRadius: '15px',
                       maxWidth: '100%',
                       height: 'auto%',
+                      maxHeight: '450px',
                     }}
                     src={`${PUBLIC_FILE_URL}/unlock-image1.png`}
                     height={500}
