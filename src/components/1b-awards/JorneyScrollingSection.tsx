@@ -104,6 +104,51 @@ const JorneyScrollingSection = () => {
   return (
     <Container fluid='xl' className='p-4'>
       <Row>
+        {/* <Col xl={2} className=''>
+          <div className='mt-2'>
+            <ul className='timeline'>
+              <li>
+                <div className='direction-r'>
+                  <div className='flag-wrapper'>
+                    <span className='flag'>1</span>
+                  </div>
+                </div>
+              </li>
+
+              <li>
+                <div className='direction-r'>
+                  <div className='flag-wrapper'>
+                    <span className='flag'>2</span>
+                  </div>
+                </div>
+              </li>
+
+              <li>
+                <div className='direction-r'>
+                  <div className='flag-wrapper'>
+                    <span className='flag'>3</span>
+                  </div>
+                </div>
+              </li>
+
+              <li>
+                <div className='direction-r'>
+                  <div className='flag-wrapper'>
+                    <span className='flag'>4</span>
+                  </div>
+                </div>
+              </li>
+
+              <li>
+                <div className='direction-r'>
+                  <div className='flag-wrapper'>
+                    <span className='flag'>5</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </Col> */}
         <Col>
           <Container fluid>{renderCard}</Container>
         </Col>
