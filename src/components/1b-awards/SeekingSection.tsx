@@ -79,9 +79,9 @@ const SeekingSection = () => {
             </Row>
             <Row className='text-center'>
               <Col>
-                <h3 className={`${monumentExtendedRegular.className} text-color-gray mb-5`}>
+                <h2 className={`${robotoCondensed.className} mb-5`}>
                   {`WE'RE SEEKING CONTENT CREATORS WHO:`}
-                </h3>
+                </h2>
               </Col>
             </Row>
             <Row>{renderCards}</Row>
