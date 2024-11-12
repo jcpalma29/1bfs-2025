@@ -33,10 +33,7 @@ const SeekingSection = () => {
               >
                 {item.title}
               </h4>
-              <h5
-                style={{color: '#a3a8af'}}
-                className={`${robotoCondensed.className} text-center mh-150px`}
-              >
+              <h5 className={`${robotoCondensed.className} text-center text-color-gray mh-150px`}>
                 {item.description}
               </h5>
             </div>
@@ -82,10 +79,7 @@ const SeekingSection = () => {
             </Row>
             <Row className='text-center'>
               <Col>
-                <h3
-                  style={{color: '#a3a8af'}}
-                  className={`${monumentExtendedRegular.className} mb-5`}
-                >
+                <h3 className={`${monumentExtendedRegular.className} text-color-gray mb-5`}>
                   {`WE'RE SEEKING CONTENT CREATORS WHO:`}
                 </h3>
               </Col>

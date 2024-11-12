@@ -10,7 +10,7 @@ const PrestigiousSection = () => {
       fluid
       className='px-0 bg-awards-color'
       style={{
-        backgroundImage: `url(${PUBLIC_FILE_URL}/prestigious-bg.png?duotone=06141E,06141E&duotone-alpha=60)`,
+        backgroundImage: `url(${PUBLIC_FILE_URL}/prestigious-bg.png)`,
         backgroundRepeat: 'repeat',
       }}
     >
@@ -47,7 +47,7 @@ const PrestigiousSection = () => {
                 <h1 className={`${robotoCondensedBold.className} mb-4 economy-gradient-heading`}>
                   FOR CONTENT CREATORS
                 </h1>
-                <h3 className={`${robotoCondensed.className} mb-4 text-white opacity-50`}>
+                <h3 className={`${robotoCondensed.className} mb-4 text-color-gray`}>
                   With a prize of US $1 million, the 1B Award stands as the world’s most prestigious
                   and valuable award in the world of content creation. It honors creators whose
                   scientific, cultural, humanitarian, educational, edutainment, etc. work drives
