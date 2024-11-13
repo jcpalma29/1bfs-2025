@@ -42,18 +42,20 @@ const ProductCategory = ({productCategories, refCodes, fromTicketPage}: SectionP
   const handleDateSelection = useCallback(
     (index: number) => {
       if (dateRange) {
-        setLoading(true)
+        
         const date = moment(dateRange[index]).format('YYYY-MM-DD')
+        if (date === moment(selectedDate).format('YYYY-MM-DD')) return
+
+        setLoading(true)
         const route = refCodes === WORKSHOP_REF_CODES
           ? `/workshops/${date}`
           : `/off-summit-events/${date}`
           
         const finalRoute = fromTicketPage ? `${route}?tab=true` : route
-        
         router.replace(finalRoute)
       }
     },
-    [dateRange, refCodes, router, fromTicketPage]
+    [dateRange, refCodes, router, fromTicketPage, selectedDate]
   )
   
 

@@ -124,14 +124,16 @@ const ProductsPage = ({
   const handleDateSelection = useCallback(
     (index: number) => {
       if (dateRange) {
+        const date = moment(dateRange[index]).format('YYYY-MM-DD')
+        if (date === moment(selectedDate).format('YYYY-MM-DD')) return
+
         setLoading(true)
-        const date = moment(dateRange?.[index]).format('YYYY-MM-DD')
         const route = `/workshops/${date}`
         const finalRoute = fromTicketPage ? `${route}?tab=true` : route
         router.replace(finalRoute)
       }
     },
-    [dateRange, router, fromTicketPage]
+    [dateRange, selectedDate, fromTicketPage, router]
   )
 
   const bookNow = useCallback(
