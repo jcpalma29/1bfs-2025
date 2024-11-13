@@ -222,19 +222,30 @@ const DateTabs = ({
           })
         ) : (
           <Col className='justify-content-center align-items-center d-flex'>
-            <Row>
-              <Container className='justify-content-center'>
-                <Col className='justify-content-center align-items-center text-center'>
+          <Row>
+            <Container className='justify-content-center'>
+              <Col className='justify-content-center align-items-center text-center'>
+                {fromTicketPage ? (
+                  <KTSVG path='/static/icons/empty-ticket-white.svg' svgClassName='text-center' />
+                ) : (
                   <KTSVG path='/static/icons/empty-ticket.svg' svgClassName='text-center' />
-                </Col>
-                <Col className='justify-content-center align-items-center py-2'>
-                  <h3 className={`${robotoCondensed.className} text-center`}>
-                    {type === 'workshops' ? 'No Workshops Available' : 'No Events Available'}
-                  </h3>
-                </Col>
-              </Container>
-            </Row>
-          </Col>
+                )}
+              </Col>
+              <Col className='justify-content-center align-items-center py-2'>
+                <h3
+                  className={
+                    fromTicketPage
+                      ? `${robotoCondensed.className} text-white text-center`
+                      : `${robotoCondensed.className} text-center`
+                  }
+                >
+                  {type === 'workshops' ? 'No Workshops Available' : 'No Events Available'}
+                </h3>
+              </Col>
+            </Container>
+          </Row>
+        </Col>
+
         )}
       </Row>
     </Container>
