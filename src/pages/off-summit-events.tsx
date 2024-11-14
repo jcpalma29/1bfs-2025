@@ -52,7 +52,7 @@ export const getServerSideProps = async () => {
     return {
       redirect: {
         destination: `/tickets`,
-        permanent: true,
+        permanent: false,
       },
     }
   }

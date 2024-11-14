@@ -62,7 +62,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     return {
       redirect: {
         destination: `/tickets`,
-        permanent: true,
+        permanent: false,
       },
     }
   }
