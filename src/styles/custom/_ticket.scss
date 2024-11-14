@@ -73,8 +73,20 @@
         margin-left: -90px !important
     }
   }
+  @media (max-width: 635px) {
+    .ticket-tabs-container {
+        gap: 41px; 
+        margin-left: -45px !important;
+    }
+    .ticket-btn {
+        width: 190px !important;
+    }
+    .ws-container {
+        margin-left: -90px !important
+    }
+  }
 
-  @media (max-width: 574px) {
+  @media (max-width: 575px) {
     .ticket-btn  {
       width: 190px !important;
     }
@@ -89,7 +101,7 @@
 
   @media (max-width: 498px) {
     .ticket-btn  {
-        width: 190px !important;
+        width: 180px !important;
     }
     .ticket-tabs-container {
         gap: 100px; 
@@ -102,14 +114,15 @@
   }
   @media (max-width: 409px) {
     .ticket-btn  {
-        width: 190px !important;
+        width: 180px !important;
     }
     .ticket-tabs-container {
-        gap: 100px; 
+        gap: 105px; 
+        margin-left: -130px !important
     }
     .ws-container {
-        gap: 150px; 
-    margin-left: -190px !important
+        gap: 145px; 
+        margin-left: -190px !important
 
     }
   }
@@ -118,7 +131,6 @@
         width: 150px !important;
     }
     .ticket-tabs-container {
-        gap: 82px; 
         margin-left: -120px !important
     }
     .ticket-text{
@@ -126,7 +138,7 @@
     }
     .ws-container {
         gap: 115px; 
-        margin-left: -160px !important
+        margin-left: -168px !important
     }
    
   }
