@@ -49,7 +49,12 @@ export const getServerSideProps = async () => {
 
     return {props: {appData, productCategories}}
   } catch (er) {
-    return {props: {appData: null, productCategories: []}}
+    return {
+      redirect: {
+        destination: `/tickets`,
+        permanent: false,
+      },
+    }
   }
 }
 

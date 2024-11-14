@@ -60,7 +60,10 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     return {props: {appData, productCategories, fromTicketPage}}
   } catch (error) {
     return {
-      notFound: true,
+      redirect: {
+        destination: `/tickets`,
+        permanent: false,
+      },
     }
   }
 }
