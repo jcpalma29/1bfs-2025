@@ -26,19 +26,41 @@
     margin-left: 50px !important;
   }
 }
+@media (max-width: 619px) {
+  .day-tabs {
+    margin-left: 46px !important;
+  }
+  .day-ticket {
+    margin-left: -46px !important;
+  }
+}
+
 
 // Small devices (landscape phones, less than 768px)
-@media (max-width: 574px) {
+@media (max-width: 575px) {
   .day-btn {
     width: 95px !important;
   }
   .day-tabs {
-    margin-left: 50px !important;
+    margin-left: 52px !important;
+  }
+  .day-ticket {
+    margin-left: -12px !important;
   }
 }
-@media (max-width: 389px) {
+
+@media (max-width: 418px) {
   .day-ticket {
-    margin-left: -37px !important;
+    margin-left: -30px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .day-tabs {
+    margin-left: 46px !important;
+  }
+  .day-ticket {
+    margin-left: -46px !important;
   }
 }
 
