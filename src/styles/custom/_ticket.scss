@@ -73,6 +73,18 @@
         margin-left: -90px !important
     }
   }
+  @media (max-width: 635px) {
+    .ticket-tabs-container {
+        gap: 41px; 
+        margin-left: -45px !important;
+    }
+    .ticket-btn {
+        width: 190px !important;
+    }
+    .ws-container {
+        margin-left: -90px !important
+    }
+  }
 
   @media (max-width: 575px) {
     .ticket-btn  {
@@ -119,7 +131,6 @@
         width: 150px !important;
     }
     .ticket-tabs-container {
-        gap: 82px; 
         margin-left: -120px !important
     }
     .ticket-text{
@@ -127,7 +138,7 @@
     }
     .ws-container {
         gap: 115px; 
-        margin-left: -160px !important
+        margin-left: -168px !important
     }
    
   }
