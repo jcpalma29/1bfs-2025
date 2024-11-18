@@ -3,7 +3,7 @@ import {ProductCategory} from '@/data/types/ProductCategory'
 import {ProductModel} from '@/data/types/Product'
 import {usePriceFormatter} from '@/hooks/usePriceFormatter'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import {useCallback, useRef, useState} from 'react'
+import {useCallback, useMemo, useRef, useState} from 'react'
 import {Button, Col, Container, Row, Spinner, Stack} from 'react-bootstrap'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 import {useRouter} from 'next/router'
@@ -65,7 +65,6 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
 
     router.push(`/tickets/${xlink}`)
   }
-
   const GetVoucherDetails = (product?: ProductModel) => {
     const PRODUCT_REFCODES = product?.refCodes?.split(',') || []
     let DISCOUNT, COUPON_CODE
@@ -208,6 +207,16 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
     ]
   )
 
+  const backgroundColor = useMemo(() => {
+    if (productCategory?.refCodes) {
+      const bgColor = productCategory?.refCodes
+        .split(',')
+        .find((_item) => _item.startsWith('BG'))
+        ?.split('.')[1]
+      return bgColor || 'default'
+    }
+  }, [productCategory?.refCodes])
+
   return (
     <Container className='px-0 category-container d-flex flex-column'>
       <Row>
@@ -247,11 +256,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
               <Button
                 type='button'
                 onClick={() => bookNow(productCategory)}
-                className={`${
-                  categories.includes(productCategory?.slug?.toLowerCase() || '')
-                    ? `btn-booking-${productCategory?.slug?.toLowerCase()}`
-                    : 'btn-booking-default'
-                } px-4 my-auto h-50px`}
+                className={`btn-booking-${backgroundColor?.toLowerCase()} px-4 my-auto h-50px`}
                 disabled={
                   (productCategory?.products &&
                     productCategory?.products.length > 1 &&
@@ -277,5 +282,3 @@ export default ProductCategoryCard
 
 export const LAST_PRICE_CODE = 'LASTPRICE'
 export const LAST_PRICE_DATE_CODE = 'LASTPRICEDATE'
-
-export const categories = ['premium', 'track access', 'vip']

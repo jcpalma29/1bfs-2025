@@ -11,4 +11,5 @@ export interface ProductCategory {
   updatedAt: string;
   products: ProductModel[];
   order: number;
+  refCodes?: string
 }
