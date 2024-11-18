@@ -282,3 +282,5 @@ export default ProductCategoryCard
 
 export const LAST_PRICE_CODE = 'LASTPRICE'
 export const LAST_PRICE_DATE_CODE = 'LASTPRICEDATE'
+
+export const categories = ['premium', 'track access', 'vip']
