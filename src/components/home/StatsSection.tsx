@@ -166,10 +166,24 @@ const StatsSection = () => {
                 </p>
               </Col>
               <Col xs={4} md={4} sm={4} lg={3}>
-                <h1
+                {/* <h1
                   className={`speakers-test text-white text-center title-text ls-3 ${monumentExtendedRegular.className}`}
                 >
                   195
+                </h1> */}
+                <h1
+                  className={`all-ctr text-center text-white  title-text ls-3 ${monumentExtendedRegular.className}`}
+                >
+                  <span className='ctr-creators title-text ls-3'>250</span>
+                  <sup
+                    style={{
+                      verticalAlign: 'super',
+                      top: 1,
+                    }}
+                    className='plus-text'
+                  >
+                    +
+                  </sup>
                 </h1>
                 <p
                   className={`all-ctr text-center text-white section-p mb-0 ${robotoCondensed.className}`}

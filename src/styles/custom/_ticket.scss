@@ -29,7 +29,7 @@
   
   @media (max-width: 1399px) {
     .ticket-tabs-container {
-        gap: 34px; 
+        gap: 55px; 
     }
   }
   @media (max-width: 1199px) {
@@ -73,43 +73,57 @@
         margin-left: -90px !important
     }
   }
+  @media (max-width: 640px) {
+    .ticket-tabs-container {
+        gap: 50px !important; 
+        margin-left: -93px !important;
+    }
+    .ticket-btn {
+        width: 190px !important;
+    }
+    .ws-container {
+        margin-left: -100px !important
+    }
+  }
 
-  @media (max-width: 574px) {
+  @media (max-width: 575px) {
     .ticket-btn  {
       width: 190px !important;
     }
     .ticket-tabs-container {
-        gap: 150px; 
+        gap: 97px !important; 
         margin-left: -140px !important;
     }
     .ws-container {
+      gap: 143px !important; 
         margin-left: -180px !important
     }
   }
 
   @media (max-width: 498px) {
     .ticket-btn  {
-        width: 190px !important;
+        width: 180px !important;
     }
     .ticket-tabs-container {
-        gap: 100px; 
-        margin-left: -140px !important;
+        gap: 100px !important; 
+        margin-left: -130px !important;
     }
     .ws-container {
-        gap: 150px; 
+        gap: 143px !important; 
         margin-left: -180px !important
     }
   }
   @media (max-width: 409px) {
     .ticket-btn  {
-        width: 190px !important;
+        width: 180px !important;
     }
     .ticket-tabs-container {
-        gap: 100px; 
+        gap: 105px; 
+        margin-left: -130px !important
     }
     .ws-container {
-        gap: 150px; 
-    margin-left: -190px !important
+        gap: 137px !important; 
+        margin-left: -191px !important
 
     }
   }
@@ -118,15 +132,15 @@
         width: 150px !important;
     }
     .ticket-tabs-container {
-        gap: 82px; 
-        margin-left: -120px !important
+        gap: 86px !important;
+        margin-left: -113px !important;
     }
     .ticket-text{
         font-size: 12px !important;
     }
     .ws-container {
-        gap: 115px; 
-        margin-left: -160px !important
+        gap: 115px !important; 
+        margin-left: -168px !important
     }
    
   }

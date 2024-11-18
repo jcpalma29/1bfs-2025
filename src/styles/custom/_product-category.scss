@@ -8,8 +8,32 @@
   align-items: center;
 }
 
+// Large devices (desktops, less than 1200px)
+@media (max-width: 1399px) {
+  .day-btn {
+    width: 190px !important;
+  }
+  .day-tabs {
+    margin-left: 50px !important;
+  }
+  .day-ticket {
+    margin-left: -45px !important;
+  }
+}
+
+// X-Large devices (large desktops, less than 1400px)
+@media (min-width: 1400px) {
+  .day-btn {
+    width: 190px !important;
+  }
+  .day-tabs {
+    margin-left: 10px !important;
+  }
+}
+
+
 // Medium devices (tablets, less than 992px)
-@media (max-width: 990px) {
+@media (max-width: 991px) {
   .day-btn {
     width: 190px !important;
   }
@@ -26,38 +50,76 @@
     margin-left: 50px !important;
   }
 }
+@media (max-width: 635px) {
+  .day-btn {
+    width: 170px !important;
+  }
+  .day-tabs {
+    margin-left: 45px !important;
+  }
+  .day-ticket {
+    margin-left: -33px !important;
+  }
+
+}
+@media (max-width: 619px) {
+  .day-tabs {
+    margin-left: 40px !important;
+  }
+  .day-ticket {
+    margin-left: -38px !important;
+  }
+}
+
 
 // Small devices (landscape phones, less than 768px)
-@media (max-width: 574px) {
+@media (max-width: 575px) {
   .day-btn {
     width: 95px !important;
   }
   .day-tabs {
-    margin-left: 50px !important;
+    margin-left: 52px !important;
   }
-}
-@media (max-width: 389px) {
   .day-ticket {
-    margin-left: -37px !important;
+    margin-left: -12px !important;
   }
 }
 
-// Large devices (desktops, less than 1200px)
-@media (min-width: 992px) {
-  .day-btn {
-    width: 190px !important;
-  }
+
+
+@media (max-width: 498px) {
   .day-tabs {
-    margin-left: 30px !important;
+    margin-left: 41px !important;
+  }
+  .day-ticket {
+    margin-left: -28px !important;
   }
 }
 
-// X-Large devices (large desktops, less than 1400px)
-@media (min-width: 1200px) {
-  .day-btn {
-    width: 190px !important;
-  }
+@media (max-width: 409px) {
   .day-tabs {
-    margin-left: 10px !important;
+    margin-left: 41px !important;
+  }
+  .day-ticket {
+    margin-left: -45px !important;
   }
 }
+
+@media (max-width: 390px) {
+  .day-tabs {
+    margin-left: 41px !important;
+  }
+  .day-ticket {
+    margin-left: -45px !important;
+  }
+}
+
+@media (max-width: 348px) {
+  .day-tabs {
+    margin-left: 41px !important;
+  }
+  .day-ticket {
+    margin-left: -53px !important;
+  }
+}
+
