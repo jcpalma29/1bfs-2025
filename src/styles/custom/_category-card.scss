@@ -47,6 +47,16 @@
       color: #fff;
       transition: background 0.3s ease-in-out;
     }
+    .btn-booking-default {
+      &:active {
+        color: #fff;
+        border: var(--bg-inner-border-active);
+      }
+      border: var(--bg-inner-border);
+      border-radius: 30px;
+      color: #fff;
+      transition: background 0.3s ease-in-out;
+    }
     .btn-booking-premium {
       background: var(--bg-track-technology);
       &:hover {
@@ -63,6 +73,13 @@
       background: var(--bg-vip);
       &:hover {
         background: var(--bg-vip-hover);
+      }
+    }
+    .btn-booking-default {
+      --bg-btn-color: #00232f;
+      background-color: var(--bg-btn-color) !important;
+      &:hover {
+        background: var(--bg-default-hover);
       }
     }
   }

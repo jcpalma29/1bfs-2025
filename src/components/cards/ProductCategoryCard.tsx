@@ -247,12 +247,17 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
               <Button
                 type='button'
                 onClick={() => bookNow(productCategory)}
-                className={`btn-booking-${productCategory?.slug?.toLowerCase()} px-4 my-auto h-50px`}
+                className={`${
+                  categories.includes(productCategory?.slug?.toLowerCase() || '')
+                    ? `btn-booking-${productCategory?.slug?.toLowerCase()}`
+                    : 'btn-booking-default'
+                } px-4 my-auto h-50px`}
                 disabled={
                   (productCategory?.products &&
                     productCategory?.products.length > 1 &&
                     trackSelected.length === 0) ||
-                  loading || tabLoading
+                  loading ||
+                  tabLoading
                 }
               >
                 {loading && (
@@ -272,3 +277,5 @@ export default ProductCategoryCard
 
 export const LAST_PRICE_CODE = 'LASTPRICE'
 export const LAST_PRICE_DATE_CODE = 'LASTPRICEDATE'
+
+export const categories = ['premium', 'track access', 'vip']
