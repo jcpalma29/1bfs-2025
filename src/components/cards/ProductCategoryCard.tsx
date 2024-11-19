@@ -9,6 +9,8 @@ import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 import {useRouter} from 'next/router'
 import _ from 'lodash'
 import {Validators} from '@/utils/Validators'
+import Image from 'next/image'
+import {PUBLIC_FILE_URL} from '@/config/env'
 
 interface Props {
   productCategory: ProductCategory
@@ -217,6 +219,12 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
     }
   }, [productCategory?.refCodes])
 
+  const imageUrl = useMemo(() => {
+    if (productCategory?.photo) {
+      return `${PUBLIC_FILE_URL}/${productCategory?.photo?.slug}?fit=crop&w=500&h=200`
+    }
+  }, [productCategory?.photo])
+
   return (
     <Container className='px-0 category-container d-flex flex-column'>
       <Row>
@@ -238,6 +246,23 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
       <Row className='d-flex flex-grow-1 mb-2'>
         <Col>
           <Stack dir='vertical' className='category-body mx-2 h-100'>
+            {imageUrl && (
+              <Col className='py-0'>
+                <Image
+                  style={{
+                    minHeight: '200px',
+                    borderTopLeftRadius: '10px',
+                    borderTopRightRadius: '10px',
+                  }}
+                  src={imageUrl}
+                  height={250}
+                  width={200}
+                  className='img-fluid card-img-top m-auto'
+                  alt={`Inspire`}
+                  loading='lazy'
+                />
+              </Col>
+            )}
             <Col>{renderItems(productCategory?.products)}</Col>
             <Col className='p-3'>
               <DraftJsRenderer>{productCategory?.instructions}</DraftJsRenderer>
