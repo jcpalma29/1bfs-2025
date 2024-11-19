@@ -142,7 +142,7 @@ export const NavHeader = () => {
           active={currentPathName === '/1b-awards'}
           aria-label='Summit 1 Billion Awards'
         >
-          1B Awards
+          1B Award
         </Nav.Link>
         <Nav.Link
           href='/faq'
