@@ -221,7 +221,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
 
   const imageUrl = useMemo(() => {
     if (productCategory?.photo) {
-      return `${PUBLIC_FILE_URL}/${productCategory?.photo?.slug}?fit=crop&w=500&h=200`
+      return `${PUBLIC_FILE_URL}/${productCategory?.photo?.slug}`
     }
   }, [productCategory?.photo])
 
@@ -250,7 +250,6 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
               <Col className='py-0'>
                 <Image
                   style={{
-                    minHeight: '200px',
                     borderTopLeftRadius: '10px',
                     borderTopRightRadius: '10px',
                   }}
