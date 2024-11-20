@@ -229,9 +229,24 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
     <Container className='px-0 category-container d-flex flex-column'>
       <Row>
         <Col>
-          <div className='category-header-container m-2'>
+          <div
+            style={{overflow: 'hidden'}}
+            className='category-header-container m-2 position-relative'
+          >
+            {productCategory?.name === 'TRACK ACCESS' && (
+              // <div className='cr cr-top cr-left cr-red'>
+              //   <span className='inclusive-blink'>Fast Sale</span>
+              // </div>
+              <div className='ribbon'>
+                <span className='inclusive-blink'>Fast Sale</span>
+              </div>
+            )}
+
             <div className='category-title-container text-center py-3 mt-4'>
-              <h1 className={`${monumentExtendedRegular.className} fs-5`}>
+              <h1
+                style={{zIndex: 1}}
+                className={`${monumentExtendedRegular.className} fs-5 position-relative`}
+              >
                 {productCategory?.products && productCategory?.products.length > 1 && (
                   <>
                     CHOOSE YOUR <br />

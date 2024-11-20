@@ -84,3 +84,56 @@
     }
   }
 }
+
+.cr {
+  width: 200px;
+  padding: 2px;
+  position: absolute;
+  text-align: center;
+  color: #f0f0f0;
+  z-index: 0;
+}
+.cr-top {
+  top: 30px;
+}
+
+.cr-left {
+  left: -55px;
+}
+
+.cr-top.cr-left,
+.cr-bottom.cr-right {
+  transform: rotate(-45deg);
+}
+.cr-red {
+  background-color: #e43;
+}
+
+/* HTML: <div class="ribbon">Your text content</div> */
+.ribbon {
+  font-size: 20px;
+  color: #fff;
+}
+.ribbon {
+  --f: 0.5em; /* control the folded part*/
+  --r: 0.8em; /* control the ribbon shape */
+  padding-top: 2px;
+  padding-bottom: 2px;
+  position: absolute;
+  top: 10px;
+  left: calc(-1 * var(--f));
+  padding-inline: 0.55em;
+  line-height: 1;
+  background: #e43;
+  border-bottom: var(--f) solid #0005;
+  border-right: var(--r) solid #0000;
+  clip-path: polygon(
+    0 0,
+    0 calc(100% - var(--f)),
+    var(--f) 100%,
+    var(--f) calc(100% - var(--f)),
+    100% calc(100% - var(--f)),
+    calc(100% - var(--r)) calc(50% - var(--f) / 2),
+    100% 0
+  );
+}
