@@ -2,7 +2,7 @@
 import {ProductCategory} from '@/data/types/ProductCategory'
 import {ProductModel} from '@/data/types/Product'
 import {usePriceFormatter} from '@/hooks/usePriceFormatter'
-import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
+import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {Button, Col, Container, Row, Spinner, Stack} from 'react-bootstrap'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
@@ -227,18 +227,16 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
 
   return (
     <Container className='px-0 category-container d-flex flex-column'>
-      <Row>
-        <Col>
-          <div
-            style={{overflow: 'hidden'}}
-            className='category-header-container m-2 position-relative'
-          >
+      <Row className=''>
+        <Col className='position-relative'>
+          <div style={{overflow: 'hidden'}} className='category-header-container m-2 '>
             {productCategory?.name === 'TRACK ACCESS' && (
               // <div className='cr cr-top cr-left cr-red'>
-              //   <span className='inclusive-blink'>Fast Sale</span>
-              // </div>
-              <div className='ribbon'>
-                <span className='inclusive-blink'>Fast Sale</span>
+              //   <span className='inclusive-b
+              <div className='ribbon py-2'>
+                <span className={`${robotoCondensedBold.className} inclusive-blink`}>
+                  FAST SELLING
+                </span>
               </div>
             )}
 
