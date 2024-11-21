@@ -231,8 +231,6 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
         <Col className='position-relative'>
           <div style={{overflow: 'hidden'}} className='category-header-container m-2 '>
             {productCategory?.name === 'TRACK ACCESS' && (
-              // <div className='cr cr-top cr-left cr-red'>
-              //   <span className='inclusive-b
               <div className='ribbon py-2'>
                 <span className={`${robotoCondensedBold.className} inclusive-blink`}>
                   FAST SELLING

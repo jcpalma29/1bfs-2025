@@ -84,31 +84,6 @@
     }
   }
 }
-
-.cr {
-  width: 200px;
-  padding: 2px;
-  position: absolute;
-  text-align: center;
-  color: #f0f0f0;
-  z-index: 0;
-}
-.cr-top {
-  top: 30px;
-}
-
-.cr-left {
-  left: -55px;
-}
-
-.cr-top.cr-left,
-.cr-bottom.cr-right {
-  transform: rotate(-45deg);
-}
-.cr-red {
-  background-color: #e43;
-}
-
 /* HTML: <div class="ribbon">Your text content</div> */
 .ribbon {
   font-size: 16px;
