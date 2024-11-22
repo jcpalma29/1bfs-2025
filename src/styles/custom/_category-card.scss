@@ -84,3 +84,29 @@
     }
   }
 }
+/* HTML: <div class="ribbon">Your text content</div> */
+.ribbon {
+  font-size: 16px;
+  color: #fff;
+}
+.ribbon {
+  --f: 0.5em; /* control the folded part*/
+  --r: 0.8em; /* control the ribbon shape */
+  position: absolute;
+  top: 10px;
+  left: calc(0.4 * var(--f));
+  padding-inline: 1.25em;
+  line-height: 1;
+  background: #e43;
+  border-bottom: var(--f) solid #0005;
+  border-right: var(--r) solid #0000;
+  clip-path: polygon(
+    0 0,
+    0 calc(100% - var(--f)),
+    var(--f) 100%,
+    var(--f) calc(100% - var(--f)),
+    100% calc(100% - var(--f)),
+    calc(100% - var(--r)) calc(50% - var(--f) / 2),
+    100% 0
+  );
+}

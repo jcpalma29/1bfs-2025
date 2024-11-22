@@ -2,7 +2,7 @@
 import {ProductCategory} from '@/data/types/ProductCategory'
 import {ProductModel} from '@/data/types/Product'
 import {usePriceFormatter} from '@/hooks/usePriceFormatter'
-import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
+import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {Button, Col, Container, Row, Spinner, Stack} from 'react-bootstrap'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
@@ -227,11 +227,22 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
 
   return (
     <Container className='px-0 category-container d-flex flex-column'>
-      <Row>
-        <Col>
-          <div className='category-header-container m-2'>
+      <Row className=''>
+        <Col className='position-relative'>
+          <div style={{overflow: 'hidden'}} className='category-header-container m-2 '>
+            {productCategory?.name === 'TRACK ACCESS' && (
+              <div className='ribbon py-2'>
+                <span className={`${robotoCondensedBold.className} inclusive-blink`}>
+                  FAST SELLING
+                </span>
+              </div>
+            )}
+
             <div className='category-title-container text-center py-3 mt-4'>
-              <h1 className={`${monumentExtendedRegular.className} fs-5`}>
+              <h1
+                style={{zIndex: 1}}
+                className={`${monumentExtendedRegular.className} fs-5 position-relative`}
+              >
                 {productCategory?.products && productCategory?.products.length > 1 && (
                   <>
                     CHOOSE YOUR <br />
