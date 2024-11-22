@@ -24,7 +24,7 @@ const PrestigiousSection = () => {
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>STORYTELLING</span>
                 <span className='px-3'>&#10023;</span>
-                <span className={`${monumentExtendedRegular.className} ls-3`}>INOVATION</span>
+                <span className={`${monumentExtendedRegular.className} ls-3`}>INNOVATION</span>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>
                   IMPACTFUL CONTENT
