@@ -55,15 +55,22 @@ export const SpeakerModal = ({isOpen, onClose, speaker}: SpeakerModalProps) => {
                   xs={12}
                   className={`mx-auto mt-3 px-sm-0 px-md-0 px-lg-0 px-xl-0 ps-3 d-sm-flex gap-3 position-relative`}
                 >
-                  <div>
+                  <div
+                    style={{
+                      minHeight: '180px',
+                      minWidth: '250px',
+                    }}
+                    className='flex d-none d-sm-block bg-speaker-detail text-center position-relative mt-5'
+                  >
                     <Image
                       style={{
                         minHeight: '250px',
                         color: 'transparent',
                         borderRadius: '5px',
-                        position: 'relative',
-                        zIndex: 1,
-                        //   left: '0px',
+                        position: 'absolute',
+                        top: '30%',
+                        left: '50%',
+                        transform: 'translate(-50%, -50%)',
                       }}
                       src={imageUrl}
                       height={280}
@@ -72,15 +79,29 @@ export const SpeakerModal = ({isOpen, onClose, speaker}: SpeakerModalProps) => {
                       alt={`${speaker?.firstName} ${speaker?.lastName}`}
                       loading='lazy'
                     />
-                    <div
+                  </div>
+
+                  <div
+                    style={{minHeight: '230px'}}
+                    className='d-block d-sm-none bg-speaker-detail text-center mt-3'
+                  >
+                    <Image
                       style={{
-                        minHeight: '200px',
+                        minHeight: '250px',
+                        color: 'transparent',
+                        borderRadius: '5px',
                         position: 'absolute',
-                        top: '80px',
-                        width: '280px',
+                        top: '28%',
+                        left: '50%',
+                        transform: 'translate(-50%, -50%)',
                       }}
-                      className='bg-speaker-detail text-center'
-                    ></div>
+                      src={imageUrl}
+                      height={280}
+                      width={280}
+                      className='img-fluid'
+                      alt={`${speaker?.firstName} ${speaker?.lastName}`}
+                      loading='lazy'
+                    />
                   </div>
 
                   <div className='flex-grow-1 d-flex flex-column'>
