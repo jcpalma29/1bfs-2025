@@ -24,6 +24,7 @@ export interface Topic {
     isFeatured: boolean
     topicType?: TopicTypeModel
     isRetail?: boolean
+    slug?: string
   }
 
   export interface TopicTypeModel {
