@@ -5,8 +5,8 @@ import {Col, Container, Row} from 'react-bootstrap'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {NavHeader} from '@/components/layouts/header/NavHeader'
-import AgendaList from '@/components/home/AgendaList'
+// import {NavHeader} from '@/components/layouts/header/NavHeader'
+// import AgendaList from '@/components/home/AgendaList'
 import {EVENT_CODE, UTC_OFFSET} from '@/config/env'
 import {AgendaModel} from '@/data/types/Agenda'
 import {
@@ -78,14 +78,14 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 
 const Agenda = ({
   appData,
-  agendaData,
+  // agendaData,
   initialFilters,
   dateRangeData,
-  topicTypeData,
-  locationData,
+  // topicTypeData,
+  // locationData,
 }: PageProps) => {
   const router = useRouter()
-  const [filters, setFilters] = useState(initialFilters)
+  const [filters] = useState(initialFilters)
 
   useEffect(() => {
     if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
@@ -141,19 +141,19 @@ const Agenda = ({
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader />
+                {/* <NavHeader /> */}
               </Col>
             </Row>
             <Row>
               <Container className='mt-4 agenda-page-white'>
-                <AgendaList
+                {/* <AgendaList
                   data={agendaData}
                   onFilterChange={setFilters}
                   initialFilters={initialFilters}
                   eventDates={dateRangeData}
                   topicTypes={topicTypeData}
                   locations={locationData}
-                />
+                /> */}
               </Container>
             </Row>
           </Container>

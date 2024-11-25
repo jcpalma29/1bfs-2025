@@ -4,6 +4,7 @@ import {Col, Container, Row} from 'react-bootstrap'
 import {GradientBackground} from '../header/GradientBackground'
 import {NavHeader} from '../header/NavHeader'
 import {PUBLIC_FILE_URL} from '@/config/env'
+import { AgendaModel } from '@/data/types/Agenda'
 
 interface ContainerWrapperProps {
   children: ReactNode
@@ -12,6 +13,7 @@ interface ContainerWrapperProps {
   isVideo?: boolean
   src?: string
   thumbnail?: string
+  agenda: AgendaModel[]
 }
 
 export const ContainerWrapper = ({
@@ -20,6 +22,7 @@ export const ContainerWrapper = ({
   isVideo,
   src,
   thumbnail,
+  agenda
 }: ContainerWrapperProps) => {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/${src}?auto=format`
@@ -40,7 +43,7 @@ export const ContainerWrapper = ({
             />
           ) : null}
           <GradientBackground>
-            <NavHeader />
+            <NavHeader agenda={agenda}/>
             <Container fluid={'xl'}>
               <Row className='my-5'>
                 <Col className='my-5'>{children}</Col>

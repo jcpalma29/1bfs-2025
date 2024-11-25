@@ -13,6 +13,8 @@ import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {ProductModel} from '@/components/models/ProductModel'
 import DateTabs from '@/components/product-category/DateTabs'
 import {orderBy} from 'lodash'
+import { AgendaModel } from '@/data/types/Agenda'
+import { GetAgendaList } from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -20,6 +22,7 @@ interface PageProps {
   filteredProducts?: ProductModel[]
   selectedDate?: string
   fromTicketPage?: boolean
+  eventAgendaList: AgendaModel[]
 }
 
 let productCategoryData: ProductCategoryModel[]
@@ -27,6 +30,7 @@ let productCategoryData: ProductCategoryModel[]
 export const getServerSideProps = async (context: any) => {
   try {
     const appData = await DefaulLayoutData()
+    const eventAgenda = await GetAgendaList()
     const {date, tab} = context.query
     const fromTicketPage = tab === 'true'
     if (moment(date).isValid()) {
@@ -49,6 +53,7 @@ export const getServerSideProps = async (context: any) => {
           ),
           selectedDate: date,
           fromTicketPage,
+          eventAgendaList: eventAgenda,
         },
       }
     }
@@ -59,10 +64,11 @@ export const getServerSideProps = async (context: any) => {
         selectedDate: null,
         filteredProducts: [],
         fromTicketPage,
+        eventAgendaList: [],
       },
     }
   } catch (er) {
-    return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null}}
+    return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null, eventAgendaList: []}}
   }
 }
 
@@ -72,6 +78,7 @@ const ProductsPage = ({
   selectedDate,
   appData,
   fromTicketPage,
+  eventAgendaList,
 }: PageProps) => {
   const router = useRouter()
   const [loading, setLoading] = useState<boolean>(false)
@@ -161,7 +168,7 @@ const ProductsPage = ({
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader />
+                <NavHeader agenda={eventAgendaList} />
               </Col>
             </Row>
             <Row>

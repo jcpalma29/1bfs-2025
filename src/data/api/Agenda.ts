@@ -32,6 +32,20 @@ const GetAgendaDateRange = async (): Promise<string[]> => {
 
 export {GetAgendaDateRange}
 
+const GetAgendaList = async (): Promise<AgendaModel[]> => {
+  try {
+    const res = await fetchPlus(`/eva/agenda/event/${EVENT_CODE}`, {
+      method: 'GET',
+    }) 
+    const data = await res.json() as AgendaModel[]
+    return Promise.resolve(data) 
+  } catch (error) {
+    return Promise.reject({})
+  }
+}
+
+export {GetAgendaList}
+
 const GetTopicTypes = async (): Promise<[]> => {
   try {
     const res = await fetchPlus(`/eva/topic/type`, {

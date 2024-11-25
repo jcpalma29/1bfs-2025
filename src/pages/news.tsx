@@ -9,11 +9,14 @@ import _ from 'lodash'
 import NewsList from '@/components/home/NewsList'
 import {GetNewsList} from '@/data/api/News'
 import {News} from '@/data/types/News'
+import {AgendaModel} from '@/data/types/Agenda'
+import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   news?: News[]
   totalNews?: number
+  eventAgendaList: AgendaModel[]
 }
 
 function throttle(func: (...args: any[]) => void, limit: number) {
@@ -31,13 +34,21 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const newsData = await GetNewsList(1)
-    return {props: {appData, news: newsData.data, totalNews: newsData.total}}
+    const eventAgenda = await GetAgendaList()
+    return {
+      props: {
+        appData,
+        news: newsData.data,
+        totalNews: newsData.total,
+        eventAgendaList: eventAgenda,
+      },
+    }
   } catch (er) {
-    return {props: {appData: null, news: [], totalNews: 0}}
+    return {props: {appData: null, news: [], totalNews: 0, eventAgendaList: []}}
   }
 }
 
-const NewsListPage = ({appData, news, totalNews}: PageProps) => {
+const NewsListPage = ({appData, news, totalNews, eventAgendaList}: PageProps) => {
   const [newsList, setNewsList] = useState<News[]>(news || [])
   const [page, setPage] = useState<number>(1)
   const [loading, setLoading] = useState<boolean>(false)
@@ -100,7 +111,7 @@ const NewsListPage = ({appData, news, totalNews}: PageProps) => {
           <Container fluid>
             <Row style={{zIndex: 1}}>
               <Col>
-                <NavHeader />
+                <NavHeader agenda={eventAgendaList} />
               </Col>
             </Row>
             <Row>
