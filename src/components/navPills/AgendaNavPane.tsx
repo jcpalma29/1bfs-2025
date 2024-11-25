@@ -55,7 +55,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
             <Col>
               <Row>
                 <Col md={12} className='d-flex align-items-center justify-content-start'>
-                  <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start'>
+                  <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
                     <span
                       className={`agenda-time-period ${monumentExtendedRegular.className} ${
                         loaded ? 'slide-in-left' : ''
@@ -66,6 +66,19 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                   </h5>
                 </Col>
               </Row>
+              {topic.slug && (
+                <Row>
+                  <Col md={12} className='d-flex align-items-center justify-content-start'>
+                    <h5
+                      className={`${
+                        robotoCondensed.className
+                      }  topic-slug-${getBackgroundColorClass(topic)}`}
+                    >
+                      {topic.slug}
+                    </h5>
+                  </Col>
+                </Row>
+              )}
               <Row>
                 <Col xs={12} md={4} className={`topic-type mb-2 ${robotoCondensed.className}`}>
                   <Row>
