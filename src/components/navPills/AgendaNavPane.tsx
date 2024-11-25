@@ -1,11 +1,11 @@
 import React, {useMemo, useEffect, useState} from 'react'
 import {Col, Image, Row} from 'react-bootstrap'
-import moment from 'moment'
+// import moment from 'moment'
 import {AgendaModel} from '@/data/types/Agenda'
 import {Topic} from '@/data/types/Topic'
 import {
   montserrat,
-  monumentExtendedRegular,
+  // monumentExtendedRegular,
   robotoCondensed,
   robotoCondensedBold,
 } from '@/utils/Fonts'
@@ -32,7 +32,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
     setLoaded(false)
     const timer = setTimeout(() => setLoaded(true), 100)
     return () => clearTimeout(timer)
-  }, [topics]) 
+  }, [topics])
 
   const getBackgroundColorClass = (topic: Topic) => {
     switch (topic.topicType?.code.toLowerCase()) {
@@ -53,9 +53,9 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
         topics.map((topic: Topic, index: number) => (
           <Row key={index} className={`topic-item py-4 my-3 ${montserrat.className}`}>
             <Col>
-              <Row>
+              {/* <Row>
                 <Col md={12} className='d-flex align-items-center justify-content-start'>
-                  <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start'>
+                  <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
                     <span
                       className={`agenda-time-period ${monumentExtendedRegular.className} ${
                         loaded ? 'slide-in-left' : ''
@@ -65,7 +65,20 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                     </span>
                   </h5>
                 </Col>
-              </Row>
+              </Row> */}
+              {topic.slug && (
+                <Row>
+                  <Col md={12} className='d-flex align-items-center justify-content-start'>
+                    <h5
+                      className={`${
+                        robotoCondensed.className
+                      }  topic-slug-${getBackgroundColorClass(topic)}`}
+                    >
+                      {topic.slug}
+                    </h5>
+                  </Col>
+                </Row>
+              )}
               <Row>
                 <Col xs={12} md={4} className={`topic-type mb-2 ${robotoCondensed.className}`}>
                   <Row>
