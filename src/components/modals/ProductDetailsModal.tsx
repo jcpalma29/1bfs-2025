@@ -112,7 +112,7 @@ export const ProductDetailsModal = ({
         <Row className='card-product-details justify-content-between h-100'>
           <Col>
             <Container className='card-product-details'>
-              <Row className='mb-3'>
+              <Row className='mb-4'>
                 <Col
                   lg={8}
                   xl={8}
@@ -150,63 +150,60 @@ export const ProductDetailsModal = ({
                         style={{float: 'left'}}
                         xl={2}
                         lg={2}
-                        md={2}
-                        sm={2}
+                        md={3}
+                        sm={3}
                         xs={4}
                         className={`position-relative mt-1 px-0 justify-content-start`}
                       >
                         {imageUrl && (
-                          <Image
-                            src={imageUrl}
-                            alt={hostName || 'Speaker'}
-                            className='img-fluid'
-                            width={100}
-                            height={100}
-                            loading='lazy'
+                          <div
                             style={{
-                              top: '0px',
-                              position: 'absolute',
-                              width: '100px',
-                              height: '100px',
-                              zIndex: 1,
-                              left: '5px',
-                              bottom: '1px',
-                              objectFit: 'contain',
-                              objectPosition: 'center',
+                              height: '60px',
+                              borderTopRightRadius: '5px',
+                              borderTopLeftRadius: '5px',
+                              paddingBottom: 0,
                             }}
-                          />
+                            className={`bg-${backgroundColor?.toLowerCase()} mt-3`}
+                          >
+                            <Image
+                              src={imageUrl}
+                              alt={hostName || 'Speaker'}
+                              className='img-fluid'
+                              width={100}
+                              height={100}
+                              loading='lazy'
+                              style={{
+                                position: 'absolute',
+                                minWidth: '150px',
+                                height: '100px',
+                                zIndex: 1,
+                                objectFit: 'contain',
+                                objectPosition: 'center',
+                                top: '34%',
+                                left: '50%',
+                                transform: 'translate(-50%, -50%)',
+                              }}
+                            />
+                          </div>
                         )}
-                        <Col
-                          style={{
-                            top: '40px',
-                            position: 'absolute',
-                            width: '110px',
-                            height: '60px',
-                            bottom: '0px',
-                            // left: '0px',
-                            borderTopRightRadius: '5px',
-                            borderTopLeftRadius: '5px',
-                            paddingBottom: 0,
-                          }}
-                          className={`bg-${backgroundColor?.toLowerCase()} `}
-                        />
                       </Col>
-                      <Col xl={10} lg={10} md={10} sm={10} xs={8} className='px-xl-0 ps-4 pe-2'>
-                        <span
-                          className={`d-block fs-16px px-xl-0 ps-2 ${robotoCondensed.className}`}
-                        >
+                      <Col xl={10} lg={10} md={9} sm={9} xs={8} className='px-xl-0'>
+                        <span className={`d-block fs-18px ps-3 ${robotoCondensed.className}`}>
                           {hostName}
                         </span>
 
                         <span
-                          className={`fs-16px mb-0 px-xl-0 ps-2 d-block ${robotoCondensedBold.className}`}
+                          className={`fs-16px mb-0 ps-3 d-block ${robotoCondensedBold.className}`}
                         >
                           {product?.name}
                         </span>
                       </Col>
                     </Row>
-                    <Row className='mt-5'>
-                      <Col className='px-0 mt-sm-4 mt-md-4 mt-3'>
+                    <Row className='mt-2'>
+                      <Col className='d-none d-sm-block px-0 mt-sm-4 mt-md-4 mt-3'>
+                        <h5 className={`${robotoCondensed.className}`}>{product?.description}</h5>
+                      </Col>
+                      <Col className='d-block d-sm-none px-0 mt-sm-4 mt-md-4 mt-3'>
                         <h6 className={`${robotoCondensed.className}`}>{product?.description}</h6>
                       </Col>
                     </Row>
