@@ -5,21 +5,25 @@ import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
+import {AgendaModel} from '@/data/types/Agenda'
+import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
+  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    return {props: {appData}}
+    const eventAgenda = await GetAgendaList()
+    return {props: {appData, eventAgendaList: eventAgenda}}
   } catch (er) {
     return {}
   }
 }
 
-export default function ThankYouPage({appData}: PageProps) {
+export default function ThankYouPage({appData, eventAgendaList}: PageProps) {
   return (
     <>
       <MetaCustomHead
@@ -31,7 +35,7 @@ export default function ThankYouPage({appData}: PageProps) {
           <Container fluid={'xl'}>
             <Row>
               <Col>
-                <NavHeader />
+                <NavHeader agenda={eventAgendaList} />
               </Col>
             </Row>
             <Row className='mt-5 pt-5 '>

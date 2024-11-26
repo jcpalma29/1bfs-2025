@@ -14,4 +14,6 @@ export interface AgendaModel {
     productCategories: ProductCategory[]
     isFeatured: boolean
     customFieldValues?: CustomFieldCreateValue[]
+    url: string
+    slug: string
   }

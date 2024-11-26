@@ -13,19 +13,23 @@ import {ProductModel} from '@/components/models/ProductModel'
 import _ from 'lodash'
 import {GetServerSideProps} from 'next'
 import NoWorkshops from '@/components/product-category/NoWorkshops'
+import {AgendaModel} from '@/data/types/Agenda'
+import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps | null
   productCategories?: ProductCategoryModel[]
   fromTicketPage?: boolean
+  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
-  const {tab} = context.query
+  const { tab } = context.query
   const fromTicketPage = tab === 'true'
 
   try {
     const appData = await DefaulLayoutData()
+    const eventAgenda = await GetAgendaList()
     const productCategories = await GetProductsGroupByCategory({
       filters: {
         refCodes: WORKSHOP_REF_CODES,
@@ -35,7 +39,14 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     })
 
     if (!productCategories || productCategories.length === 0) {
-      return {props: {appData, productCategories: [], fromTicketPage}}
+      return { 
+        props: { 
+          appData, 
+          productCategories: [], 
+          fromTicketPage, 
+          eventAgendaList: eventAgenda
+        } 
+      }
     }
 
     const category = productCategories[0]
@@ -60,7 +71,14 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       ['asc', 'desc', 'asc']
     )
 
-    return {props: {appData, productCategories, fromTicketPage}}
+    return { 
+      props: { 
+        appData, 
+        productCategories, 
+        fromTicketPage, 
+        eventAgendaList: eventAgenda
+      } 
+    }
   } catch (error) {
     const appDataFallback = await DefaulLayoutData().catch(() => null)
 
@@ -78,12 +96,13 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
         appData: appDataFallback,
         productCategories: [],
         fromTicketPage,
+        eventAgendaList: [],
       },
     }
   }
 }
 
-const WorkshopPage = ({appData, productCategories, fromTicketPage}: PageProps) => {
+const WorkshopPage = ({appData, productCategories, fromTicketPage, eventAgendaList}: PageProps) => {
   return (
     <>
       <MetaCustomHead
@@ -95,7 +114,7 @@ const WorkshopPage = ({appData, productCategories, fromTicketPage}: PageProps) =
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader />
+                <NavHeader agenda={eventAgendaList} />
               </Col>
             </Row>
             <Row>

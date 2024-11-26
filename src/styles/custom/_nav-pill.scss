@@ -35,6 +35,23 @@
   color: white !important;
 }
 
+.nav-pill-adv {
+  outline: none !important;
+  border: none !important; 
+  box-shadow: none !important;
+}
+
+.nav-pill-adv:focus {
+  outline: none !important; 
+  border: none !important; 
+  box-shadow: none !important; 
+}
+
+.nav-pill-adv:active {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important; 
+}
 
 .location-buttons-container {
   display: flex;

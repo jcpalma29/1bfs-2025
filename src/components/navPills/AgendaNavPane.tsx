@@ -175,7 +175,6 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
             </Row>
           )
         })}
-
       {topics.length === 0 && (
         <Row
           className={`mb-2 ${robotoCondensed.className} topic-item d-flex justify-content-center`}
