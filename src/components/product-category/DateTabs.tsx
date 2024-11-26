@@ -14,6 +14,7 @@ import ProductCard from '../cards/ProductCard'
 import {KTSVG} from '../icon/KSTVG'
 import {useCallback, useEffect, useState} from 'react'
 import {useRouter} from 'next/router'
+import clsx from 'clsx'
 
 interface SectionProps {
   productCategory: ProductCategoryModel
@@ -104,12 +105,14 @@ const DateTabs = ({
                       size='sm'
                       onClick={() => handleSelectTab(tab)}
                       disabled={tabLoading || loading}
-                      className={`ticket-btn py-2 d-flex align-items-center ticket-text me-5 ${
-                        activeTab === tab.code ? 'active' : ''
-                      }`}
+                      className={clsx(
+                        !tabLoading && 'me-5 ',
+                        'ticket-btn d-flex align-items-center ticket-text',
+                        activeTab === tab.code && 'active'
+                      )}
                     >
                       {tabLoading && activeTab === tab.code && (
-                        <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
+                        <Spinner className={activeTab === 'WORKSHOP' ? 'spinner-grow-sm-ws' : 'ms-1' }  animation='grow' size='sm' variant='secondary' />
                       )}
                       {tab.name}
                     </Button>
