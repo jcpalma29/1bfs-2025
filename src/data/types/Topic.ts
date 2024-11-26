@@ -25,6 +25,7 @@ export interface Topic {
     topicType?: TopicTypeModel
     isRetail?: boolean
     slug?: string
+    tags?: string
   }
 
   export interface TopicTypeModel {

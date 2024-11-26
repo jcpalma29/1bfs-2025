@@ -129,7 +129,14 @@ export const NavHeader = ({agenda}: Props) => {
         </Nav.Link>
 
         <Nav.Item className='nav-item dropdown'>
-          <span className={`${robotoCondensed.className} nav-link`} aria-label='Agenda'>
+          <span
+            className={clsx(
+              robotoCondensed.className,
+              'nav-link',
+              currentPathName.startsWith('/agenda') && robotoCondensedBold.className
+            )}
+            aria-label='Agenda'
+          >
             Agenda
           </span>
           <ul className='dropdown-menu'>
@@ -137,7 +144,12 @@ export const NavHeader = ({agenda}: Props) => {
               <li key={item.code}>
                 <Link
                   href={`/agenda/${item.url.toLowerCase()}`}
-                  className={`dropdown-item ${robotoCondensed.className}`}
+                  className={clsx(
+                    'dropdown-item',
+                    robotoCondensed.className,
+                    currentPathName.includes(`/agenda/${item.url.toLowerCase()}`) &&
+                      robotoCondensedBold.className
+                  )}
                   aria-label={item.name}
                 >
                   {item.name}
@@ -300,19 +312,32 @@ export const NavHeader = ({agenda}: Props) => {
         </Nav.Link>
         <Accordion flush>
           <Accordion.Item eventKey='0'>
-            <Accordion.Header className={`${robotoCondensed.className} agenda-accordion-container`}>
-              <h3>AGENDA</h3>
+            <Accordion.Header
+              className={clsx(
+                robotoCondensed.className,
+                'agenda-accordion-container',
+                currentPathName.startsWith('/agenda') && robotoCondensedBold.className
+              )}
+            >
+              <h3 className={currentPathName.startsWith('/agenda') ? 'agenda-link-act' : ''}>AGENDA</h3>
             </Accordion.Header>
-            <Accordion.Body className='d-flex flex-column align-items-center'>
+            <Accordion.Body className='d-flex flex-column align-items-center mt-1 mb-4'>
               {agenda.map((item) => (
                 <Link
                   key={item.code}
                   href={`/agenda/${item.url.toLowerCase()}`}
-                  className={`agenda-link ${robotoCondensed.className}`}
+                  className={clsx(
+                    'agenda-link',
+                    robotoCondensed.className,
+                    currentPathName.includes(`/agenda/${item.url.toLowerCase()}`) &&
+                      robotoCondensedBold.className,
+                    currentPathName.includes(`/agenda/${item.url.toLowerCase()}`) &&
+                      'agenda-link-act'
+                  )}
                   aria-label={item.name}
                   onClick={handleHideMenuCanvas}
                 >
-                  <h3 >{item.name}</h3>
+                  <h4>{item.name}</h4>
                 </Link>
               ))}
             </Accordion.Body>

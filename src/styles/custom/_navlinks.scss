@@ -65,19 +65,24 @@
     color: black !important;
     border: none !important;
     box-shadow: none !important;
-    padding-bottom: 28px !important;
+    padding-bottom: 30px !important;
+
   }
 
+  .accordion-button::after {
+    margin-left: 10px !important; 
+    margin-top: -10px !important;  
+    transform: translate(0, 0); 
+    position: relative; 
+  }
 
-  
   .accordion-flush .accordion-button:not(.collapsed) {
     background-color: transparent !important;
     color: black !important;
     box-shadow: none !important;
-    padding: 0 !important;
- 
-    
+
   }
+
   
   .agenda-accordion-container h4 {
     background-color: transparent !important;
@@ -94,6 +99,7 @@
     background-color: transparent !important;
     text-align: center;
     display: block;
+    margin-bottom: 30px !important;
   }
   
   .agenda-link:hover {
@@ -101,8 +107,8 @@
     text-decoration: none !important;
   }
   
-  .agenda-link:active {
-    color: orange !important;
+  .agenda-link-act {
+    color:#eaa004 !important;
   }
   
   .accordion-body.d-flex {
