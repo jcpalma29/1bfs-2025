@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { Col, Container, Row } from 'react-bootstrap'
+import React, {useCallback, useEffect, useState} from 'react'
+import {Col, Container, Row} from 'react-bootstrap'
 import NavPills from '../navPills/NavPills'
-import { AgendaModel } from '@/data/types/Agenda'
-import { TopicTypeModel } from '@/data/types/Topic'
-import { TopicLocationModel } from '@/data/types/Location'
-import { monumentExtendedRegular } from '@/utils/Fonts'
+import {AgendaModel} from '@/data/types/Agenda'
+import {TopicTypeModel} from '@/data/types/Topic'
+import {TopicLocationModel} from '@/data/types/Location'
+import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import AgendaNavPane from '../navPills/AgendaNavPane'
 
 interface AgendaListProps {
@@ -32,7 +32,7 @@ const AgendaList = ({
   const [types, setTypes] = useState<string[]>([])
 
   const handleSubmitFilter = useCallback(
-    (filters: { date?: string | null; location?: string[] | null; topicType?: string[] | null; }) => {
+    (filters: {date?: string | null; location?: string[] | null; topicType?: string[] | null}) => {
       setLocations(filters.location ?? [])
       setTypes(filters.topicType ?? [])
       setSelectedDate(filters.date ?? '')
@@ -47,22 +47,29 @@ const AgendaList = ({
   )
 
   useEffect(() => {
-    handleSubmitFilter({ date: selectedDate, location: location, topicType: types })
+    handleSubmitFilter({date: selectedDate, location: location, topicType: types})
   }, [search, selectedDate, handleSubmitFilter, location, types])
 
   const handleResetFilter = useCallback(() => {
     setTypes([])
-    onFilterChange({ date: initialFilters.date, topicType: null, location: initialFilters.location })
+    onFilterChange({date: initialFilters.date, topicType: null, location: initialFilters.location})
   }, [initialFilters.date, initialFilters.location, onFilterChange])
 
   return (
     <Container fluid className='px-0 bg-white'>
       <Row>
         <Col>
-          <Container className='p-4 my-5' fluid='xl'>
+          <Container className='p-0 p-sm-4 my-5' fluid='xl'>
             <Row>
               <Col>
                 <h3 className={`${monumentExtendedRegular.className} mb-4`}>AGENDA</h3>
+              </Col>
+            </Row>
+            <Row className='mb-4'>
+              <Col>
+                <h3 className={` ${robotoCondensed.className}`}>
+                  {`Exciting sessions are on the horizon - stay tuned as we reveal more inspiring experiences!`}
+                </h3>
               </Col>
             </Row>
             <Row className='mb-5'>
