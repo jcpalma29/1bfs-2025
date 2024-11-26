@@ -53,7 +53,7 @@ export const SpeakerModal = ({isOpen, onClose, speaker}: SpeakerModalProps) => {
                   md={10}
                   sm={10}
                   xs={12}
-                  className={`mx-auto mt-3 px-sm-0 px-md-0 px-lg-0 px-xl-0 ps-3 d-sm-flex gap-3 position-relative`}
+                  className={`mx-auto mt-3 px-0 d-sm-flex gap-3`}
                 >
                   <div
                     style={{
@@ -82,8 +82,8 @@ export const SpeakerModal = ({isOpen, onClose, speaker}: SpeakerModalProps) => {
                   </div>
 
                   <div
-                    style={{minHeight: '230px'}}
-                    className='d-block d-sm-none bg-speaker-detail text-center mt-3'
+                    style={{minHeight: '220px'}}
+                    className='d-block d-sm-none bg-speaker-detail text-center mt-3 position-relative'
                   >
                     <Image
                       style={{
@@ -91,7 +91,7 @@ export const SpeakerModal = ({isOpen, onClose, speaker}: SpeakerModalProps) => {
                         color: 'transparent',
                         borderRadius: '5px',
                         position: 'absolute',
-                        top: '28%',
+                        top: '36%',
                         left: '50%',
                         transform: 'translate(-50%, -50%)',
                       }}
@@ -210,7 +210,7 @@ export const SpeakerModal = ({isOpen, onClose, speaker}: SpeakerModalProps) => {
                   md={10}
                   sm={10}
                   xs={12}
-                  className={`mx-auto mt-3 px-sm-0 px-md-0 px-lg-0 px-xl-0 ps-3 speaker-bio ${robotoCondensed.className} `}
+                  className={`mx-auto mt-3 px-0 speaker-bio ${robotoCondensed.className} `}
                 >
                   <DraftJsRenderer>{speaker?.bio}</DraftJsRenderer>
                 </Col>
