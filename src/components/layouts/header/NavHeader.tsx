@@ -130,6 +130,7 @@ export const NavHeader = ({agenda}: Props) => {
 
         <Nav.Item className='nav-item dropdown'>
           <span
+            style={{cursor: 'pointer'}}
             className={clsx(
               robotoCondensed.className,
               'nav-link',
@@ -319,7 +320,9 @@ export const NavHeader = ({agenda}: Props) => {
                 currentPathName.startsWith('/agenda') && robotoCondensedBold.className
               )}
             >
-              <h3 className={currentPathName.startsWith('/agenda') ? 'agenda-link-act' : ''}>AGENDA</h3>
+              <h3 className={currentPathName.startsWith('/agenda') ? 'agenda-link-act' : ''}>
+                AGENDA
+              </h3>
             </Accordion.Header>
             <Accordion.Body className='d-flex flex-column align-items-center mt-1 mb-4'>
               {agenda.map((item) => (
