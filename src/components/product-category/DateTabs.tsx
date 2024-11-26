@@ -264,7 +264,7 @@ export const workshopTabs = [
   },
   {
     code: 'WORKSHOP',
-    name: 'WORKSHOPS',
+    name: 'WORKSHOPS / OFF-SUMMIT',
     isShown: true,
     isLink: false,
     link: '/workshops?tab=true',
