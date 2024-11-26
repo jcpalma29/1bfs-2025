@@ -27,7 +27,7 @@ const SpeakerList = ({speakers, isLoading, hasMore, loadMoreSpeakers}: SectionPr
   const desktopCardContent = useCallback(
     (_speakers: any[]) => {
       return _speakers ? (
-        <Row className='g-5'>
+        <Row style={{cursor: 'pointer'}} className='g-5'>
           {_speakers.map((item: any, i: any) => {
             return (
               <Col
