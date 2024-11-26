@@ -21,6 +21,15 @@
     border-color: #ccc !important; 
   }
 
+.tab-act{
+  margin-left: -20px !important;
+}
+
+
+.spinner-grow-sm-ws {
+  --bs-spinner-width: 2rem !important;
+  --bs-spinner-height: 1rem !important;
+}
   .ticket-tabs-container {
     // gap: 3px; 
     // margin-left: -15px !important;
@@ -32,6 +41,8 @@
         gap: 55px; 
     }
   }
+
+
   @media (max-width: 1199px) {
     .ticket-tabs-container {
         gap: 23px; 
@@ -136,7 +147,7 @@
         margin-left: -113px !important;
     }
     .ticket-text{
-        font-size: 12px !important;
+        font-size: 11px !important;
     }
     .ws-container {
         gap: 115px !important; 

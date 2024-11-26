@@ -12,6 +12,7 @@ import {BOOK_YOUR_TICKET_REF_CODES} from '@/data/types/Constant'
 import {useRouter} from 'next/router'
 import {AgendaModel} from '@/data/types/Agenda'
 import {GetAgendaList} from '@/data/api/Agenda'
+import clsx from 'clsx'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -93,14 +94,20 @@ const Tickets = ({appData, productCategories, eventAgendaList}: PageProps) => {
                       size='sm'
                       onClick={() => handleSelectTab(tab)}
                       disabled={tabLoading}
-                      className={`ticket-btn py-2 d-flex align-items-center me-5 ticket-text ${
-                        activeTab === tab.code ? 'active' : ''
-                      }`}
+                      className={clsx(
+                        !tabLoading && 'me-5 ',
+                        'ticket-btn d-flex align-items-center me-5 ticket-text',
+                        activeTab === tab.code && 'active'
+                      )}
                     >
                       {tabLoading && activeTab === tab.code && (
-                        <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
+                        <Spinner
+                          animation='grow'
+                          size='sm'
+                          variant='secondary'
+                          className={activeTab === 'WORKSHOP' ? 'spinner-grow-sm-ws' : 'ms-1' } 
+                        />
                       )}
-
                       {tab.name}
                     </Button>
                   </Col>
