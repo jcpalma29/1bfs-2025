@@ -131,7 +131,7 @@ const ticketTabs = [
   },
   {
     code: 'WORKSHOP',
-    name: 'WORKSHOPS',
+    name: 'WORKSHOPS / OFF-SUMMIT',
     isShown: true,
     isLink: true,
     link: '/workshops?tab=true',

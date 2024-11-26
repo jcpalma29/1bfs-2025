@@ -71,13 +71,13 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
 
                 <Row>
                   <Col md={12} className='d-flex align-items-center justify-content-start'>
-                    <h5
+                    {topic.slug && <h5
                       className={`${
                         robotoCondensed.className
                       }  topic-slug-${getBackgroundColorClass(topic)} me-2`}
                     >
                       {topic.slug}
-                    </h5>
+                    </h5>}
                     {tags.length > 0 &&
                       tags.map((tag, idx) => (
                         <p

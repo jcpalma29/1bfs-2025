@@ -70,7 +70,7 @@ const AgendaList = ({
     <Container fluid className='px-0 bg-white'>
       <Row>
         <Col>
-          <Container className='p-4 my-5' fluid='xl'>
+          <Container className='p-0 p-sm-4 my-5' fluid='xl'>
             <Row>
               <Col>
                 <h3 className={`${monumentExtendedRegular.className} mb-4`}>{data && data.length > 0 ? data[0].name: 'AGENDA'}</h3>

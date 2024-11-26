@@ -26,7 +26,6 @@ const SpeakerCard = ({speaker}: SpeakerProps) => {
       return followers
     }
   }, [speaker?.tags])
-
   return (
     <Card
       style={{
