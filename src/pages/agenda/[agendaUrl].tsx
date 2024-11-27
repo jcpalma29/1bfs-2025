@@ -14,6 +14,7 @@ import {
   GetAgendaByDay,
   GetAgendaDateRange,
   GetAgendaList,
+  //   GetAllAgenda,
   GetTopicLocations,
   GetTopicTypes,
 } from '@/data/api/Agenda'
@@ -186,6 +187,7 @@ const Agenda = ({
                   topicTypes={topicTypeData}
                   locations={locationData}
                   agendaUrl={agendaUrl}
+                  currentAgendaUrl={currentAgendaUrl}
                 />
               </Container>
             </Row>
