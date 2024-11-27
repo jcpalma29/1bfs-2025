@@ -27,6 +27,7 @@ interface NavPillsProps<T> {
   locations: TopicLocationModel[]
   topicTypes: TopicTypeModel[]
   agendaUrl: string
+  currentAgendaUrl: string
 }
 
 const NavPills = <T extends Record<string, any>>({
@@ -41,12 +42,12 @@ const NavPills = <T extends Record<string, any>>({
   topicTypes,
   locations,
   agendaUrl,
+  currentAgendaUrl,
 }: NavPillsProps<T>) => {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
   const [typesFromParam, setTypesFromParam] = useState<string[] | null>(null)
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
-  const [currentAgendaUrl, setCurrentAgendaUrl] = useState(agendaUrl)
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
@@ -124,7 +125,6 @@ const NavPills = <T extends Record<string, any>>({
     if (agendaUrl !== currentAgendaUrl) {
       const initDate = moment(itemKeys[0]).utcOffset(UTC_OFFSET).startOf('day').toISOString()
       setSelectedKey(initDate)
-      setCurrentAgendaUrl(agendaUrl)
       setTypesFromParam(null)
       setSelectedLocation(null)
     }

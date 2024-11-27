@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useCallback, useEffect, useState} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
 import NavPills from '../navPills/NavPills'
@@ -6,6 +7,7 @@ import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import AgendaNavPane from '../navPills/AgendaNavPane'
+import moment from 'moment'
 
 interface AgendaListProps {
   data?: AgendaModel[]
@@ -16,6 +18,7 @@ interface AgendaListProps {
   topicTypes: TopicTypeModel[]
   locations: TopicLocationModel[]
   agendaUrl: string
+  currentAgendaUrl: string
 }
 
 const AgendaList = ({
@@ -27,12 +30,12 @@ const AgendaList = ({
   topicTypes,
   locations,
   agendaUrl,
+  currentAgendaUrl,
 }: AgendaListProps) => {
   const [search, setSearch] = useState(initialFilters?.search || '')
   const [selectedDate, setSelectedDate] = useState(initialFilters?.date || '')
   const [location, setLocations] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
-  const [currentAgendaUrl, setCurrentAgendaUrl] = useState(agendaUrl)
 
 
   const handleSubmitFilter = useCallback(
@@ -61,8 +64,12 @@ const AgendaList = ({
 
   useEffect(() => {
     if (agendaUrl !== currentAgendaUrl) {
-      setCurrentAgendaUrl(agendaUrl) 
+      const initDate = moment(eventDates[0]).format('YYYY-MM-DD')
       setSearch('')
+      setLocations([])
+      setTypes([])
+      setSelectedDate(initDate)
+  
     }
   }, [agendaUrl, currentAgendaUrl])
   
@@ -99,6 +106,7 @@ const AgendaList = ({
                   topicTypes={topicTypes}
                   locations={locations}
                   agendaUrl={agendaUrl}
+                  currentAgendaUrl={currentAgendaUrl}
                 />
               </Col>
             </Row>
