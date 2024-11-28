@@ -86,8 +86,6 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
     return classMap[classType][topicTypeCode] || classMap[classType].default
   }
 
-  console.log('topic', topics)
-
   return (
     <div className='px-2 mx-1'>
       {topics.length > 0 &&
@@ -358,7 +356,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
             </Row>
           )
         })}
-        
+
       {topics.length === 0 && (
         <Row
           className={`mb-2 ${robotoCondensed.className} topic-item d-flex justify-content-center`}
