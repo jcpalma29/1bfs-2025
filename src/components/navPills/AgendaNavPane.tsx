@@ -61,7 +61,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
         CTRACK: 'topic-type-content',
         ETRACK: 'topic-type-economy',
         TTRACK: 'topic-type-technology',
-        default: 'topic-type-content',
+        default: 'topic-type-default',
       },
       image: {
         CTRACK: 'topic-spk-content',
@@ -219,9 +219,9 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                   style={{width: '75px', height: '65px'}}
                                 >
                                   {/* Colored container below the image */}
-                                  {speaker.photo && topic.topicType && (
+                                  {speaker.photo &&  (
                                     <div
-                                      className={`${getClassByType(topic.topicType.code, 'image')}`}
+                                      className={topic.topicType ? `${getClassByType(topic.topicType.code, 'image')}` : 'topic-mod-default image'}
                                       style={{
                                         position: 'absolute',
                                         bottom: 0,
@@ -231,7 +231,8 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                         borderRadius: '5px',
                                       }}
                                     ></div>
-                                  )}
+                                  ) 
+                                  }
                                   {speaker.photo && (
                                     <Image
                                       src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=60&h=65&auto=format`}
@@ -297,12 +298,12 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                 className='position-relative mod-container'
                                 style={{width: '75px', height: '65px'}}
                               >
-                                {speaker.photo && topic.topicType && (
+                                {speaker.photo &&  (
                                   <div
-                                    className={`${getClassByType(
+                                    className={topic.topicType ? `${getClassByType(
                                       topic.topicType.code,
                                       'imageMod'
-                                    )} img-bg`}
+                                    )} img-bg` : 'topic-spk-default img-bg'}
                                     style={{
                                       position: 'absolute',
                                       bottom: 2,
