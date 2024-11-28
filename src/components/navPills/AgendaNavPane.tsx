@@ -189,10 +189,12 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                 )}
                 {/* speaker and moderator section */}
                 <Row>
-                  <Col md={8} sm={12} className='mt-4'>
-                  {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 &&  <div>
-                      <h4 className={`${robotoCondensedBold.className}`}>SPEAKERS:</h4>
-                    </div>}
+                  <Col md={7} sm={12} className='mt-4'>
+                    {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
+                      <div>
+                        <h4 className={`${robotoCondensedBold.className}`}>SPEAKERS:</h4>
+                      </div>
+                    )}
                     <div className='d-flex flex-wrap '>
                       {topic.cmsSpeakers &&
                         topic.cmsSpeakers.map((speaker: any, speakerIndex: number) => (
@@ -268,33 +270,26 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                     </div>
                   </Col>
 
-                  <Col md={4} sm={12} className='mt-4'>
-                    <Col
-                      xs={12}
-                      sm={6}
-                      md={6}
-                      lg={3}
-                      xl={3}
-                      className={`d-flex flex-wrap justify-content-start align-items-center ${
-                        loaded ? 'slide-in-left-8' : ''
-                      }`}
-                    >
-                      <div className='d-flex flex-wrap' style={{maxWidth: '180px'}}>
-                        {/* Colored container below the image */}
-                        {topic.cmsModerators && topic.cmsModerators.length > 0 && (
-                          <div style={{width: '170px'}}>
-                            <h4 className={`${robotoCondensedBold.className} mod-sm`}>
-                              MODERATED BY:
-                            </h4>
-                          </div>
-                        )}
+                  <Col md={5} sm={12} className='mt-4'>
+                    <div className={`${loaded ? 'slide-in-left-8' : ''}`}>
+                      {/* Colored container below the image */}
+                      {topic.cmsModerators && topic.cmsModerators.length > 0 && (
+                        <div>
+                          <h4 className={`${robotoCondensedBold.className} mod-sm`}>
+                            MODERATED BY:
+                          </h4>
+                        </div>
+                      )}
 
-                        {topic.cmsModerators &&
-                          topic.cmsModerators.map((speaker: any, speakerIndex: number) => (
-                            <div
-                              key={speakerIndex}
-                              className='d-flex align-items-start topic-mod-container mb-3'
-                            >
+                      {topic.cmsModerators &&
+                        topic.cmsModerators.map((speaker: any, speakerIndex: number) => (
+                          <Col
+                            key={speakerIndex}
+                            className={`justify-content-start align-items-center mb-3 ${
+                              loaded ? 'slide-in-left-7' : ''
+                            }`}
+                          >
+                            <div className='d-flex flex-wrap'>
                               <div
                                 className='position-relative mod-container'
                                 style={{width: '75px', height: '65px'}}
@@ -334,22 +329,15 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                   />
                                 )}
                               </div>
-                              <div
-                                style={{width: '110px'}}
-                                className={
-                                  speaker.name.split(' ')[0].length > 9 || speaker.name.length > 15
-                                    ? 'topic-spk-md-text'
-                                    : ''
-                                }
-                              >
+                              <div className='d-flex flex-grow-1'>
                                 <h6 className={`${robotoCondensed.className} mt-3`}>
                                   {speaker.name}
                                 </h6>
                               </div>
                             </div>
-                          ))}
-                      </div>
-                    </Col>
+                          </Col>
+                        ))}
+                    </div>
                   </Col>
                 </Row>
               </Col>
