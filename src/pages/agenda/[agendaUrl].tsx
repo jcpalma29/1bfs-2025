@@ -23,6 +23,8 @@ import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {useCallback, useEffect, useState} from 'react'
 
+
+//1B AGENDA COMPONENT
 interface PageProps {
   appData: DefaulLayoutDataProps | undefined
   agendaData: AgendaModel[]
@@ -70,9 +72,8 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       url: validAgendaUrl,
     }
     const agendaData = await GetAgendaByDay({
-      filters: {...initialFilters, event: EVENT_CODE, url: validAgendaUrl},
+      filters: {...initialFilters, event: EVENT_CODE, url: validAgendaUrl, tags: '1B:AGENDA'},
       isSearchTopic: true,
-      
     })
 
     return {
@@ -188,6 +189,7 @@ const Agenda = ({
                   locations={locationData}
                   agendaUrl={agendaUrl}
                   currentAgendaUrl={currentAgendaUrl}
+                  isPlatform={false}
                 />
               </Container>
             </Row>

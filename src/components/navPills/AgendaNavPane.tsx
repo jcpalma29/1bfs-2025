@@ -22,9 +22,17 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
   const [loaded, setLoaded] = useState(false)
 
   const topics = useMemo(() => {
-    if (agenda && agenda.length > 0 && agenda[0].topics) {
-      return agenda[0].topics
+    if (agenda && agenda.length > 0) {
+      let _agenda: Topic[] | undefined = []
+      for (let i = 0; i < agenda.length; i++) {
+        if (agenda[i].topics?.length) {
+          const _topics: Topic[] = agenda[i]?.topics || []
+          _agenda = [..._agenda, ..._topics]
+        }
+      }
+      return _agenda
     }
+
     return []
   }, [agenda])
 

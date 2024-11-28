@@ -111,14 +111,6 @@ export const NavHeader = ({agenda}: Props) => {
             MY TICKETS
           </Nav.Link>
         )}
-        {/* <Nav.Link
-          href='/agenda'
-          className={`${robotoCondensed.className}`}
-          active={currentPathName === '/agenda'}
-          aria-label='Agenda'
-        >
-          Agenda
-        </Nav.Link> */}
         <Nav.Link
           href='/speakers'
           className={`${robotoCondensed.className}`}
@@ -134,11 +126,14 @@ export const NavHeader = ({agenda}: Props) => {
             className={clsx(
               robotoCondensed.className,
               'nav-link',
-              currentPathName.startsWith('/agenda') && robotoCondensedBold.className
+              currentPathName.startsWith('/agenda/') &&
+                agenda.some((item) => currentPathName.includes(`/agenda/${item.url.toLowerCase()}`))
+                ? robotoCondensedBold.className
+                : ''
             )}
             aria-label='Agenda'
           >
-            Agenda
+            1B AGENDA
           </span>
           <ul className='dropdown-menu'>
             {agenda.map((item) => (
@@ -167,6 +162,19 @@ export const NavHeader = ({agenda}: Props) => {
           aria-label='Workshops'
         >
           Workshops
+        </Nav.Link>
+        <Nav.Link
+          href='/agenda'
+          className={clsx(
+            currentPathName.startsWith('/agenda?') 
+            // || !agenda.some((item) => currentPathName.includes(`/agenda/${item.url.toLowerCase()}`))
+              ? robotoCondensedBold.className
+              : robotoCondensed.className
+          )}
+          active={currentPathName === '/agenda'}
+          aria-label='Platform'
+        >
+          1B PLATFORM
         </Nav.Link>
         {/* <Nav.Link
           href='/sponsors'
@@ -200,14 +208,14 @@ export const NavHeader = ({agenda}: Props) => {
         >
           1B Pitches
         </Nav.Link> */}
-        <Nav.Link
+        {/* <Nav.Link
           href='/1b-awards'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/1b-awards'}
           aria-label='Summit 1 Billion Awards'
         >
           1B Award
-        </Nav.Link>
+        </Nav.Link> */}
         <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}
@@ -295,14 +303,6 @@ export const NavHeader = ({agenda}: Props) => {
             MY TICKETS
           </Nav.Link>
         )}
-        {/* <Nav.Link
-          href='/agenda'
-          className={`${robotoCondensed.className}`}
-          active={currentPathName === '/agenda'}
-          aria-label='Agenda'
-        >
-          Agenda
-        </Nav.Link> */}
         <Nav.Link
           href='/speakers'
           className={`${robotoCondensed.className}`}
@@ -317,11 +317,21 @@ export const NavHeader = ({agenda}: Props) => {
               className={clsx(
                 robotoCondensed.className,
                 'agenda-accordion-container',
-                currentPathName.startsWith('/agenda') && robotoCondensedBold.className
+                currentPathName.startsWith('/agenda/') &&
+                  agenda.some((item) =>
+                    currentPathName.includes(`/agenda/${item.url.toLowerCase()}`)
+                  )
+                  ? robotoCondensedBold.className
+                  : '',
               )}
             >
-              <h3 className={currentPathName.startsWith('/agenda') ? 'agenda-link-act' : ''}>
-                AGENDA
+              <h3 className={ currentPathName.startsWith('/agenda/') &&
+                 agenda.some((item) =>
+                  currentPathName.includes(`/agenda/${item.url.toLowerCase()}`)
+                )
+                ? 'agenda-link-act'
+                : ''}>
+                1B AGENDA
               </h3>
             </Accordion.Header>
             <Accordion.Body className='d-flex flex-column align-items-center mt-1 mb-4'>
@@ -355,6 +365,20 @@ export const NavHeader = ({agenda}: Props) => {
         >
           Workshops
         </Nav.Link>
+        <Nav.Link
+          href='/agenda'
+          className={clsx(
+            robotoCondensed.className,
+            currentPathName.startsWith('/agenda/') 
+            // || !agenda.some((item) => currentPathName.includes(`/agenda/${item.url.toLowerCase()}`))
+              ? robotoCondensedBold.className
+              : ''
+          )}
+          active={currentPathName === '/agenda'}
+          aria-label='Platform'
+        >
+          1B PLATFORM
+        </Nav.Link>
         {/* <Nav.Link
           href='/sponsors'
           className={`${robotoCondensed.className}`}
@@ -387,14 +411,14 @@ export const NavHeader = ({agenda}: Props) => {
         >
           1B Pitches
         </Nav.Link> */}
-        <Nav.Link
+        {/* <Nav.Link
           href='/1b-awards'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/1b-awards'}
           aria-label='Summit 1 Billion Awards'
         >
           1B Award
-        </Nav.Link>
+        </Nav.Link> */}
         <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}

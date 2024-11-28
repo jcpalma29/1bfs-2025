@@ -17,8 +17,10 @@ interface AgendaListProps {
   initialFilters?: any
   topicTypes: TopicTypeModel[]
   locations: TopicLocationModel[]
-  agendaUrl: string
-  currentAgendaUrl: string
+  agendaUrl?: string
+  currentAgendaUrl?: string
+  isPlatform: boolean
+  platforms?: AgendaModel[]
 }
 
 const AgendaList = ({
@@ -31,22 +33,27 @@ const AgendaList = ({
   locations,
   agendaUrl,
   currentAgendaUrl,
+  isPlatform = false,
+  platforms,
 }: AgendaListProps) => {
   const [search, setSearch] = useState(initialFilters?.search || '')
   const [selectedDate, setSelectedDate] = useState(initialFilters?.date || '')
   const [location, setLocations] = useState<string[]>([])
+  const [platform, setPlatforms] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
 
 
   const handleSubmitFilter = useCallback(
-    (filters: {date?: string | null; location?: string[] | null; topicType?: string[] | null}) => {
+    (filters: {date?: string | null; location?: string[] | null; topicType?: string[] | null, platform?: string[] | null; }) => {
       setLocations(filters.location ?? [])
       setTypes(filters.topicType ?? [])
+      setPlatforms(filters.platform ?? [])
       setSelectedDate(filters.date ?? '')
       onFilterChange({
         search,
         location: filters.location || [],
         topicType: filters.topicType || [],
+        platform: filters.platform || [],
         date: filters.date,
       })
     },
@@ -54,25 +61,26 @@ const AgendaList = ({
   )
 
   useEffect(() => {
-    handleSubmitFilter({date: selectedDate, location: location, topicType: types})
+    handleSubmitFilter({date: selectedDate, location: location, topicType: types, platform: platform})
   }, [search, selectedDate, handleSubmitFilter, location, types])
 
   const handleResetFilter = useCallback(() => {
     setTypes([])
-    onFilterChange({date: initialFilters.date, topicType: null, location: initialFilters.location})
+    onFilterChange({date: initialFilters.date, topicType: null, location: initialFilters.location, platform: null})
   }, [initialFilters.date, initialFilters.location, onFilterChange])
 
-  useEffect(() => {
-    if (agendaUrl !== currentAgendaUrl) {
+    useEffect(() => {
+    if (agendaUrl && agendaUrl !== currentAgendaUrl) {
       const initDate = moment(eventDates[0]).format('YYYY-MM-DD')
       setSearch('')
       setLocations([])
       setTypes([])
+      setPlatforms([])
       setSelectedDate(initDate)
   
     }
   }, [agendaUrl, currentAgendaUrl])
-  
+
   return (
     <Container fluid className='px-0 bg-white'>
       <Row>
@@ -80,7 +88,7 @@ const AgendaList = ({
           <Container className='p-0 p-sm-4 my-5' fluid='xl'>
             <Row>
               <Col>
-                <h3 className={`${monumentExtendedRegular.className} mb-4`}>{data && data.length > 0 ? data[0].name: 'AGENDA'}</h3>
+                <h3 className={`${monumentExtendedRegular.className} mb-4`}>{isPlatform ? 'PLATFORM' : 'AGENDA'}</h3>
               </Col>
             </Row>
             <Row className='mb-4'>
@@ -107,6 +115,8 @@ const AgendaList = ({
                   locations={locations}
                   agendaUrl={agendaUrl}
                   currentAgendaUrl={currentAgendaUrl}
+                  isPlatform={isPlatform}
+                  platforms={platforms}
                 />
               </Col>
             </Row>
