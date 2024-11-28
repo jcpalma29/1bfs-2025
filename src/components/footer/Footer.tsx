@@ -434,7 +434,7 @@ const Footer = ({appData}: FooterProps) => {
             <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />
           </Link>
           <p
-            className={`text-center text-white copyright mb-0 pt-3 ${robotoCondensedBold.className}`}
+            className={`text-center text-white copyright mb-2 pt-3 ${robotoCondensedBold.className}`}
           >
             &copy; {DateYear} - 1 BILLION FOLLOWERS SUMMIT
           </p>
