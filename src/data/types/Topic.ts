@@ -12,6 +12,7 @@ export interface Topic {
     endedAt: string
     speakers?: Speaker[]
     cmsSpeakers?: RetailSpeaker[]
+    cmsModerators?: RetailSpeaker[]
     emsFiles?: FileModel[]
     photo?: FileModel
     presentationFiles: Blob[]
