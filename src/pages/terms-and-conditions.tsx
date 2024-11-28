@@ -44,7 +44,7 @@ const TNCPage = ({appData, TNC}: PageProps) => {
               <Container fluid className='mt-4 bg-white'>
                 <Row>
                   <Col>
-                    <Container className='p-4 my-5' fluid={'xl'}>
+                    <Container className='p-0 p-sm-4' fluid={'xl'}>
                       <Row>
                         <Col>
                           <h1 className={` ${monumentExtendedRegular.className} mb-5`}>
