@@ -189,9 +189,9 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                 )}
                 {/* speaker and moderator section */}
                 <Row>
-                  <Col md={7} sm={12} className='mt-4'>
+                  <Col lg={8} md={12} sm={12} className='mt-5'>
                     {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
-                      <div>
+                      <div className='mb-3'>
                         <h4 className={`${robotoCondensedBold.className}`}>SPEAKERS:</h4>
                       </div>
                     )}
@@ -203,7 +203,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                             xl={6}
                             lg={6}
                             md={6}
-                            sm={6}
+                            sm={12}
                             xs={12}
                             className={`justify-content-start align-items-center mb-3 ${
                               loaded ? 'slide-in-left-7' : ''
@@ -259,9 +259,12 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                       : ''
                                   }
                                 >
-                                  <h6 className={`${robotoCondensed.className} mt-1`}>
+                                  <h6 className={`${robotoCondensedBold.className}`}>
                                     {speaker.name}
                                   </h6>
+                                  <p className={`${robotoCondensed.className}`}>
+                                    {speaker.designation}
+                                  </p>
                                 </div>
                               </div>
                             </div>
@@ -270,11 +273,11 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                     </div>
                   </Col>
 
-                  <Col md={5} sm={12} className='mt-4'>
+                  <Col lg={4}  md={12}  sm={12} className='mt-5'>
                     <div className={`${loaded ? 'slide-in-left-8' : ''}`}>
                       {/* Colored container below the image */}
                       {topic.cmsModerators && topic.cmsModerators.length > 0 && (
-                        <div>
+                        <div className='mb-3'>
                           <h4 className={`${robotoCondensedBold.className} mod-sm`}>
                             MODERATED BY:
                           </h4>
@@ -329,10 +332,19 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                   />
                                 )}
                               </div>
-                              <div className='d-flex flex-grow-1'>
-                                <h6 className={`${robotoCondensed.className} mt-3`}>
+                              <div
+                                className={
+                                  speaker.name.split(' ')[0].length > 9 || speaker.name.length > 15
+                                    ? 'topic-spk-long-text topic-spk-md-text'
+                                    : ''
+                                }
+                              >
+                                <h6 className={`${robotoCondensedBold.className}`}>
                                   {speaker.name}
                                 </h6>
+                                <p className={`${robotoCondensed.className}`}>
+                                  {speaker.designation}
+                                </p>
                               </div>
                             </div>
                           </Col>
