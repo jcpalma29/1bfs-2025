@@ -406,3 +406,9 @@
     }
   }
 }
+
+.award-acc {
+  .accordion-button:after {
+    margin-left: auto !important;
+  }
+}

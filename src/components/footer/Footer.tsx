@@ -433,9 +433,34 @@ const Footer = ({appData}: FooterProps) => {
           >
             <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />
           </Link>
-          <p className={`text-center text-white copyright pt-3 ${robotoCondensedBold.className}`}>
+          <p
+            className={`text-center text-white copyright mb-0 pt-3 ${robotoCondensedBold.className}`}
+          >
             &copy; {DateYear} - 1 BILLION FOLLOWERS SUMMIT
           </p>
+          <div className='d-flex justify-content-center align-items-center gap-2 mb-3'>
+            <Link
+              href='/terms-and-conditions'
+              className='p-0 text-decoration-none'
+              aria-label='SolaaX - Event Platform Solution an Experience to Remember'
+            >
+              <p className={`text-center ttext-white copyright mb-0 ${robotoCondensed.className}`}>
+                TERMS AND CONDITIONS
+              </p>
+            </Link>
+            <p className={`text-center text-white copyright mb-0 ${robotoCondensed.className}`}>
+              |
+            </p>
+            <Link
+              href='/privacy-policy'
+              className='p-0 text-decoration-none '
+              aria-label='SolaaX - Event Platform Solution an Experience to Remember'
+            >
+              <p className={`t text-center text-white copyright mb-0 ${robotoCondensed.className}`}>
+                PRIVACY POLICY
+              </p>
+            </Link>
+          </div>
         </Col>
       </Row>
     </Container>
