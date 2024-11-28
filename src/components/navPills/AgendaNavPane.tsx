@@ -219,9 +219,13 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                   style={{width: '75px', height: '65px'}}
                                 >
                                   {/* Colored container below the image */}
-                                  {speaker.photo &&  (
+                                  {speaker.photo && (
                                     <div
-                                      className={topic.topicType ? `${getClassByType(topic.topicType.code, 'image')}` : 'topic-mod-default image'}
+                                      className={
+                                        topic.topicType
+                                          ? `${getClassByType(topic.topicType.code, 'image')}`
+                                          : 'topic-mod-default image'
+                                      }
                                       style={{
                                         position: 'absolute',
                                         bottom: 0,
@@ -231,11 +235,10 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                         borderRadius: '5px',
                                       }}
                                     ></div>
-                                  ) 
-                                  }
+                                  )}
                                   {speaker.photo && (
                                     <Image
-                                      src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=60&h=65&auto=format`}
+                                      src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=240&h=260&auto=format`}
                                       alt={speaker.name || 'Speaker'}
                                       className='img-fluid'
                                       width={60}
@@ -274,7 +277,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                     </div>
                   </Col>
 
-                  <Col lg={4}  md={12}  sm={12} className='mt-5'>
+                  <Col lg={4} md={12} sm={12} className='mt-5'>
                     <div className={`${loaded ? 'slide-in-left-8' : ''}`}>
                       {/* Colored container below the image */}
                       {topic.cmsModerators && topic.cmsModerators.length > 0 && (
@@ -298,12 +301,16 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                 className='position-relative mod-container'
                                 style={{width: '75px', height: '65px'}}
                               >
-                                {speaker.photo &&  (
+                                {speaker.photo && (
                                   <div
-                                    className={topic.topicType ? `${getClassByType(
-                                      topic.topicType.code,
-                                      'imageMod'
-                                    )} img-bg` : 'topic-spk-default img-bg'}
+                                    className={
+                                      topic.topicType
+                                        ? `${getClassByType(
+                                            topic.topicType.code,
+                                            'imageMod'
+                                          )} img-bg`
+                                        : 'topic-spk-default img-bg'
+                                    }
                                     style={{
                                       position: 'absolute',
                                       bottom: 2,
