@@ -48,7 +48,7 @@ const PrivacyPage = ({appData, privacyPolicy}: PageProps) => {
                       <Row>
                         <Col>
                           <h1 className={` ${monumentExtendedRegular.className} mb-5`}>
-                            Privacy & Policy
+                            Privacy Policy
                           </h1>
                         </Col>
                       </Row>
