@@ -72,7 +72,7 @@ const FaqSection = ({faq}: FaqSectionProps) => {
             </Row>
             <Row className='text-center'>
               <Col xl={12} xs={12}>
-                <Accordion className=' mb-5'>{renderAccordionItems}</Accordion>
+                <Accordion className=' mb-5 award-acc'>{renderAccordionItems}</Accordion>
               </Col>
             </Row>
             <Row style={{marginBottom: '-110px'}} className='position-relative mt-5 z-1'>
