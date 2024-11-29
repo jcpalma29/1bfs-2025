@@ -37,9 +37,13 @@ const AgendaList = ({
   const [platform, setPlatforms] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
 
-
   const handleSubmitFilter = useCallback(
-    (filters: {date?: string | null; location?: string[] | null; topicType?: string[] | null, platform?: string[] | null; }) => {
+    (filters: {
+      date?: string | null
+      location?: string[] | null
+      topicType?: string[] | null
+      platform?: string[] | null
+    }) => {
       setLocations(filters.location ?? [])
       setTypes(filters.topicType ?? [])
       setPlatforms(filters.platform ?? [])
@@ -56,12 +60,22 @@ const AgendaList = ({
   )
 
   useEffect(() => {
-    handleSubmitFilter({date: selectedDate, location: location, topicType: types, platform: platform})
+    handleSubmitFilter({
+      date: selectedDate,
+      location: location,
+      topicType: types,
+      platform: platform,
+    })
   }, [search, selectedDate, handleSubmitFilter, location, types])
 
   const handleResetFilter = useCallback(() => {
     setTypes([])
-    onFilterChange({date: initialFilters.date, topicType: null, location: initialFilters.location, platform: initialFilters.platform})
+    onFilterChange({
+      date: initialFilters.date,
+      topicType: null,
+      location: initialFilters.location,
+      platform: initialFilters.platform,
+    })
   }, [initialFilters.date, initialFilters.location, onFilterChange])
 
   return (
@@ -71,14 +85,16 @@ const AgendaList = ({
           <Container className='p-0 p-sm-4 my-5' fluid='xl'>
             <Row>
               <Col>
-                <h3 className={`${monumentExtendedRegular.className} mb-4`}>{isPlatform ? 'PLATFORM' : 'AGENDA'}</h3>
+                <h3 className={`${monumentExtendedRegular.className} mb-4`}>
+                  {isPlatform ? 'PLATFORM' : 'AGENDA'}
+                </h3>
               </Col>
             </Row>
             <Row className='mb-4'>
               <Col>
-                <h3 className={` ${robotoCondensed.className}`}>
+                <h4 className={` ${robotoCondensed.className}`}>
                   {`Exciting sessions are on the horizon - stay tuned as we reveal more inspiring experiences!`}
-                </h3>
+                </h4>
               </Col>
             </Row>
             <Row className='mb-5'>
