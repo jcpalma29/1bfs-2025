@@ -179,13 +179,13 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                   {topic.title}
                 </h3>
                 {topic.description && (
-                  <h6
+                  <h4
                     className={`topic-description ${robotoCondensed.className} ${
                       loaded ? 'slide-in-left-7' : ''
                     }`}
                   >
                     {topic.description}
-                  </h6>
+                  </h4>
                 )}
 
                 {/* speaker and moderator section */}
@@ -283,9 +283,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                       {/* Colored container below the image */}
                       {topic.cmsModerators && topic.cmsModerators.length > 0 && (
                         <div className='mb-3'>
-                          <h4 className={`${robotoCondensedBold.className} mod-sm`}>
-                            MODERATORS:
-                          </h4>
+                          <h4 className={`${robotoCondensedBold.className} mod-sm`}>MODERATORS:</h4>
                         </div>
                       )}
 
