@@ -284,7 +284,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                       {topic.cmsModerators && topic.cmsModerators.length > 0 && (
                         <div className='mb-3'>
                           <h4 className={`${robotoCondensedBold.className} mod-sm`}>
-                            MODERATED BY:
+                            MODERATORS:
                           </h4>
                         </div>
                       )}
