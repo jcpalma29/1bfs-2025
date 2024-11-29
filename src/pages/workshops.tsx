@@ -13,14 +13,11 @@ import {ProductModel} from '@/components/models/ProductModel'
 import _ from 'lodash'
 import {GetServerSideProps} from 'next'
 import NoWorkshops from '@/components/product-category/NoWorkshops'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps | null
   productCategories?: ProductCategoryModel[]
   fromTicketPage?: boolean
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
@@ -29,7 +26,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
     const productCategories = await GetProductsGroupByCategory({
       filters: {
         refCodes: WORKSHOP_REF_CODES,
@@ -44,7 +40,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
           appData, 
           productCategories: [], 
           fromTicketPage, 
-          eventAgendaList: eventAgenda
         } 
       }
     }
@@ -76,7 +71,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
         appData, 
         productCategories, 
         fromTicketPage, 
-        eventAgendaList: eventAgenda
       } 
     }
   } catch (error) {
@@ -96,13 +90,12 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
         appData: appDataFallback,
         productCategories: [],
         fromTicketPage,
-        eventAgendaList: [],
       },
     }
   }
 }
 
-const WorkshopPage = ({appData, productCategories, fromTicketPage, eventAgendaList}: PageProps) => {
+const WorkshopPage = ({appData, productCategories, fromTicketPage}: PageProps) => {
   return (
     <>
       <MetaCustomHead
@@ -114,7 +107,7 @@ const WorkshopPage = ({appData, productCategories, fromTicketPage, eventAgendaLi
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader />
               </Col>
             </Row>
             <Row>

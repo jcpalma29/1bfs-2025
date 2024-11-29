@@ -21,14 +21,11 @@ import {GetVoucherDetails} from '@/redux/axiosCrud'
 import {VoucherModel} from '@/components/models/VoucherModel'
 import {Badge} from '@/components/badge/Badge'
 import {useSearchParams} from 'next/navigation'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   productsBooked: ProductModel[]
   countries: Country[]
-  eventAgendaList: AgendaModel[]
 }
 
 export const refCodeNotIncluded = ['EX.DISCOUNT']
@@ -38,7 +35,6 @@ export const workshopRefcode = ['PC.WORKSHOP']
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
     const countries = await GetCountries()
     let productsBooked: ProductModel[] = []
     const {products} = context.query
@@ -48,13 +44,13 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       items.map((p) => itemCodes.push(p.split('-')[0]))
       productsBooked = await GetProductsByCodes(itemCodes)
     }
-    return {props: {appData, productsBooked, countries, eventAgendaList: eventAgenda}}
+    return {props: {appData, productsBooked, countries}}
   } catch (error) {
-    return {props: {productsBooked: [], countries: [], eventAgendaList: []}}
+    return {props: {productsBooked: [], countries: []}}
   }
 }
 
-const BookingPage = ({appData, productsBooked, countries, eventAgendaList}: PageProps) => {
+const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
   const [currentStep, setCurrentStep] = useState(FormStep.REGISTER)
   const [total, setTotal] = useState<number>(_.sumBy(productsBooked, 'price'))
   const [voucher, setVoucher] = useState<string>('')
@@ -433,7 +429,7 @@ const BookingPage = ({appData, productsBooked, countries, eventAgendaList}: Page
           <Container fluid='xl' className='mb-5 pb-5'>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader />
               </Col>
             </Row>
             <Row>

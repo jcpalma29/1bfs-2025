@@ -9,7 +9,6 @@ import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -19,15 +18,14 @@ interface PageProps {
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
 
-    return {props: {appData, eventAgendaList: eventAgenda}}
+    return {props: {appData, }}
   } catch (er) {
     return {}
   }
 }
 
-export default function Exhibitors({appData, eventAgendaList}: PageProps) {
+export default function Exhibitors({appData}: PageProps) {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-exhibit.png?fit=cover&w=360&h=130&auto=format`
   }, [])
@@ -39,7 +37,7 @@ export default function Exhibitors({appData, eventAgendaList}: PageProps) {
         ogImage={imageUrl}
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src={'bg-exhibit.png'} agenda={eventAgendaList}>
+        <ContainerWrapper height='85vh' src={'bg-exhibit.png'}>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

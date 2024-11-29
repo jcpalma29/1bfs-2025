@@ -11,19 +11,15 @@ import moment from 'moment'
 import {UTC_OFFSET} from '@/config/env'
 import {ProductModel} from '@/components/models/ProductModel'
 import _ from 'lodash'
-import {GetAgendaList} from '@/data/api/Agenda'
-import {AgendaModel} from '@/data/types/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   productCategories?: ProductCategoryModel[]
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
 
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: OFF_SUMMIT_REF_CODES},
@@ -52,7 +48,7 @@ export const getServerSideProps = async () => {
       )
     }
 
-    return {props: {appData, productCategories, eventAgendaList: eventAgenda}}
+    return {props: {appData, productCategories}}
   } catch (er) {
     return {
       redirect: {
@@ -63,7 +59,7 @@ export const getServerSideProps = async () => {
   }
 }
 
-const OffSummitEventsPage = ({appData, productCategories, eventAgendaList}: PageProps) => {
+const OffSummitEventsPage = ({appData, productCategories}: PageProps) => {
   return (
     <>
       <MetaCustomHead
@@ -75,7 +71,7 @@ const OffSummitEventsPage = ({appData, productCategories, eventAgendaList}: Page
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader  />
               </Col>
             </Row>
             <Row>

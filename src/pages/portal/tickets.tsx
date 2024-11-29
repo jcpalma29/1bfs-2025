@@ -21,27 +21,23 @@ import {TicketShareModal} from '@/components/modals/TicketShareModal'
 import {useModalState} from '@/components/modals/useModalState'
 import TicketCardList from '@/components/cards/TicketCardList'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
-  eventAgendaList: AgendaModel[]
 }
 
 // For Footer Icons
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
 
-    return {props: {appData, eventAgendaList: eventAgenda}}
+    return {props: {appData,}}
   } catch (er) {
     return {}
   }
 }
 
-const TicketPage = ({appData, eventAgendaList}: PageProps) => {
+const TicketPage = ({appData}: PageProps) => {
   const [eventKey, setEventKey] = useState<string>('tickets')
   const [tickets, setTickets] = useState<GlobalSearchModel<TicketListModel>>()
   const [currentTableKey, setTableKey] = useState('001')
@@ -285,7 +281,7 @@ const TicketPage = ({appData, eventAgendaList}: PageProps) => {
           <Container fluid='xl'>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader />
               </Col>
             </Row>
             <Row>

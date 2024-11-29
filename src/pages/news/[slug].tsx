@@ -13,12 +13,9 @@ import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 import {KTSVG} from '@/components/icon/KSTVG'
 import Link from 'next/link'
 import {useRouter} from 'next/router'
-import { AgendaModel } from '@/data/types/Agenda'
-import { GetAgendaList } from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
-  eventAgendaList: AgendaModel[]
   news?: News
 }
 
@@ -27,7 +24,6 @@ let newsData: News
 export const getServerSideProps = async (context: any) => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
 
     const {slug} = context.query
     if (slug) {
@@ -35,13 +31,13 @@ export const getServerSideProps = async (context: any) => {
       const code = myArray[0]
       newsData = await GetNewsByCode(code)
     }
-    return {props: {appData, news: newsData, eventAgendaList: eventAgenda, }}
+    return {props: {appData, news: newsData,  }}
   } catch (er) {
-    return {props: {appData: null, news: {}, eventAgendaList: []}}
+    return {props: {appData: null, news: {},}}
   }
 }
 
-const NewsPage = ({appData, news, eventAgendaList}: PageProps) => {
+const NewsPage = ({appData, news}: PageProps) => {
   const router = useRouter()
 
   useEffect(() => {
@@ -73,7 +69,7 @@ const NewsPage = ({appData, news, eventAgendaList}: PageProps) => {
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList}/>
+                <NavHeader />
               </Col>
             </Row>
             <Row className='flex-grow-1'>

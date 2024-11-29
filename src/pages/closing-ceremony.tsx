@@ -15,19 +15,15 @@ import ClosingStatsSection from '@/components/home/ClosingStatsSection'
 import ClosingCardsSection from '@/components/home/ClosingCardsSection'
 import ClosingDiscountSection from '@/components/home/ClosingDiscountSection'
 import Link from 'next/link'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   product: ProductModel
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: CLOSING_REF_CODES},
     })
@@ -37,7 +33,7 @@ export const getServerSideProps = async () => {
         ? productCategories[0].products[0]
         : null
 
-    return {props: {appData, product, eventAgendaList: eventAgenda}}
+    return {props: {appData, product}}
   } catch (error) {
     return {
       redirect: {
@@ -48,7 +44,7 @@ export const getServerSideProps = async () => {
   }
 }
 
-const ClosingCeremony = ({appData, product, eventAgendaList}: PageProps) => {
+const ClosingCeremony = ({appData, product, }: PageProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [xlink, setXlink] = useState<string | undefined>(undefined)
   const router = useRouter()
@@ -83,7 +79,7 @@ const ClosingCeremony = ({appData, product, eventAgendaList}: PageProps) => {
         description='Closing Ceremony'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='0' src={product?.emsFile.slug} agenda={eventAgendaList}>
+        <ContainerWrapper height='0' src={product?.emsFile.slug} >
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

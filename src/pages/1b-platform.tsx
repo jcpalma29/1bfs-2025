@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import {GetServerSideProps} from 'next'
 import {useRouter} from 'next/router'
 import {Layout} from '@/components/Layout'
@@ -13,8 +12,7 @@ import {AgendaModel} from '@/data/types/Agenda'
 import {
   GetAgendaByDay,
   GetAgendaDateRange,
-  GetAgendaList,
-  //   GetAllAgenda,
+  GetPlatformList,
   GetTopicLocations,
   GetTopicTypes,
 } from '@/data/api/Agenda'
@@ -23,6 +21,8 @@ import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {useCallback, useEffect, useState} from 'react'
 
+//1B PLATFORM COMPONENT
+
 interface PageProps {
   appData: DefaulLayoutDataProps | undefined
   agendaData: AgendaModel[]
@@ -30,31 +30,30 @@ interface PageProps {
   topicTypeData: TopicTypeModel[]
   locationData: TopicLocationModel[]
   initialFilters: any
-  agendaUrl: string
-  eventAgendaList: AgendaModel[]
+  eventPlatformList: AgendaModel[]
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
-    const {date, q, location, type, agendaUrl} = context.query
+    const {date, q, location, type, platform} = context.query
 
-    const validAgendaUrl = typeof agendaUrl === 'string' ? agendaUrl : ''
     const appData = await DefaulLayoutData()
     const dateRangeData = await GetAgendaDateRange()
     const topicTypeData = await GetTopicTypes()
-    const locationData = await GetTopicLocations()
-    const eventAgenda = await GetAgendaList()
+    const locationData = await GetTopicLocations(true)
+    const eventPlatform = await GetPlatformList()
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
     const defaultDate = moment(dateRangeData[0]).utcOffset(UTC_OFFSET).format('YYYY-MM-DD')
+    const defaultPlatform =eventPlatform[0].url
 
     const isValidDate = date && moment(date, 'YYYY-MM-DD', true).isValid()
 
     if (!isValidDate) {
       return {
         redirect: {
-          destination: `/agenda/${agendaUrl}?date=${defaultDate}`,
+          destination: `/1b-platform?date=${defaultDate}&platform=${defaultPlatform}`,
           permanent: true,
         },
       }
@@ -67,12 +66,12 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       location: location || null,
       topicType: topicType || null,
       search: sanitizedQuery,
-      url: validAgendaUrl,
+      url: platform || null
     }
+
     const agendaData = await GetAgendaByDay({
-      filters: {...initialFilters, event: EVENT_CODE, url: validAgendaUrl},
+      filters: {...initialFilters, event: EVENT_CODE, tags: '1B:PLATFORM'},
       isSearchTopic: true,
-      
     })
 
     return {
@@ -83,8 +82,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
         dateRangeData,
         topicTypeData,
         locationData,
-        agendaUrl: validAgendaUrl,
-        eventAgendaList: eventAgenda,
+        eventPlatformList: eventPlatform,
       },
     }
   } catch (error) {
@@ -94,32 +92,32 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   }
 }
 
-const Agenda = ({
+const Platform = ({
   appData,
   agendaData,
   initialFilters,
   dateRangeData,
   topicTypeData,
   locationData,
-  agendaUrl,
-  eventAgendaList,
+  eventPlatformList,
 }: PageProps) => {
   const router = useRouter()
   const [filters, setFilters] = useState(initialFilters)
-  const [currentAgendaUrl, setCurrentAgendaUrl] = useState(agendaUrl)
 
   useEffect(() => {
-    if (agendaUrl !== currentAgendaUrl) {
-      setFilters(initialFilters) 
-      setCurrentAgendaUrl(agendaUrl)
+    if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
+      const initDate = moment(dateRangeData[0]).format('YYYY-MM-DD')
+      const defaultPlatform =eventPlatformList[0].url
+      router.push(`/1b-platform?date=${initDate}&platform=${defaultPlatform}`)
     }
-  }, [agendaUrl, initialFilters, currentAgendaUrl])
+  }, [filters.date, dateRangeData, router, eventPlatformList])
 
   const handleFilterChange = useCallback(
-    async (newFilters: any) => {
+    (newFilters: any) => {
       const selectedDate = moment(newFilters.date).isValid()
         ? moment(newFilters.date).format('YYYY-MM-DD')
         : dateRangeData[0]
+        
 
       const query: Record<string, string | undefined> = {
         date: selectedDate || dateRangeData[0],
@@ -128,6 +126,10 @@ const Agenda = ({
           Array.isArray(newFilters.location) && newFilters.location.length > 0
             ? newFilters.location.join(',')
             : undefined,
+        platform:
+          Array.isArray(newFilters.platform) && newFilters.platform.length > 0
+            ? newFilters.platform.join(',')
+            : eventPlatformList[0].url,
         type:
           Array.isArray(newFilters.topicType) && newFilters.topicType.length > 0
             ? newFilters.topicType.join(',')
@@ -139,29 +141,16 @@ const Agenda = ({
         .map(([key, value]) => `${key}=${value}`)
         .join('&')
 
-      if (router.asPath !== `/agenda/${agendaUrl}?${queryString}`) {
-        await router.push(`/agenda/${agendaUrl}?${queryString}`)
+      if (router.asPath !== `/1b-platform?${queryString}`) {
+        router.push(`/1b-platform?${queryString}`)
       }
     },
-    [dateRangeData, router, agendaUrl]
+    [dateRangeData, eventPlatformList, router]
   )
 
-
   useEffect(() => {
-    if (agendaUrl === currentAgendaUrl) {
-      const handleRouteUpdate = async () => {
-        await handleFilterChange(filters)
-      }
-      handleRouteUpdate()
-    }
-  }, [filters, currentAgendaUrl, agendaUrl, handleFilterChange])
-
-  useEffect(() => {
-    if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
-      const initDate = moment(dateRangeData[0]).format('YYYY-MM-DD')
-      router.push(`/agenda/${agendaUrl}?date=${initDate}`)
-    }
-  }, [filters.date, dateRangeData, router, agendaUrl])
+    handleFilterChange(filters)
+  }, [filters, handleFilterChange])
 
   return (
     <>
@@ -174,7 +163,7 @@ const Agenda = ({
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader  />
               </Col>
             </Row>
             <Row>
@@ -186,8 +175,8 @@ const Agenda = ({
                   eventDates={dateRangeData}
                   topicTypes={topicTypeData}
                   locations={locationData}
-                  agendaUrl={agendaUrl}
-                  currentAgendaUrl={currentAgendaUrl}
+                  platforms={eventPlatformList}
+                  isPlatform
                 />
               </Container>
             </Row>
@@ -199,4 +188,5 @@ const Agenda = ({
   )
 }
 
-export default Agenda
+export default Platform
+
