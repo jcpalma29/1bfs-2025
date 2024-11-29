@@ -6,15 +6,12 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 import {GetTNC} from '@/data/api/Pages'
 import {PageModel} from '@/data/types/Pages'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   TNC?: PageModel
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
@@ -22,14 +19,13 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData()
 
     const TNC = await GetTNC()
-    const eventAgenda = await GetAgendaList()
-    return {props: {appData, TNC, eventAgendaList: eventAgenda}}
+    return {props: {appData, TNC,}}
   } catch (er) {
     return {}
   }
 }
 
-const TNCPage = ({appData, TNC, eventAgendaList}: PageProps) => {
+const TNCPage = ({appData, TNC}: PageProps) => {
   return (
     <>
       <MetaCustomHead
@@ -41,7 +37,7 @@ const TNCPage = ({appData, TNC, eventAgendaList}: PageProps) => {
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader />
               </Col>
             </Row>
             <Row>
