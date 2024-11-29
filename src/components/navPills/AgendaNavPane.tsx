@@ -10,7 +10,6 @@ import {
   robotoCondensedBold,
 } from '@/utils/Fonts'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import {RetailSpeaker} from '@/data/types/RetailSpeaker'
 import {KTSVG} from '../icon/KSTVG'
 
 interface AgendaNavPaneProps {
@@ -55,6 +54,38 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
     }
   }
 
+  type ClassType = 'background' | 'image' | 'imageMod' | 'slug'
+  const getClassByType = (topicTypeCode: string, classType: ClassType): string => {
+    const classMap: Record<ClassType, Record<string, string>> = {
+      background: {
+        CTRACK: 'topic-type-content',
+        ETRACK: 'topic-type-economy',
+        TTRACK: 'topic-type-technology',
+        default: 'topic-type-default',
+      },
+      image: {
+        CTRACK: 'topic-spk-content',
+        ETRACK: 'topic-spk-economy',
+        TTRACK: 'topic-spk-technology',
+        default: 'topic-spk-default',
+      },
+      imageMod: {
+        CTRACK: 'topic-mod-content',
+        ETRACK: 'topic-mod-economy',
+        TTRACK: 'topic-mod-technology',
+        default: 'topic-mod-default',
+      },
+      slug: {
+        CTRACK: 'topic-slug-content',
+        ETRACK: 'topic-slug-economy',
+        TTRACK: 'topic-slug-technology',
+        default: 'topic-slug-default',
+      },
+    }
+
+    return classMap[classType][topicTypeCode] || classMap[classType].default
+  }
+
   return (
     <div className='px-2 mx-1'>
       {topics.length > 0 &&
@@ -79,13 +110,15 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
 
                 <Row>
                   <Col md={12} className='d-flex align-items-center justify-content-start'>
-                    {topic.slug && <h5
-                      className={`${
-                        robotoCondensed.className
-                      }  topic-slug-${getBackgroundColorClass(topic)} me-2`}
-                    >
-                      {topic.slug}
-                    </h5>}
+                    {topic.slug && (
+                      <h5
+                        className={`${
+                          robotoCondensed.className
+                        }  topic-slug-${getBackgroundColorClass(topic)} me-2`}
+                      >
+                        {topic.slug}
+                      </h5>
+                    )}
                     {tags.length > 0 &&
                       tags.map((tag, idx) => (
                         <p
@@ -155,30 +188,179 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                   </h6>
                 )}
 
-                {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
-                  <div className='topic-speaker-list'>
-                    {topic.cmsSpeakers.map((cmsSpeaker: RetailSpeaker, speakerIndex: number) => (
-                      <div key={speakerIndex} className='topic-speaker-item agenda-img-container'>
-                        {cmsSpeaker.photo?.slug && (
-                          <Image
-                            alt=''
-                            src={`${PUBLIC_FILE_URL}/${cmsSpeaker.photo?.slug}?fit=crop&crop=faces&w=35&h=35&auto=format`}
-                            className='topic-speaker-img'
-                          />
-                        )}
+                {/* speaker and moderator section */}
+                <Row>
+                  <Col lg={8} md={12} sm={12} className='mt-5'>
+                    {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
+                      <div className='mb-3'>
+                        <h4 className={`${robotoCondensedBold.className}`}>SPEAKERS:</h4>
                       </div>
-                    ))}
-                    <div className={`topic-speaker-names mt-2 ${robotoCondensed.className}`}>
-                      {topic.cmsSpeakers.length > 0 && (
-                        <h6 className={loaded ? 'slide-in-left-8' : ''}>
-                          {topic.cmsSpeakers
-                            .map((cmsSpeaker) => `${cmsSpeaker.firstName} ${cmsSpeaker.lastName}`)
-                            .join(', ')}
-                        </h6>
-                      )}
+                    )}
+                    <div className='d-flex flex-wrap '>
+                      {topic.cmsSpeakers &&
+                        topic.cmsSpeakers.map((speaker: any, speakerIndex: number) => (
+                          <Col
+                            key={speakerIndex}
+                            xl={6}
+                            lg={6}
+                            md={6}
+                            sm={12}
+                            xs={12}
+                            className={`justify-content-start align-items-center mb-3 ${
+                              loaded ? 'slide-in-left-7' : ''
+                            }`}
+                          >
+                            <div className='d-flex flex-wrap'>
+                              <div
+                                key={speakerIndex}
+                                className='d-flex align-items-center topic-spk-container'
+                              >
+                                <div
+                                  className='position-relative'
+                                  style={{width: '75px', height: '65px'}}
+                                >
+                                  {/* Colored container below the image */}
+                                  {speaker.photo && (
+                                    <div
+                                      className={
+                                        topic.topicType
+                                          ? `${getClassByType(topic.topicType.code, 'image')}`
+                                          : 'topic-mod-default image'
+                                      }
+                                      style={{
+                                        position: 'absolute',
+                                        bottom: 0,
+                                        width: '65px',
+                                        height: '40px',
+                                        zIndex: 0,
+                                        borderRadius: '5px',
+                                      }}
+                                    ></div>
+                                  )}
+                                  {speaker.photo && (
+                                    <Image
+                                      src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=240&h=260&auto=format`}
+                                      alt={speaker.name || 'Speaker'}
+                                      className='img-fluid'
+                                      width={60}
+                                      height={65}
+                                      loading='lazy'
+                                      style={{
+                                        position: 'relative',
+                                        left: '3px',
+                                        bottom: '1px',
+                                        zIndex: 1,
+                                        objectFit: 'contain',
+                                        objectPosition: 'center',
+                                      }}
+                                    />
+                                  )}
+                                </div>
+                                <div
+                                  className={
+                                    speaker.name.split(' ')[0].length > 9 ||
+                                    speaker.name.length > 15
+                                      ? 'topic-spk-long-text topic-spk-md-text'
+                                      : ''
+                                  }
+                                >
+                                  <h6 className={`${robotoCondensedBold.className}`}>
+                                    {speaker.name}
+                                  </h6>
+                                  <p className={`${robotoCondensed.className}`}>
+                                    {speaker.designation}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        ))}
                     </div>
-                  </div>
-                )}
+                  </Col>
+
+                  <Col lg={4} md={12} sm={12} className='mt-5'>
+                    <div className={`${loaded ? 'slide-in-left-8' : ''}`}>
+                      {/* Colored container below the image */}
+                      {topic.cmsModerators && topic.cmsModerators.length > 0 && (
+                        <div className='mb-3'>
+                          <h4 className={`${robotoCondensedBold.className} mod-sm`}>
+                            MODERATED BY:
+                          </h4>
+                        </div>
+                      )}
+
+                      {topic.cmsModerators &&
+                        topic.cmsModerators.map((speaker: any, speakerIndex: number) => (
+                          <Col
+                            key={speakerIndex}
+                            className={`justify-content-start align-items-center mb-3 ${
+                              loaded ? 'slide-in-left-7' : ''
+                            }`}
+                          >
+                            <div className='d-flex flex-wrap'>
+                              <div
+                                className='position-relative mod-container'
+                                style={{width: '75px', height: '65px'}}
+                              >
+                                {speaker.photo && (
+                                  <div
+                                    className={
+                                      topic.topicType
+                                        ? `${getClassByType(
+                                            topic.topicType.code,
+                                            'imageMod'
+                                          )} img-bg`
+                                        : 'topic-spk-default img-bg'
+                                    }
+                                    style={{
+                                      position: 'absolute',
+                                      bottom: 2,
+                                      width: '65px',
+                                      height: '40px',
+                                      zIndex: 0,
+                                      borderRadius: '5px',
+                                    }}
+                                  ></div>
+                                )}
+                                {speaker.photo && (
+                                  <Image
+                                    src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=240&h=260&auto=format`}
+                                    alt={speaker.name || 'Speaker'}
+                                    className='img-fluid'
+                                    width={60}
+                                    height={65}
+                                    loading='lazy'
+                                    style={{
+                                      position: 'relative',
+                                      left: '3px',
+                                      top: -3,
+                                      zIndex: 1,
+                                      objectFit: 'contain',
+                                      objectPosition: 'center',
+                                    }}
+                                  />
+                                )}
+                              </div>
+                              <div
+                                className={
+                                  speaker.name.split(' ')[0].length > 9 || speaker.name.length > 15
+                                    ? 'topic-spk-long-text topic-spk-md-text'
+                                    : ''
+                                }
+                              >
+                                <h6 className={`${robotoCondensedBold.className}`}>
+                                  {speaker.name}
+                                </h6>
+                                <p className={`${robotoCondensed.className}`}>
+                                  {speaker.designation}
+                                </p>
+                              </div>
+                            </div>
+                          </Col>
+                        ))}
+                    </div>
+                  </Col>
+                </Row>
               </Col>
             </Row>
           )
