@@ -8,25 +8,21 @@ import Link from 'next/link'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {useMemo} from 'react'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
-    return {props: {appData, eventAgendaList: eventAgenda}}
+    return {props: {appData, }}
   } catch (er) {
     return {}
   }
 }
 
-export default function Sponsors({appData, eventAgendaList}: PageProps) {
+export default function Sponsors({appData,}: PageProps) {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-partner.png?fit=cover&w=360&h=130&auto=format`
   }, [])
@@ -38,7 +34,7 @@ export default function Sponsors({appData, eventAgendaList}: PageProps) {
         description='UNLOCK UNMATCHED OPPORTUNITIES. - Join the world’s most influential gathering of digital content creators, industry pioneers, and thought leaders. Partnering with the 1 Billion Followers Summit places your brand at the forefront of innovation and creativity, offering unparalleled exposure and engagement opportunities.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src={'bg-partner.png'} agenda={eventAgendaList}>
+        <ContainerWrapper height='85vh' src={'bg-partner.png'} >
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

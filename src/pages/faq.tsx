@@ -9,28 +9,24 @@ import {useMemo} from 'react'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   faq?: FaqModel[]
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const faq = await GetGlobalFaq()
-    const eventAgenda = await GetAgendaList()
 
-    return {props: {appData, faq, eventAgendaList: eventAgenda}}
+    return {props: {appData, faq}}
   } catch (er) {
     return {}
   }
 }
 
-const FaqPage = ({appData, faq, eventAgendaList}: PageProps) => {
+const FaqPage = ({appData, faq}: PageProps) => {
   const renderAccordionItems = useMemo(() => {
     return faq
       ? faq?.map((_faq: FaqModel, i) => (
@@ -55,7 +51,7 @@ const FaqPage = ({appData, faq, eventAgendaList}: PageProps) => {
           <Container fluid='xl'>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader  />
               </Col>
             </Row>
             <Row>

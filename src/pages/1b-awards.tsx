@@ -12,27 +12,23 @@ import SeekingSection from '@/components/1b-awards/SeekingSection'
 import JourneySection from '@/components/1b-awards/JourneySection'
 import {GetFaqByEventCode} from '@/data/api/Faqs'
 import {FaqModel} from '@/data/types/Faq'
-import { AgendaModel } from '@/data/types/Agenda'
-import { GetAgendaList } from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   faq?: FaqModel[]
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
     const faq = await GetFaqByEventCode()
-    return {props: {appData, faq,   eventAgendaList: eventAgenda,}}
+    return {props: {appData, faq,}}
   } catch (er) {
     return {}
   }
 }
 
-export default function Awards({appData, faq, eventAgendaList}: PageProps) {
+export default function Awards({appData, faq}: PageProps) {
   const BTN_TEXT: string = 'SUBMIT NOMINATION NOW'
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
@@ -47,7 +43,7 @@ export default function Awards({appData, faq, eventAgendaList}: PageProps) {
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='60vh' src={'bg-1m-dollar.jpg'} agenda={eventAgendaList}>
+        <ContainerWrapper height='60vh' src={'bg-1m-dollar.jpg'}>
           <Container fluid='xl' className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

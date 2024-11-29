@@ -13,15 +13,12 @@ import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {ProductModel} from '@/components/models/ProductModel'
 import DateTabs from '@/components/product-category/DateTabs'
 import {orderBy} from 'lodash'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   productCategories?: ProductCategoryModel[]
   filteredProducts?: ProductModel[]
   selectedDate?: string
-  eventAgendaList: AgendaModel[]
 }
 
 let productCategoryData: ProductCategoryModel[]
@@ -29,7 +26,6 @@ let productCategoryData: ProductCategoryModel[]
 export const getServerSideProps = async (context: any) => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
 
     const {date} = context.query
     if (moment(date).isValid()) {
@@ -57,7 +53,6 @@ export const getServerSideProps = async (context: any) => {
         productCategories: [],
         selectedDate: null,
         filteredProducts: [],
-        eventAgendaList: eventAgenda,
       },
     }
   } catch (er) {
@@ -67,7 +62,6 @@ export const getServerSideProps = async (context: any) => {
         productCategories: [],
         filteredProducts: [],
         selectedDate: null,
-        eventAgendaList: [],
       },
     }
   }
@@ -78,7 +72,6 @@ const ProductsPage = ({
   filteredProducts,
   selectedDate,
   appData,
-  eventAgendaList,
 }: PageProps) => {
   const router = useRouter()
   const [loading, setLoading] = useState<boolean>(false)
@@ -162,7 +155,7 @@ const ProductsPage = ({
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader  />
               </Col>
             </Row>
             <Row>

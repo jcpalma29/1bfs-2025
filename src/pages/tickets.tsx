@@ -10,30 +10,26 @@ import {useCallback, useMemo, useState} from 'react'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {BOOK_YOUR_TICKET_REF_CODES} from '@/data/types/Constant'
 import {useRouter} from 'next/router'
-import {AgendaModel} from '@/data/types/Agenda'
-import {GetAgendaList} from '@/data/api/Agenda'
 import clsx from 'clsx'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   productCategories?: ProductCategory[]
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
     })
-    return {props: {appData, productCategories, eventAgendaList: eventAgenda}}
+    return {props: {appData, productCategories, }}
   } catch (er) {
     return {}
   }
 }
 
-const Tickets = ({appData, productCategories, eventAgendaList}: PageProps) => {
+const Tickets = ({appData, productCategories, }: PageProps) => {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState('TICKETS')
   const [loading, setLoading] = useState(false)
@@ -73,7 +69,7 @@ const Tickets = ({appData, productCategories, eventAgendaList}: PageProps) => {
           <Container fluid='xl' className='mb-5 pb-5'>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader />
               </Col>
             </Row>
             <Row>

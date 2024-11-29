@@ -7,7 +7,6 @@ import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import AgendaNavPane from '../navPills/AgendaNavPane'
-import moment from 'moment'
 
 interface AgendaListProps {
   data?: AgendaModel[]
@@ -17,9 +16,7 @@ interface AgendaListProps {
   initialFilters?: any
   topicTypes: TopicTypeModel[]
   locations: TopicLocationModel[]
-  agendaUrl?: string
-  currentAgendaUrl?: string
-  isPlatform: boolean
+  isPlatform?: boolean
   platforms?: AgendaModel[]
 }
 
@@ -31,8 +28,6 @@ const AgendaList = ({
   eventDates,
   topicTypes,
   locations,
-  agendaUrl,
-  currentAgendaUrl,
   isPlatform = false,
   platforms,
 }: AgendaListProps) => {
@@ -66,20 +61,8 @@ const AgendaList = ({
 
   const handleResetFilter = useCallback(() => {
     setTypes([])
-    onFilterChange({date: initialFilters.date, topicType: null, location: initialFilters.location, platform: null})
+    onFilterChange({date: initialFilters.date, topicType: null, location: initialFilters.location, platform: initialFilters.platform})
   }, [initialFilters.date, initialFilters.location, onFilterChange])
-
-    useEffect(() => {
-    if (agendaUrl && agendaUrl !== currentAgendaUrl) {
-      const initDate = moment(eventDates[0]).format('YYYY-MM-DD')
-      setSearch('')
-      setLocations([])
-      setTypes([])
-      setPlatforms([])
-      setSelectedDate(initDate)
-  
-    }
-  }, [agendaUrl, currentAgendaUrl])
 
   return (
     <Container fluid className='px-0 bg-white'>
@@ -113,8 +96,6 @@ const AgendaList = ({
                   handleSubmitFilter={handleSubmitFilter}
                   topicTypes={topicTypes}
                   locations={locations}
-                  agendaUrl={agendaUrl}
-                  currentAgendaUrl={currentAgendaUrl}
                   isPlatform={isPlatform}
                   platforms={platforms}
                 />

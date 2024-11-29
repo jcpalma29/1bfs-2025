@@ -13,14 +13,11 @@ import {GetSpeakerList} from '@/data/api/Speakers'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import _ from 'lodash'
-import { AgendaModel } from '@/data/types/Agenda'
-import { GetAgendaList } from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   speakers?: Speaker[]
   totalSpeakers?: number
-  eventAgendaList: AgendaModel[]
 }
 
 function throttle(func: (...args: any[]) => void, limit: number) {
@@ -38,14 +35,13 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const speakerData = await GetSpeakerList(1)
-    const eventAgenda = await GetAgendaList()
-    return {props: {appData, speakers: speakerData.data, totalSpeakers: speakerData.total,        eventAgendaList: eventAgenda,}}
+    return {props: {appData, speakers: speakerData.data, totalSpeakers: speakerData.total,   }}
   } catch (er) {
     return {props: {appData: null, speakers: [], totalSpeakers: 0}}
   }
 }
 
-export default function Speakers({appData, speakers, totalSpeakers, eventAgendaList}: PageProps) {
+export default function Speakers({appData, speakers, totalSpeakers, }: PageProps) {
   const [speakerList, setSpeakerList] = useState<Speaker[]>(speakers || [])
   const [page, setPage] = useState<number>(1)
   const [loading, setLoading] = useState<boolean>(false)
@@ -137,7 +133,7 @@ export default function Speakers({appData, speakers, totalSpeakers, eventAgendaL
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList}/>
+                <NavHeader />
               </Col>
             </Row>
             <Row>

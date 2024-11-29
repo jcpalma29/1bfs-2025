@@ -28,8 +28,6 @@ interface NavPillsProps<T> {
   }) => void
   locations: TopicLocationModel[]
   topicTypes: TopicTypeModel[]
-  agendaUrl?: string
-  currentAgendaUrl?: string
   isPlatform: boolean
   platforms?: AgendaModel[]
 }
@@ -45,8 +43,6 @@ const NavPills = <T extends Record<string, any>>({
   itemKeys,
   topicTypes,
   locations,
-  agendaUrl,
-  currentAgendaUrl,
   isPlatform,
   platforms,
 }: NavPillsProps<T>) => {
@@ -136,34 +132,33 @@ const NavPills = <T extends Record<string, any>>({
   )
   const handlePlatformChange = useCallback(
     (url: string) => {
-      const newSelectedPlatform = selectedPlatform === url ? null : url
-      setSelectedPlatform(newSelectedPlatform)
-   
-      const newPlatformArray = newSelectedPlatform ? [newSelectedPlatform] : []
-      setPlatformFromParam(newPlatformArray)
-
+      if (selectedPlatform === url) {
+        return
+      }
+  
+      setSelectedPlatform(url)
+      setPlatformFromParam([url])
+  
       if (handleSubmitFilter) {
         handleSubmitFilter({
           date: selectedKey
             ? moment(selectedKey).format('YYYY-MM-DD')
             : moment(itemKeys[0]).format('YYYY-MM-DD'),
           location: locFromParam || [],
-          platform: newPlatformArray,
+          platform: [url],
           topicType: typesFromParam || [],
         })
       }
     },
     [selectedPlatform, selectedKey, typesFromParam, locFromParam, handleSubmitFilter, itemKeys]
   )
+  
   useEffect(() => {
-    if (agendaUrl && agendaUrl !== currentAgendaUrl) {
-      const initDate = moment(itemKeys[0]).utcOffset(UTC_OFFSET).startOf('day').toISOString()
-      setSelectedKey(initDate)
-      setTypesFromParam(null)
-      setPlatformFromParam(null)
-      setSelectedLocation(null)
+    if (platforms && platforms.length > 0) {
+      setSelectedPlatform(platforms[0].url)
+      setPlatformFromParam([platforms[0].url])
     }
-  }, [agendaUrl, currentAgendaUrl])
+  }, [])
 
   return (
     <>
@@ -244,6 +239,7 @@ const NavPills = <T extends Record<string, any>>({
             </Col>
           </Row>
 
+{/* set here as initial value is the first object in platforms */}
           {isPlatform && platforms && platforms.length > 0 && (
             <Row className='platform-buttons-container mt-3 overflow-auto'>
               <Col>

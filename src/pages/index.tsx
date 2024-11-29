@@ -30,8 +30,6 @@ import {Speaker} from '@/data/types/Speaker'
 import FeaturedSpeaker from '@/components/home/FeaturedSpeaker'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useState} from 'react'
-import { AgendaModel } from '@/data/types/Agenda'
-import { GetAgendaList } from '@/data/api/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -39,24 +37,22 @@ interface PageProps {
   locations?: Location[]
   aboutUs?: PageModel
   speakers?: Speaker[]
-  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const eventAgenda = await GetAgendaList()
     const partners = await GetPartners()
     const locations = await GetLocations()
     const aboutUs = await GetAboutUs()
     const speakers = await GetFeaturedSpeakers()
-    return {props: {appData, partners, locations, speakers, aboutUs,   eventAgendaList: eventAgenda,}}
+    return {props: {appData, partners, locations, speakers, aboutUs,}}
   } catch (er) {
     return {}
   }
 }
 
-export default function Home({appData, partners, locations, aboutUs, speakers,eventAgendaList}: PageProps) {
+export default function Home({appData, partners, locations, aboutUs, speakers,}: PageProps) {
   const {isMobile} = useBreakpoint()
   const [loading, setIsLoading] = useState<boolean>(false)
   gsap.registerPlugin(ScrollTrigger)
@@ -73,7 +69,6 @@ export default function Home({appData, partners, locations, aboutUs, speakers,ev
           isVideo={true}
           src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
           thumbnail={isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL}
-          agenda={eventAgendaList}
         >
           <Container className='mb-5'>
             <Row className='mb-2'>

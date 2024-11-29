@@ -12,8 +12,6 @@ import {AgendaModel} from '@/data/types/Agenda'
 import {
   GetAgendaByDay,
   GetAgendaDateRange,
-  GetAgendaList,
-  GetPlatformList,
   GetTopicLocations,
   GetTopicTypes,
 } from '@/data/api/Agenda'
@@ -22,7 +20,7 @@ import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {useCallback, useEffect, useState} from 'react'
 
-//1B PLATFORM COMPONENT
+//1B AGENDA COMPONENT
 
 interface PageProps {
   appData: DefaulLayoutDataProps | undefined
@@ -31,8 +29,6 @@ interface PageProps {
   topicTypeData: TopicTypeModel[]
   locationData: TopicLocationModel[]
   initialFilters: any
-  eventAgendaList: AgendaModel[]
-  eventPlatformList: AgendaModel[]
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
@@ -42,10 +38,8 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     const appData = await DefaulLayoutData()
     const dateRangeData = await GetAgendaDateRange()
     const topicTypeData = await GetTopicTypes()
-    const locationData = await GetTopicLocations(true)
+    const locationData = await GetTopicLocations()
 
-    const eventAgenda = await GetAgendaList()
-    const eventPlatform = await GetPlatformList()
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
@@ -73,7 +67,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     }
 
     const agendaData = await GetAgendaByDay({
-      filters: {...initialFilters, event: EVENT_CODE, tags: '1B:PLATFORM'},
+      filters: {...initialFilters, event: EVENT_CODE, tags: '1B:AGENDA'},
       isSearchTopic: true,
     })
 
@@ -85,8 +79,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
         dateRangeData,
         topicTypeData,
         locationData,
-        eventAgendaList: eventAgenda,
-        eventPlatformList: eventPlatform,
       },
     }
   } catch (error) {
@@ -103,8 +95,6 @@ const Agenda = ({
   dateRangeData,
   topicTypeData,
   locationData,
-  eventAgendaList,
-  eventPlatformList,
 }: PageProps) => {
   const router = useRouter()
   const [filters, setFilters] = useState(initialFilters)
@@ -112,7 +102,6 @@ const Agenda = ({
   useEffect(() => {
     if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
       const initDate = moment(dateRangeData[0]).format('YYYY-MM-DD')
-
       router.push(`/agenda?date=${initDate}`)
     }
   }, [filters.date, dateRangeData, router])
@@ -149,7 +138,7 @@ const Agenda = ({
         router.push(`/agenda?${queryString}`)
       }
     },
-    [router, dateRangeData]
+    [dateRangeData, router]
   )
 
   useEffect(() => {
@@ -167,7 +156,7 @@ const Agenda = ({
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader agenda={eventAgendaList} />
+                <NavHeader />
               </Col>
             </Row>
             <Row>
@@ -179,8 +168,6 @@ const Agenda = ({
                   eventDates={dateRangeData}
                   topicTypes={topicTypeData}
                   locations={locationData}
-                  platforms={eventPlatformList}
-                  isPlatform
                 />
               </Container>
             </Row>
