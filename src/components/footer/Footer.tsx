@@ -134,7 +134,7 @@ const Footer = ({appData}: FooterProps) => {
                       aria-label='1B Awards'
                       style={{width: 'auto', padding: '0', margin: '0 auto'}}
                     >
-                      1B AWARDS
+                      1B AWARD
                     </Link>
                     <Link
                       href='/faq'
@@ -242,7 +242,7 @@ const Footer = ({appData}: FooterProps) => {
                       aria-label='1B Awards'
                       style={{width: 'auto', padding: '0', margin: '0 auto'}}
                     >
-                      1B AWARDS
+                      1B AWARD
                     </Link>
                     <Link
                       href='/faq'
