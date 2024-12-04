@@ -8,15 +8,18 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
+import {AgendaModel} from '@/data/types/Agenda'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
+  eventAgendaList: AgendaModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    return {props: {appData}}
+
+    return {props: {appData, }}
   } catch (er) {
     return {}
   }

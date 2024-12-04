@@ -31,9 +31,15 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const newsData = await GetNewsList(1)
-    return {props: {appData, news: newsData.data, totalNews: newsData.total}}
+    return {
+      props: {
+        appData,
+        news: newsData.data,
+        totalNews: newsData.total,
+      },
+    }
   } catch (er) {
-    return {props: {appData: null, news: [], totalNews: 0}}
+    return {props: {appData: null, news: [], totalNews: 0, }}
   }
 }
 

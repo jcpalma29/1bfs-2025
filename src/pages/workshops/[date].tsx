@@ -62,7 +62,7 @@ export const getServerSideProps = async (context: any) => {
       },
     }
   } catch (er) {
-    return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null}}
+    return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null, eventAgendaList: []}}
   }
 }
 
@@ -161,7 +161,7 @@ const ProductsPage = ({
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader />
+                <NavHeader  />
               </Col>
             </Row>
             <Row>

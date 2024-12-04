@@ -26,6 +26,7 @@ let productCategoryData: ProductCategoryModel[]
 export const getServerSideProps = async (context: any) => {
   try {
     const appData = await DefaulLayoutData()
+
     const {date} = context.query
     if (moment(date).isValid()) {
       productCategoryData = await GetProductsGroupByCategory({
@@ -46,13 +47,32 @@ export const getServerSideProps = async (context: any) => {
       }
     }
 
-    return {props: {appData, productCategories: [], selectedDate: null, filteredProducts: []}}
+    return {
+      props: {
+        appData,
+        productCategories: [],
+        selectedDate: null,
+        filteredProducts: [],
+      },
+    }
   } catch (er) {
-    return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null}}
+    return {
+      props: {
+        appData: null,
+        productCategories: [],
+        filteredProducts: [],
+        selectedDate: null,
+      },
+    }
   }
 }
 
-const ProductsPage = ({productCategories, filteredProducts, selectedDate, appData}: PageProps) => {
+const ProductsPage = ({
+  productCategories,
+  filteredProducts,
+  selectedDate,
+  appData,
+}: PageProps) => {
   const router = useRouter()
   const [loading, setLoading] = useState<boolean>(false)
 
@@ -135,7 +155,7 @@ const ProductsPage = ({productCategories, filteredProducts, selectedDate, appDat
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader />
+                <NavHeader  />
               </Col>
             </Row>
             <Row>

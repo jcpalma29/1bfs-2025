@@ -1,0 +1,119 @@
+.nav-item.dropdown {
+    position: relative;
+  }
+  
+  .nav-item.dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%; 
+    left: 0;
+    z-index: 1000;
+    min-width: 10rem;
+    padding: 0.5rem 0;
+    margin: 0;
+    font-size: 1rem;
+    color: #212529;
+    text-align: left;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+  }
+  
+  .nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+  }
+  
+  .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.25rem 1.5rem;
+    clear: both;
+    font-weight: 400;
+    color: #212529;
+    text-align: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+  }
+  
+  .dropdown-item:hover {
+    color: #f8f9fa !important;
+    background-color: $primary !important;
+  }
+
+  .accordion {
+    --bs-accordion-bg: transparent !important;
+    --bs-accordion-color: black !important; 
+    --bs-accordion-btn-bg: transparent !important;
+    --bs-accordion-btn-color: black !important;
+    --bs-accordion-border-color: transparent !important;
+  }
+  .accordion .accordion-flush .accordion-item {
+    background-color: transparent !important;
+    border: none !important;
+  }
+  
+  .accordion-flush .accordion-header {
+    padding: 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+  }
+  
+  .accordion-flush .accordion-button {
+    background-color: transparent !important;
+    color: black !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-bottom: 30px !important;
+
+  }
+
+  .accordion-button::after {
+    margin-left: 10px !important; 
+    margin-top: -10px !important;  
+    transform: translate(0, 0); 
+    position: relative; 
+  }
+
+  .accordion-flush .accordion-button:not(.collapsed) {
+    background-color: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+
+  }
+
+  
+  .agenda-accordion-container h4 {
+    background-color: transparent !important;
+    font-style: normal !important;
+    color: black !important;
+    text-decoration: none !important;
+    margin: 0;
+    text-align: center;
+  }
+  
+  .agenda-link {
+    text-decoration: none !important;
+    color: black !important;
+    background-color: transparent !important;
+    text-align: center;
+    display: block;
+    margin-bottom: 30px !important;
+  }
+  
+  .agenda-link:hover {
+    color: orange !important;
+    text-decoration: none !important;
+  }
+  
+  .agenda-link-act {
+    color:#eaa004 !important;
+  }
+  
+  .accordion-body.d-flex {
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important;
+  }
+  

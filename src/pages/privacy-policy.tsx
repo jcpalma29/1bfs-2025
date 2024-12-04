@@ -19,13 +19,13 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData()
 
     const privacyPolicy = await GetPrivacy()
-    return {props: {appData, privacyPolicy}}
+    return {props: {appData, privacyPolicy, }}
   } catch (er) {
     return {}
   }
 }
 
-const PrivacyPage = ({appData, privacyPolicy}: PageProps) => {
+const PrivacyPage = ({appData, privacyPolicy, }: PageProps) => {
   return (
     <>
       <MetaCustomHead

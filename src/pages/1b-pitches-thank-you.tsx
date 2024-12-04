@@ -1,10 +1,10 @@
 import {Layout} from '@/components/Layout'
 import {Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
+
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -13,13 +13,14 @@ interface PageProps {
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
+
     return {props: {appData}}
   } catch (er) {
     return {}
   }
 }
 
-export default function ThankYou({appData}: PageProps) {
+export default function ThankYou({appData, }: PageProps) {
   return (
     <>
       <MetaCustomHead
@@ -31,7 +32,7 @@ export default function ThankYou({appData}: PageProps) {
           <Container fluid={'xl'}>
             <Row>
               <Col>
-                <NavHeader />
+              <NavHeader />
               </Col>
             </Row>
             <Row className='mt-5 pt-5 '>

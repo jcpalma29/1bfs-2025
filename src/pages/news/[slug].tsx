@@ -24,15 +24,16 @@ let newsData: News
 export const getServerSideProps = async (context: any) => {
   try {
     const appData = await DefaulLayoutData()
+
     const {slug} = context.query
     if (slug) {
       const myArray = slug.split('-')
       const code = myArray[0]
       newsData = await GetNewsByCode(code)
     }
-    return {props: {appData, news: newsData}}
+    return {props: {appData, news: newsData,  }}
   } catch (er) {
-    return {props: {appData: null, news: {}}}
+    return {props: {appData: null, news: {},}}
   }
 }
 

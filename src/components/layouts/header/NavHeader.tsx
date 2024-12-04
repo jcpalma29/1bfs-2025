@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useCallback, useEffect, useMemo, useState} from 'react'
 import {Button, Container, Nav, Navbar, Offcanvas, Row, Stack, Col} from 'react-bootstrap'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
@@ -18,10 +19,25 @@ export const NavHeader = () => {
   const dispatch = useAppDispatch()
   const auth = useAppSelector((state: RootState) => state.auth?.auth)
   const [user, setUser] = useState<User | undefined>(undefined)
+  const [isLargeScreen, setIsLargeScreen] = useState<boolean>(true)
 
   const [loginCanvas, setLoginCanvas] = useState<boolean>(false)
   const handleShowCanvas = () => setLoginCanvas(true)
   const handleHideCanvas = () => setLoginCanvas(false)
+
+  const [menuCanvas, setMenuCanvas] = useState<boolean>(false)
+  const handleShowMenuCanvas = () => setMenuCanvas(true)
+  const handleHideMenuCanvas = () => setMenuCanvas(false)
+
+  useEffect(() => {
+    const updateScreenSize = () => {
+      setIsLargeScreen(window.innerWidth >= 992)
+    }
+
+    updateScreenSize()
+    window.addEventListener('resize', updateScreenSize)
+    return () => window.removeEventListener('resize', updateScreenSize)
+  }, [])
 
   useEffect(() => {
     if (auth) {
@@ -80,7 +96,6 @@ export const NavHeader = () => {
             MY TICKETS
           </Nav.Link>
         )}
-
         <Nav.Link
           href='/speakers'
           className={`${robotoCondensed.className}`}
@@ -95,8 +110,9 @@ export const NavHeader = () => {
           active={currentPathName === '/agenda'}
           aria-label='Agenda'
         >
-          Agenda
+          1B AGENDA
         </Nav.Link>
+
         <Nav.Link
           href='/workshops'
           className={`${robotoCondensed.className}`}
@@ -105,7 +121,18 @@ export const NavHeader = () => {
         >
           Workshops
         </Nav.Link>
-
+        <Nav.Link
+          href='/1b-spaces'
+          className={clsx(
+            currentPathName.startsWith('/1b-spaces?')
+              ? robotoCondensedBold.className
+              : robotoCondensed.className
+          )}
+          active={currentPathName === '/1b-spaces'}
+          aria-label='Spaces'
+        >
+          1B SPACES
+        </Nav.Link>
         {/* <Nav.Link
           href='/sponsors'
           className={`${robotoCondensed.className}`}
@@ -138,14 +165,178 @@ export const NavHeader = () => {
         >
           1B Pitches
         </Nav.Link> */}
-        <Nav.Link
+        {/* <Nav.Link
           href='/1b-awards'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/1b-awards'}
           aria-label='Summit 1 Billion Awards'
         >
           1B Award
+        </Nav.Link> */}
+        <Nav.Link
+          href='/faq'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/faq'}
+          aria-label='Summit Frequently Asked Questions'
+        >
+          FAQ
         </Nav.Link>
+        {/* <Nav.Link
+          href='/news'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/news'}
+          aria-label='Summit News'
+        >
+          NEWS
+        </Nav.Link> */}
+        {!user && (
+          <Nav.Link
+            href='/portal/login'
+            className={`${robotoCondensed.className}`}
+            active={currentPathName === '/portal/login'}
+            aria-label='Summit Account Login'
+          >
+            Login
+          </Nav.Link>
+        )}
+        {currentPathName !== '/tickets' && (
+          <Nav.Link href='/tickets' aria-label='Summit Sale Tickets - Book Now'>
+            <Button className='nav-booking' size='lg'>
+              <span className={`${robotoCondensed.className}`}>BOOK YOUR TICKET</span>
+            </Button>
+          </Nav.Link>
+        )}
+        {user && (
+          <>
+            <Nav.Link
+              href='#'
+              className={`${robotoCondensed.className} offcanvas-login-user`}
+              onClick={handleShowCanvas}
+              aria-controls='offcanvas-login-user'
+              aria-label='Summit Account Profile'
+            >
+              {user?.photo ? (
+                <Image
+                  alt={user?.name}
+                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40&auto=format`}
+                  width={40}
+                  height={40}
+                  className='img-fluid avatar-img wh-40px'
+                  loading='lazy'
+                />
+              ) : (
+                <div
+                  className={`avatar-code wh-40px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
+                >
+                  <span>{user?.avatarCode}</span>
+                </div>
+              )}
+            </Nav.Link>
+            <Nav.Link
+              href={'/'}
+              onClick={handleLogout}
+              className={`${robotoCondensed.className} mt-5 pt-5 offcanvas-user-link`}
+              aria-label='Summit Account Logout'
+            >
+              LOGOUT
+            </Nav.Link>
+          </>
+        )}
+      </Nav>
+    )
+  }, [renderAvatar, user, currentPathName, handleLogout])
+
+  const canvasMenuItems = useMemo(() => {
+    return (
+      <Nav className='align-items-center'>
+        <div className='avatar-img-container'>{renderAvatar}</div>
+        {user && (
+          <Nav.Link
+            href={'/portal/tickets'}
+            className={`${robotoCondensed.className} offcanvas-user-link`}
+            active={currentPathName === '/portal/tickets'}
+            aria-label='My Tickets'
+          >
+            MY TICKETS
+          </Nav.Link>
+        )}
+        <Nav.Link
+          href='/speakers'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/speakers'}
+          aria-label='Speaker'
+        >
+          Speakers
+        </Nav.Link>
+        <Nav.Link
+          href='/agenda'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/agenda'}
+          aria-label='Agenda'
+        >
+          1B AGENDA
+        </Nav.Link>
+
+        <Nav.Link
+          href='/workshops'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/workshops'}
+          aria-label='Workshops'
+        >
+          Workshops
+        </Nav.Link>
+        <Nav.Link
+          href='/1b-spaces'
+          className={clsx(
+            currentPathName.startsWith('/1b-spaces')
+              ? robotoCondensedBold.className
+              : robotoCondensed.className
+          )}
+          active={currentPathName === '/1b-spaces'}
+          aria-label='Spaces'
+        >
+          1B SPACES
+        </Nav.Link>
+        {/* <Nav.Link
+          href='/sponsors'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/sponsors'}
+          aria-label='Summit Sponsors'
+        >
+          Sponsors
+        </Nav.Link>
+        <Nav.Link
+          href='/exhibitors'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName == '/exhibitors'}
+          aria-label='Summit Exhibitors'
+        >
+          Exhibitors
+        </Nav.Link> */}
+        {/* <Nav.Link
+          href='/off-summit-events'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/off-summit-events'}
+          aria-label='Off Summit Events'
+        >
+          Off-Summit Events
+        </Nav.Link> */}
+        {/* <Nav.Link
+          href='/1b-pitches'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/1b-pitches'}
+          aria-label='Summit 1 Billion Pitches'
+        >
+          1B Pitches
+        </Nav.Link> */}
+        {/* <Nav.Link
+          href='/1b-awards'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/1b-awards'}
+          aria-label='Summit 1 Billion Awards'
+        >
+          1B Award
+        </Nav.Link> */}
         <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}
@@ -274,19 +465,27 @@ export const NavHeader = () => {
               <KTSVG path='/static/icons/logo.svg' />
             </Nav.Link>
           </Navbar.Brand>
-          <Navbar.Toggle aria-controls='offcanvas-navbar-expand' className='border-0' />
+          <Navbar.Toggle
+            aria-controls='offcanvas-navbar-expand'
+            className='border-0'
+            onClick={handleShowMenuCanvas}
+          />
           <Navbar.Offcanvas
             placement='end'
             aria-labelledby='offcanvas-navbar-expand'
             id='offcanvas-navbar-expand'
             className='w-100vw'
+            show={menuCanvas}
+            onHide={handleHideMenuCanvas}
           >
             <Offcanvas.Header closeButton>
               <Offcanvas.Title>
                 <KTSVG path='/static/icons/logo-blue.svg' />
               </Offcanvas.Title>
             </Offcanvas.Header>
-            <Offcanvas.Body className='align-self-end'>{menuItems}</Offcanvas.Body>
+            <Offcanvas.Body className='align-self-end'>
+              {isLargeScreen ? menuItems : canvasMenuItems}
+            </Offcanvas.Body>
           </Navbar.Offcanvas>
         </Container>
       </Navbar>

@@ -35,13 +35,13 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const speakerData = await GetSpeakerList(1)
-    return {props: {appData, speakers: speakerData.data, totalSpeakers: speakerData.total}}
+    return {props: {appData, speakers: speakerData.data, totalSpeakers: speakerData.total,   }}
   } catch (er) {
     return {props: {appData: null, speakers: [], totalSpeakers: 0}}
   }
 }
 
-export default function Speakers({appData, speakers, totalSpeakers}: PageProps) {
+export default function Speakers({appData, speakers, totalSpeakers, }: PageProps) {
   const [speakerList, setSpeakerList] = useState<Speaker[]>(speakers || [])
   const [page, setPage] = useState<number>(1)
   const [loading, setLoading] = useState<boolean>(false)
