@@ -113,7 +113,7 @@ const NavPills = <T extends Record<string, any>>({
   const handleLocationChange = useCallback(
     (code: string) => {
       const newSelectedLocation = selectedLocation === code ? null : code
-      setSelectedLocation(newSelectedLocation)      
+      setSelectedLocation(newSelectedLocation)
 
       const newLocationArray = newSelectedLocation ? [newSelectedLocation] : []
       setLocFromParam(newLocationArray)
@@ -135,10 +135,10 @@ const NavPills = <T extends Record<string, any>>({
       if (selectedPlatform === url) {
         return
       }
-  
+
       setSelectedPlatform(url)
       setPlatformFromParam([url])
-  
+
       if (handleSubmitFilter) {
         handleSubmitFilter({
           date: selectedKey
@@ -152,7 +152,7 @@ const NavPills = <T extends Record<string, any>>({
     },
     [selectedPlatform, selectedKey, typesFromParam, locFromParam, handleSubmitFilter, itemKeys]
   )
-  
+
   useEffect(() => {
     if (platforms && platforms.length > 0) {
       setSelectedPlatform(platforms[0].url)
@@ -224,7 +224,23 @@ const NavPills = <T extends Record<string, any>>({
               </Nav>
             </Col>
           </Row>
-          <Row className='location-buttons-container mt-3 overflow-auto'>
+          {!isPlatform && (
+            <Row className='location-buttons-container mt-3 overflow-auto'>
+              <Col>
+                {locations.map((location: any, i: any) => (
+                  <Button
+                    key={i}
+                    size='sm'
+                    onClick={() => handleLocationChange(location.code)}
+                    className={`location-btn ${selectedLocation === location.code ? 'active' : ''}`}
+                  >
+                    <Col>{location.name}</Col>
+                  </Button>
+                ))}
+              </Col>
+            </Row>
+          )}
+          {/* <Row className='location-buttons-container mt-3 overflow-auto'>
             <Col>
               {locations.map((location: any, i: any) => (
                 <Button
@@ -237,9 +253,9 @@ const NavPills = <T extends Record<string, any>>({
                 </Button>
               ))}
             </Col>
-          </Row>
+          </Row> */}
 
-{/* set here as initial value is the first object in platforms */}
+          {/* set here as initial value is the first object in platforms */}
           {isPlatform && platforms && platforms.length > 0 && (
             <Row className='platform-buttons-container mt-3 overflow-auto'>
               <Col>

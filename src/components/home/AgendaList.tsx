@@ -86,7 +86,7 @@ const AgendaList = ({
             <Row>
               <Col>
                 <h3 className={`${monumentExtendedRegular.className} mb-4`}>
-                  {isPlatform ? '1B PLATFORM' : '1B AGENDA'}
+                  {isPlatform ? '1B SPACES' : '1B AGENDA'}
                 </h3>
               </Col>
             </Row>

@@ -46,14 +46,14 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     const topicType = typeof type === 'string' ? type.split(',') : null
 
     const defaultDate = moment(dateRangeData[0]).utcOffset(UTC_OFFSET).format('YYYY-MM-DD')
-    const defaultPlatform =eventPlatform[0].url
+    const defaultPlatform = eventPlatform[0].url
 
     const isValidDate = date && moment(date, 'YYYY-MM-DD', true).isValid()
 
     if (!isValidDate) {
       return {
         redirect: {
-          destination: `/1b-platform?date=${defaultDate}&platform=${defaultPlatform}`,
+          destination: `/1b-spaces?date=${defaultDate}&platform=${defaultPlatform}`,
           permanent: true,
         },
       }
@@ -66,7 +66,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       location: location || null,
       topicType: topicType || null,
       search: sanitizedQuery,
-      url: platform || null
+      url: platform || null,
     }
 
     const agendaData = await GetAgendaByDay({
@@ -107,8 +107,8 @@ const Platform = ({
   useEffect(() => {
     if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
       const initDate = moment(dateRangeData[0]).format('YYYY-MM-DD')
-      const defaultPlatform =eventPlatformList[0].url
-      router.push(`/1b-platform?date=${initDate}&platform=${defaultPlatform}`)
+      const defaultPlatform = eventPlatformList[0].url
+      router.push(`/1b-spaces?date=${initDate}&platform=${defaultPlatform}`)
     }
   }, [filters.date, dateRangeData, router, eventPlatformList])
 
@@ -117,7 +117,6 @@ const Platform = ({
       const selectedDate = moment(newFilters.date).isValid()
         ? moment(newFilters.date).format('YYYY-MM-DD')
         : dateRangeData[0]
-        
 
       const query: Record<string, string | undefined> = {
         date: selectedDate || dateRangeData[0],
@@ -141,8 +140,8 @@ const Platform = ({
         .map(([key, value]) => `${key}=${value}`)
         .join('&')
 
-      if (router.asPath !== `/1b-platform?${queryString}`) {
-        router.push(`/1b-platform?${queryString}`)
+      if (router.asPath !== `/1b-spaces?${queryString}`) {
+        router.push(`/1b-spaces?${queryString}`)
       }
     },
     [dateRangeData, eventPlatformList, router]
@@ -163,7 +162,7 @@ const Platform = ({
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader  />
+                <NavHeader />
               </Col>
             </Row>
             <Row>
@@ -189,4 +188,3 @@ const Platform = ({
 }
 
 export default Platform
-

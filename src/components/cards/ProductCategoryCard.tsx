@@ -11,6 +11,8 @@ import _ from 'lodash'
 import {Validators} from '@/utils/Validators'
 import Image from 'next/image'
 import {PUBLIC_FILE_URL} from '@/config/env'
+import moment from 'moment'
+import {Badge} from '../badge/Badge'
 
 interface Props {
   productCategory: ProductCategory
@@ -29,6 +31,15 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
   const renderPrice = (price: number | null | undefined) => {
     return usePriceFormatter(price ? price?.toString() : '0')
   }
+
+  const daysLeft = useMemo(() => {
+    // let startdate = moment('15-12-2024')
+    // startdate = startdate.subtract(moment(), 'days')
+    // return startdate.format('DD-MM-YYYY')
+    const currentDate = moment()
+    const lastPriceDate = moment('2024-12-15 00:00:00')
+    return lastPriceDate.diff(currentDate, 'days')
+  }, [])
 
   const handleMultiProductSelection = useCallback(
     (product: ProductModel) => {
@@ -144,9 +155,22 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                       onClick={() => handleMultiProductSelection(product)}
                     >
                       <Col className='px-0'>
-                        <h1 className={`${monumentExtendedRegular.className} name mb-0`}>
-                          {product.name}
-                        </h1>
+                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex'>
+                          <h1
+                            className={`${monumentExtendedRegular.className} name mb-0 align-content-center`}
+                          >
+                            {product.name}
+                          </h1>
+                          {product.name === 'TECHNOLOGY' && (
+                            <Badge
+                              uppercase
+                              className={`text-center badge-status p-1 fs-14px`}
+                              variant={'gray'}
+                            >
+                              SOLD OUT
+                            </Badge>
+                          )}
+                        </div>
                       </Col>
                       <Col xs={4} className='px-0 me-1'>
                         <div className='d-flex flex-row justify-content-end align-items-baseline'>
@@ -171,8 +195,9 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                             checked={trackSelected.includes(product)}
                             onChange={() => handleMultiProductSelection(product)}
                             disabled={
-                              trackSelected.length === maxTracked &&
-                              !trackSelected.includes(product)
+                              (trackSelected.length === maxTracked &&
+                                !trackSelected.includes(product)) ||
+                              product.name === 'TECHNOLOGY'
                             }
                           />
                         </div>
@@ -234,6 +259,13 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
               <div className='ribbon py-2'>
                 <span className={`${robotoCondensedBold.className} inclusive-blink`}>
                   FAST SELLING
+                </span>
+              </div>
+            )}
+            {productCategory?.name === 'PREMIUM' && (
+              <div className='ribbon py-2'>
+                <span className={`${robotoCondensedBold.className} inclusive-blink`}>
+                  {daysLeft} DAYS LEFT
                 </span>
               </div>
             )}

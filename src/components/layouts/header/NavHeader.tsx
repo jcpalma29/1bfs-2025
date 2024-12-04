@@ -1,15 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, {useCallback, useEffect, useMemo, useState} from 'react'
-import {
-  Button,
-  Container,
-  Nav,
-  Navbar,
-  Offcanvas,
-  Row,
-  Stack,
-  Col,
-} from 'react-bootstrap'
+import {Button, Container, Nav, Navbar, Offcanvas, Row, Stack, Col} from 'react-bootstrap'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {usePathname, useRouter} from 'next/navigation'
 import {RootState} from '@/setup/redux/RootReducer'
@@ -21,7 +12,6 @@ import clsx from 'clsx'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {useAppDispatch, useAppSelector} from '@/setup/redux/Store'
 import Image from 'next/image'
-
 
 export const NavHeader = () => {
   const currentPathName = usePathname()
@@ -123,8 +113,6 @@ export const NavHeader = () => {
           1B AGENDA
         </Nav.Link>
 
-   
-
         <Nav.Link
           href='/workshops'
           className={`${robotoCondensed.className}`}
@@ -134,16 +122,16 @@ export const NavHeader = () => {
           Workshops
         </Nav.Link>
         <Nav.Link
-          href='/1b-platform'
+          href='/1b-spaces'
           className={clsx(
-            currentPathName.startsWith('/1b-platform?') 
+            currentPathName.startsWith('/1b-spaces?')
               ? robotoCondensedBold.className
               : robotoCondensed.className
           )}
-          active={currentPathName === '/1b-platform'}
-          aria-label='Platform'
+          active={currentPathName === '/1b-spaces'}
+          aria-label='Spaces'
         >
-          1B PLATFORM
+          1B SPACES
         </Nav.Link>
         {/* <Nav.Link
           href='/sponsors'
@@ -289,7 +277,6 @@ export const NavHeader = () => {
           1B AGENDA
         </Nav.Link>
 
-
         <Nav.Link
           href='/workshops'
           className={`${robotoCondensed.className}`}
@@ -299,16 +286,16 @@ export const NavHeader = () => {
           Workshops
         </Nav.Link>
         <Nav.Link
-          href='/1b-platform'
+          href='/1b-spaces'
           className={clsx(
-            currentPathName.startsWith('/1b-platform') 
+            currentPathName.startsWith('/1b-spaces')
               ? robotoCondensedBold.className
-              :  robotoCondensed.className
+              : robotoCondensed.className
           )}
-          active={currentPathName === '/1b-platform'}
-          aria-label='Platform'
+          active={currentPathName === '/1b-spaces'}
+          aria-label='Spaces'
         >
-          1B PLATFORM
+          1B SPACES
         </Nav.Link>
         {/* <Nav.Link
           href='/sponsors'
