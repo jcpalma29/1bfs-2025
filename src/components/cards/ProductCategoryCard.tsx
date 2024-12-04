@@ -152,7 +152,11 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                   <Col key={idx} className='multiple align-content-center'>
                     <Row
                       className='align-items-center h-100 px-3 cursor-pointer'
-                      onClick={() => handleMultiProductSelection(product)}
+                      onClick={() =>
+                        product.name === 'TECHNOLOGY'
+                          ? undefined
+                          : handleMultiProductSelection(product)
+                      }
                     >
                       <Col className='px-0'>
                         <div style={{justifyContent: 'space-between'}} className='d-xl-flex'>
