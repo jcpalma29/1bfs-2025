@@ -1,5 +1,5 @@
 import React, {useMemo, useEffect, useState} from 'react'
-import {Col, Image, Row} from 'react-bootstrap'
+import {Col, Row} from 'react-bootstrap'
 // import moment from 'moment'
 import {AgendaModel} from '@/data/types/Agenda'
 import {Topic} from '@/data/types/Topic'
@@ -9,7 +9,7 @@ import {
   robotoCondensed,
   robotoCondensedBold,
 } from '@/utils/Fonts'
-import {PUBLIC_FILE_URL} from '@/config/env'
+// import {PUBLIC_FILE_URL} from '@/config/env'
 import {KTSVG} from '../icon/KSTVG'
 
 interface AgendaNavPaneProps {
@@ -54,37 +54,37 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
     }
   }
 
-  type ClassType = 'background' | 'image' | 'imageMod' | 'slug'
-  const getClassByType = (topicTypeCode: string, classType: ClassType): string => {
-    const classMap: Record<ClassType, Record<string, string>> = {
-      background: {
-        CTRACK: 'topic-type-content',
-        ETRACK: 'topic-type-economy',
-        TTRACK: 'topic-type-technology',
-        default: 'topic-type-default',
-      },
-      image: {
-        CTRACK: 'topic-spk-content',
-        ETRACK: 'topic-spk-economy',
-        TTRACK: 'topic-spk-technology',
-        default: 'topic-spk-default',
-      },
-      imageMod: {
-        CTRACK: 'topic-mod-content',
-        ETRACK: 'topic-mod-economy',
-        TTRACK: 'topic-mod-technology',
-        default: 'topic-mod-default',
-      },
-      slug: {
-        CTRACK: 'topic-slug-content',
-        ETRACK: 'topic-slug-economy',
-        TTRACK: 'topic-slug-technology',
-        default: 'topic-slug-default',
-      },
-    }
+  // type ClassType = 'background' | 'image' | 'imageMod' | 'slug'
+  // const getClassByType = (topicTypeCode: string, classType: ClassType): string => {
+  //   const classMap: Record<ClassType, Record<string, string>> = {
+  //     background: {
+  //       CTRACK: 'topic-type-content',
+  //       ETRACK: 'topic-type-economy',
+  //       TTRACK: 'topic-type-technology',
+  //       default: 'topic-type-default',
+  //     },
+  //     image: {
+  //       CTRACK: 'topic-spk-content',
+  //       ETRACK: 'topic-spk-economy',
+  //       TTRACK: 'topic-spk-technology',
+  //       default: 'topic-spk-default',
+  //     },
+  //     imageMod: {
+  //       CTRACK: 'topic-mod-content',
+  //       ETRACK: 'topic-mod-economy',
+  //       TTRACK: 'topic-mod-technology',
+  //       default: 'topic-mod-default',
+  //     },
+  //     slug: {
+  //       CTRACK: 'topic-slug-content',
+  //       ETRACK: 'topic-slug-economy',
+  //       TTRACK: 'topic-slug-technology',
+  //       default: 'topic-slug-default',
+  //     },
+  //   }
 
-    return classMap[classType][topicTypeCode] || classMap[classType].default
-  }
+  //   return classMap[classType][topicTypeCode] || classMap[classType].default
+  // }
 
   return (
     <div className='px-2 mx-1'>
