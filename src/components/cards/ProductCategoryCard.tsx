@@ -33,10 +33,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
   }
 
   const daysLeft = useMemo(() => {
-    // let startdate = moment('15-12-2024')
-    // startdate = startdate.subtract(moment(), 'days')
-    // return startdate.format('DD-MM-YYYY')
-    const currentDate = moment()
+    const currentDate = moment().format('YYYY-MM-DD')
     const lastPriceDate = moment('2024-12-15 00:00:00')
     return lastPriceDate.diff(currentDate, 'days')
   }, [])

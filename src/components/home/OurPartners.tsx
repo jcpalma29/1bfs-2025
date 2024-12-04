@@ -50,6 +50,13 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
     },
     link: 'https://www.snapchat.com/',
   },
+  {
+    name: 'Youtube',
+    photo: {
+      slug: 'https://cdn-1bfs.imgix.net/youtube.png',
+    },
+    link: 'https://www.youtube.com/',
+  },
 ]
 
 const OurPartners = ({partners}: SectionProps) => {
@@ -187,27 +194,49 @@ const OurPartners = ({partners}: SectionProps) => {
         <Col>
           <Container fluid='xl' className='p-4 mt-5'>
             <Row>
-              <Col>
+              <Col className='text-center'>
                 <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
                   OUR STRATEGIC PARTNERS
                 </h1>
               </Col>
             </Row>
             <Row className='mb-3'>
-              <Col className='align-content-center align-self-center text-center' sm={3} xs={6}>
+              <Col className='align-content-center align-self-center text-center pe-0 ps-5 '>
+                <Link href={''} target='_blank'>
+                  <Image
+                    alt={'Etihad'}
+                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=250&auto=format`}
+                    className={`img-fluid`}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link>
+                {/* <Link href={'https://play.yango.com/'} target='_blank'>
+                  <Image
+                    alt={'Yango Play'}
+                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=250&auto=format`}
+                    className={`img-fluid`}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link> */}
+              </Col>
+              <Col className='align-content-center align-self-center text-center ps-0 pe-5'>
                 <Link href={'https://play.yango.com/'} target='_blank'>
                   <Image
                     alt={'Yango Play'}
                     src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=250&auto=format`}
                     className={`img-fluid`}
                     width={350}
-                    height={250}
+                    height={150}
                     loading='lazy'
                   />
                 </Link>
               </Col>
             </Row>
-            <Row className='d-flex'>{renderStrategicPartners}</Row>
+            <Row className='d-flex justify-content-center'>{renderStrategicPartners}</Row>
           </Container>
         </Col>
       </Row>
@@ -215,7 +244,7 @@ const OurPartners = ({partners}: SectionProps) => {
         <Col>
           <Container fluid='xl' className='p-4 mb-5'>
             <Row>
-              <Col>
+              <Col className='text-center'>
                 <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
                   OUR PARTNERS
                 </h1>
