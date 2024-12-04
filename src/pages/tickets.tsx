@@ -23,13 +23,13 @@ export const getServerSideProps = async () => {
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
     })
-    return {props: {appData, productCategories}}
+    return {props: {appData, productCategories, }}
   } catch (er) {
     return {}
   }
 }
 
-const Tickets = ({appData, productCategories}: PageProps) => {
+const Tickets = ({appData, productCategories, }: PageProps) => {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState('TICKETS')
   const [loading, setLoading] = useState(false)

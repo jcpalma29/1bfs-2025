@@ -105,7 +105,7 @@ const Footer = ({appData}: FooterProps) => {
                       EXHIBITORS
                     </Link>
                     <Link
-                      href='/1b-pitches'
+                      href='https://pitch.1billionsummit.com/'
                       className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
                       aria-label='1B Pitches'
                       style={{width: 'auto', padding: '0', margin: '0 auto'}}
@@ -127,6 +127,15 @@ const Footer = ({appData}: FooterProps) => {
                     >
                       SPONSORS
                     </Link> */}
+                    {/* mobile: */}
+                    <Link
+                      href='/1b-awards'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
+                      aria-label='1B Awards'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      1B AWARD
+                    </Link>
                     <Link
                       href='/faq'
                       className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
@@ -167,7 +176,7 @@ const Footer = ({appData}: FooterProps) => {
                       WORKSHOPS
                     </Link> */}
                     <Link
-                      href='/1b-pitches'
+                      href='https://pitch.1billionsummit.com/'
                       className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
                       aria-label='1B Pitches'
                       style={{width: 'auto', padding: '0', margin: '0 auto'}}
@@ -227,6 +236,14 @@ const Footer = ({appData}: FooterProps) => {
                     xl={4}
                     className='flex-column p-0 text-center d-none d-lg-flex d-xl-flex d-md-flex'
                   >
+                    <Link
+                      href='/1b-awards'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
+                      aria-label='1B Awards'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      1B AWARD
+                    </Link>
                     <Link
                       href='/faq'
                       className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}

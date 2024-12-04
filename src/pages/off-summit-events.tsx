@@ -20,6 +20,7 @@ interface PageProps {
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
+
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: OFF_SUMMIT_REF_CODES},
     })
@@ -70,7 +71,7 @@ const OffSummitEventsPage = ({appData, productCategories}: PageProps) => {
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader />
+                <NavHeader  />
               </Col>
             </Row>
             <Row>

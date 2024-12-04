@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useCallback, useEffect, useState} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
 import NavPills from '../navPills/NavPills'
@@ -15,6 +16,8 @@ interface AgendaListProps {
   initialFilters?: any
   topicTypes: TopicTypeModel[]
   locations: TopicLocationModel[]
+  isPlatform?: boolean
+  platforms?: AgendaModel[]
 }
 
 const AgendaList = ({
@@ -25,21 +28,31 @@ const AgendaList = ({
   eventDates,
   topicTypes,
   locations,
+  isPlatform = false,
+  platforms,
 }: AgendaListProps) => {
   const [search, setSearch] = useState(initialFilters?.search || '')
   const [selectedDate, setSelectedDate] = useState(initialFilters?.date || '')
   const [location, setLocations] = useState<string[]>([])
+  const [platform, setPlatforms] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
 
   const handleSubmitFilter = useCallback(
-    (filters: {date?: string | null; location?: string[] | null; topicType?: string[] | null}) => {
+    (filters: {
+      date?: string | null
+      location?: string[] | null
+      topicType?: string[] | null
+      platform?: string[] | null
+    }) => {
       setLocations(filters.location ?? [])
       setTypes(filters.topicType ?? [])
+      setPlatforms(filters.platform ?? [])
       setSelectedDate(filters.date ?? '')
       onFilterChange({
         search,
         location: filters.location || [],
         topicType: filters.topicType || [],
+        platform: filters.platform || [],
         date: filters.date,
       })
     },
@@ -47,12 +60,22 @@ const AgendaList = ({
   )
 
   useEffect(() => {
-    handleSubmitFilter({date: selectedDate, location: location, topicType: types})
+    handleSubmitFilter({
+      date: selectedDate,
+      location: location,
+      topicType: types,
+      platform: platform,
+    })
   }, [search, selectedDate, handleSubmitFilter, location, types])
 
   const handleResetFilter = useCallback(() => {
     setTypes([])
-    onFilterChange({date: initialFilters.date, topicType: null, location: initialFilters.location})
+    onFilterChange({
+      date: initialFilters.date,
+      topicType: null,
+      location: initialFilters.location,
+      platform: initialFilters.platform,
+    })
   }, [initialFilters.date, initialFilters.location, onFilterChange])
 
   return (
@@ -62,14 +85,16 @@ const AgendaList = ({
           <Container className='p-0 p-sm-4 my-5' fluid='xl'>
             <Row>
               <Col>
-                <h3 className={`${monumentExtendedRegular.className} mb-4`}>AGENDA</h3>
+                <h3 className={`${monumentExtendedRegular.className} mb-4`}>
+                  {isPlatform ? '1B SPACES' : '1B AGENDA'}
+                </h3>
               </Col>
             </Row>
             <Row className='mb-4'>
               <Col>
-                <h3 className={` ${robotoCondensed.className}`}>
+                <h4 className={` ${robotoCondensed.className}`}>
                   {`Exciting sessions are on the horizon - stay tuned as we reveal more inspiring experiences!`}
-                </h3>
+                </h4>
               </Col>
             </Row>
             <Row className='mb-5'>
@@ -87,6 +112,8 @@ const AgendaList = ({
                   handleSubmitFilter={handleSubmitFilter}
                   topicTypes={topicTypes}
                   locations={locations}
+                  isPlatform={isPlatform}
+                  platforms={platforms}
                 />
               </Col>
             </Row>

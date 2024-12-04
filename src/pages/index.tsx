@@ -46,13 +46,13 @@ export const getServerSideProps = async () => {
     const locations = await GetLocations()
     const aboutUs = await GetAboutUs()
     const speakers = await GetFeaturedSpeakers()
-    return {props: {appData, partners, locations, speakers, aboutUs}}
+    return {props: {appData, partners, locations, speakers, aboutUs,}}
   } catch (er) {
     return {}
   }
 }
 
-export default function Home({appData, partners, locations, aboutUs, speakers}: PageProps) {
+export default function Home({appData, partners, locations, aboutUs, speakers,}: PageProps) {
   const {isMobile} = useBreakpoint()
   const [loading, setIsLoading] = useState<boolean>(false)
   gsap.registerPlugin(ScrollTrigger)

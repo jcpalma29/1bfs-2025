@@ -19,7 +19,7 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData()
 
     const TNC = await GetTNC()
-    return {props: {appData, TNC}}
+    return {props: {appData, TNC,}}
   } catch (er) {
     return {}
   }

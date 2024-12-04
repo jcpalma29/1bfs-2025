@@ -20,6 +20,8 @@ import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {useCallback, useEffect, useState} from 'react'
 
+//1B AGENDA COMPONENT
+
 interface PageProps {
   appData: DefaulLayoutDataProps | undefined
   agendaData: AgendaModel[]
@@ -31,11 +33,13 @@ interface PageProps {
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
   try {
+    const {date, q, location, type, platform} = context.query
+
     const appData = await DefaulLayoutData()
     const dateRangeData = await GetAgendaDateRange()
     const topicTypeData = await GetTopicTypes()
     const locationData = await GetTopicLocations()
-    const {date, q, location, type} = context.query
+
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
@@ -59,15 +63,23 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       location: location || null,
       topicType: topicType || null,
       search: sanitizedQuery,
+      url: platform || null
     }
 
     const agendaData = await GetAgendaByDay({
-      filters: {...initialFilters, event: EVENT_CODE},
+      filters: {...initialFilters, event: EVENT_CODE, tags: '1B:AGENDA'},
       isSearchTopic: true,
     })
 
     return {
-      props: {appData, agendaData, initialFilters, dateRangeData, topicTypeData, locationData},
+      props: {
+        appData,
+        agendaData,
+        initialFilters,
+        dateRangeData,
+        topicTypeData,
+        locationData,
+      },
     }
   } catch (error) {
     return {
@@ -90,7 +102,6 @@ const Agenda = ({
   useEffect(() => {
     if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
       const initDate = moment(dateRangeData[0]).format('YYYY-MM-DD')
-
       router.push(`/agenda?date=${initDate}`)
     }
   }, [filters.date, dateRangeData, router])
@@ -108,6 +119,10 @@ const Agenda = ({
           Array.isArray(newFilters.location) && newFilters.location.length > 0
             ? newFilters.location.join(',')
             : undefined,
+        platform:
+          Array.isArray(newFilters.platform) && newFilters.platform.length > 0
+            ? newFilters.platform.join(',')
+            : undefined,
         type:
           Array.isArray(newFilters.topicType) && newFilters.topicType.length > 0
             ? newFilters.topicType.join(',')
@@ -123,7 +138,7 @@ const Agenda = ({
         router.push(`/agenda?${queryString}`)
       }
     },
-    [router, dateRangeData]
+    [dateRangeData, router]
   )
 
   useEffect(() => {

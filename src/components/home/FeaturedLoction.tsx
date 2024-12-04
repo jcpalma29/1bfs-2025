@@ -32,7 +32,7 @@ const FeaturedLocation = ({locations}: SectionProps) => {
 
   const renderMobileAccordion = useMemo(() => {
     return locations ? (
-      <Accordion className='c-accordion pb-4' defaultActiveKey={'0'}>
+      <Accordion className='c-accordion pb-4 award-acc' defaultActiveKey={'0'}>
         {mobileAccordionContent}
       </Accordion>
     ) : null

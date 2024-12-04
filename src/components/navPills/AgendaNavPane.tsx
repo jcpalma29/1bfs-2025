@@ -19,6 +19,7 @@ interface AgendaNavPaneProps {
 
 const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
   const [loaded, setLoaded] = useState(false)
+
   const topics = useMemo(() => {
     if (agenda && agenda.length > 0) {
       let _agenda: Topic[] | undefined = []
@@ -54,7 +55,6 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
   }
 
   type ClassType = 'background' | 'image' | 'imageMod' | 'slug'
-
   const getClassByType = (topicTypeCode: string, classType: ClassType): string => {
     const classMap: Record<ClassType, Record<string, string>> = {
       background: {
@@ -187,8 +187,9 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                     {topic.description}
                   </h4>
                 )}
+
                 {/* speaker and moderator section */}
-                <Row>
+                {/* <Row>
                   <Col lg={8} md={12} sm={12} className='mt-5'>
                     {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
                       <div className='mb-3'>
@@ -218,7 +219,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                   className='position-relative'
                                   style={{width: '75px', height: '65px'}}
                                 >
-                                  {/* Colored container below the image */}
+                    
                                   {speaker.photo && (
                                     <div
                                       className={
@@ -279,12 +280,10 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
 
                   <Col lg={4} md={12} sm={12} className='mt-5'>
                     <div className={`${loaded ? 'slide-in-left-8' : ''}`}>
-                      {/* Colored container below the image */}
+              
                       {topic.cmsModerators && topic.cmsModerators.length > 0 && (
                         <div className='mb-3'>
-                          <h4 className={`${robotoCondensedBold.className} mod-sm`}>
-                            MODERATED BY:
-                          </h4>
+                          <h4 className={`${robotoCondensedBold.className} mod-sm`}>MODERATORS:</h4>
                         </div>
                       )}
 
@@ -323,7 +322,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                 )}
                                 {speaker.photo && (
                                   <Image
-                                    src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=60&h=65&auto=format`}
+                                    src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=240&h=260&auto=format`}
                                     alt={speaker.name || 'Speaker'}
                                     className='img-fluid'
                                     width={60}
@@ -359,12 +358,11 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                         ))}
                     </div>
                   </Col>
-                </Row>
+                </Row> */}
               </Col>
             </Row>
           )
         })}
-
       {topics.length === 0 && (
         <Row
           className={`mb-2 ${robotoCondensed.className} topic-item d-flex justify-content-center`}

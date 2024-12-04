@@ -35,6 +35,23 @@
   color: white !important;
 }
 
+.nav-pill-adv {
+  outline: none !important;
+  border: none !important; 
+  box-shadow: none !important;
+}
+
+.nav-pill-adv:focus {
+  outline: none !important; 
+  border: none !important; 
+  box-shadow: none !important; 
+}
+
+.nav-pill-adv:active {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important; 
+}
 
 .location-buttons-container {
   display: flex;
@@ -60,6 +77,34 @@
 }
 
 .location-btn.active {
+  border: 1px solid $primary !important;
+  background: $primary !important;
+  color: white !important;
+}
+.platform-buttons-container {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  white-space: nowrap; 
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  scrollbar-width: none;
+}
+
+.platform-btn {
+  border: 1px solid #ccc !important;
+  color: black;
+  background-color: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-right: 10px;
+}
+
+.platform-btn.active {
   border: 1px solid $primary !important;
   background: $primary !important;
   color: white !important;

@@ -19,6 +19,7 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const faq = await GetGlobalFaq()
+
     return {props: {appData, faq}}
   } catch (er) {
     return {}
@@ -50,7 +51,7 @@ const FaqPage = ({appData, faq}: PageProps) => {
           <Container fluid='xl'>
             <Row>
               <Col>
-                <NavHeader />
+                <NavHeader  />
               </Col>
             </Row>
             <Row>

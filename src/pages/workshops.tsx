@@ -21,7 +21,7 @@ interface PageProps {
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
-  const {tab} = context.query
+  const { tab } = context.query
   const fromTicketPage = tab === 'true'
 
   try {
@@ -35,7 +35,13 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     })
 
     if (!productCategories || productCategories.length === 0) {
-      return {props: {appData, productCategories: [], fromTicketPage}}
+      return { 
+        props: { 
+          appData, 
+          productCategories: [], 
+          fromTicketPage, 
+        } 
+      }
     }
 
     const category = productCategories[0]
@@ -60,7 +66,13 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       ['asc', 'desc', 'asc']
     )
 
-    return {props: {appData, productCategories, fromTicketPage}}
+    return { 
+      props: { 
+        appData, 
+        productCategories, 
+        fromTicketPage, 
+      } 
+    }
   } catch (error) {
     const appDataFallback = await DefaulLayoutData().catch(() => null)
 

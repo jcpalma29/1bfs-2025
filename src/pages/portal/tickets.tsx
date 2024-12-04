@@ -30,7 +30,8 @@ interface PageProps {
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    return {props: {appData}}
+
+    return {props: {appData,}}
   } catch (er) {
     return {}
   }

@@ -10,6 +10,7 @@ import {UTC_OFFSET} from '@/config/env'
 import {KTSVG} from '../icon/KSTVG'
 import {TopicLocationModel} from '@/data/types/Location'
 import {TopicTypeModel} from '@/data/types/Topic'
+import {AgendaModel} from '@/data/types/Agenda'
 
 interface NavPillsProps<T> {
   items: T[]
@@ -23,9 +24,12 @@ interface NavPillsProps<T> {
     date?: string | null
     location?: string[] | null
     topicType?: string[] | null
+    platform?: string[] | null
   }) => void
   locations: TopicLocationModel[]
   topicTypes: TopicTypeModel[]
+  isPlatform: boolean
+  platforms?: AgendaModel[]
 }
 
 const NavPills = <T extends Record<string, any>>({
@@ -39,11 +43,16 @@ const NavPills = <T extends Record<string, any>>({
   itemKeys,
   topicTypes,
   locations,
+  isPlatform,
+  platforms,
 }: NavPillsProps<T>) => {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
   const [typesFromParam, setTypesFromParam] = useState<string[] | null>(null)
+  const [locFromParam, setLocFromParam] = useState<string[] | null>(null)
+  const [platformFromParam, setPlatformFromParam] = useState<string[] | null>(null)
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
+  const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null)
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
@@ -59,6 +68,8 @@ const NavPills = <T extends Record<string, any>>({
 
   const handleResetAdvFilter = useCallback(() => {
     setTypesFromParam(null)
+    setLocFromParam(null)
+    setPlatformFromParam(null)
     if (resetAdvFilter) resetAdvFilter()
   }, [])
 
@@ -68,12 +79,14 @@ const NavPills = <T extends Record<string, any>>({
     const urlParams = new URLSearchParams(window.location.search)
     const locParam = urlParams.get('location')
     const typeParam = urlParams.get('type')
+    const platformParam = urlParams.get('platform')
 
     if (handleSubmitFilter) {
       handleSubmitFilter({
         date: formattedDate,
         location: locParam ? [locParam] : null,
         topicType: typeParam ? [typeParam] : null,
+        platform: platformParam ? [platformParam] : null,
       })
     }
   }
@@ -81,7 +94,6 @@ const NavPills = <T extends Record<string, any>>({
   const handleAppliedFilters = useCallback(
     (filters: {location?: string[]; topicType?: string[]}) => {
       if (filters.topicType) setTypesFromParam(filters.topicType)
-
       const newSelectedLocation = selectedLocation ? [selectedLocation] : []
 
       if (handleSubmitFilter) {
@@ -91,6 +103,7 @@ const NavPills = <T extends Record<string, any>>({
             : moment(itemKeys[0]).format('YYYY-MM-DD'),
           location: newSelectedLocation,
           topicType: filters.topicType || typesFromParam || [],
+          platform: platformFromParam || [],
         })
       }
     },
@@ -103,19 +116,49 @@ const NavPills = <T extends Record<string, any>>({
       setSelectedLocation(newSelectedLocation)
 
       const newLocationArray = newSelectedLocation ? [newSelectedLocation] : []
-
+      setLocFromParam(newLocationArray)
       if (handleSubmitFilter) {
         handleSubmitFilter({
           date: selectedKey
             ? moment(selectedKey).format('YYYY-MM-DD')
             : moment(itemKeys[0]).format('YYYY-MM-DD'),
           location: newLocationArray,
+          platform: platformFromParam || [],
           topicType: typesFromParam || [],
         })
       }
     },
-    [selectedLocation, selectedKey, typesFromParam, handleSubmitFilter, itemKeys]
+    [selectedLocation, selectedKey, typesFromParam, platformFromParam, handleSubmitFilter, itemKeys]
   )
+  const handlePlatformChange = useCallback(
+    (url: string) => {
+      if (selectedPlatform === url) {
+        return
+      }
+
+      setSelectedPlatform(url)
+      setPlatformFromParam([url])
+
+      if (handleSubmitFilter) {
+        handleSubmitFilter({
+          date: selectedKey
+            ? moment(selectedKey).format('YYYY-MM-DD')
+            : moment(itemKeys[0]).format('YYYY-MM-DD'),
+          location: locFromParam || [],
+          platform: [url],
+          topicType: typesFromParam || [],
+        })
+      }
+    },
+    [selectedPlatform, selectedKey, typesFromParam, locFromParam, handleSubmitFilter, itemKeys]
+  )
+
+  useEffect(() => {
+    if (platforms && platforms.length > 0) {
+      setSelectedPlatform(platforms[0].url)
+      setPlatformFromParam([platforms[0].url])
+    }
+  }, [])
 
   return (
     <>
@@ -181,7 +224,23 @@ const NavPills = <T extends Record<string, any>>({
               </Nav>
             </Col>
           </Row>
-          <Row className='location-buttons-container mt-3 overflow-auto'>
+          {!isPlatform && (
+            <Row className='location-buttons-container mt-3 overflow-auto'>
+              <Col>
+                {locations.map((location: any, i: any) => (
+                  <Button
+                    key={i}
+                    size='sm'
+                    onClick={() => handleLocationChange(location.code)}
+                    className={`location-btn ${selectedLocation === location.code ? 'active' : ''}`}
+                  >
+                    <Col>{location.name}</Col>
+                  </Button>
+                ))}
+              </Col>
+            </Row>
+          )}
+          {/* <Row className='location-buttons-container mt-3 overflow-auto'>
             <Col>
               {locations.map((location: any, i: any) => (
                 <Button
@@ -194,7 +253,25 @@ const NavPills = <T extends Record<string, any>>({
                 </Button>
               ))}
             </Col>
-          </Row>
+          </Row> */}
+
+          {/* set here as initial value is the first object in platforms */}
+          {isPlatform && platforms && platforms.length > 0 && (
+            <Row className='platform-buttons-container mt-3 overflow-auto'>
+              <Col>
+                {platforms.map((agenda: any, i: any) => (
+                  <Button
+                    key={i}
+                    size='sm'
+                    onClick={() => handlePlatformChange(agenda.url)}
+                    className={`platform-btn ${selectedPlatform === agenda.url ? 'active' : ''}`}
+                  >
+                    <Col>{agenda.name}</Col>
+                  </Button>
+                ))}
+              </Col>
+            </Row>
+          )}
 
           <Tab.Content>
             <Tab.Pane
