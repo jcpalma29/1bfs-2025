@@ -40,7 +40,7 @@ interface FaqSectionProps {
 const FaqSection = ({faq}: FaqSectionProps) => {
   const renderAccordionItems = useMemo(() => {
     return faq
-      ?.filter((item) => item.tags?.split(',').includes('1B.AWARD') || item.tags === '1B.AWARD')
+      ?.filter((item) => item.tags?.split(',').includes('1B.AWARDS') || item.tags === '1B.AWARDS')
       .map((_faq, i) => (
         <Accordion.Item key={i} eventKey={i.toString()} className='mb-3'>
           <Accordion.Header className={`${montserrat.className} ${i !== 0 ? 'border-top' : ''}`}>
