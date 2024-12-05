@@ -76,7 +76,7 @@ const OurPartners = ({partners}: SectionProps) => {
       <Col
         key={data.name}
         className='align-content-center align-self-center text-center'
-        sm={2}
+        sm={3}
         xs={3}
       >
         <Link href={'/'}>
