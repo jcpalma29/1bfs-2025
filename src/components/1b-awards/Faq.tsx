@@ -39,16 +39,18 @@ interface FaqSectionProps {
 
 const FaqSection = ({faq}: FaqSectionProps) => {
   const renderAccordionItems = useMemo(() => {
-    return faq?.map((_faq, i) => (
-      <Accordion.Item key={i} eventKey={i.toString()} className='mb-3'>
-        <Accordion.Header className={`${montserrat.className} ${i !== 0 ? 'border-top' : ''}`}>
-          {_faq.name}
-        </Accordion.Header>
-        <Accordion.Body className={`${robotoCondensed.className} faq-body-text`}>
-          <DraftJsRenderer>{_faq.description}</DraftJsRenderer>
-        </Accordion.Body>
-      </Accordion.Item>
-    ))
+    return faq
+      ?.filter((item) => item.tags?.split(',').includes('1B.AWARD') || item.tags === '1B.AWARD')
+      .map((_faq, i) => (
+        <Accordion.Item key={i} eventKey={i.toString()} className='mb-3'>
+          <Accordion.Header className={`${montserrat.className} ${i !== 0 ? 'border-top' : ''}`}>
+            {_faq.name}
+          </Accordion.Header>
+          <Accordion.Body className={`${robotoCondensed.className} faq-body-text`}>
+            <DraftJsRenderer>{_faq.description}</DraftJsRenderer>
+          </Accordion.Body>
+        </Accordion.Item>
+      ))
   }, [faq])
 
   return (
