@@ -3,7 +3,7 @@ import {montserrat, monumentExtendedRegular, robotoCondensed} from '@/utils/Font
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {Accordion, Col, Container, Row} from 'react-bootstrap'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
-import {GetGlobalFaq} from '@/data/api/Faqs'
+import {GetFaqByEventCode, GetGlobalFaq} from '@/data/api/Faqs'
 import {FaqModel} from '@/data/types/Faq'
 import {useMemo} from 'react'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
@@ -13,20 +13,22 @@ import {MetaCustomHead} from '@/components/MetaHead'
 interface PageProps {
   appData?: DefaulLayoutDataProps
   faq?: FaqModel[]
+  faqByEvent?: FaqModel[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const faq = await GetGlobalFaq()
+    const faqByEvent = await GetFaqByEventCode()
 
-    return {props: {appData, faq}}
+    return {props: {appData, faq, faqByEvent}}
   } catch (er) {
     return {}
   }
 }
 
-const FaqPage = ({appData, faq}: PageProps) => {
+const FaqPage = ({appData, faq, faqByEvent}: PageProps) => {
   const renderAccordionItems = useMemo(() => {
     return faq
       ? faq?.map((_faq: FaqModel, i) => (
@@ -40,6 +42,23 @@ const FaqPage = ({appData, faq}: PageProps) => {
       : null
   }, [faq])
 
+  const renderAccordionItemsPitches = useMemo(() => {
+    return faqByEvent
+      ? faqByEvent
+          ?.filter(
+            (item) => item.tags?.split(',').includes('1B.PITCHES') || item.tags === '1B.PITCHES'
+          )
+          ?.map((_faq: FaqModel, i) => (
+            <Accordion.Item key={i} eventKey={i.toString()}>
+              <Accordion.Header className={`${montserrat.className}`}>{_faq.name}</Accordion.Header>
+              <Accordion.Body className={`${robotoCondensed.className} faq-body-text`}>
+                <DraftJsRenderer>{_faq.description}</DraftJsRenderer>
+              </Accordion.Body>
+            </Accordion.Item>
+          ))
+      : null
+  }, [faqByEvent])
+
   return (
     <>
       <MetaCustomHead
@@ -51,21 +70,37 @@ const FaqPage = ({appData, faq}: PageProps) => {
           <Container fluid='xl'>
             <Row>
               <Col>
-                <NavHeader  />
+                <NavHeader />
               </Col>
             </Row>
             <Row>
-              <Col md={8} className='mx-auto my-5'>
+              <Col md={8} className='mx-auto mt-5 mb-2'>
                 <Container className='faq-page-white p-2 mb-5'>
                   <Row className='d-flex faq-col'>
                     <Col md={12} lg={4} className='pe-0 mt-5'>
                       <h4 className={`${monumentExtendedRegular.className} text-start mt-3`}>
-                        ANSWERS TO 1B AWARD FAQS
+                        1B AWARD FAQS
                       </h4>
                     </Col>
                     <Col md={12} lg={8} className='my-5 px-0'>
                       <Accordion className='faq-accordion-item mb-5'>
                         {renderAccordionItems}
+                      </Accordion>
+                    </Col>
+                  </Row>
+                </Container>
+              </Col>
+              <Col md={8} className='mx-auto mb-5 mt-0'>
+                <Container className='faq-page-white p-2 mb-5'>
+                  <Row className='d-flex faq-col'>
+                    <Col md={12} lg={4} className='pe-0 mt-5'>
+                      <h4 className={`${monumentExtendedRegular.className} text-start mt-3`}>
+                        1B PITCHES FAQS
+                      </h4>
+                    </Col>
+                    <Col md={12} lg={8} className='my-5 px-0'>
+                      <Accordion className='faq-accordion-item mb-5'>
+                        {renderAccordionItemsPitches}
                       </Accordion>
                     </Col>
                   </Row>

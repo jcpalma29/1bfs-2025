@@ -11,6 +11,8 @@ import {
 } from '@/utils/Fonts'
 // import {PUBLIC_FILE_URL} from '@/config/env'
 import {KTSVG} from '../icon/KSTVG'
+import {PUBLIC_FILE_URL} from '@/config/env'
+import Image from 'next/image'
 
 interface AgendaNavPaneProps {
   agenda?: AgendaModel[]
@@ -54,37 +56,37 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
     }
   }
 
-  // type ClassType = 'background' | 'image' | 'imageMod' | 'slug'
-  // const getClassByType = (topicTypeCode: string, classType: ClassType): string => {
-  //   const classMap: Record<ClassType, Record<string, string>> = {
-  //     background: {
-  //       CTRACK: 'topic-type-content',
-  //       ETRACK: 'topic-type-economy',
-  //       TTRACK: 'topic-type-technology',
-  //       default: 'topic-type-default',
-  //     },
-  //     image: {
-  //       CTRACK: 'topic-spk-content',
-  //       ETRACK: 'topic-spk-economy',
-  //       TTRACK: 'topic-spk-technology',
-  //       default: 'topic-spk-default',
-  //     },
-  //     imageMod: {
-  //       CTRACK: 'topic-mod-content',
-  //       ETRACK: 'topic-mod-economy',
-  //       TTRACK: 'topic-mod-technology',
-  //       default: 'topic-mod-default',
-  //     },
-  //     slug: {
-  //       CTRACK: 'topic-slug-content',
-  //       ETRACK: 'topic-slug-economy',
-  //       TTRACK: 'topic-slug-technology',
-  //       default: 'topic-slug-default',
-  //     },
-  //   }
+  type ClassType = 'background' | 'image' | 'imageMod' | 'slug'
+  const getClassByType = (topicTypeCode: string, classType: ClassType): string => {
+    const classMap: Record<ClassType, Record<string, string>> = {
+      background: {
+        CTRACK: 'topic-type-content',
+        ETRACK: 'topic-type-economy',
+        TTRACK: 'topic-type-technology',
+        default: 'topic-type-default',
+      },
+      image: {
+        CTRACK: 'topic-spk-content',
+        ETRACK: 'topic-spk-economy',
+        TTRACK: 'topic-spk-technology',
+        default: 'topic-spk-default',
+      },
+      imageMod: {
+        CTRACK: 'topic-mod-content',
+        ETRACK: 'topic-mod-economy',
+        TTRACK: 'topic-mod-technology',
+        default: 'topic-mod-default',
+      },
+      slug: {
+        CTRACK: 'topic-slug-content',
+        ETRACK: 'topic-slug-economy',
+        TTRACK: 'topic-slug-technology',
+        default: 'topic-slug-default',
+      },
+    }
 
-  //   return classMap[classType][topicTypeCode] || classMap[classType].default
-  // }
+    return classMap[classType][topicTypeCode] || classMap[classType].default
+  }
 
   return (
     <div className='px-2 mx-1'>
@@ -189,13 +191,13 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                 )}
 
                 {/* speaker and moderator section */}
-                {/* <Row>
+                <Row>
                   <Col lg={8} md={12} sm={12} className='mt-5'>
-                    {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
+                    {/* {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
                       <div className='mb-3'>
                         <h4 className={`${robotoCondensedBold.className}`}>SPEAKERS:</h4>
                       </div>
-                    )}
+                    )} */}
                     <div className='d-flex flex-wrap '>
                       {topic.cmsSpeakers &&
                         topic.cmsSpeakers.map((speaker: any, speakerIndex: number) => (
@@ -219,7 +221,6 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                   className='position-relative'
                                   style={{width: '75px', height: '65px'}}
                                 >
-                    
                                   {speaker.photo && (
                                     <div
                                       className={
@@ -280,12 +281,11 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
 
                   <Col lg={4} md={12} sm={12} className='mt-5'>
                     <div className={`${loaded ? 'slide-in-left-8' : ''}`}>
-              
-                      {topic.cmsModerators && topic.cmsModerators.length > 0 && (
+                      {/* {topic.cmsModerators && topic.cmsModerators.length > 0 && (
                         <div className='mb-3'>
                           <h4 className={`${robotoCondensedBold.className} mod-sm`}>MODERATORS:</h4>
                         </div>
-                      )}
+                      )} */}
 
                       {topic.cmsModerators &&
                         topic.cmsModerators.map((speaker: any, speakerIndex: number) => (
@@ -358,7 +358,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                         ))}
                     </div>
                   </Col>
-                </Row> */}
+                </Row>
               </Col>
             </Row>
           )

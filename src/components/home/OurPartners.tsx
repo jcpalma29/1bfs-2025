@@ -72,7 +72,7 @@ const OurPartners = ({partners}: SectionProps) => {
         sm={2}
         xs={3}
       >
-        <Link href={data?.link} target='_blank'>
+        <Link href={'/'}>
           <Image
             alt={data.name}
             src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
@@ -202,10 +202,11 @@ const OurPartners = ({partners}: SectionProps) => {
             </Row>
             <Row className='mb-3'>
               <Col className='align-content-center align-self-center text-center pe-0 ps-5 '>
-                <Link href={''} target='_blank'>
+                <Link href={''}>
                   <Image
                     alt={'Etihad'}
                     src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=250&auto=format`}
+                    // src={`https://logos-world.net/wp-content/uploads/2023/01/Etihad-Airways-Logo.png`}
                     className={`img-fluid`}
                     width={350}
                     height={150}
@@ -224,10 +225,10 @@ const OurPartners = ({partners}: SectionProps) => {
                 </Link> */}
               </Col>
               <Col className='align-content-center align-self-center text-center ps-0 pe-5'>
-                <Link href={'https://play.yango.com/'} target='_blank'>
+                <Link href={''}>
                   <Image
                     alt={'Yango Play'}
-                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=250&auto=format`}
+                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=300&auto=format`}
                     className={`img-fluid`}
                     width={350}
                     height={150}
@@ -250,7 +251,7 @@ const OurPartners = ({partners}: SectionProps) => {
                 </h1>
               </Col>
             </Row>
-            <Row className=' d-flex'>{renderPartners}</Row>
+            <Row className='d-flex justify-content-center'>{renderPartners}</Row>
           </Container>
         </Col>
       </Row>
