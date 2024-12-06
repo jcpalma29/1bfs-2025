@@ -38,15 +38,34 @@ export const getServerSideProps = async (context: any) => {
           isFree: !fromTicketPage,
         },
       })
+      const products: any = []
+      if (productCategoryData.length > 1) {
+        for (const data of productCategoryData) {
+          if (data.products.length) {
+            for (const product of data.products) {
+              products.push(product)
+            }
+          }
+        }
+      }
       return {
         props: {
           appData,
-          productCategories: productCategoryData,
-          filteredProducts: orderBy(
-            productCategoryData?.[0]?.products,
-            ['order', 'price', 'name'],
-            ['asc', 'desc', 'asc']
-          ),
+          productCategories:
+            productCategoryData.length > 1 ? [productCategoryData[0]] : productCategoryData,
+          // filteredProducts: orderBy(
+          //   productCategoryData?.[0]?.products,
+          //   ['order', 'price', 'name'],
+          //   ['asc', 'desc', 'asc']
+          // ),
+          filteredProducts:
+            productCategoryData.length > 1
+              ? orderBy(products, ['order', 'price', 'name'], ['asc', 'desc', 'asc'])
+              : orderBy(
+                  productCategoryData?.[0]?.products,
+                  ['order', 'price', 'name'],
+                  ['asc', 'desc', 'asc']
+                ),
           selectedDate: date,
           fromTicketPage,
         },
@@ -62,7 +81,15 @@ export const getServerSideProps = async (context: any) => {
       },
     }
   } catch (er) {
-    return {props: {appData: null, productCategories: [], filteredProducts: [], selectedDate: null, eventAgendaList: []}}
+    return {
+      props: {
+        appData: null,
+        productCategories: [],
+        filteredProducts: [],
+        selectedDate: null,
+        eventAgendaList: [],
+      },
+    }
   }
 }
 
@@ -161,7 +188,7 @@ const ProductsPage = ({
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader  />
+                <NavHeader />
               </Col>
             </Row>
             <Row>

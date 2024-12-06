@@ -42,22 +42,19 @@ const ProductCategory = ({productCategories, refCodes, fromTicketPage}: SectionP
   const handleDateSelection = useCallback(
     (index: number) => {
       if (dateRange) {
-        
         const date = moment(dateRange[index]).format('YYYY-MM-DD')
         if (date === moment(selectedDate).format('YYYY-MM-DD')) return
 
         setLoading(true)
-        const route = refCodes === WORKSHOP_REF_CODES
-          ? `/workshops/${date}`
-          : `/off-summit-events/${date}`
-          
+        const route =
+          refCodes === WORKSHOP_REF_CODES ? `/workshops/${date}` : `/off-summit-events/${date}`
+
         const finalRoute = fromTicketPage ? `${route}?tab=true` : route
         router.replace(finalRoute)
       }
     },
     [dateRange, refCodes, router, fromTicketPage, selectedDate]
   )
-  
 
   useEffect(() => {
     if (!selectedDate && dateRange) {
@@ -82,7 +79,11 @@ const ProductCategory = ({productCategories, refCodes, fromTicketPage}: SectionP
   )
 
   return (
-    <Container style={{minHeight: '68vh'}} fluid className={fromTicketPage ? 'px-0 pt-3 pb-5' : 'px-0 pb-5 bg-white'}>
+    <Container
+      style={{minHeight: '68vh'}}
+      fluid
+      className={fromTicketPage ? 'px-0 pt-3 pb-5' : 'px-0 pb-5 bg-white'}
+    >
       <Row>
         <Col className=''>
           {productCategories && productCategories.length > 0 ? (
