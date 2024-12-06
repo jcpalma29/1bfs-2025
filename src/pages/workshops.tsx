@@ -4,7 +4,7 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
-import {WORKSHOP_REF_CODES} from '@/data/types/Constant'
+import {WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES} from '@/data/types/Constant'
 import {ProductCategoryModel} from '@/components/models/ProductCategoryModel'
 import ProductCategory from '@/components/product-category/ProductCategory'
 import moment from 'moment'
@@ -21,29 +21,41 @@ interface PageProps {
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
-  const { tab } = context.query
+  const {tab} = context.query
   const fromTicketPage = tab === 'true'
 
   try {
     const appData = await DefaulLayoutData()
     const productCategories = await GetProductsGroupByCategory({
       filters: {
-        refCodes: WORKSHOP_REF_CODES,
+        refCodes: [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES],
         excludeFree: fromTicketPage,
         isFree: !fromTicketPage,
       },
     })
 
     if (!productCategories || productCategories.length === 0) {
-      return { 
-        props: { 
-          appData, 
-          productCategories: [], 
-          fromTicketPage, 
-        } 
+      return {
+        props: {
+          appData,
+          productCategories: [],
+          fromTicketPage,
+        },
       }
     }
-
+    const products: any = []
+    let consolidated: any = []
+    if (productCategories.length > 1) {
+      for (const data of productCategories) {
+        if (data.products.length) {
+          for (const product of data.products) {
+            products.push(product)
+          }
+        }
+      }
+      consolidated = productCategories[0]
+      consolidated.products = products
+    }
     const category = productCategories[0]
     const categoryDate = moment(category.startedAt).utcOffset(UTC_OFFSET)
     const categoryEndDate = moment(category.endedAt).utcOffset(UTC_OFFSET)
@@ -66,12 +78,13 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       ['asc', 'desc', 'asc']
     )
 
-    return { 
-      props: { 
-        appData, 
-        productCategories, 
-        fromTicketPage, 
-      } 
+    return {
+      props: {
+        appData,
+        // productCategories,
+        productCategories: productCategories.length > 1 ? [consolidated] : productCategories,
+        fromTicketPage,
+      },
     }
   } catch (error) {
     const appDataFallback = await DefaulLayoutData().catch(() => null)
