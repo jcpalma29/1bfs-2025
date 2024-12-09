@@ -5,3 +5,76 @@
   -webkit-text-fill-color: transparent;
   display: inline-block;
 }
+
+.join-ticket-button {
+  //   background-image: linear-gradient(to right, #55cea4 15%, #0babb1 50%, #0783e4 100%);
+  background: linear-gradient(90deg, rgba(18, 175, 170, 0.7) 0%, rgba(102, 70, 190, 0.7) 100%);
+
+  color: #fff;
+  border: none;
+  border-radius: 25px !important;
+  border-width: 0;
+  border-color: transparent;
+  min-width: 185px;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  display: flex;
+  font-size: 18px !important;
+  cursor: pointer;
+}
+
+.bg-slider-follower {
+  background: linear-gradient(
+    98.84deg,
+    #0ac286 0.35%,
+    #059dbc 27.35%,
+    #0183e3 53.5%,
+    #76349a 80.92%
+  );
+  transform: skewY(-1deg);
+}
+
+.plus-text-follower {
+  -webkit-text-fill-color: black;
+  -webkit-text-stroke: transparent;
+  -webkit-text-stroke-width: 0px;
+  font-weight: bold;
+}
+
+.react-player-follower {
+  video {
+    border-radius: 15px !important;
+  }
+}
+
+.bg-slider-follower-left {
+  background: linear-gradient(98.16deg, #64bbf0 8.9%, #aa54da 89.01%);
+  transform: skewY(1deg);
+}
+
+.follower-speak-heading {
+  background: linear-gradient(90.4deg, #64bbf0 38.42%, #aa54d9 61.81%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.speaker-button-follower {
+  background: linear-gradient(90.85deg, #1c70a7 1.77%, #7b3bd9 99.79%);
+
+  color: #fff;
+  border: none;
+  border-radius: 25px !important;
+  border-width: 0;
+  border-color: transparent;
+  min-width: 280px;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px !important;
+  cursor: pointer;
+}
