@@ -264,6 +264,13 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                       ? 'topic-spk-long-text topic-spk-md-text'
                                       : ''
                                   }
+                                  style={{
+                                    paddingLeft: `${
+                                      speaker.designation && speaker.designation.length > 58
+                                        ? '13px'
+                                        : '0px'
+                                    }`,
+                                  }}
                                 >
                                   <h6 className={`${robotoCondensedBold.className}`}>
                                     {speaker.name}
