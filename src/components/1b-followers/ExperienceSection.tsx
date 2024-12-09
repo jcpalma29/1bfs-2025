@@ -45,28 +45,60 @@ const ExperienceSection = () => {
                 sm={12}
                 className='d-flex flex-column position-relative p-4 '
               >
-                <span className={`${robotoCondensedBold.className} economy-gradient-heading`}>
+                <span
+                  className={`${robotoCondensedBold.className} economy-gradient-heading fs-20px`}
+                >
                   1B PITCHES
                 </span>
-                <span className={`${robotoCondensedBold.className} mb-2 text-black`}>
+                <span className={`${robotoCondensedBold.className} mb-2 text-black fs-20px`}>
                   WITNESS VISIONARIES IN ACTION
                 </span>
-                <span className={`${robotoCondensed.className} text-black col-sm-5`}>
+                <span className={`${robotoCondensed.className} text-black`}>
                   Watch aspiring creators and entrepreneurs pitch their big ideas to top investors.
                   1B Pitches gives you a front-row seat to inspiring innovations and potential
                   success stories.
                 </span>
                 <Image
-                  src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
+                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
+                  src={'/static/images/1b-followers/wintness-img3.png'}
                   height={250}
                   width={250}
-                  className='img-fluid z-1 position-absolute br-15px'
+                  className='img-fluid position-absolute br-15px'
                   alt={`Inspire`}
                   loading='lazy'
                   style={{
-                    top: '7%',
-                    right: '-6%',
+                    top: '17%',
+                    right: '-10%',
                     // transform: 'translate(-50%, -50%)',
+                    zIndex: 3,
+                  }}
+                />
+                <Image
+                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
+                  src={'/static/images/1b-followers/wintness-img3.png'}
+                  height={250}
+                  width={250}
+                  className='img-fluid position-absolute br-15px'
+                  alt={`Inspire`}
+                  loading='lazy'
+                  style={{
+                    top: '27%',
+                    right: '-3%',
+                    zIndex: 2,
+                  }}
+                />
+                <Image
+                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
+                  src={'/static/images/1b-followers/wintness-img3.png'}
+                  height={250}
+                  width={250}
+                  className='img-fluid position-absolute br-15px'
+                  alt={`Inspire`}
+                  loading='lazy'
+                  style={{
+                    top: '47%',
+                    right: '-2%',
+                    zIndex: 1,
                   }}
                 />
               </Col>
