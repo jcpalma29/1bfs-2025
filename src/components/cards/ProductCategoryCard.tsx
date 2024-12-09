@@ -150,7 +150,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                     <Row
                       className='align-items-center h-100 px-3 cursor-pointer'
                       onClick={() =>
-                        product.name === 'TECHNOLOGY'
+                        product.name === 'TECHNOLOGY' || product.name === 'ECONOMY'
                           ? undefined
                           : handleMultiProductSelection(product)
                       }
@@ -162,7 +162,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                           >
                             {product.name}
                           </h1>
-                          {product.name === 'TECHNOLOGY' && (
+                          {(product.name === 'TECHNOLOGY' || product.name === 'ECONOMY') && (
                             <Badge
                               uppercase
                               className={`text-center badge-status p-1 fs-14px`}
@@ -198,7 +198,8 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                             disabled={
                               (trackSelected.length === maxTracked &&
                                 !trackSelected.includes(product)) ||
-                              product.name === 'TECHNOLOGY'
+                              product.name === 'TECHNOLOGY' ||
+                              product.name === 'ECONOMY'
                             }
                           />
                         </div>
