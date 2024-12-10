@@ -30,6 +30,7 @@ import {Speaker} from '@/data/types/Speaker'
 import FeaturedSpeaker from '@/components/home/FeaturedSpeaker'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useState} from 'react'
+import MessageBird from '@/components/MessageBird'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -46,13 +47,13 @@ export const getServerSideProps = async () => {
     const locations = await GetLocations()
     const aboutUs = await GetAboutUs()
     const speakers = await GetFeaturedSpeakers()
-    return {props: {appData, partners, locations, speakers, aboutUs,}}
+    return {props: {appData, partners, locations, speakers, aboutUs}}
   } catch (er) {
     return {}
   }
 }
 
-export default function Home({appData, partners, locations, aboutUs, speakers,}: PageProps) {
+export default function Home({appData, partners, locations, aboutUs, speakers}: PageProps) {
   const {isMobile} = useBreakpoint()
   const [loading, setIsLoading] = useState<boolean>(false)
   gsap.registerPlugin(ScrollTrigger)
@@ -62,7 +63,6 @@ export default function Home({appData, partners, locations, aboutUs, speakers,}:
         title='1 Billion Followers Summit'
         description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
       />
-
       <Layout appData={appData}>
         <ContainerWrapper
           height='750px'

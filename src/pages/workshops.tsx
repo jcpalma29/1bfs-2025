@@ -96,7 +96,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 }
 
 const WorkshopPage = ({appData, productCategories, fromTicketPage}: PageProps) => {
-  console.log('productCategories', productCategories)
   return (
     <>
       <MetaCustomHead

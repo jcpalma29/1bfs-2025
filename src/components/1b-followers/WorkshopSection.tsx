@@ -1,12 +1,14 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import Image from 'next/image'
-import {Col, Container, Row} from 'react-bootstrap'
+import {Accordion, Button, Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
-import dynamic from 'next/dynamic'
-const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
+
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {SelectInput, SelectInputItem} from '../inputs/SelectInput'
+import {ProductModel} from '../models/ProductModel'
+import {KTSVG} from '../icon/KSTVG'
+import SpeakerCard from '../cards/SpeakerCard'
 
 const locations = [
   {
@@ -23,8 +25,41 @@ const locations = [
   },
 ]
 
-const WorkshopSection = () => {
+interface SectionProps {
+  workshops?: ProductModel[]
+}
+
+const WorkshopSection = ({workshops}: SectionProps) => {
+  console.log('workshops', workshops)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [isAtStart, setIsAtStart] = useState(true)
+  const [isAtEnd, setIsAtEnd] = useState(false)
   const [notifModelCode, setNotifModelCode] = useState<any>('')
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const {scrollLeft, scrollWidth, clientWidth} = scrollRef.current
+      setIsAtStart(scrollLeft === 0)
+      setIsAtEnd(scrollLeft + clientWidth >= scrollWidth)
+    }
+  }
+
+  const scrollLeft = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({left: -300, behavior: 'smooth'})
+    }
+  }
+
+  const scrollRight = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({left: 300, behavior: 'smooth'})
+    }
+  }
+
+  const handleChangeAttribute = useCallback((e: any) => {
+    setNotifModelCode(e)
+  }, [])
+
   const locationList = useMemo(() => {
     if (locations) {
       return locations.map<SelectInputItem>((country) => ({
@@ -41,9 +76,136 @@ const WorkshopSection = () => {
     }
   }, [])
 
-  const handleChangeAttribute = useCallback((e: any) => {
-    setNotifModelCode(e)
-  }, [])
+  const desktopCardContent = useCallback(
+    (_speakers: any[]) => {
+      return _speakers ? (
+        <Container fluid className='px-0 '>
+          <Row className='gx-0'>
+            <Col
+              sm={12}
+              className='px-0 justify-content-center align-items-center position-relative '
+            >
+              <div className='position-relative d-flex align-items-center'>
+                {!isAtStart && (
+                  <Button
+                    className='left-arrow'
+                    onClick={scrollLeft}
+                    style={{
+                      position: 'absolute',
+                      left: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      backgroundColor: 'transparent',
+                      border: 'none',
+                      padding: 0,
+                      zIndex: 3,
+                    }}
+                    aria-label='Navigate Previous'
+                  >
+                    <KTSVG path='/static/images/icons/circle-previous.svg' />
+                  </Button>
+                )}
+
+                <div
+                  className='overflow-scroll scroll-container d-flex align-items-center'
+                  ref={scrollRef}
+                  onScroll={handleScroll}
+                  style={{
+                    scrollBehavior: 'smooth',
+                    maxWidth: '100%',
+                    flexGrow: 1,
+                    gap: '10px',
+                    height: '385px',
+                  }}
+                >
+                  <div className='d-flex stack-row align-items-center justify-content-start flex-row'>
+                    <Container
+                      fluid
+                      className='row-container align-items-center justify-content-start'
+                      style={{paddingRight: 0}}
+                    >
+                      <Row className='gx-0'>
+                        <Col className='py-4 flex-row d-flex gap-4'>
+                          {_speakers.map((item: any, i: any) => {
+                            return (
+                              <Col
+                                sm={6}
+                                md={3}
+                                xs={12}
+                                className='mb-3 d-flex'
+                                key={`${item.title}-${i}`}
+                              >
+                                <div
+                                  className='seeking-cards'
+                                  style={{borderRadius: '20px', background: 'white'}}
+                                >
+                                  <div className='flex-end mb-3'>
+                                    <Image
+                                      style={{
+                                        borderRadius: '20px',
+                                      }}
+                                      // src={`${PUBLIC_FILE_URL}/${item.image}`}
+                                      src={`/${item.image}`}
+                                      height={250}
+                                      width={200}
+                                      className='img-fluid card-img-top'
+                                      alt={`Inspire`}
+                                      loading='lazy'
+                                    />
+                                  </div>
+                                  <div className='m-4'>
+                                    <div>
+                                      <span
+                                        className={`${robotoCondensedBold.className} card-text-color-title mb-1 mh-60px mb-2 text-align-left`}
+                                      >
+                                        {item.title}
+                                      </span>
+                                    </div>
+                                    <div className='mt-2'>
+                                      <span
+                                        className={`${robotoCondensed.className} card-text-color-desc text-align-left mh-150px`}
+                                      >
+                                        {item.description}
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </Col>
+                            )
+                          })}
+                        </Col>
+                      </Row>
+                    </Container>
+                  </div>
+                </div>
+
+                {!isAtEnd && (
+                  <Button
+                    className='right-arrow'
+                    onClick={scrollRight}
+                    style={{
+                      position: 'absolute',
+                      right: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      backgroundColor: 'transparent',
+                      border: 'none',
+                      padding: 0,
+                      zIndex: 2,
+                    }}
+                    aria-label='Navigate Next'
+                  >
+                    <KTSVG path='/static/images/icons/circle-next.svg' />
+                  </Button>
+                )}
+              </div>
+            </Col>
+          </Row>
+        </Container>
+      ) : null
+    },
+    [isAtStart, isAtEnd]
+  )
 
   return (
     <Container
@@ -99,7 +261,13 @@ const WorkshopSection = () => {
                 />
               </Col>
             </Row>
-            <Row></Row>
+            <Row>
+              <Col>
+                <Accordion className='speaker-accordion px-0' defaultActiveKey='0'>
+                  {workshops?.length && desktopCardContent(workshops)}
+                </Accordion>
+              </Col>
+            </Row>
           </Container>
         </Col>
       </Row>
