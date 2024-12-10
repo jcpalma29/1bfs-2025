@@ -112,7 +112,12 @@ const DateTabs = ({
                       )}
                     >
                       {tabLoading && activeTab === tab.code && (
-                        <Spinner className={activeTab === 'WORKSHOP' ? 'spinner-grow-sm-ws' : 'ms-1' }  animation='grow' size='sm' variant='secondary' />
+                        <Spinner
+                          className={activeTab === 'WORKSHOP' ? 'spinner-grow-sm-ws' : 'ms-1'}
+                          animation='grow'
+                          size='sm'
+                          variant='secondary'
+                        />
                       )}
                       {tab.name}
                     </Button>
@@ -122,7 +127,7 @@ const DateTabs = ({
           </Row>
         </>
       )}
-      {productCategory.description && (
+      {productCategory.description && !fromTicketPage && (
         <Row className='mb-5'>
           <Col>
             <h3 className={` ${robotoCondensed.className} mb-4`}>{productCategory?.description}</h3>
@@ -152,7 +157,6 @@ const DateTabs = ({
                   }}
                   className={`day-btn mx-1 py-0 px-0 text-left   d-lg-block d-md-block d-sm-block d-xl-block d-flex align-items-center `}
                 >
-            
                   <Col className='p-2 d-sm-block d-none d-lg-block d-md-block d-xl-block  d-inline'>
                     <h3
                       className={`${dateSelected === date ? 'text-white' : 'text-black'} ${
@@ -225,30 +229,29 @@ const DateTabs = ({
           })
         ) : (
           <Col className='justify-content-center align-items-center d-flex'>
-          <Row>
-            <Container className='justify-content-center'>
-              <Col className='justify-content-center align-items-center text-center'>
-                {fromTicketPage ? (
-                  <KTSVG path='/static/icons/empty-ticket-white.svg' svgClassName='text-center' />
-                ) : (
-                  <KTSVG path='/static/icons/empty-ticket.svg' svgClassName='text-center' />
-                )}
-              </Col>
-              <Col className='justify-content-center align-items-center py-2'>
-                <h3
-                  className={
-                    fromTicketPage
-                      ? `${robotoCondensed.className} text-white text-center`
-                      : `${robotoCondensed.className} text-center`
-                  }
-                >
-                  {type === 'workshops' ? 'No Workshops Available' : 'No Events Available'}
-                </h3>
-              </Col>
-            </Container>
-          </Row>
-        </Col>
-
+            <Row>
+              <Container className='justify-content-center'>
+                <Col className='justify-content-center align-items-center text-center'>
+                  {fromTicketPage ? (
+                    <KTSVG path='/static/icons/empty-ticket-white.svg' svgClassName='text-center' />
+                  ) : (
+                    <KTSVG path='/static/icons/empty-ticket.svg' svgClassName='text-center' />
+                  )}
+                </Col>
+                <Col className='justify-content-center align-items-center py-2'>
+                  <h3
+                    className={
+                      fromTicketPage
+                        ? `${robotoCondensed.className} text-white text-center`
+                        : `${robotoCondensed.className} text-center`
+                    }
+                  >
+                    {type === 'workshops' ? 'No Workshops Available' : 'No Events Available'}
+                  </h3>
+                </Col>
+              </Container>
+            </Row>
+          </Col>
         )}
       </Row>
     </Container>

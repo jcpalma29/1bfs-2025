@@ -4,7 +4,7 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
-import {WORKSHOP_REF_CODES} from '@/data/types/Constant'
+import {WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES} from '@/data/types/Constant'
 import {ProductCategoryModel} from '@/components/models/ProductCategoryModel'
 import ProductCategory from '@/components/product-category/ProductCategory'
 import moment from 'moment'
@@ -28,7 +28,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     const appData = await DefaulLayoutData()
     const productCategories = await GetProductsGroupByCategory({
       filters: {
-        refCodes: WORKSHOP_REF_CODES,
+        refCodes: [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES],
         excludeFree: fromTicketPage,
         isFree: !fromTicketPage,
       },
@@ -42,6 +42,20 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
           fromTicketPage,
         },
       }
+    }
+
+    const products: any = []
+    let consolidated: any = []
+    if (productCategories.length > 1) {
+      for (const data of productCategories) {
+        if (data.products.length) {
+          for (const product of data.products) {
+            products.push(product)
+          }
+        }
+      }
+      consolidated = productCategories[0]
+      consolidated.products = products
     }
 
     const category = productCategories[0]
@@ -69,7 +83,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     return {
       props: {
         appData,
-        productCategories,
+        productCategories: productCategories.length > 1 ? [consolidated] : productCategories,
         fromTicketPage,
       },
     }
