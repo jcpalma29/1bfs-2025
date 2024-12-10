@@ -238,7 +238,7 @@ const FormRegister = ({
                   value={regformik.values.mobile}
                   onChange={handleChangePhoneNumber}
                   errorMessage={regformik.errors.mobile as string}
-                  isTouched={regformik.errors.mobile ? true : false}
+                  isTouched={regformik.errors.mobile && regformik.values.mobile ? true : false}
                 />
               </Col>
             </Row>
