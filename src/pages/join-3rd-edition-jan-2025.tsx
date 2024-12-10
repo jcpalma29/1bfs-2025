@@ -211,9 +211,9 @@ export default function FollowersSummitPage({
                 </div>
               </Col>
 
-              <Col sm={12} xs={12} className='d-md-none d-sm-flex justify-content-center'>
+              <Col sm={12} xs={12} className='d-md-none d-sm-flex justify-content-center timer-bg'>
                 <div
-                  className='text-white d-flex align-items-center justify-content-center gap-3 p-sm-2 p-1 fs-12px mt-5 fs-10px'
+                  className='text-white d-flex align-items-center justify-content-center gap-3 p-sm-2 p-1 fs-12px mt-5 fs-10px '
                   style={{background: '#323438', borderRadius: '15px'}}
                 >
                   <div

@@ -109,6 +109,41 @@
   bottom: -28%;
 }
 
+.workshop-bg-content {
+  background: var(--linear-content-45);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+.workshop-bg-default {
+  background: #00232f;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+.workshop-bg-technology {
+  background: var(--linear-technology-45);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+.workshop-bg-economy {
+  background: var(--linear-economy-45);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.card-bg-vip-access {
+  background: var(--linear-vip-45);
+}
+.card-bg-all-access {
+  background: var(--linear-1b-45);
+}
+.card-bg-premium {
+  background: var(--linear-1b-45);
+}
+
 @media (max-width: 820px) {
   .experience-img-1 {
     width: 250px;
@@ -155,6 +190,10 @@
     right: -1%;
     bottom: -25%;
   }
+  .timer-bg {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
 }
 
 @media (max-width: 375px) {
@@ -183,6 +222,10 @@
     z-index: 1;
     right: 3%;
     bottom: -22%;
+  }
+  .timer-bg {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
   }
 }
 

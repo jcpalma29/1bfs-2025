@@ -9,6 +9,7 @@ import {SelectInput, SelectInputItem} from '../inputs/SelectInput'
 import {ProductModel} from '../models/ProductModel'
 import {KTSVG} from '../icon/KSTVG'
 import SpeakerCard from '../cards/SpeakerCard'
+import {CUSTOM_FIELD_HOST_CODE} from '@/data/types/Constant'
 
 const locations = [
   {
@@ -127,47 +128,75 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                       <Row className='gx-0'>
                         <Col className='py-4 flex-row d-flex gap-4'>
                           {_speakers.map((item: any, i: any) => {
+                            let hostName = ''
+                            if (item.customFieldValues && item.customFieldValues.length > 0) {
+                              const customField = item.customFieldValues.filter((_cf: any) => {
+                                if (_cf.customFieldCode === CUSTOM_FIELD_HOST_CODE) {
+                                  return _cf
+                                }
+                              })
+                              if (customField && customField.length > 0) {
+                                const value = customField[0].value
+                                if (typeof value === 'string') {
+                                  hostName = value
+                                }
+                              }
+                            }
+                            const backgroundColor =
+                              (item?.refCodes &&
+                                item?.refCodes
+                                  .split(',')
+                                  .find((_item: any) => _item.startsWith('BG'))
+                                  ?.split('.')[1]) ||
+                              'default'
+
                             return (
                               <Col
                                 sm={6}
                                 md={3}
                                 xs={12}
-                                className='mb-3 d-flex'
+                                className='d-flex'
                                 key={`${item.title}-${i}`}
                               >
                                 <div
-                                  className='seeking-cards'
+                                  className='d-flex flex-column seeking-cards w-100'
                                   style={{borderRadius: '20px', background: 'white'}}
                                 >
-                                  <div className='flex-end mb-3'>
+                                  <div className='flex-end'>
                                     <Image
                                       style={{
                                         borderRadius: '20px',
+                                        height: '180px',
+                                        // maxHeight: '210px',
                                       }}
-                                      // src={`${PUBLIC_FILE_URL}/${item.image}`}
-                                      src={`/${item.image}`}
+                                      src={`${PUBLIC_FILE_URL}/${item.emsFile?.slug}`}
                                       height={250}
                                       width={200}
-                                      className='img-fluid card-img-top'
+                                      className='img-fluid card-img-top '
                                       alt={`Inspire`}
                                       loading='lazy'
                                     />
                                   </div>
-                                  <div className='m-4'>
-                                    <div>
+                                  <div className='p-3'>
+                                    <span className={`${robotoCondensed.className} fs-12px`}>
+                                      {hostName}
+                                    </span>
+                                    <div className=''>
                                       <span
-                                        className={`${robotoCondensedBold.className} card-text-color-title mb-1 mh-60px mb-2 text-align-left`}
+                                        className={`${robotoCondensedBold.className} card-text-color-title text-align-left fs-14px `}
                                       >
-                                        {item.title}
+                                        {item.name}
                                       </span>
                                     </div>
-                                    <div className='mt-2'>
-                                      <span
-                                        className={`${robotoCondensed.className} card-text-color-desc text-align-left mh-150px`}
-                                      >
-                                        {item.description}
-                                      </span>
-                                    </div>
+                                  </div>
+                                  <div className='p-3 mt-auto'>
+                                    <span
+                                      className={`${
+                                        robotoCondensedBold.className
+                                      } workshop-bg-${backgroundColor?.toLowerCase()} fs-12px`}
+                                    >
+                                      {`#${item.locations[0].slug}`}
+                                    </span>
                                   </div>
                                 </div>
                               </Col>
@@ -206,6 +235,28 @@ const WorkshopSection = ({workshops}: SectionProps) => {
     },
     [isAtStart, isAtEnd]
   )
+
+  //  <Col
+  //           className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
+  //         >
+  //           {product?.locations && product?.locations?.length > 0 && (
+  //             <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
+  //               {product.locations[0].slug}
+  //             </span>
+  //           )}
+  //           {product.capacity && product.capacity > 0 ? (
+  //             <div className='d-flex flex-row justify-content-center align-items-center'>
+  //               <span
+  //                 className={`text-capitalize me-1 fs-14px text-center text-white ${robotoCondensed.className}`}
+  //               >
+  //                 CAPACITY
+  //               </span>
+  //               <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
+  //                 {product?.capacity}
+  //               </span>
+  //             </div>
+  //           ) : null}
+  //         </Col>
 
   return (
     <Container
@@ -264,7 +315,13 @@ const WorkshopSection = ({workshops}: SectionProps) => {
             <Row>
               <Col>
                 <Accordion className='speaker-accordion px-0' defaultActiveKey='0'>
-                  {workshops?.length && desktopCardContent(workshops)}
+                  {workshops?.length ? (
+                    desktopCardContent(workshops)
+                  ) : (
+                    <h1 className={`${robotoCondensed.className} text-white text-center py-2`}>
+                      No Workshops Available
+                    </h1>
+                  )}
                 </Accordion>
               </Col>
             </Row>
