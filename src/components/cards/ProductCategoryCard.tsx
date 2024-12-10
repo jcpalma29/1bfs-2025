@@ -171,6 +171,15 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                               SOLD OUT
                             </Badge>
                           )}
+                          {product.name === 'CONTENT' && (
+                            <Badge
+                              uppercase
+                              className={`text-center badge-status p-1 fs-14px bg-red`}
+                              variant={'danger'}
+                            >
+                              60% SOLD
+                            </Badge>
+                          )}
                         </div>
                       </Col>
                       <Col xs={4} className='px-0 me-1'>
