@@ -17,6 +17,7 @@ import SpeakersSection from '@/components/1b-followers/SpeakersSection'
 import {Speaker} from '@/data/types/Speaker'
 import {GetSpeakerList} from '@/data/api/Speakers'
 import ExperienceSection from '@/components/1b-followers/ExperienceSection'
+import WorkshopSection from '@/components/1b-followers/WorkshopSection'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -69,7 +70,7 @@ export default function FollowersSummitPage({appData, faq, speakers, totalSpeake
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit - 1B - AWARDS'
+        title='1 Billion Followers Summit - JOIN - 3RD EDITION'
         ogImage={imageUrl}
         description='With a prize of US $1 million, the 1B Award stands as the world’s most 
                   prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
@@ -253,6 +254,7 @@ export default function FollowersSummitPage({appData, faq, speakers, totalSpeake
         <ExploreSection />
         <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
         <ExperienceSection />
+        <WorkshopSection />
       </Layout>
     </>
   )
