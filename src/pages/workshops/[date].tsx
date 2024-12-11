@@ -6,7 +6,7 @@ import {ProductCategoryModel} from '@/components/models/ProductCategoryModel'
 import {useCallback, useEffect, useState} from 'react'
 import moment from 'moment'
 import {UTC_OFFSET} from '@/config/env'
-import {WORKSHOP_REF_CODES} from '@/data/types/Constant'
+import {WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES} from '@/data/types/Constant'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {Layout} from '@/components/Layout'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
@@ -32,7 +32,7 @@ export const getServerSideProps = async (context: any) => {
     if (moment(date).isValid()) {
       productCategoryData = await GetProductsGroupByCategory({
         filters: {
-          refCodes: WORKSHOP_REF_CODES,
+          refCodes: [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES],
           day: date,
           excludeFree: fromTicketPage,
           isFree: !fromTicketPage,

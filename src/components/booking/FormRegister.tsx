@@ -7,7 +7,7 @@ import {useFormik} from 'formik'
 import {MobileNumberParser} from '@/utils/MobileNumberParser'
 import * as yup from 'yup'
 // import {Country} from '@/data/types/Country'
-import {SetStateAction, useCallback, useState} from 'react'
+import {ChangeEvent, SetStateAction, useCallback, useState} from 'react'
 import {ImageInputValue} from '../inputs/FileInput/ImageInputValue'
 import {useFormikTextInputHelpers} from '@/hooks/useFormikTextInputHelpers'
 import {useAlerts} from '../alerts/useAlerts'
@@ -82,6 +82,13 @@ const FormRegister = ({
   const handleClickRegister = useCallback(() => {
     regformik.handleSubmit()
   }, [regformik])
+
+  const handleChangePhoneNumber = useCallback(
+    (e: ChangeEvent<HTMLInputElement>) => {
+      regformik.setFieldValue('mobile', e.target.value.replace(/\s/g, ''))
+    },
+    [regformik]
+  )
 
   return (
     <Container fluid className='px-0'>
@@ -221,13 +228,17 @@ const FormRegister = ({
               <Col xs={12} sm={6}>
                 <TextInput
                   isRequired
-                  placeholder='Enter Phone Number'
+                  placeholder='Phone starting with +Country code'
                   label='Phone Number'
                   noMargin
                   labelClassName={`${robotoCondensedBold.className}`}
                   inputClassName={`border border-primary ${robotoCondensed.className} h-50px`}
                   errorClassName={`${robotoCondensed.className}`}
-                  {...textInputHelpers.getProps('mobile')}
+                  // {...textInputHelpers.getProps('mobile')}
+                  value={regformik.values.mobile}
+                  onChange={handleChangePhoneNumber}
+                  errorMessage={regformik.errors.mobile as string}
+                  isTouched={regformik.errors.mobile && regformik.values.mobile ? true : false}
                 />
               </Col>
             </Row>
@@ -340,22 +351,26 @@ const validationSchema = yup.object().shape({
   lastName: yup.string().required('Please enter last name'),
   mobile: yup
     .string()
-    .test('is-mobile-number', 'Please enter a valid mobile number', (value) => {
-      if (value && value.indexOf(' ') >= 0) {
-        return false
-      }
-      if (value) {
-        const mobileNumber = new MobileNumberParser(value)
-        return mobileNumber.isValidMobileNumber()
-      }
+    .test(
+      'is-mobile-number',
+      'Enter phone number starting with + followed by country code e.g. +971',
+      (value) => {
+        if (value && value.indexOf(' ') >= 0) {
+          return false
+        }
+        if (value) {
+          const mobileNumber = new MobileNumberParser(value)
+          return mobileNumber.isValidMobileNumber()
+        }
 
-      if (value) {
-        return Validators.INTERNATIONAL_MOBILE_NUMBER_REGEX.test(value)
-      }
+        if (value) {
+          return Validators.INTERNATIONAL_MOBILE_NUMBER_REGEX.test(value)
+        }
 
-      return true
-    })
-    .required('Please enter a valid number'),
+        return true
+      }
+    )
+    .required('Enter phone number starting with + followed by country code e.g. +971'),
 })
 
 export default FormRegister

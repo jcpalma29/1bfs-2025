@@ -81,7 +81,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     return {
       props: {
         appData,
-        // productCategories,
         productCategories: productCategories.length > 1 ? [consolidated] : productCategories,
         fromTicketPage,
       },
