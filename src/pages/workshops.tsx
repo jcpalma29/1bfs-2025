@@ -28,7 +28,8 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     const appData = await DefaulLayoutData()
     const productCategories = await GetProductsGroupByCategory({
       filters: {
-        refCodes: [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES],
+        // refCodes: [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES],
+        refCodes: fromTicketPage ? [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES] : WORKSHOP_REF_CODES,
         excludeFree: fromTicketPage,
         isFree: !fromTicketPage,
       },
@@ -45,6 +46,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     }
     const products: any = []
     let consolidated: any = []
+
     if (productCategories.length > 1) {
       for (const data of productCategories) {
         if (data.products.length) {
@@ -53,7 +55,8 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
           }
         }
       }
-      consolidated = productCategories[0]
+      const workshopIndx = productCategories.findIndex((item) => item.name === 'WORKSHOPS')
+      consolidated = workshopIndx > -1 ? productCategories[workshopIndx] : productCategories[0]
       consolidated.products = products
     }
     const category = productCategories[0]
@@ -82,6 +85,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       props: {
         appData,
         productCategories: productCategories.length > 1 ? [consolidated] : productCategories,
+        // productCategories,
         fromTicketPage,
       },
     }
