@@ -9,7 +9,6 @@ import {
   robotoCondensed,
   robotoCondensedBold,
 } from '@/utils/Fonts'
-// import {PUBLIC_FILE_URL} from '@/config/env'
 import {KTSVG} from '../icon/KSTVG'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import Image from 'next/image'
@@ -221,6 +220,7 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                   className='position-relative'
                                   style={{width: '75px', height: '65px'}}
                                 >
+                                  {/* Colored container below the image */}
                                   {speaker.photo && (
                                     <div
                                       className={

@@ -38,8 +38,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     const appData = await DefaulLayoutData()
     const dateRangeData = await GetAgendaDateRange()
     const topicTypeData = await GetTopicTypes()
-    const locationData = await GetTopicLocations()
-
+    const locationData = await GetTopicLocations(true)
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
@@ -63,7 +62,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       location: location || null,
       topicType: topicType || null,
       search: sanitizedQuery,
-      url: platform || null
+      url: platform || null,
     }
 
     const agendaData = await GetAgendaByDay({

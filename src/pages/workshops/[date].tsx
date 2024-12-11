@@ -32,14 +32,16 @@ export const getServerSideProps = async (context: any) => {
     if (moment(date).isValid()) {
       productCategoryData = await GetProductsGroupByCategory({
         filters: {
-          refCodes: [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES],
+          refCodes: fromTicketPage
+            ? [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES]
+            : WORKSHOP_REF_CODES,
           day: date,
           excludeFree: fromTicketPage,
           isFree: !fromTicketPage,
         },
       })
-
       const products: any = []
+      let consolidated: any = []
       if (productCategoryData.length > 1) {
         for (const data of productCategoryData) {
           if (data.products.length) {
@@ -48,13 +50,17 @@ export const getServerSideProps = async (context: any) => {
             }
           }
         }
+        const workshopIndx = productCategoryData.findIndex((item) => item.name === 'WORKSHOPS')
+        consolidated =
+          workshopIndx > -1 ? productCategoryData[workshopIndx] : productCategoryData[0]
       }
-
       return {
         props: {
           appData,
-          productCategories:
-            productCategoryData.length > 1 ? [productCategoryData[0]] : productCategoryData,
+          // productCategories:
+          //   productCategoryData.length > 1 ? [productCategoryData[0]] : productCategoryData,
+          productCategories: productCategoryData.length > 1 ? [consolidated] : productCategoryData,
+          // productCategoryData,
           // filteredProducts: orderBy(
           //   productCategoryData?.[0]?.products,
           //   ['order', 'price', 'name'],
