@@ -120,6 +120,14 @@ const Footer = ({appData}: FooterProps) => {
                     >
                       WORKSHOPS
                     </Link>
+                    <Link
+                      href='https://volunteers.1billionsummit.com/'
+                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
+                      aria-label='VOLUNTEERS'
+                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                    >
+                      VOLUNTEERS
+                    </Link>
                     {/* <Link
                       href='/sponsors'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}

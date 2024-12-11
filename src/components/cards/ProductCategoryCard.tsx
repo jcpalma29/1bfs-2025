@@ -33,10 +33,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
   }
 
   const daysLeft = useMemo(() => {
-    // let startdate = moment('15-12-2024')
-    // startdate = startdate.subtract(moment(), 'days')
-    // return startdate.format('DD-MM-YYYY')
-    const currentDate = moment()
+    const currentDate = moment().format('YYYY-MM-DD')
     const lastPriceDate = moment('2024-12-15 00:00:00')
     return lastPriceDate.diff(currentDate, 'days')
   }, [])
@@ -152,7 +149,11 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                   <Col key={idx} className='multiple align-content-center'>
                     <Row
                       className='align-items-center h-100 px-3 cursor-pointer'
-                      onClick={() => handleMultiProductSelection(product)}
+                      onClick={() =>
+                        product.name === 'TECHNOLOGY' || product.name === 'ECONOMY'
+                          ? undefined
+                          : handleMultiProductSelection(product)
+                      }
                     >
                       <Col className='px-0'>
                         <div style={{justifyContent: 'space-between'}} className='d-xl-flex'>
@@ -161,13 +162,22 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                           >
                             {product.name}
                           </h1>
-                          {product.name === 'TECHNOLOGY' && (
+                          {(product.name === 'TECHNOLOGY' || product.name === 'ECONOMY') && (
                             <Badge
                               uppercase
                               className={`text-center badge-status p-1 fs-14px`}
                               variant={'gray'}
                             >
                               SOLD OUT
+                            </Badge>
+                          )}
+                          {product.name === 'CONTENT' && (
+                            <Badge
+                              uppercase
+                              className={`text-center badge-status p-1 fs-14px`}
+                              variant={'danger'}
+                            >
+                              60% SOLD
                             </Badge>
                           )}
                         </div>
@@ -197,7 +207,8 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                             disabled={
                               (trackSelected.length === maxTracked &&
                                 !trackSelected.includes(product)) ||
-                              product.name === 'TECHNOLOGY'
+                              product.name === 'TECHNOLOGY' ||
+                              product.name === 'ECONOMY'
                             }
                           />
                         </div>

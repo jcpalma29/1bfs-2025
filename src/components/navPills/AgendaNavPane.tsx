@@ -1,5 +1,5 @@
 import React, {useMemo, useEffect, useState} from 'react'
-import {Col, Image, Row} from 'react-bootstrap'
+import {Col, Row} from 'react-bootstrap'
 // import moment from 'moment'
 import {AgendaModel} from '@/data/types/Agenda'
 import {Topic} from '@/data/types/Topic'
@@ -9,8 +9,9 @@ import {
   robotoCondensed,
   robotoCondensedBold,
 } from '@/utils/Fonts'
-import {PUBLIC_FILE_URL} from '@/config/env'
 import {KTSVG} from '../icon/KSTVG'
+import {PUBLIC_FILE_URL} from '@/config/env'
+import Image from 'next/image'
 
 interface AgendaNavPaneProps {
   agenda?: AgendaModel[]
@@ -191,11 +192,11 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                 {/* speaker and moderator section */}
                 <Row>
                   <Col lg={8} md={12} sm={12} className='mt-5'>
-                    {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
+                    {/* {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
                       <div className='mb-3'>
                         <h4 className={`${robotoCondensedBold.className}`}>SPEAKERS:</h4>
                       </div>
-                    )}
+                    )} */}
                     <div className='d-flex flex-wrap '>
                       {topic.cmsSpeakers &&
                         topic.cmsSpeakers.map((speaker: any, speakerIndex: number) => (
@@ -263,6 +264,13 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
                                       ? 'topic-spk-long-text topic-spk-md-text'
                                       : ''
                                   }
+                                  style={{
+                                    paddingLeft: `${
+                                      speaker.designation && speaker.designation.length > 58
+                                        ? '13px'
+                                        : '0px'
+                                    }`,
+                                  }}
                                 >
                                   <h6 className={`${robotoCondensedBold.className}`}>
                                     {speaker.name}
@@ -280,12 +288,11 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
 
                   <Col lg={4} md={12} sm={12} className='mt-5'>
                     <div className={`${loaded ? 'slide-in-left-8' : ''}`}>
-                      {/* Colored container below the image */}
-                      {topic.cmsModerators && topic.cmsModerators.length > 0 && (
+                      {/* {topic.cmsModerators && topic.cmsModerators.length > 0 && (
                         <div className='mb-3'>
                           <h4 className={`${robotoCondensedBold.className} mod-sm`}>MODERATORS:</h4>
                         </div>
-                      )}
+                      )} */}
 
                       {topic.cmsModerators &&
                         topic.cmsModerators.map((speaker: any, speakerIndex: number) => (

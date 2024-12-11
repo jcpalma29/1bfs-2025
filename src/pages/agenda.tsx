@@ -40,7 +40,6 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     const topicTypeData = await GetTopicTypes()
     const locationData = await GetTopicLocations(true)
 
-
     const topicType = typeof type === 'string' ? type.split(',') : null
 
     const defaultDate = moment(dateRangeData[0]).utcOffset(UTC_OFFSET).format('YYYY-MM-DD')
@@ -63,7 +62,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       location: location || null,
       topicType: topicType || null,
       search: sanitizedQuery,
-      url: platform || null
+      url: platform || null,
     }
 
     const agendaData = await GetAgendaByDay({

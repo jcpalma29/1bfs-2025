@@ -50,6 +50,20 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
     },
     link: 'https://www.snapchat.com/',
   },
+  {
+    name: 'Youtube',
+    photo: {
+      slug: 'https://cdn-1bfs.imgix.net/youtube.png',
+    },
+    link: 'https://www.youtube.com/',
+  },
+  {
+    name: 'LinkedIn',
+    photo: {
+      slug: 'https://cdn-1bfs.imgix.net/linkedin.png',
+    },
+    link: 'https://www.youtube.com/',
+  },
 ]
 
 const OurPartners = ({partners}: SectionProps) => {
@@ -62,10 +76,10 @@ const OurPartners = ({partners}: SectionProps) => {
       <Col
         key={data.name}
         className='align-content-center align-self-center text-center'
-        sm={2}
+        sm={3}
         xs={3}
       >
-        <Link href={data?.link} target='_blank'>
+        <Link href={'/'}>
           <Image
             alt={data.name}
             src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
@@ -187,27 +201,92 @@ const OurPartners = ({partners}: SectionProps) => {
         <Col>
           <Container fluid='xl' className='p-4 mt-5'>
             <Row>
-              <Col>
+              <Col className='text-center'>
                 <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
                   OUR STRATEGIC PARTNERS
                 </h1>
               </Col>
             </Row>
             <Row className='mb-3'>
-              <Col className='align-content-center align-self-center text-center' sm={3} xs={6}>
-                <Link href={'https://play.yango.com/'} target='_blank'>
+              <Col className='align-content-center align-self-center text-center d-none d-md-flex gap-5 justify-content-center'>
+                <Link href={''}>
+                  <Image
+                    alt={'Etihad'}
+                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=200&auto=format`}
+                    // src={`https://logos-world.net/wp-content/uploads/2023/01/Etihad-Airways-Logo.png`}
+                    // className={`me-md-5`}
+                    style={{
+                      minHeight: '180px',
+                    }}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link>
+                <Link href={''}>
+                  <Image
+                    alt={'Yango Play'}
+                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=300&auto=format`}
+                    // className={`ms-md-5`}
+                    style={{
+                      minHeight: '200px',
+                    }}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link>
+              </Col>
+              <Col className='align-content-center align-self-center text-center d-md-none'>
+                <Link href={''}>
+                  <Image
+                    alt={'Etihad'}
+                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=200&auto=format`}
+                    className={`img-fluid`}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link>
+              </Col>
+              <Col className='align-content-center align-self-center text-center  d-md-none'>
+                <Link href={''}>
+                  <Image
+                    alt={'Yango Play'}
+                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=300&auto=format`}
+                    className={`img-fluid`}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link>
+              </Col>
+              {/* <Col className='align-content-center align-self-center text-center ps-0 pe-5'>
+                <Link href={''}>
+                  <Image
+                    alt={'Etihad'}
+                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=250&auto=format`}
+                    className={`img-fluid`}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link>
+              </Col>
+              <Col className='align-content-center align-self-center text-center ps-0 pe-5'>
+                <Link href={''}>
                   <Image
                     alt={'Yango Play'}
                     src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=250&auto=format`}
                     className={`img-fluid`}
                     width={350}
-                    height={250}
+                    height={150}
                     loading='lazy'
                   />
                 </Link>
-              </Col>
+              </Col> */}
             </Row>
-            <Row className='d-flex'>{renderStrategicPartners}</Row>
+            <Row className='d-flex justify-content-center'>{renderStrategicPartners}</Row>
           </Container>
         </Col>
       </Row>
@@ -215,13 +294,13 @@ const OurPartners = ({partners}: SectionProps) => {
         <Col>
           <Container fluid='xl' className='p-4 mb-5'>
             <Row>
-              <Col>
+              <Col className='text-center'>
                 <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
                   OUR PARTNERS
                 </h1>
               </Col>
             </Row>
-            <Row className=' d-flex'>{renderPartners}</Row>
+            <Row className='d-flex justify-content-center'>{renderPartners}</Row>
           </Container>
         </Col>
       </Row>

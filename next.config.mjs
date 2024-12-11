@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   // pageExtensions: ['StatsSection.tsx', 'HomePage.tsx'], //to address build issue
-  // output: 'standalone',
+  output: 'standalone',
   // logging: {
   //   fetches: {
   //     fullUrl: true,
