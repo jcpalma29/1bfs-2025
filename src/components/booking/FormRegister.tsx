@@ -228,7 +228,7 @@ const FormRegister = ({
               <Col xs={12} sm={6}>
                 <TextInput
                   isRequired
-                  placeholder='Enter Phone Number'
+                  placeholder='Phone starting with +Country code'
                   label='Phone Number'
                   noMargin
                   labelClassName={`${robotoCondensedBold.className}`}
