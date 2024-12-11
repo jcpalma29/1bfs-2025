@@ -30,7 +30,6 @@ import {Speaker} from '@/data/types/Speaker'
 import FeaturedSpeaker from '@/components/home/FeaturedSpeaker'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useState} from 'react'
-import MessageBird from '@/components/MessageBird'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps

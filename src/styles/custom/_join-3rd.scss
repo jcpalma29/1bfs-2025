@@ -53,6 +53,11 @@
   transform: skewY(1deg);
 }
 
+.bg-slider-venue {
+  background: linear-gradient(98.16deg, #08b498 8.9%, #4896ec 89.01%);
+  transform: skewY(1deg);
+}
+
 .follower-speak-heading {
   background: linear-gradient(90.4deg, #64bbf0 38.42%, #aa54d9 61.81%);
   -webkit-background-clip: text;
@@ -77,6 +82,16 @@
   align-items: center;
   font-size: 16px !important;
   cursor: pointer;
+}
+
+.bg-bottom-card-follower {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    linear-gradient(
+      282.14deg,
+      rgba(4, 0, 21, 0) 35.26%,
+      rgba(4, 0, 21, 0.9) 47.42%,
+      rgba(4, 0, 21, 0.9) 92.64%
+    );
 }
 
 .exp-gradient-pitches {

@@ -18,10 +18,14 @@ import {Speaker} from '@/data/types/Speaker'
 import {GetSpeakerList} from '@/data/api/Speakers'
 import ExperienceSection from '@/components/1b-followers/ExperienceSection'
 import WorkshopSection from '@/components/1b-followers/WorkshopSection'
-import {ProductCategoryModel} from '@/components/models/ProductCategoryModel'
 import {WORKSHOP_REF_CODES} from '@/data/types/Constant'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {ProductModel} from '@/components/models/ProductModel'
+import TopReasonsSection from '@/components/1b-followers/TopReasonsSection'
+import VenueSection from '@/components/1b-followers/VenueSection'
+import OurPartnersSection from '@/components/1b-followers/OurPartnersSection'
+import {GetPartners} from '@/data/api/Partners'
+import {Partner} from '@/data/types/Partner'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -29,6 +33,7 @@ interface PageProps {
   speakers?: Speaker[]
   workshops?: ProductModel[]
   totalSpeakers?: number
+  partners?: Partner[]
 }
 
 export const getServerSideProps = async () => {
@@ -36,6 +41,7 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData()
     const faq = await GetFaqByEventCode()
     const speakerData = await GetSpeakerList(1)
+    const partners = await GetPartners()
 
     const productCategories = await GetProductsGroupByCategory({
       filters: {
@@ -54,6 +60,7 @@ export const getServerSideProps = async () => {
           productCategories.length && productCategories[0].products.length
             ? productCategories[0].products
             : [],
+        partners,
       },
     }
   } catch (er) {
@@ -67,6 +74,7 @@ export default function FollowersSummitPage({
   speakers,
   totalSpeakers,
   workshops,
+  partners,
 }: PageProps) {
   const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
   const [duratn, setDuratn] = useState<any>()
@@ -285,6 +293,9 @@ export default function FollowersSummitPage({
         <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
         <ExperienceSection />
         <WorkshopSection workshops={workshops} />
+        <TopReasonsSection />
+        <VenueSection />
+        <OurPartnersSection partners={partners} />
       </Layout>
     </>
   )

@@ -126,7 +126,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                       style={{paddingRight: 0}}
                     >
                       <Row className='gx-0'>
-                        <Col className='py-4 flex-row d-flex gap-4'>
+                        <Col className='flex-row d-flex gap-3'>
                           {_speakers.map((item: any, i: any) => {
                             let hostName = ''
                             if (item.customFieldValues && item.customFieldValues.length > 0) {
@@ -235,28 +235,6 @@ const WorkshopSection = ({workshops}: SectionProps) => {
     },
     [isAtStart, isAtEnd]
   )
-
-  //  <Col
-  //           className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
-  //         >
-  //           {product?.locations && product?.locations?.length > 0 && (
-  //             <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
-  //               {product.locations[0].slug}
-  //             </span>
-  //           )}
-  //           {product.capacity && product.capacity > 0 ? (
-  //             <div className='d-flex flex-row justify-content-center align-items-center'>
-  //               <span
-  //                 className={`text-capitalize me-1 fs-14px text-center text-white ${robotoCondensed.className}`}
-  //               >
-  //                 CAPACITY
-  //               </span>
-  //               <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
-  //                 {product?.capacity}
-  //               </span>
-  //             </div>
-  //           ) : null}
-  //         </Col>
 
   return (
     <Container
