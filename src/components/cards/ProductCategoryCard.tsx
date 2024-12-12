@@ -174,7 +174,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                           {product.name === 'CONTENT' && (
                             <Badge
                               uppercase
-                              className={`text-center badge-status p-1 fs-14px bg-red`}
+                              className={`text-center badge-status p-1 fs-14px`}
                               variant={'danger'}
                             >
                               60% SOLD

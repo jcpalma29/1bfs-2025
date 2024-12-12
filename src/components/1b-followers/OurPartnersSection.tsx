@@ -1,53 +1,8 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
-import {Partner} from '@/data/types/Partner'
 import {monumentExtendedRegular} from '@/utils/Fonts'
-import Link from 'next/link'
-import {useMemo} from 'react'
-import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
-import clsx from 'clsx'
 import {KTSVG} from '../icon/KSTVG'
 
-interface SectionProps {
-  partners?: Partner[]
-}
-
-const OurPartnersSection = ({partners}: SectionProps) => {
-  const renderPartners = useMemo(() => {
-    return partners?.map((data, index) => (
-      <Col
-        key={data.code}
-        className='align-content-center align-self-center text-center'
-        sm={2}
-        xs={3}
-      >
-        {data?.link ? (
-          <Link href={data?.link} target='_blank'>
-            <Image
-              alt={data.name}
-              src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150&auto=format`}
-              className={`img-fluid ${clsx(
-                `${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`
-              )}`}
-              width={150}
-              height={150}
-              loading='lazy'
-            />
-          </Link>
-        ) : (
-          <Image
-            alt={data.name}
-            src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150&auto=format`}
-            className={`img-fluid ${clsx(`${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`)}`}
-            width={150}
-            height={150}
-            loading='lazy'
-          />
-        )}
-      </Col>
-    ))
-  }, [partners])
-
+const OurPartnersSection = () => {
   return (
     <Container
       fluid

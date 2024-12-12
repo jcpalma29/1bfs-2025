@@ -7,8 +7,6 @@ import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useEffect, useMemo, useState} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import {GetFaqByEventCode} from '@/data/api/Faqs'
-import {FaqModel} from '@/data/types/Faq'
 import moment from 'moment'
 import {KTSVG} from '@/components/icon/KSTVG'
 import AboutSection from '@/components/1b-followers/AboutSection'
@@ -24,8 +22,7 @@ import {ProductModel} from '@/components/models/ProductModel'
 import TopReasonsSection from '@/components/1b-followers/TopReasonsSection'
 import VenueSection from '@/components/1b-followers/VenueSection'
 import OurPartnersSection from '@/components/1b-followers/OurPartnersSection'
-import {GetPartners} from '@/data/api/Partners'
-import {Partner} from '@/data/types/Partner'
+
 import MemoriesSection from '@/components/1b-followers/MemoriesSection'
 import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'
@@ -37,7 +34,7 @@ interface PageProps {
   speakers?: Speaker[]
   workshops?: ProductModel[]
   totalSpeakers?: number
-  partners?: Partner[]
+
   productCategory?: ProductCategory[]
 }
 
@@ -45,7 +42,6 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const speakerData = await GetSpeakerListNewPage(1)
-    const partners = await GetPartners()
 
     const productCategories = await GetProductsGroupByCategory({
       filters: {
@@ -68,7 +64,6 @@ export const getServerSideProps = async () => {
           productCategories.length && productCategories[0].products.length
             ? productCategories[0].products
             : [],
-        partners,
         productCategory: findInd > -1 ? [productCategory[findInd]] : [],
       },
     }
@@ -82,7 +77,6 @@ export default function FollowersSummitPage({
   speakers,
   totalSpeakers,
   workshops,
-  partners,
   productCategory,
 }: PageProps) {
   const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
@@ -307,7 +301,7 @@ export default function FollowersSummitPage({
         <FavouriteSection />
         <TopReasonsSection />
         <VenueSection />
-        <OurPartnersSection partners={partners} />
+        <OurPartnersSection />
         <MemoriesSection />
         <TicketSection productCategory={productCategory} />
       </Layout>

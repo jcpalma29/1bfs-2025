@@ -49,9 +49,9 @@ const AboutSection = () => {
                 </h1>
 
                 <h4 style={{color: '#525866'}} className={`${robotoCondensed.className} mb-5`}>
-                  The 1 Billion Followers Summit is an unparalleled three-day experience, converging
+                  {`The 1 Billion Followers Summit is an unparalleled three-day experience, converging
                   the world's top creators and industry experts for entertainment and professional
-                  growth.
+                  growth.`}
                 </h4>
                 <div className={`d-flex text-center gap-4`}>
                   <div className='d-flex flex-column '>

@@ -1,4 +1,4 @@
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {monumentExtendedRegular} from '@/utils/Fonts'
 import {Col, Container, Row} from 'react-bootstrap'
 import {PUBLIC_FILE_URL} from '@/config/env'
 

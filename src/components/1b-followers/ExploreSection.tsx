@@ -1,7 +1,6 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import {useRef, useState} from 'react'
+import {useRef} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
-import {PUBLIC_FILE_URL} from '@/config/env'
 import dynamic from 'next/dynamic'
 const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
 
@@ -24,8 +23,7 @@ export const CARDS_DATA: any[] = [
 ]
 const ExploreSection = () => {
   const playerRef = useRef(null)
-  const [isPlaying, setPlaying] = useState<boolean>(false)
-  const [isFinishedLoading, setFinishedLoading] = useState(false)
+
   return (
     <Container fluid className='px-0 bg-white'>
       <Row>
@@ -114,27 +112,10 @@ const ExploreSection = () => {
               </Col>
               <Col md={8} sm={6} className='order-1 order-sm-2 mb-3'>
                 <div className='d-flex h-100 justify-content-center '>
-                  {/* <Image
-                    style={{
-                      borderRadius: '15px',
-                    }}
-                    src={`${PUBLIC_FILE_URL}/capsule-img2.png?fit=crop&w=300&h=300&auto=format`}
-                    height={300}
-                    width={400}
-                    className='img-fluid'
-                    alt={`Inspire`}
-                    loading='lazy'
-                  /> */}
-                  {/* <VideoPlayer
-                    src={
-                      'https://customer-aie0wiu5d9z69zg0.cloudflarestream.com/9625d95baa4e59709bf1bc27e013217d/manifest/video.m3u8'
-                    }
-                    thumbnail={`${PUBLIC_FILE_URL}/capsule-img2.png?fit=crop&w=300&h=300&auto=format`}
-                  /> */}
                   <ReactPlayer
                     className='react-player-follower'
                     ref={playerRef}
-                    playing={isPlaying}
+                    playing={false}
                     playsinline={true}
                     url={
                       'https://customer-aie0wiu5d9z69zg0.cloudflarestream.com/9625d95baa4e59709bf1bc27e013217d/manifest/video.m3u8'

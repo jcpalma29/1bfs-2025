@@ -3,27 +3,26 @@ import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/u
 import Image from 'next/image'
 import {Accordion, Button, Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
-import {useCallback, useMemo, useRef, useState} from 'react'
-import {SelectInputItem} from '../inputs/SelectInput'
+import {useCallback, useRef, useState} from 'react'
 import {ProductModel} from '../models/ProductModel'
 import {KTSVG} from '../icon/KSTVG'
 
 import {CUSTOM_FIELD_HOST_CODE} from '@/data/types/Constant'
 
-const locations = [
-  {
-    code: 'TECHNOLOGY',
-    name: 'TECHNOLOGY',
-  },
-  {
-    code: 'ECONOMY',
-    name: 'ECONOMY',
-  },
-  {
-    code: 'CONTENT',
-    name: 'CONTENT',
-  },
-]
+// const locations = [
+//   {
+//     code: 'TECHNOLOGY',
+//     name: 'TECHNOLOGY',
+//   },
+//   {
+//     code: 'ECONOMY',
+//     name: 'ECONOMY',
+//   },
+//   {
+//     code: 'CONTENT',
+//     name: 'CONTENT',
+//   },
+// ]
 
 interface SectionProps {
   workshops?: ProductModel[]
