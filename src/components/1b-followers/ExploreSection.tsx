@@ -1,6 +1,5 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import Image from 'next/image'
-import {useMemo, useRef, useState} from 'react'
+import {useRef, useState} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import dynamic from 'next/dynamic'
@@ -58,7 +57,7 @@ const ExploreSection = () => {
               </Col>
             </Row>
             <Row>
-              <Col sm={4} className='order-2 order-sm-1'>
+              <Col md={4} sm={6} className='order-2 order-sm-1'>
                 <div
                   className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3 mb-3`}
                   style={{
@@ -113,7 +112,7 @@ const ExploreSection = () => {
                   </div>
                 </div>
               </Col>
-              <Col sm={8} className='order-1 order-sm-2 mb-3'>
+              <Col md={8} sm={6} className='order-1 order-sm-2 mb-3'>
                 <div className='d-flex h-100 justify-content-center '>
                   {/* <Image
                     style={{

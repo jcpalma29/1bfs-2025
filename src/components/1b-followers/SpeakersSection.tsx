@@ -5,35 +5,8 @@ import Marquee from 'react-fast-marquee'
 import {useEffect, useMemo, useState} from 'react'
 import {KTSVG} from '../icon/KSTVG'
 import {Speaker} from '@/data/types/Speaker'
-import {GetSpeakerList} from '@/data/api/Speakers'
+import {GetSpeakerListNewPage} from '@/data/api/Speakers'
 import _ from 'lodash'
-
-export const JUDGES_DATA: any[] = [
-  {
-    name: 'TAREK FOUAD',
-    description: `Partner`,
-    company: 'Shorooq Partners',
-    image: `${PUBLIC_FILE_URL}/capsule-img4.png?fit=crop&w=300&h=400&auto=format`,
-  },
-  {
-    name: 'ISSA AGHABI',
-    description: `Founder`,
-    company: 'Access Bridge Ventures',
-    image: '/static/images/Judge1.png',
-  },
-  {
-    name: 'SARA ENAN',
-    description: `General Partner`,
-    company: 'Salica Investment',
-    image: '/static/images/Judge1.png',
-  },
-  {
-    name: 'ANDY GAIES',
-    description: `Co-Founder`,
-    company: 'Audile',
-    image: '/static/images/Judge1.png',
-  },
-]
 
 interface SpeakersSectionProps {
   speakers?: Speaker[]
@@ -54,7 +27,7 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
     try {
       const nextPage = page + 1
 
-      const newSpeakerData = await GetSpeakerList(nextPage)
+      const newSpeakerData = await GetSpeakerListNewPage(nextPage)
 
       setSpeakerList((prevList) => {
         const updatedList = [...prevList, ...newSpeakerData.data]
@@ -173,8 +146,11 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
                   <div className='d-flex justify-content-center align-items-center py-3'>
                     <Button
                       onClick={loadMoreSpeakers}
-                      className='speaker-button-follower border-0 text-white'
+                      className='speaker-button-follower border-1 text-white'
                       size='sm'
+                      style={{
+                        borderColor: '#2977A9',
+                      }}
                     >
                       View More Speakers
                     </Button>

@@ -1,24 +1,23 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import Image from 'next/image'
+
 import {Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
 import dynamic from 'next/dynamic'
 const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
-import {useRef, useState} from 'react'
+import {useRef} from 'react'
 
 const AboutSection = () => {
   const playerRef = useRef(null)
-  const [isPlaying, setPlaying] = useState<boolean>(false)
-  const [isFinishedLoading, setFinishedLoading] = useState(false)
   return (
     <Container
       fluid
-      className='px-0 bg-awards-color bg-white mb-5'
-      //   style={{
-      //     backgroundImage: `url(${PUBLIC_FILE_URL}/prestigious-bg.png)`,
-      //     backgroundRepeat: 'repeat',
-      //   }}
+      className='px-0 bg-awards-color mb-5'
+      style={{
+        background: '#F9F8F8',
+        // clipPath:
+        //   // 'polygon(50% 0%, 100% 0, 100% 91%, 86% 96%, 70% 98%, 47% 100%, 26% 98%, 13% 95%, 0 90%, 0 0)',
+        //   'polygon(50% 0%, 100% 0, 100% 91%, 94% 95%, 80% 100%, 50% 100%, 18% 100%, 4% 98%, 0 93%, 0 0)',
+      }}
     >
       <Row>
         <Col style={{zIndex: '9', marginTop: '-20px'}}>
@@ -33,6 +32,8 @@ const AboutSection = () => {
                 <span className={`${monumentExtendedRegular.className} ls-3`}>1B PITCHES</span>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>WORKSHOP</span>
+                <span className='px-3'>&#10023;</span>
+                <span className={`${monumentExtendedRegular.className} ls-3`}>COLLABORATION</span>
               </h6>
             </Marquee>
           </div>
@@ -52,44 +53,31 @@ const AboutSection = () => {
                   the world's top creators and industry experts for entertainment and professional
                   growth.
                 </h4>
-                <div className={`d-flex text-center gap-5`}>
+                <div className={`d-flex text-center gap-4`}>
                   <div className='d-flex flex-column '>
-                    <span className={`${robotoCondensed.className} fs-40px`}>1500+</span>
+                    <span className={`${robotoCondensedBold.className} fs-40px`}>1500+</span>
                     <span className={`fs-20px ${robotoCondensed.className}`}>ATTENDEES</span>
                   </div>
                   <div className='d-flex flex-column'>
-                    <span className={`${robotoCondensed.className} fs-40px`}>5000+</span>
+                    <span className={`${robotoCondensedBold.className} fs-40px`}>5000+</span>
                     <span className={`fs-20px ${robotoCondensed.className}`}>CONTENT CREATORS</span>
                   </div>
-                  <div className='d-flex flex-column'>
-                    <span className={`${robotoCondensed.className} fs-40px`}>195</span>
+                  <div className='d-none d-sm-flex flex-column'>
+                    <span className={`${robotoCondensedBold.className} fs-40px`}>195</span>
                     <span className={`fs-20px ${robotoCondensed.className}`}>SPEAKERS</span>
                   </div>
+                </div>
+                <div className='d-flex d-sm-none flex-column mt-4'>
+                  <span className={`${robotoCondensedBold.className} fs-40px`}>195</span>
+                  <span className={`fs-20px ${robotoCondensed.className}`}>SPEAKERS</span>
                 </div>
               </Col>
               <Col md={6} sm={12} className='cs-pad-60 px-0 order-1 order-md-2 mb-5'>
                 <div className='d-flex h-100 justify-content-center'>
-                  {/* <Image
-                    style={{
-                      borderRadius: '15px',
-                    }}
-                    src={`${PUBLIC_FILE_URL}/capsule-img2.png?fit=crop&w=300&h=300&auto=format`}
-                    height={300}
-                    width={400}
-                    className='img-fluid'
-                    alt={`Inspire`}
-                    loading='lazy'
-                  /> */}
-                  {/* <VideoPlayer
-                    src={
-                      'https://customer-aie0wiu5d9z69zg0.cloudflarestream.com/9625d95baa4e59709bf1bc27e013217d/manifest/video.m3u8'
-                    }
-                    thumbnail={`${PUBLIC_FILE_URL}/capsule-img2.png?fit=crop&w=300&h=300&auto=format`}
-                  /> */}
                   <ReactPlayer
                     className='react-player-follower'
                     ref={playerRef}
-                    playing={isPlaying}
+                    playing={false}
                     playsinline={true}
                     url={
                       'https://customer-aie0wiu5d9z69zg0.cloudflarestream.com/9625d95baa4e59709bf1bc27e013217d/manifest/video.m3u8'

@@ -1,6 +1,4 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import Image from 'next/image'
-import {useCallback, useMemo, useRef, useState} from 'react'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import Link from 'next/link'
@@ -14,7 +12,7 @@ const TopReasonsSection = () => {
             <Row className='text-center'>
               <Col>
                 <h1
-                  className={`${monumentExtendedRegular.className} text-black follower-speak-heading`}
+                  className={`${monumentExtendedRegular.className} mt-5 text-black follower-top-heading`}
                 >
                   TOP REASONS
                 </h1>
@@ -149,8 +147,8 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/community-conn.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/card-inspire.png?fit=crop&w=500&h=250)`,
+                    // backgroundImage: `url(static/images/1b-followers/community-conn.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}
@@ -183,8 +181,8 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column'>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/global-recog.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/pitches-bottom-bg.png?fit=crop&w=700&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/global-recog.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                     minHeight: '300px',

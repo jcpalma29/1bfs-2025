@@ -3,12 +3,11 @@ import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/u
 import Image from 'next/image'
 import {Accordion, Button, Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
-
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {SelectInput, SelectInputItem} from '../inputs/SelectInput'
+import {SelectInputItem} from '../inputs/SelectInput'
 import {ProductModel} from '../models/ProductModel'
 import {KTSVG} from '../icon/KSTVG'
-import SpeakerCard from '../cards/SpeakerCard'
+
 import {CUSTOM_FIELD_HOST_CODE} from '@/data/types/Constant'
 
 const locations = [
@@ -31,11 +30,10 @@ interface SectionProps {
 }
 
 const WorkshopSection = ({workshops}: SectionProps) => {
-  console.log('workshops', workshops)
   const scrollRef = useRef<HTMLDivElement>(null)
   const [isAtStart, setIsAtStart] = useState(true)
   const [isAtEnd, setIsAtEnd] = useState(false)
-  const [notifModelCode, setNotifModelCode] = useState<any>('')
+  // const [workshopType, setWorkshopType] = useState<any>('')
 
   const handleScroll = () => {
     if (scrollRef.current) {
@@ -57,9 +55,9 @@ const WorkshopSection = ({workshops}: SectionProps) => {
     }
   }
 
-  const handleChangeAttribute = useCallback((e: any) => {
-    setNotifModelCode(e)
-  }, [])
+  // const handleChangeAttribute = useCallback((e: any) => {
+  //   setWorkshopType(e)
+  // }, [])
 
   const locationList = useMemo(() => {
     if (locations) {
@@ -262,7 +260,9 @@ const WorkshopSection = ({workshops}: SectionProps) => {
           <Container fluid='xl' className='px-4 py-5 mt-0 mt-sm-5'>
             <Row>
               <Col sm={12} className='text-center'>
-                <h1 className={`${monumentExtendedRegular.className} mb-4 follower-speak-heading `}>
+                <h1
+                  className={`${monumentExtendedRegular.className} mb-4 mt-5 follower-speak-heading `}
+                >
                   WORKSHOPS
                 </h1>
                 <h1 className={`${monumentExtendedRegular.className} text-white mb-5`}>
@@ -278,16 +278,16 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                 </h5>
               </Col>
               <Col md={4} sm={6}>
-                <SelectInput
+                {/* <SelectInput
                   noMargin
                   placeholder='Filter by'
                   inputClassName={`border border-primary ${robotoCondensed.className}`}
                   label=''
                   labelClassName={`${robotoCondensedBold.className}`}
                   items={locationList}
-                  value={notifModelCode}
+                  value={workshopType}
                   onChange={(event) => handleChangeAttribute(event.target.value)}
-                />
+                /> */}
               </Col>
             </Row>
             <Row>

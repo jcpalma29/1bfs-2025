@@ -1,5 +1,5 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
@@ -31,7 +31,7 @@ const VenueSection = () => {
           </div>
 
           <Container fluid='xl' className='px-4 py-5 mt-0 mt-sm-5'>
-            <Row>
+            <Row className='mt-5'>
               <Col md={6} sm={12} className='order-2 order-md-2'>
                 <h3 style={{color: '#A0FEF4'}} className={`${robotoCondensed.className} mb-4`}>
                   JOIN IN THIS INCREDIBLE EVENT

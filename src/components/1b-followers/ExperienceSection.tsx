@@ -1,7 +1,6 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import Image from 'next/image'
-import {useMemo, useRef, useState} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
 
 const ExperienceSection = () => {
@@ -12,7 +11,7 @@ const ExperienceSection = () => {
           <Container className='p-4 my-5' fluid='xl'>
             <Row className='text-center'>
               <Col>
-                <h1 className={`${monumentExtendedRegular.className} text-black`}>
+                <h1 className={`${monumentExtendedRegular.className} text-black mt-5`}>
                   EXPERIENCE THE THRILL OF
                 </h1>
               </Col>
@@ -56,7 +55,7 @@ const ExperienceSection = () => {
                 </span>
                 <Image
                   // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/wintness-img3.png'}
+                  src={'/static/images/1b-followers/witness-img3.png'}
                   height={300}
                   width={250}
                   className='img-fluid position-absolute br-15px experience-img-1'
@@ -65,7 +64,7 @@ const ExperienceSection = () => {
                 />
                 <Image
                   // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/wintness-img3.png'}
+                  src={'/static/images/1b-followers/witness-img2.png'}
                   height={250}
                   width={250}
                   className='img-fluid position-absolute br-15px experience-img-2'
@@ -74,7 +73,7 @@ const ExperienceSection = () => {
                 />
                 <Image
                   // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/wintness-img3.png'}
+                  src={'/static/images/1b-followers/wit-img1.png'}
                   height={250}
                   width={250}
                   className='img-fluid position-absolute br-15px experience-img-3'
@@ -106,7 +105,7 @@ const ExperienceSection = () => {
                 </span>
                 <Image
                   // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/wintness-img3.png'}
+                  src={'/static/images/1b-followers/celeb-img3.png'}
                   height={300}
                   width={250}
                   className='img-fluid position-absolute br-15px experience-img-1'
@@ -115,7 +114,7 @@ const ExperienceSection = () => {
                 />
                 <Image
                   // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/wintness-img3.png'}
+                  src={'/static/images/1b-followers/celeb-img2.png'}
                   height={250}
                   width={250}
                   className='img-fluid position-absolute br-15px experience-img-2'
@@ -124,7 +123,7 @@ const ExperienceSection = () => {
                 />
                 <Image
                   // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/wintness-img3.png'}
+                  src={'/static/images/1b-followers/celeb-img1.png'}
                   height={250}
                   width={250}
                   className='img-fluid position-absolute br-15px experience-img-3'

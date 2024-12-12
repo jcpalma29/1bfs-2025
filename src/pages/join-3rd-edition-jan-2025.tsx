@@ -15,10 +15,10 @@ import AboutSection from '@/components/1b-followers/AboutSection'
 import ExploreSection from '@/components/1b-followers/ExploreSection'
 import SpeakersSection from '@/components/1b-followers/SpeakersSection'
 import {Speaker} from '@/data/types/Speaker'
-import {GetSpeakerList} from '@/data/api/Speakers'
+import {GetSpeakerList, GetSpeakerListNewPage} from '@/data/api/Speakers'
 import ExperienceSection from '@/components/1b-followers/ExperienceSection'
 import WorkshopSection from '@/components/1b-followers/WorkshopSection'
-import {WORKSHOP_REF_CODES} from '@/data/types/Constant'
+import {BOOK_YOUR_TICKET_REF_CODES, WORKSHOP_REF_CODES} from '@/data/types/Constant'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {ProductModel} from '@/components/models/ProductModel'
 import TopReasonsSection from '@/components/1b-followers/TopReasonsSection'
@@ -26,6 +26,10 @@ import VenueSection from '@/components/1b-followers/VenueSection'
 import OurPartnersSection from '@/components/1b-followers/OurPartnersSection'
 import {GetPartners} from '@/data/api/Partners'
 import {Partner} from '@/data/types/Partner'
+import MemoriesSection from '@/components/1b-followers/MemoriesSection'
+import TicketSection from '@/components/1b-followers/TicketSection'
+import FavouriteSection from '@/components/1b-followers/FavouriteSection'
+import {ProductCategory} from '@/data/types/ProductCategory'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -34,13 +38,14 @@ interface PageProps {
   workshops?: ProductModel[]
   totalSpeakers?: number
   partners?: Partner[]
+  productCategory?: ProductCategory[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const faq = await GetFaqByEventCode()
-    const speakerData = await GetSpeakerList(1)
+    const speakerData = await GetSpeakerListNewPage(1)
     const partners = await GetPartners()
 
     const productCategories = await GetProductsGroupByCategory({
@@ -50,6 +55,11 @@ export const getServerSideProps = async () => {
         //  isFree: !fromTicketPage,
       },
     })
+    const productCategory = await GetProductsGroupByCategory({
+      filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
+    })
+    const findInd =
+      productCategory.length && productCategory?.findIndex((item) => item.name === 'TRACK ACCESS')
     return {
       props: {
         appData,
@@ -61,6 +71,7 @@ export const getServerSideProps = async () => {
             ? productCategories[0].products
             : [],
         partners,
+        productCategory: findInd > -1 ? [productCategory[findInd]] : [],
       },
     }
   } catch (er) {
@@ -75,6 +86,7 @@ export default function FollowersSummitPage({
   totalSpeakers,
   workshops,
   partners,
+  productCategory,
 }: PageProps) {
   const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
   const [duratn, setDuratn] = useState<any>()
@@ -83,7 +95,7 @@ export default function FollowersSummitPage({
   }, [])
 
   const daysLeft = useMemo(() => {
-    const currentDate = moment().format('YYYY-MM-DD')
+    const currentDate = moment(new Date()).format('YYYY-MM-DD')
     const lastPriceDate = moment('2025-1-15 00:00:00')
     return lastPriceDate.diff(currentDate, 'days')
   }, [])
@@ -108,7 +120,7 @@ export default function FollowersSummitPage({
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit - JOIN - 3RD EDITION'
+        title='1 Billion Followers Summit - JOIN 3RD EDITION'
         ogImage={imageUrl}
         description='With a prize of US $1 million, the 1B Award stands as the world’s most 
                   prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
@@ -208,8 +220,8 @@ export default function FollowersSummitPage({
                   <div>
                     <Link href={'/tickets'} className={monumentExtendedRegular.className}>
                       <Button
-                        style={{height: '40px'}}
-                        className='join-ticket-button border-0 text-white fs-14px'
+                        style={{height: '40px', borderColor: '#2977A9'}}
+                        className='join-ticket-button border-1 text-white fs-14px'
                         size='lg'
                       >
                         {BTN_TEXT}
@@ -236,7 +248,9 @@ export default function FollowersSummitPage({
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{daysLeft}</h3>
+                      {daysLeft && (
+                        <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{daysLeft}</h3>
+                      )}
                       <span>DAYS</span>
                     </div>
                     <div className=' fs-20px'>:</div>
@@ -264,8 +278,8 @@ export default function FollowersSummitPage({
                   <div className='d-none d-sm-block'>
                     <Link href={'/tickets'} className={monumentExtendedRegular.className}>
                       <Button
-                        style={{height: '40px'}}
-                        className='join-ticket-button border-0 text-white fs-12px'
+                        style={{height: '40px', borderColor: '#2977A9'}}
+                        className='join-ticket-button border-1 text-white fs-12px'
                         size='lg'
                       >
                         {BTN_TEXT}
@@ -277,8 +291,8 @@ export default function FollowersSummitPage({
               <Col sm={12} xs={12} className='d-sm-none d-block text-center'>
                 <Link href={'/tickets'} className={monumentExtendedRegular.className}>
                   <Button
-                    style={{height: '40px'}}
-                    className='join-ticket-button border-0 text-white fs-12px mt-2'
+                    style={{height: '40px', borderColor: '#2977A9'}}
+                    className='join-ticket-button border-1 text-white fs-12px mt-2'
                     size='lg'
                   >
                     {BTN_TEXT}
@@ -293,9 +307,12 @@ export default function FollowersSummitPage({
         <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
         <ExperienceSection />
         <WorkshopSection workshops={workshops} />
+        <FavouriteSection />
         <TopReasonsSection />
         <VenueSection />
         <OurPartnersSection partners={partners} />
+        <MemoriesSection />
+        <TicketSection productCategory={productCategory} />
       </Layout>
     </>
   )
