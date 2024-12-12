@@ -35,13 +35,8 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   try {
     const {date, q, location, type, platform} = context.query
 
-    const promises = [DefaulLayoutData(), GetAgendaDateRange(), GetTopicTypes(), GetTopicLocations(true)]
 
-    const [appData, dateRangeData, topicTypeData, locationData] =await Promise.all(promises)
-
-    if (!Array.isArray(dateRangeData)) {
-      throw new Error("data should be array")
-    }
+    const [appData, dateRangeData, topicTypeData, locationData] =await Promise.all([DefaulLayoutData(), GetAgendaDateRange(), GetTopicTypes(), GetTopicLocations(true)])
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
