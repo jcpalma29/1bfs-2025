@@ -18,6 +18,7 @@ interface AgendaListProps {
   locations: TopicLocationModel[]
   isPlatform?: boolean
   platforms?: AgendaModel[]
+  setIsloading?: (load: boolean) => void
 }
 
 const AgendaList = ({
@@ -30,6 +31,7 @@ const AgendaList = ({
   locations,
   isPlatform = false,
   platforms,
+  setIsloading,
 }: AgendaListProps) => {
   const [search, setSearch] = useState(initialFilters?.search || '')
   const [selectedDate, setSelectedDate] = useState(initialFilters?.date || '')
@@ -114,6 +116,7 @@ const AgendaList = ({
                   locations={locations}
                   isPlatform={isPlatform}
                   platforms={platforms}
+                  setIsloading={setIsloading}
                 />
               </Col>
             </Row>

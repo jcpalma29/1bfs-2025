@@ -19,6 +19,8 @@ import moment from 'moment'
 import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {useCallback, useEffect, useState} from 'react'
+import {useOnChange} from '@/hooks/useOnChange'
+import {usePathname} from 'next/navigation'
 
 //1B AGENDA COMPONENT
 
@@ -35,8 +37,12 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   try {
     const {date, q, location, type, platform} = context.query
 
-
-    const [appData, dateRangeData, topicTypeData, locationData] =await Promise.all([DefaulLayoutData(), GetAgendaDateRange(), GetTopicTypes(), GetTopicLocations(true)])
+    const [appData, dateRangeData, topicTypeData, locationData] = await Promise.all([
+      DefaulLayoutData(),
+      GetAgendaDateRange(),
+      GetTopicTypes(),
+      GetTopicLocations(true),
+    ])
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
@@ -78,7 +84,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
         locationData: locationData as TopicLocationModel[],
       },
     }
-  }  catch (error) {
+  } catch (error) {
     return {
       props: {
         appData: undefined,
@@ -102,6 +108,7 @@ const Agenda = ({
 }: PageProps) => {
   const router = useRouter()
   const [filters, setFilters] = useState(initialFilters)
+  const [loading, setIsLoading] = useState<boolean>(false)
 
   useEffect(() => {
     if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
@@ -149,6 +156,10 @@ const Agenda = ({
     handleFilterChange(filters)
   }, [filters, handleFilterChange])
 
+  useOnChange(topicTypeData, () => {
+    setIsLoading(false)
+  })
+
   return (
     <>
       <MetaCustomHead
@@ -172,6 +183,8 @@ const Agenda = ({
                   eventDates={dateRangeData}
                   topicTypes={topicTypeData}
                   locations={locationData}
+                  isLoading={loading}
+                  setIsloading={setIsLoading}
                 />
               </Container>
             </Row>
