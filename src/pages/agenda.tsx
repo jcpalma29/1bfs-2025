@@ -20,7 +20,6 @@ import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {useCallback, useEffect, useState} from 'react'
 import {useOnChange} from '@/hooks/useOnChange'
-import {usePathname} from 'next/navigation'
 
 //1B AGENDA COMPONENT
 
