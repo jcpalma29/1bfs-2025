@@ -35,10 +35,8 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   try {
     const {date, q, location, type, platform} = context.query
 
-    const appData = await DefaulLayoutData()
-    const dateRangeData = await GetAgendaDateRange()
-    const topicTypeData = await GetTopicTypes()
-    const locationData = await GetTopicLocations(true)
+
+    const [appData, dateRangeData, topicTypeData, locationData] =await Promise.all([DefaulLayoutData(), GetAgendaDateRange(), GetTopicTypes(), GetTopicLocations(true)])
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
@@ -72,17 +70,24 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 
     return {
       props: {
-        appData,
+        appData: appData as DefaulLayoutDataProps,
         agendaData,
         initialFilters,
-        dateRangeData,
-        topicTypeData,
-        locationData,
+        dateRangeData: dateRangeData as string[],
+        topicTypeData: topicTypeData as TopicTypeModel[],
+        locationData: locationData as TopicLocationModel[],
       },
     }
-  } catch (error) {
+  }  catch (error) {
     return {
-      notFound: true,
+      props: {
+        appData: undefined,
+        agendaData: [],
+        initialFilters: {},
+        dateRangeData: [],
+        topicTypeData: [],
+        locationData: [],
+      },
     }
   }
 }

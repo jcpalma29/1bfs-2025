@@ -37,16 +37,20 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
   try {
     const {date, q, location, type, platform} = context.query
 
-    const appData = await DefaulLayoutData()
-    const dateRangeData = await GetAgendaDateRange()
-    const topicTypeData = await GetTopicTypes()
-    const locationData = await GetTopicLocations(true)
-    const eventPlatform = await GetPlatformList()
+    const [appData, dateRangeData, topicTypeData, locationData, eventPlatform] = await Promise.all([
+      DefaulLayoutData(),
+      GetAgendaDateRange(),
+      GetTopicTypes(),
+      GetTopicLocations(true),
+      GetPlatformList(),
+    ])
 
     const topicType = typeof type === 'string' ? type.split(',') : null
 
-    const defaultDate = moment(dateRangeData[0]).utcOffset(UTC_OFFSET).format('YYYY-MM-DD')
-    const defaultPlatform = eventPlatform[0].url
+    const defaultDate = moment(dateRangeData[0] as string)
+      .utcOffset(UTC_OFFSET)
+      .format('YYYY-MM-DD')
+    const defaultPlatform = eventPlatform[0]?.url || ''
 
     const isValidDate = date && moment(date, 'YYYY-MM-DD', true).isValid()
 
@@ -76,18 +80,26 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 
     return {
       props: {
-        appData,
+        appData: appData as DefaulLayoutDataProps,
         agendaData,
         initialFilters,
-        dateRangeData,
-        topicTypeData,
-        locationData,
+        dateRangeData: dateRangeData as string[],
+        topicTypeData: topicTypeData as TopicTypeModel[],
+        locationData: locationData as TopicLocationModel[],
         eventPlatformList: eventPlatform,
       },
     }
   } catch (error) {
     return {
-      notFound: true,
+      props: {
+        appData: undefined,
+        agendaData: [],
+        initialFilters: {},
+        dateRangeData: [],
+        topicTypeData: [],
+        locationData: [],
+        eventPlatformList: [],
+      },
     }
   }
 }
