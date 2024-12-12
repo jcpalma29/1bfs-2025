@@ -47,30 +47,33 @@ export const PROD_LIST = [
 const SelectTicketModal = ({isOpen, onClose, loading, productCategory}: SelectTicketModalProps) => {
   const router = useRouter()
 
-  const bookNow = useCallback((name: string) => {
-    let xlink = ''
-    if (productCategory?.length) {
-      const products = productCategory[0].products
-      switch (name) {
-        case 'CONTENT TRACK':
-          const _prod = products.find((item) => item.name === 'CONTENT')
-          xlink = _prod ? `${_prod.code}-${_prod.name.replaceAll(' ', '-').toLowerCase()}` : ''
-          break
+  const bookNow = useCallback(
+    (name: string) => {
+      let xlink = ''
+      if (productCategory?.length) {
+        const products = productCategory[0].products
+        switch (name) {
+          case 'CONTENT TRACK':
+            const _prod = products.find((item) => item.name === 'CONTENT')
+            xlink = _prod ? `${_prod.code}-${_prod.name.replaceAll(' ', '-').toLowerCase()}` : ''
+            break
 
-        case 'TECHNOLOGY TRACK':
-          const _prod1 = products.find((item) => item.name === 'TECHNOLOGY')
-          xlink = _prod1 ? `${_prod1.code}-${_prod1.name.replaceAll(' ', '-').toLowerCase()}` : ''
-          break
+          case 'TECHNOLOGY TRACK':
+            const _prod1 = products.find((item) => item.name === 'TECHNOLOGY')
+            xlink = _prod1 ? `${_prod1.code}-${_prod1.name.replaceAll(' ', '-').toLowerCase()}` : ''
+            break
 
-        case 'ECONOMY TRACK':
-          const _prod2 = products.find((item) => item.name === 'ECONOMY')
-          xlink = _prod2 ? `${_prod2.code}-${_prod2.name.replaceAll(' ', '-').toLowerCase()}` : ''
-          break
+          case 'ECONOMY TRACK':
+            const _prod2 = products.find((item) => item.name === 'ECONOMY')
+            xlink = _prod2 ? `${_prod2.code}-${_prod2.name.replaceAll(' ', '-').toLowerCase()}` : ''
+            break
+        }
+        console.log('xlink', xlink)
+        router.push(`/tickets/${xlink}`)
       }
-      console.log('xlink', xlink)
-      router.push(`/tickets/${xlink}`)
-    }
-  }, [])
+    },
+    [router, productCategory]
+  )
 
   return (
     <Modal show={isOpen} onHide={onClose} fullscreen={'sm-down'} backdrop='static' keyboard={false}>

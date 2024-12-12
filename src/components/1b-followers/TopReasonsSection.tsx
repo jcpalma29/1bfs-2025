@@ -30,8 +30,8 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/ex-net.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/ex-net.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}
@@ -45,8 +45,8 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/un-learn.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/un-learn.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/un-learn.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/un-learn.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}
@@ -60,8 +60,8 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/real-world.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/real-world.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/real-world.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                     minHeight: '300px',
@@ -79,8 +79,8 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/inv-insights.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/inv-insights.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/inv-insights.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                     minHeight: '300px',
@@ -95,8 +95,8 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/funding-grwth.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/funding-grwth.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/funding-grwth.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}
@@ -111,8 +111,8 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/interactive.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/interactive.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/interactive.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}
@@ -130,8 +130,8 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/hands-on.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/hands-on.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/hands-on.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}
@@ -162,8 +162,8 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/comm-innovators.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/comm-innovators.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/comm-innovators.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                     minHeight: '300px',
@@ -197,8 +197,8 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    // backgroundImage: `url(${PUBLIC_FILE_URL}/prevent-card.png?fit=crop&w=800&h=300)`,
-                    backgroundImage: `url(static/images/1b-followers/energized.png)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/energized.png?fit=crop&w=800&h=300)`,
+                    // backgroundImage: `url(static/images/1b-followers/energized.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}

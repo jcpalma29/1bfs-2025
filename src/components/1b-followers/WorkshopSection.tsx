@@ -59,21 +59,21 @@ const WorkshopSection = ({workshops}: SectionProps) => {
   //   setWorkshopType(e)
   // }, [])
 
-  const locationList = useMemo(() => {
-    if (locations) {
-      return locations.map<SelectInputItem>((country) => ({
-        label: country.name,
-        value: country.code,
-      }))
-    } else {
-      return [
-        {
-          label: '',
-          value: '',
-        },
-      ]
-    }
-  }, [])
+  // const locationList = useMemo(() => {
+  //   if (locations) {
+  //     return locations.map<SelectInputItem>((country) => ({
+  //       label: country.name,
+  //       value: country.code,
+  //     }))
+  //   } else {
+  //     return [
+  //       {
+  //         label: '',
+  //         value: '',
+  //       },
+  //     ]
+  //   }
+  // }, [])
 
   const desktopCardContent = useCallback(
     (_speakers: any[]) => {

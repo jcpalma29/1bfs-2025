@@ -17,20 +17,20 @@ export default function Document() {
         <link rel='apple-touch-icon' sizes='144x144' href='/apple-touch-icon-144x144.png' />
         <link rel='apple-touch-icon' sizes='152x152' href='/apple-touch-icon-152x152.png' />
         <link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon-180x180.png' />
-        {/* <Script
+        <Script
           src='https://embeddables.p.mbirdcdn.net/v1/web-components.es.js'
           strategy='afterInteractive'
           type='module'
-        /> */}
+        />
       </Head>
       <body>
         <Main />
         <NextScript />
         <div>
-          {/* <messagebird-chat
+          <messagebird-chat
             project-id='ee6d43e6-e47f-4501-a93b-3c215d5f33d5'
             workspace-id='3cd12c83-660c-410c-bc59-f6cd45380807'
-          ></messagebird-chat> */}
+          ></messagebird-chat>
         </div>
       </body>
     </Html>

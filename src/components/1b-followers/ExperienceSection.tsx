@@ -54,29 +54,29 @@ const ExperienceSection = () => {
                   success stories.
                 </span>
                 <Image
-                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/witness-img3.png'}
+                  src={`${PUBLIC_FILE_URL}/witness-img3.png?fit=crop&w=250&h=250`}
+                  // src={'/static/images/1b-followers/witness-img3.png'}
                   height={300}
                   width={250}
-                  className='img-fluid position-absolute br-15px experience-img-1'
+                  className=' position-absolute br-15px experience-img-1'
                   alt={`Inspire`}
                   loading='lazy'
                 />
                 <Image
-                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/witness-img2.png'}
+                  src={`${PUBLIC_FILE_URL}/witness-img2.png?fit=crop&w=250&h=250`}
+                  // src={'/static/images/1b-followers/witness-img2.png'}
                   height={250}
                   width={250}
-                  className='img-fluid position-absolute br-15px experience-img-2'
+                  className=' position-absolute br-15px experience-img-2'
                   alt={`Inspire`}
                   loading='lazy'
                 />
                 <Image
-                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/wit-img1.png'}
+                  src={`${PUBLIC_FILE_URL}/wit-img1.png?fit=crop&w=250&h=250`}
+                  // src={'/static/images/1b-followers/wit-img1.png'}
                   height={250}
                   width={250}
-                  className='img-fluid position-absolute br-15px experience-img-3'
+                  className=' position-absolute br-15px experience-img-3'
                   alt={`Inspire`}
                   loading='lazy'
                 />
@@ -104,29 +104,29 @@ const ExperienceSection = () => {
                   and impact.
                 </span>
                 <Image
-                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/celeb-img3.png'}
+                  src={`${PUBLIC_FILE_URL}/celeb-img3.png?fit=crop&w=250&h=250`}
+                  // src={'/static/images/1b-followers/celeb-img3.png'}
                   height={300}
                   width={250}
-                  className='img-fluid position-absolute br-15px experience-img-1'
+                  className='position-absolute br-15px experience-img-1'
                   alt={`Inspire`}
                   loading='lazy'
                 />
                 <Image
-                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/celeb-img2.png'}
+                  src={`${PUBLIC_FILE_URL}/celeb-img2.png?fit=crop&w=250&h=250`}
+                  // src={'/static/images/1b-followers/celeb-img2.png'}
                   height={250}
                   width={250}
-                  className='img-fluid position-absolute br-15px experience-img-2'
+                  className='position-absolute br-15px experience-img-2'
                   alt={`Inspire`}
                   loading='lazy'
                 />
                 <Image
-                  // src={`${PUBLIC_FILE_URL}/journey-step5-card-img.png?fit=crop&w=250&h=250`}
-                  src={'/static/images/1b-followers/celeb-img1.png'}
+                  src={`${PUBLIC_FILE_URL}/celeb-img1.png?fit=crop&w=250&h=250`}
+                  // src={'/static/images/1b-followers/celeb-img1.png'}
                   height={250}
                   width={250}
-                  className='img-fluid position-absolute br-15px experience-img-3'
+                  className='position-absolute br-15px experience-img-3'
                   alt={`Inspire`}
                   loading='lazy'
                 />

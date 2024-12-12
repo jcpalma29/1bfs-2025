@@ -22,8 +22,8 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column ps-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-1.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-1.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-1.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -33,8 +33,8 @@ const MemoriesSection = () => {
         <Col sm={4} className='d-flex flex-column px-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-2.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-2.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-2.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -44,8 +44,8 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column pe-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-3.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-3.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-3.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -55,8 +55,8 @@ const MemoriesSection = () => {
         <Col sm={2} className='d-flex flex-column pe-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-4.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-4.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-4.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -68,8 +68,8 @@ const MemoriesSection = () => {
         <Col sm={2} className='d-flex flex-column ps-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-5.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-5.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-5.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -79,8 +79,19 @@ const MemoriesSection = () => {
         <Col sm={4} className='d-flex flex-column px-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-6.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-6.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-6.png)`,
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'top center',
+            }}
+            className='h-100 unlock-img unlock-wide mb-3 br-15px'
+          ></div>
+        </Col>
+        <Col sm={3} className='d-flex flex-column pe-0'>
+          <div
+            style={{
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-7.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-7.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -90,19 +101,8 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column pe-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-7.png)`,
-              backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'center',
-            }}
-            className='h-100 unlock-img unlock-wide mb-3 br-15px'
-          ></div>
-        </Col>
-        <Col sm={3} className='d-flex flex-column pe-0'>
-          <div
-            style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-8.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-8.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-8.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -114,8 +114,8 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column ps-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-9.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-9.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-9.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -125,8 +125,8 @@ const MemoriesSection = () => {
         <Col sm={4} className='d-flex flex-column px-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-ten.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-ten.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-ten.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -136,8 +136,8 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column pe-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-elev.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-elev.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-elev.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}
@@ -147,8 +147,8 @@ const MemoriesSection = () => {
         <Col sm={2} className='d-flex flex-column pe-0'>
           <div
             style={{
-              // backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
-              backgroundImage: `url(static/images/1b-followers/memo-card-12.png)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-12.png?fit=crop&w=800&h=300)`,
+              //   backgroundImage: `url(static/images/1b-followers/memo-card-12.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
             }}

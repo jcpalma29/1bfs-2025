@@ -15,7 +15,7 @@ import AboutSection from '@/components/1b-followers/AboutSection'
 import ExploreSection from '@/components/1b-followers/ExploreSection'
 import SpeakersSection from '@/components/1b-followers/SpeakersSection'
 import {Speaker} from '@/data/types/Speaker'
-import {GetSpeakerList, GetSpeakerListNewPage} from '@/data/api/Speakers'
+import {GetSpeakerListNewPage} from '@/data/api/Speakers'
 import ExperienceSection from '@/components/1b-followers/ExperienceSection'
 import WorkshopSection from '@/components/1b-followers/WorkshopSection'
 import {BOOK_YOUR_TICKET_REF_CODES, WORKSHOP_REF_CODES} from '@/data/types/Constant'
@@ -33,7 +33,7 @@ import {ProductCategory} from '@/data/types/ProductCategory'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
-  faq?: FaqModel[]
+
   speakers?: Speaker[]
   workshops?: ProductModel[]
   totalSpeakers?: number
@@ -44,7 +44,6 @@ interface PageProps {
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    const faq = await GetFaqByEventCode()
     const speakerData = await GetSpeakerListNewPage(1)
     const partners = await GetPartners()
 
@@ -63,7 +62,6 @@ export const getServerSideProps = async () => {
     return {
       props: {
         appData,
-        faq,
         speakers: speakerData.data,
         totalSpeakers: speakerData.total,
         workshops:
@@ -81,7 +79,6 @@ export const getServerSideProps = async () => {
 
 export default function FollowersSummitPage({
   appData,
-  faq,
   speakers,
   totalSpeakers,
   workshops,
