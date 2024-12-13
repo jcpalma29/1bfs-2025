@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, {ChangeEvent, useCallback, useEffect, useState} from 'react'
-import {Col, Nav, Row, Tab} from 'react-bootstrap'
+import {Col, Nav, Row, Spinner, Tab} from 'react-bootstrap'
 import {TextInput} from '../textInput/TextInput'
 import {Button} from '../button/Button'
 import moment from 'moment'
@@ -30,6 +30,7 @@ interface NavPillsProps<T> {
   topicTypes: TopicTypeModel[]
   isPlatform: boolean
   platforms?: AgendaModel[]
+  setIsloading?: (load: boolean) => void
 }
 
 const NavPills = <T extends Record<string, any>>({
@@ -45,6 +46,7 @@ const NavPills = <T extends Record<string, any>>({
   locations,
   isPlatform,
   platforms,
+  setIsloading,
 }: NavPillsProps<T>) => {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
@@ -74,6 +76,7 @@ const NavPills = <T extends Record<string, any>>({
   }, [])
 
   const handleSelect = (key: string | null) => {
+    setIsloading?.(true)
     setSelectedKey(key)
     const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
     const urlParams = new URLSearchParams(window.location.search)
@@ -112,6 +115,7 @@ const NavPills = <T extends Record<string, any>>({
 
   const handleLocationChange = useCallback(
     (code: string) => {
+      setIsloading?.(true)
       const newSelectedLocation = selectedLocation === code ? null : code
       setSelectedLocation(newSelectedLocation)
 
@@ -182,6 +186,7 @@ const NavPills = <T extends Record<string, any>>({
                   onClick={() => setShowOffCanvas(true)}
                   tooltip='Advanced filters'
                   className='nav-pill-adv'
+                  disabled={isLoading}
                 >
                   <KTSVG path='/static/images/icons/other1.svg' />
                 </Button>
@@ -192,9 +197,21 @@ const NavPills = <T extends Record<string, any>>({
               <Nav variant='pills' className='d-flex flex-row flex-nowrap'>
                 {itemKeys.map((key, index) => (
                   <Nav.Item key={key}>
-                    <Nav.Link eventKey={key} className='cnav-btn nav-itemp text-start'>
+                    <Nav.Link
+                      eventKey={key}
+                      disabled={isLoading}
+                      className='cnav-btn nav-itemp text-start'
+                    >
                       <Col className='d-sm-block d-none d-lg-block d-md-block d-xl-block'>
                         <h3 className={`${monumentExtendedRegular.className} mb-0`}>
+                          {isLoading && (
+                            <Spinner
+                              className='me-2'
+                              animation='grow'
+                              size='sm'
+                              variant='secondary'
+                            />
+                          )}
                           DAY 0{index + 1}
                         </h3>
                         <h6 className={`${robotoCondensedBold.className} mb-0 text-uppercase`}>
@@ -205,6 +222,14 @@ const NavPills = <T extends Record<string, any>>({
                         <h6
                           className={`${monumentExtendedRegular.className} mb-0 text-center px-0 fs-14px`}
                         >
+                          {isLoading && (
+                            <Spinner
+                              className='me-2'
+                              animation='grow'
+                              size='sm'
+                              variant='secondary'
+                            />
+                          )}
                           DAY
                         </h6>
                         <h4
@@ -233,8 +258,14 @@ const NavPills = <T extends Record<string, any>>({
                     size='sm'
                     onClick={() => handleLocationChange(location.code)}
                     className={`location-btn ${selectedLocation === location.code ? 'active' : ''}`}
+                    disabled={isLoading}
                   >
-                    <Col>{location.name}</Col>
+                    <Col>
+                      {isLoading && (
+                        <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
+                      )}
+                      {location.name}
+                    </Col>
                   </Button>
                 ))}
               </Col>
