@@ -76,7 +76,7 @@ const NavPills = <T extends Record<string, any>>({
   }, [])
 
   const handleSelect = (key: string | null) => {
-    setIsloading?.(true)
+    setIsloading?.(key != selectedKey)
     setSelectedKey(key)
     const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
     const urlParams = new URLSearchParams(window.location.search)
@@ -115,13 +115,13 @@ const NavPills = <T extends Record<string, any>>({
 
   const handleLocationChange = useCallback(
     (code: string) => {
-      setIsloading?.(true)
       const newSelectedLocation = selectedLocation === code ? null : code
       setSelectedLocation(newSelectedLocation)
 
       const newLocationArray = newSelectedLocation ? [newSelectedLocation] : []
       setLocFromParam(newLocationArray)
       if (handleSubmitFilter) {
+        setIsloading?.(true)
         handleSubmitFilter({
           date: selectedKey
             ? moment(selectedKey).format('YYYY-MM-DD')
@@ -204,14 +204,6 @@ const NavPills = <T extends Record<string, any>>({
                     >
                       <Col className='d-sm-block d-none d-lg-block d-md-block d-xl-block'>
                         <h3 className={`${monumentExtendedRegular.className} mb-0`}>
-                          {isLoading && (
-                            <Spinner
-                              className='me-2'
-                              animation='grow'
-                              size='sm'
-                              variant='secondary'
-                            />
-                          )}
                           DAY 0{index + 1}
                         </h3>
                         <h6 className={`${robotoCondensedBold.className} mb-0 text-uppercase`}>
@@ -222,14 +214,6 @@ const NavPills = <T extends Record<string, any>>({
                         <h6
                           className={`${monumentExtendedRegular.className} mb-0 text-center px-0 fs-14px`}
                         >
-                          {isLoading && (
-                            <Spinner
-                              className='me-2'
-                              animation='grow'
-                              size='sm'
-                              variant='secondary'
-                            />
-                          )}
                           DAY
                         </h6>
                         <h4
@@ -260,12 +244,7 @@ const NavPills = <T extends Record<string, any>>({
                     className={`location-btn ${selectedLocation === location.code ? 'active' : ''}`}
                     disabled={isLoading}
                   >
-                    <Col>
-                      {isLoading && (
-                        <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
-                      )}
-                      {location.name}
-                    </Col>
+                    <Col>{location.name}</Col>
                   </Button>
                 ))}
               </Col>
