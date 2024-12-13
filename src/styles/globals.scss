@@ -32,6 +32,7 @@
 @import './custom/product-category';
 @import './custom/1b-awards';
 @import './custom/navlinks';
+@import './custom/join-3rd';
 
 html,
 body,
@@ -206,6 +207,9 @@ a:hover {
 
 .fs-40px {
   font-size: 40px !important;
+}
+.fs-30px {
+  font-size: 25px !important;
 }
 
 .fs-20px {
