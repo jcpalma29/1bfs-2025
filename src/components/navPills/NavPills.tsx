@@ -30,6 +30,7 @@ interface NavPillsProps<T> {
   topicTypes: TopicTypeModel[]
   isPlatform: boolean
   platforms?: AgendaModel[]
+  setIsloading?: (load: boolean) => void
 }
 
 const NavPills = <T extends Record<string, any>>({
@@ -45,6 +46,7 @@ const NavPills = <T extends Record<string, any>>({
   locations,
   isPlatform,
   platforms,
+  setIsloading,
 }: NavPillsProps<T>) => {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const [showOffCanvas, setShowOffCanvas] = useState(false)
@@ -74,6 +76,7 @@ const NavPills = <T extends Record<string, any>>({
   }, [])
 
   const handleSelect = (key: string | null) => {
+    setIsloading?.(key != selectedKey)
     setSelectedKey(key)
     const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
     const urlParams = new URLSearchParams(window.location.search)
@@ -118,6 +121,7 @@ const NavPills = <T extends Record<string, any>>({
       const newLocationArray = newSelectedLocation ? [newSelectedLocation] : []
       setLocFromParam(newLocationArray)
       if (handleSubmitFilter) {
+        setIsloading?.(true)
         handleSubmitFilter({
           date: selectedKey
             ? moment(selectedKey).format('YYYY-MM-DD')
@@ -182,6 +186,7 @@ const NavPills = <T extends Record<string, any>>({
                   onClick={() => setShowOffCanvas(true)}
                   tooltip='Advanced filters'
                   className='nav-pill-adv'
+                  disabled={isLoading}
                 >
                   <KTSVG path='/static/images/icons/other1.svg' />
                 </Button>
@@ -192,7 +197,11 @@ const NavPills = <T extends Record<string, any>>({
               <Nav variant='pills' className='d-flex flex-row flex-nowrap'>
                 {itemKeys.map((key, index) => (
                   <Nav.Item key={key}>
-                    <Nav.Link eventKey={key} className='cnav-btn nav-itemp text-start'>
+                    <Nav.Link
+                      eventKey={key}
+                      disabled={isLoading}
+                      className='cnav-btn nav-itemp text-start'
+                    >
                       <Col className='d-sm-block d-none d-lg-block d-md-block d-xl-block'>
                         <h3 className={`${monumentExtendedRegular.className} mb-0`}>
                           DAY 0{index + 1}
@@ -233,6 +242,7 @@ const NavPills = <T extends Record<string, any>>({
                     size='sm'
                     onClick={() => handleLocationChange(location.code)}
                     className={`location-btn ${selectedLocation === location.code ? 'active' : ''}`}
+                    disabled={isLoading}
                   >
                     <Col>{location.name}</Col>
                   </Button>

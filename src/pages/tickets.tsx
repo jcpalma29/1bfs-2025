@@ -23,13 +23,13 @@ export const getServerSideProps = async () => {
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
     })
-    return {props: {appData, productCategories, }}
+    return {props: {appData, productCategories}}
   } catch (er) {
-    return {}
+    return {props: {appData: {}, productCategories: []}}
   }
 }
 
-const Tickets = ({appData, productCategories, }: PageProps) => {
+const Tickets = ({appData, productCategories}: PageProps) => {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState('TICKETS')
   const [loading, setLoading] = useState(false)
@@ -46,16 +46,19 @@ const Tickets = ({appData, productCategories, }: PageProps) => {
     [router]
   )
   const renderProductCategory = useMemo(() => {
-    return productCategories?.map((data, idx) => (
-      <Col key={idx} lg={4} sm={6} xs={12} className='align-content-stretch'>
-        <ProductCategoryCard
-          productCategory={data}
-          loading={loading}
-          tabLoading={tabLoading}
-          setLoading={setLoading}
-        />
-      </Col>
-    ))
+    return (
+      productCategories?.length &&
+      productCategories?.map((data, idx) => (
+        <Col key={idx} lg={4} sm={6} xs={12} className='align-content-stretch'>
+          <ProductCategoryCard
+            productCategory={data}
+            loading={loading}
+            tabLoading={tabLoading}
+            setLoading={setLoading}
+          />
+        </Col>
+      ))
+    )
   }, [loading, productCategories, tabLoading])
 
   return (
@@ -101,7 +104,7 @@ const Tickets = ({appData, productCategories, }: PageProps) => {
                           animation='grow'
                           size='sm'
                           variant='secondary'
-                          className={activeTab === 'WORKSHOP' ? 'spinner-grow-sm-ws' : 'ms-1' } 
+                          className={activeTab === 'WORKSHOP' ? 'spinner-grow-sm-ws' : 'ms-1'}
                         />
                       )}
                       {tab.name}

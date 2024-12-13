@@ -20,6 +20,7 @@ import moment from 'moment'
 import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {useCallback, useEffect, useState} from 'react'
+import {useOnChange} from '@/hooks/useOnChange'
 
 //1B PLATFORM COMPONENT
 
@@ -115,6 +116,7 @@ const Platform = ({
 }: PageProps) => {
   const router = useRouter()
   const [filters, setFilters] = useState(initialFilters)
+  const [loading, setIsLoading] = useState<boolean>(false)
 
   useEffect(() => {
     if (!moment(filters.date, 'YYYY-MM-DD', true).isValid()) {
@@ -159,6 +161,10 @@ const Platform = ({
     [dateRangeData, eventPlatformList, router]
   )
 
+  useOnChange(topicTypeData, () => {
+    setIsLoading(false)
+  })
+
   useEffect(() => {
     handleFilterChange(filters)
   }, [filters, handleFilterChange])
@@ -186,6 +192,8 @@ const Platform = ({
                   eventDates={dateRangeData}
                   topicTypes={topicTypeData}
                   locations={locationData}
+                  isLoading={loading}
+                  setIsloading={setIsLoading}
                   platforms={eventPlatformList}
                   isPlatform
                 />

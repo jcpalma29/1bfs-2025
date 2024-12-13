@@ -1,0 +1,369 @@
+import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
+import Marquee from 'react-fast-marquee'
+import {useCallback, useState} from 'react'
+import {KTSVG} from '../icon/KSTVG'
+import Image from 'next/image'
+import Link from 'next/link'
+import SelectTicketModal from '../modals/SelectTicketModal'
+import {ProductCategory} from '@/data/types/ProductCategory'
+
+const STANDARD_DESC = [
+  {
+    desc: 'Track Specific sessions',
+  },
+  {
+    desc: 'Track Specific Workshops',
+  },
+  {
+    desc: 'Networking Opportunities',
+  },
+  {
+    desc: '10% discount on off-summit events',
+  },
+  {
+    desc: '10% discount on closing ceremony',
+  },
+]
+
+const VIP_DESC = [
+  {
+    desc: 'Track Specific sessions',
+  },
+  {
+    desc: 'Track Specific Workshops',
+  },
+  {
+    desc: 'Networking Opportunities',
+  },
+  {
+    desc: '10% discount on off-summit events',
+  },
+  {
+    desc: '10% discount on closing ceremony',
+  },
+]
+
+interface TicketSectionProps {
+  productCategory?: ProductCategory[]
+}
+const TicketSection = ({productCategory}: TicketSectionProps) => {
+  const [loading, setIsLoading] = useState<boolean>(false)
+  const [show, setShow] = useState<boolean>(false)
+
+  const handleOpen = useCallback(() => {
+    setShow(true)
+  }, [])
+  const handleClose = useCallback(() => {
+    setShow(false)
+  }, [])
+
+  return (
+    <Container
+      fluid
+      className='px-0 bg-awards-color'
+      style={{
+        background: '#17292D',
+      }}
+    >
+      <Row>
+        <Col style={{zIndex: '9', marginTop: '-20px'}}>
+          <div className='bg-slider-ticket text-black'>
+            <Marquee autoFill={true} speed={70}>
+              <h6 className='py-3 m-0'>
+                <span className='px-3'>&#10023;</span>
+                <span className={`${monumentExtendedRegular.className} ls-3`}>
+                  BOOK TICKETS NOW
+                </span>
+                <span className='px-3'>&#10023;</span>
+                <span className={`${monumentExtendedRegular.className} ls-3`}>
+                  LIMITED TICKETS!
+                </span>
+              </h6>
+            </Marquee>
+          </div>
+
+          <Container fluid='xl' className='px-4 py-5 mt-0 mt-sm-5'>
+            <Row>
+              <Col sm={12} className='text-center'>
+                <h1
+                  className={`${monumentExtendedRegular.className} mb-4 follower-tickets-heading `}
+                >
+                  TICKETS ARE SELLING FAST,
+                </h1>
+                <h1 className={`${monumentExtendedRegular.className} text-white mb-5`}>
+                  SECURE YOURS NOW!
+                </h1>
+              </Col>
+            </Row>
+            <Row className='d-flex justify-content-center'>
+              <Col xl={3} sm={6} xs={12} md={6} lg={4} className='pt-5'>
+                <Container
+                  className=' br-15px p-4'
+                  style={{
+                    background: '#F9F8F8',
+                  }}
+                >
+                  <Row>
+                    <Col>
+                      <KTSVG path='/static/images/icons/socialMedia/standard-ticket.svg' />
+                      <h2 className={`${monumentExtendedRegular.className} mt-3`}>STANDARD</h2>
+                      <span className={`${robotoCondensed.className} fs-30px`}>
+                        Track Specific Access
+                      </span>
+                      <div className='d-flex flex-row align-items-baseline mt-3'>
+                        <span className={`${robotoCondensedBold.className} me-2 mb-0`}>AED</span>
+                        <h1 className='mb-0 me-2'>250</h1>
+                        <span className={`${robotoCondensed.className}`}>per track</span>
+                      </div>
+                    </Col>
+                  </Row>
+                  <Row className=''>
+                    <div
+                      style={{
+                        borderTop: '1px solid',
+                        borderColor: '#E6E6E6',
+                      }}
+                      className={`${robotoCondensed.className} mt-3 `}
+                    >
+                      {STANDARD_DESC.map((item, index) => {
+                        return (
+                          <span
+                            style={{
+                              display: 'block',
+                              fontSize: '15px',
+                              color: 'black',
+                              paddingTop: '8px',
+                            }}
+                            key={`desc-${index}`}
+                          >
+                            <Image
+                              src='/static/images/icons/check-mark-circle.svg'
+                              alt=''
+                              width={15}
+                              height={15}
+                              className='me-2'
+                            />
+                            {item.desc}
+                          </span>
+                        )
+                      })}
+                    </div>
+                  </Row>
+                  <Row>
+                    <Col className=' mt-5'>
+                      <Button
+                        type='button'
+                        onClick={() => handleOpen()}
+                        className={`px-4 my-auto h-50px w-100 border-0`}
+                        style={{
+                          background:
+                            'radial-gradient(84.2% 3893.54% at 12.9% 46.72%, #606060 0%, #25272F 100%)',
+                        }}
+                        disabled={loading}
+                      >
+                        <span className={`${monumentExtendedRegular.className} text-white`}>
+                          Select Track
+                        </span>
+                      </Button>
+                    </Col>
+                  </Row>
+                </Container>
+              </Col>
+              {/* all track access */}
+              <Col xl={3} sm={6} xs={12} md={6} lg={4} className='mt-sm-0 mt-5'>
+                <div className='h-100 p-2 bg-white br-15px d-flex flex-column'>
+                  <Container
+                    style={{
+                      minHeight: '3rem',
+                      color: '#243EA2',
+                    }}
+                    className='text-center align-content-center fs-20px'
+                  >
+                    <span className='me-1'>&#10023;</span>
+                    <span className={`${monumentExtendedRegular.className}`}>MOST POPULAR</span>
+                    <span className='ms-1'>&#10023;</span>
+                  </Container>
+                  <Container
+                    className=' flex-grow-1 br-15px p-3 d-flex flex-column'
+                    style={{
+                      // background: '#6A8AFF',
+                      background:
+                        'linear-gradient(180deg, rgba(106, 138, 255, 0.5) 0%, rgba(106, 138, 255, 0.08) 100%)',
+                    }}
+                  >
+                    <Row>
+                      <Col>
+                        <KTSVG path='/static/images/icons/socialMedia/most-popular-ticket.svg' />
+                        <h2 className={`${robotoCondensed.className} mt-3`}>All track Access</h2>
+                        <span className={`${robotoCondensed.className} fs-30px`}>{` `}</span>
+                        <div className='d-flex flex-row align-items-baseline mt-3'>
+                          <span className={`${robotoCondensedBold.className} me-2 mb-0`}>AED</span>
+                          <h1 className='mb-0 me-2'>750</h1>
+                          <h6
+                            className={`${robotoCondensed.className} text-center mb-0 text-danger`}
+                          >
+                            <del>AED 1500</del>
+                          </h6>
+                        </div>
+                      </Col>
+                    </Row>
+                    <Row className=''>
+                      <div
+                        style={{
+                          borderTop: '1px solid',
+                          borderColor: '#E6E6E6',
+                        }}
+                        className={`${robotoCondensed.className} mt-3 `}
+                      >
+                        {STANDARD_DESC.map((item, index) => {
+                          return (
+                            <span
+                              style={{
+                                display: 'block',
+                                fontSize: '15px',
+                                color: 'black',
+                                paddingTop: '8px',
+                              }}
+                              key={`desc-${index}`}
+                            >
+                              <Image
+                                src='/static/images/icons/check-mark-circle.svg'
+                                alt=''
+                                width={15}
+                                height={15}
+                                className='me-2'
+                              />
+                              {item.desc}
+                            </span>
+                          )
+                        })}
+                      </div>
+                    </Row>
+                    <Row className='mt-auto'>
+                      <Col className=' mt-5'>
+                        <Link href={'/tickets'}>
+                          <Button
+                            type='button'
+                            onClick={() => setIsLoading(true)}
+                            className={`px-4 my-auto h-50px w-100 border-0`}
+                            style={{
+                              background: 'linear-gradient(90deg, #2B449D 0%, #0B1D5D 100%)',
+                            }}
+                            disabled={loading}
+                          >
+                            {loading && (
+                              <Spinner
+                                className='me-2'
+                                animation='grow'
+                                size='sm'
+                                variant='secondary'
+                              />
+                            )}
+                            <span className={`${monumentExtendedRegular.className} text-white`}>
+                              BOOK NOW
+                            </span>
+                          </Button>
+                        </Link>
+                      </Col>
+                    </Row>
+                  </Container>
+                </div>
+              </Col>
+              {/* vip */}
+              <Col xl={3} sm={6} xs={12} md={6} lg={4} className='pt-5'>
+                <Container
+                  className=' br-15px p-4'
+                  style={{
+                    background: '#F6A94C',
+                  }}
+                >
+                  <Row>
+                    <Col>
+                      <KTSVG path='/static/images/icons/socialMedia/vip-ticket.svg' />
+                      <h2 className={`${monumentExtendedRegular.className} mt-3`}>VIP</h2>
+                      <span className={`${robotoCondensed.className} fs-30px`}>
+                        All Track Access
+                      </span>
+                      <div className='d-flex flex-row align-items-baseline mt-3'>
+                        <span className={`${robotoCondensedBold.className} me-2 mb-0`}>AED</span>
+                        <h1 className='mb-0 me-2'>10,000</h1>
+                      </div>
+                    </Col>
+                  </Row>
+                  <Row className=''>
+                    <div
+                      style={{
+                        borderTop: '1px solid',
+                        borderColor: '#DCB28E',
+                      }}
+                      className={`${robotoCondensed.className} mt-3 `}
+                    >
+                      {VIP_DESC.map((item, index) => {
+                        return (
+                          <span
+                            style={{
+                              display: 'block',
+                              fontSize: '15px',
+                              color: 'black',
+                              paddingTop: '8px',
+                            }}
+                            key={`desc-${index}`}
+                          >
+                            <Image
+                              src='/static/images/icons/check-mark-circle.svg'
+                              alt=''
+                              width={15}
+                              height={15}
+                              className='me-2'
+                            />
+                            {item.desc}
+                          </span>
+                        )
+                      })}
+                    </div>
+                  </Row>
+                  <Row>
+                    <Col className=' mt-5'>
+                      <Link href={'/tickets'}>
+                        <Button
+                          type='button'
+                          onClick={() => setIsLoading(true)}
+                          className={`px-4 my-auto h-50px w-100 border-0`}
+                          style={{
+                            background: 'linear-gradient(91.39deg, #C4832B 2.77%, #8F530E 99.73%)',
+                          }}
+                          disabled={loading}
+                        >
+                          {loading && (
+                            <Spinner
+                              className='me-2'
+                              animation='grow'
+                              size='sm'
+                              variant='secondary'
+                            />
+                          )}
+                          <span className={`${monumentExtendedRegular.className} text-white`}>
+                            BOOK NOW
+                          </span>
+                        </Button>
+                      </Link>
+                    </Col>
+                  </Row>
+                </Container>
+              </Col>
+            </Row>
+          </Container>
+        </Col>
+      </Row>
+      <SelectTicketModal
+        isOpen={show}
+        onClose={handleClose}
+        loading={loading}
+        productCategory={productCategory}
+      />
+    </Container>
+  )
+}
+
+export default TicketSection
