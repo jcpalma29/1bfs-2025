@@ -105,7 +105,7 @@ const AgendaList = ({
                 <NavPills
                   items={data ?? []}
                   renderTabContent={(item: AgendaModel[], index) => (
-                    <AgendaNavPane agenda={item} idx={index} />
+                    <AgendaNavPane agenda={item} idx={index} isPlatform={isPlatform} />
                   )}
                   isLoading={isLoading}
                   search={search}
