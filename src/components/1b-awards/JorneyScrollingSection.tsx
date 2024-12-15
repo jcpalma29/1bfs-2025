@@ -17,7 +17,7 @@ export const CARDS_DATA: any[] = [
   },
   {
     title: '2. Shortlisting by Committee',
-    sub: 'Between 1 Dec - 15 Dec 2024',
+    sub: 'Between 1 Dec - 19 Dec 2024',
     body: `Our team will select the top 10 projects that stand out For their Vision and
                     positive impact`,
     hashTag: '#Be Recognize by Experts',
@@ -27,7 +27,7 @@ export const CARDS_DATA: any[] = [
   },
   {
     title: '3. Public Voting for Finalist',
-    sub: 'Between 16 Dec - 31 Dec 2024',
+    sub: 'Between 20 Dec - 31 Dec 2024',
     body: ` Finalist stories will be showcased for public voting
                     helping to bring your project into the spotlight.`,
     hashTag: '#Engage & Build Your Audience',

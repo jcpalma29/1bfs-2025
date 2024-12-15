@@ -177,7 +177,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                               className={`text-center badge-status p-1 fs-14px`}
                               variant={'danger'}
                             >
-                              60% SOLD
+                              80% SOLD
                             </Badge>
                           )}
                         </div>
