@@ -16,10 +16,10 @@ import Image from 'next/image'
 interface AgendaNavPaneProps {
   agenda?: AgendaModel[]
   idx?: number
+  isPlatform?: boolean
 }
 
-const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
-  console.log('agenda', agenda)
+const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
   const [loaded, setLoaded] = useState(false)
 
   const topics = useMemo(() => {
@@ -97,27 +97,29 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
             <Row key={index} className={`topic-item py-4 my-3 ${montserrat.className}`}>
               <Col>
                 <Row>
-                  <Col md={12} className='d-flex align-items-center justify-content-start'>
-                    <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
-                      <span
-                        className={`agenda-time-period ${monumentExtendedRegular.className} ${
-                          loaded ? 'slide-in-left' : ''
-                        }`}
-                      >
-                        {moment(topic.startedAt).format('h:mm A')}
-                      </span>
-                    </h5>
-                    <h5 className='px-2'>-</h5>
-                    <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
-                      <span
-                        className={`agenda-time-period ${monumentExtendedRegular.className} ${
-                          loaded ? 'slide-in-left' : ''
-                        }`}
-                      >
-                        {moment(topic.endedAt).format('h:mm A')}
-                      </span>
-                    </h5>
-                  </Col>
+                  {!isPlatform ? (
+                    <Col md={12} className='d-flex align-items-center justify-content-start'>
+                      <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
+                        <span
+                          className={`agenda-time-period ${monumentExtendedRegular.className} ${
+                            loaded ? 'slide-in-left' : ''
+                          }`}
+                        >
+                          {moment(topic.startedAt).format('h:mm A')}
+                        </span>
+                      </h5>
+                      <h5 className='px-2'>-</h5>
+                      <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
+                        <span
+                          className={`agenda-time-period ${monumentExtendedRegular.className} ${
+                            loaded ? 'slide-in-left' : ''
+                          }`}
+                        >
+                          {moment(topic.endedAt).format('h:mm A')}
+                        </span>
+                      </h5>
+                    </Col>
+                  ) : null}
                 </Row>
 
                 <Row>
