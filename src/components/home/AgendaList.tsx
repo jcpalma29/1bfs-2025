@@ -95,7 +95,8 @@ const AgendaList = ({
             <Row className='mb-4'>
               <Col>
                 <h4 className={` ${robotoCondensed.className}`}>
-                  {`Exciting sessions are on the horizon - stay tuned as we reveal more inspiring experiences!`}
+                  {/* {`Exciting sessions are on the horizon - stay tuned as we reveal more inspiring experiences!`} */}
+                  {`Featuring your favorite platforms, live at the 1B Summit. Each platform will host its own dedicated space, bringing you a unique agenda filled with engaging sessions, interactive activities, and exclusive insights. Discover the latest trends and witness the innovation driving the future of the digital world-all under one roof. Exciting sessions are on the horizon - stay tuned as we reveal more inspiring experiences!`}
                 </h4>
               </Col>
             </Row>

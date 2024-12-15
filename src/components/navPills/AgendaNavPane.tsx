@@ -1,11 +1,11 @@
 import React, {useMemo, useEffect, useState} from 'react'
 import {Col, Row} from 'react-bootstrap'
-// import moment from 'moment'
+import moment from 'moment'
 import {AgendaModel} from '@/data/types/Agenda'
 import {Topic} from '@/data/types/Topic'
 import {
   montserrat,
-  // monumentExtendedRegular,
+  monumentExtendedRegular,
   robotoCondensed,
   robotoCondensedBold,
 } from '@/utils/Fonts'
@@ -19,6 +19,7 @@ interface AgendaNavPaneProps {
 }
 
 const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
+  console.log('agenda', agenda)
   const [loaded, setLoaded] = useState(false)
 
   const topics = useMemo(() => {
@@ -95,19 +96,29 @@ const AgendaNavPane = ({agenda}: AgendaNavPaneProps) => {
           return (
             <Row key={index} className={`topic-item py-4 my-3 ${montserrat.className}`}>
               <Col>
-                {/* <Row>
-                <Col md={12} className='d-flex align-items-center justify-content-start'>
-                  <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
-                    <span
-                      className={`agenda-time-period ${monumentExtendedRegular.className} ${
-                        loaded ? 'slide-in-left' : ''
-                      }`}
-                    >
-                      {moment(topic.startedAt).format('h:mm A')}
-                    </span>
-                  </h5>
-                </Col>
-              </Row> */}
+                <Row>
+                  <Col md={12} className='d-flex align-items-center justify-content-start'>
+                    <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
+                      <span
+                        className={`agenda-time-period ${monumentExtendedRegular.className} ${
+                          loaded ? 'slide-in-left' : ''
+                        }`}
+                      >
+                        {moment(topic.startedAt).format('h:mm A')}
+                      </span>
+                    </h5>
+                    <h5 className='px-2'>-</h5>
+                    <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
+                      <span
+                        className={`agenda-time-period ${monumentExtendedRegular.className} ${
+                          loaded ? 'slide-in-left' : ''
+                        }`}
+                      >
+                        {moment(topic.endedAt).format('h:mm A')}
+                      </span>
+                    </h5>
+                  </Col>
+                </Row>
 
                 <Row>
                   <Col md={12} className='d-flex align-items-center justify-content-start'>
