@@ -120,7 +120,7 @@ const FavouriteSection = () => {
                 ></div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-2.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-2.png?fit=crop&crop=faces&w=800&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/favo-card-2.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -141,7 +141,7 @@ const FavouriteSection = () => {
               <Col sm={7} className='d-flex flex-column'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-3.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-3.png?fit=crop&crop=faces&w=800&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/favo-card-3.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'top center',
@@ -172,7 +172,7 @@ const FavouriteSection = () => {
               <Col sm={6} className='d-flex flex-column '>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-6.png?fit=crop&w=800&h=200)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-6.png?fit=crop&crop=faces&w=650&h=200)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'top center',
                   }}

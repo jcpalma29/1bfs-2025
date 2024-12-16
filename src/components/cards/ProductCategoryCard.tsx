@@ -72,7 +72,6 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
         xlink += `?code=${COUPON_CODE}`
       }
     }
-    console.log('xlink', xlink)
     router.push(`/tickets/${xlink}`)
   }
   const GetVoucherDetails = (product?: ProductModel) => {
@@ -149,11 +148,12 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                   <Col key={idx} className='multiple align-content-center'>
                     <Row
                       className='align-items-center h-100 px-3 cursor-pointer'
-                      onClick={() =>
-                        product.name === 'TECHNOLOGY' || product.name === 'ECONOMY'
-                          ? undefined
-                          : handleMultiProductSelection(product)
-                      }
+                      // onClick={() =>
+                      //   product.name === 'TECHNOLOGY' || product.name === 'ECONOMY'
+                      //     ? undefined
+                      //     : handleMultiProductSelection(product)
+                      // }
+                      onClick={undefined}
                     >
                       <Col className='px-0'>
                         <div style={{justifyContent: 'space-between'}} className='d-xl-flex'>
@@ -162,7 +162,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                           >
                             {product.name}
                           </h1>
-                          {(product.name === 'TECHNOLOGY' || product.name === 'ECONOMY') && (
+                          {/* {(product.name === 'TECHNOLOGY' || product.name === 'ECONOMY') && (
                             <Badge
                               uppercase
                               className={`text-center badge-status p-1 fs-14px`}
@@ -179,7 +179,14 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                             >
                               80% SOLD
                             </Badge>
-                          )}
+                          )} */}
+                          <Badge
+                            uppercase
+                            className={`text-center badge-status p-1 fs-14px`}
+                            variant={'gray'}
+                          >
+                            SOLD OUT
+                          </Badge>
                         </div>
                       </Col>
                       <Col xs={4} className='px-0 me-1'>
@@ -202,14 +209,15 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                             // className='custom-checkbox-as-radio align-self-center'
                             className='form-check-input align-self-center'
                             id={`product-${product.code}`}
-                            checked={trackSelected.includes(product)}
+                            // checked={trackSelected.includes(product)}
                             onChange={() => handleMultiProductSelection(product)}
-                            disabled={
-                              (trackSelected.length === maxTracked &&
-                                !trackSelected.includes(product)) ||
-                              product.name === 'TECHNOLOGY' ||
-                              product.name === 'ECONOMY'
-                            }
+                            // disabled={
+                            //   (trackSelected.length === maxTracked &&
+                            //     !trackSelected.includes(product)) ||
+                            //   product.name === 'TECHNOLOGY' ||
+                            //   product.name === 'ECONOMY'
+                            // }
+                            disabled={true}
                           />
                         </div>
                       </Col>
@@ -221,7 +229,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
         </Container>
       )
     },
-    [handleMultiProductSelection, maxTracked, trackSelected]
+    [handleMultiProductSelection]
   )
 
   const renderItems = useCallback(
@@ -268,9 +276,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
           <div style={{overflow: 'hidden'}} className='category-header-container m-2 '>
             {productCategory?.name === 'TRACK ACCESS' && (
               <div className='ribbon py-2'>
-                <span className={`${robotoCondensedBold.className} inclusive-blink`}>
-                  FAST SELLING
-                </span>
+                <span className={`${robotoCondensedBold.className} inclusive-blink`}>SOLD OUT</span>
               </div>
             )}
             {productCategory?.name === 'PREMIUM' && daysLeft > -1 && (
@@ -331,23 +337,25 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
               </Col>
             )}
             <Col className='text-center py-3 align-content-end'>
-              <Button
-                type='button'
-                onClick={() => bookNow(productCategory)}
-                className={`btn-booking-${backgroundColor?.toLowerCase()} px-4 my-auto h-50px`}
-                disabled={
-                  (productCategory?.products &&
-                    productCategory?.products.length > 1 &&
-                    trackSelected.length === 0) ||
-                  loading ||
-                  tabLoading
-                }
-              >
-                {loading && (
-                  <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
-                )}
-                BOOK YOUR TICKET
-              </Button>
+              {productCategory.name === 'TRACK ACCESS' ? null : (
+                <Button
+                  type='button'
+                  onClick={() => bookNow(productCategory)}
+                  className={`btn-booking-${backgroundColor?.toLowerCase()} px-4 my-auto h-50px`}
+                  disabled={
+                    (productCategory?.products &&
+                      productCategory?.products.length > 1 &&
+                      trackSelected.length === 0) ||
+                    loading ||
+                    tabLoading
+                  }
+                >
+                  {loading && (
+                    <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
+                  )}
+                  BOOK YOUR TICKET
+                </Button>
+              )}
             </Col>
           </Stack>
         </Col>

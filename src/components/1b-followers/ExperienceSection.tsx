@@ -72,7 +72,8 @@ const ExperienceSection = () => {
                   loading='lazy'
                 />
                 <Image
-                  src={`${PUBLIC_FILE_URL}/wit-img1.png?fit=crop&w=250&h=250`}
+                  // src={`${PUBLIC_FILE_URL}/wit-img1.png?fit=crop&w=250&h=250`}
+                  src={`${PUBLIC_FILE_URL}/wit-img1.png?fit=crop&crop=faces&w=250&h=250&auto=format`}
                   // src={'/static/images/1b-followers/wit-img1.png'}
                   height={250}
                   width={250}
@@ -121,8 +122,10 @@ const ExperienceSection = () => {
                   alt={`Inspire`}
                   loading='lazy'
                 />
+                {/* imageUrl: `${PUBLIC_FILE_URL}
+                /card-pitches.png?fit=cover&crop=faces&w=400&h=300&auto=format`, */}
                 <Image
-                  src={`${PUBLIC_FILE_URL}/celeb-img1.png?fit=crop&w=250&h=250`}
+                  src={`${PUBLIC_FILE_URL}/celeb-img1.png?fit=crop&crop=faces&w=250&h=300&auto=format`}
                   // src={'/static/images/1b-followers/celeb-img1.png'}
                   height={250}
                   width={250}
