@@ -35,7 +35,7 @@ export const getServerSideProps = async (context: any) => {
           refCodes: fromTicketPage ? OFF_SUMMIT_REF_CODES : WORKSHOP_REF_CODES,
           day: date,
           excludeFree: fromTicketPage,
-          isFree: !fromTicketPage,
+          // isFree: !fromTicketPage,
         },
       })
       const products: any = []
