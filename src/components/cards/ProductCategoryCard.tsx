@@ -177,7 +177,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                               className={`text-center badge-status p-1 fs-14px`}
                               variant={'danger'}
                             >
-                              60% SOLD
+                              80% SOLD
                             </Badge>
                           )}
                         </div>
@@ -273,7 +273,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                 </span>
               </div>
             )}
-            {productCategory?.name === 'PREMIUM' && (
+            {productCategory?.name === 'PREMIUM' && daysLeft > -1 && (
               <div className='ribbon py-2'>
                 <span className={`${robotoCondensedBold.className} inclusive-blink`}>
                   {daysLeft} DAYS LEFT
