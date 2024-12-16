@@ -1,3 +1,4 @@
+import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
@@ -61,7 +62,8 @@ const VenueSection = () => {
               <Col md={6} sm={12} className='order-2 order-md-2'>
                 <div className='d-flex h-100 justify-content-center'>
                   <Image
-                    src={'/static/images/1b-followers/cover-big.png'}
+                    // src={'/static/images/1b-followers/cover-big.png'}
+                    src={`${PUBLIC_FILE_URL}/cover-big.png`}
                     height={500}
                     width={500}
                     className='img-fluid br-15px'

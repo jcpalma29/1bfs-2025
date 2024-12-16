@@ -32,7 +32,7 @@
     #0183e3 53.5%,
     #76349a 80.92%
   );
-  transform: skewY(-1deg);
+  transform: skewY(-1deg) !important;
 }
 
 .plus-text-follower {
@@ -123,21 +123,21 @@
   width: 250px;
   height: 250px;
   z-index: 3;
-  right: -9%;
+  right: -7%;
   bottom: -42%;
 }
 .experience-img-2 {
   width: 250px;
   height: 250px;
   z-index: 2;
-  right: 1%;
+  right: 5%;
   bottom: -50%;
 }
 .experience-img-3 {
   width: 250px;
   height: 250px;
   z-index: 1;
-  right: 11%;
+  right: 16%;
   bottom: -61%;
 }
 
@@ -205,22 +205,22 @@
   .experience-img-1 {
     width: 200px;
     height: 175px;
-    right: -20%;
-    bottom: -18%;
+    right: -14%;
+    bottom: -15%;
   }
   .experience-img-2 {
     width: 220px;
     height: 220px;
     z-index: 2;
-    right: -4%;
-    bottom: -39%;
+    right: 6%;
+    bottom: -34%;
   }
   .experience-img-3 {
     width: 220px;
     height: 220px;
     z-index: 1;
-    right: 13%;
-    bottom: -45%;
+    right: 31%;
+    bottom: -39%;
   }
   .timer-bg {
     padding-left: 40px !important;

@@ -29,9 +29,9 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     const productCategories = await GetProductsGroupByCategory({
       filters: {
         // refCodes: [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES],
-        refCodes: fromTicketPage ? [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES] : WORKSHOP_REF_CODES,
+        refCodes: fromTicketPage ? OFF_SUMMIT_REF_CODES : WORKSHOP_REF_CODES,
         excludeFree: fromTicketPage,
-        isFree: !fromTicketPage,
+        // isFree: !fromTicketPage,
       },
     })
 

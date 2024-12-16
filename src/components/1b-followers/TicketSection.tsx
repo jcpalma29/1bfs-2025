@@ -7,6 +7,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import SelectTicketModal from '../modals/SelectTicketModal'
 import {ProductCategory} from '@/data/types/ProductCategory'
+import {useRouter} from 'next/router'
+
+import {Validators} from '@/utils/Validators'
+import {ProductModel} from '@/data/types/Product'
 
 const STANDARD_DESC = [
   {
@@ -50,13 +54,53 @@ interface TicketSectionProps {
 const TicketSection = ({productCategory}: TicketSectionProps) => {
   const [loading, setIsLoading] = useState<boolean>(false)
   const [show, setShow] = useState<boolean>(false)
-
-  const handleOpen = useCallback(() => {
-    setShow(true)
-  }, [])
+  const router = useRouter()
+  //   const handleOpen = useCallback(() => {
+  //     setShow(true)
+  //   }, [])
   const handleClose = useCallback(() => {
     setShow(false)
   }, [])
+
+  const bookNow = useCallback(
+    (name: string) => {
+      setIsLoading(true)
+      const findInd =
+        productCategory &&
+        productCategory.length &&
+        productCategory?.findIndex((item) => item.name === name)
+      let xlink = ''
+      if (productCategory?.length && findInd && findInd > -1) {
+        const product = productCategory[findInd].products[0]
+        xlink = product ? `${product.code}-${product.name.replaceAll(' ', '-').toLowerCase()}` : ''
+        if (product) {
+          const {COUPON_CODE} = GetVoucherDetails(product)
+          if (COUPON_CODE) {
+            xlink += `?code=${COUPON_CODE}`
+          }
+        }
+        router.push(`/tickets/${xlink}`)
+      }
+    },
+    [router, productCategory]
+  )
+
+  const GetVoucherDetails = (product?: ProductModel) => {
+    const PRODUCT_REFCODES = product?.refCodes?.split(',') || []
+    let DISCOUNT, COUPON_CODE
+    let PRICE = product?.price || 0
+    for (let i = 0; i < PRODUCT_REFCODES.length; i++) {
+      const value = PRODUCT_REFCODES[i]
+      if (Validators.COUPON_DEFAULT_REGEX.test(value)) {
+        const COUPON = value.split('.')
+        DISCOUNT = parseInt(COUPON[1])
+        COUPON_CODE = COUPON[2]
+        PRICE = PRICE * (1 - DISCOUNT / 100)
+        break
+      }
+    }
+    return {DISCOUNT, COUPON_CODE, PRICE}
+  }
 
   return (
     <Container
@@ -97,7 +141,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
               </Col>
             </Row>
             <Row className='d-flex justify-content-center'>
-              <Col xl={3} sm={6} xs={12} md={6} lg={4} className='pt-5'>
+              {/* <Col xl={3} sm={6} xs={12} md={6} lg={4} className='pt-5'>
                 <Container
                   className=' br-15px p-4'
                   style={{
@@ -169,7 +213,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                     </Col>
                   </Row>
                 </Container>
-              </Col>
+              </Col> */}
               {/* all track access */}
               <Col xl={3} sm={6} xs={12} md={6} lg={4} className='mt-sm-0 mt-5'>
                 <div className='h-100 p-2 bg-white br-15px d-flex flex-column'>
@@ -242,29 +286,27 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                     </Row>
                     <Row className='mt-auto'>
                       <Col className=' mt-5'>
-                        <Link href={'/tickets'}>
-                          <Button
-                            type='button'
-                            onClick={() => setIsLoading(true)}
-                            className={`px-4 my-auto h-50px w-100 border-0`}
-                            style={{
-                              background: 'linear-gradient(90deg, #2B449D 0%, #0B1D5D 100%)',
-                            }}
-                            disabled={loading}
-                          >
-                            {loading && (
-                              <Spinner
-                                className='me-2'
-                                animation='grow'
-                                size='sm'
-                                variant='secondary'
-                              />
-                            )}
-                            <span className={`${monumentExtendedRegular.className} text-white`}>
-                              BOOK NOW
-                            </span>
-                          </Button>
-                        </Link>
+                        <Button
+                          type='button'
+                          onClick={() => bookNow('PREMIUM')}
+                          className={`px-4 my-auto h-50px w-100 border-0`}
+                          style={{
+                            background: 'linear-gradient(90deg, #2B449D 0%, #0B1D5D 100%)',
+                          }}
+                          disabled={loading}
+                        >
+                          {loading && (
+                            <Spinner
+                              className='me-2'
+                              animation='grow'
+                              size='sm'
+                              variant='secondary'
+                            />
+                          )}
+                          <span className={`${monumentExtendedRegular.className} text-white`}>
+                            BOOK NOW
+                          </span>
+                        </Button>
                       </Col>
                     </Row>
                   </Container>
@@ -328,7 +370,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                       <Link href={'/tickets'}>
                         <Button
                           type='button'
-                          onClick={() => setIsLoading(true)}
+                          onClick={() => bookNow('VIP')}
                           className={`px-4 my-auto h-50px w-100 border-0`}
                           style={{
                             background: 'linear-gradient(91.39deg, #C4832B 2.77%, #8F530E 99.73%)',
