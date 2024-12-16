@@ -63,7 +63,7 @@ const ExperienceSection = () => {
                   loading='lazy'
                 />
                 <Image
-                  src={`${PUBLIC_FILE_URL}/witness-img2.png?fit=crop&w=250&h=250`}
+                  src={`${PUBLIC_FILE_URL}/witness-img2.png?fit=crop&crop=faces&w=300&h=250`}
                   // src={'/static/images/1b-followers/witness-img2.png'}
                   height={250}
                   width={250}

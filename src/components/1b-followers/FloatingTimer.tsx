@@ -76,7 +76,7 @@ const FloatingTimer = () => {
         <div className='d-flex gap-2'>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
             <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
-            <span className='fs-15px'>DAYS B</span>
+            <span className='fs-15px'>DAYS</span>
           </div>
           <div className=' fs-20px'>:</div>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>

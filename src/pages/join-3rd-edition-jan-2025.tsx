@@ -122,7 +122,7 @@ export default function FollowersSummitPage({
                     </span>
                   </div>
                 </div>
-                <div className='d-flex text-white d-sm-none justify-content-center flex-column fs-15px'>
+                <div className='d-flex text-white d-sm-none flex-column fs-20px mt-4'>
                   <div className=''>
                     <KTSVG path='/static/icons/calendar.svg' />
 

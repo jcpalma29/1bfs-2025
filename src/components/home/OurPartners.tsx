@@ -66,6 +66,23 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
   },
 ]
 
+export const OFFICIAL_SUPPORTERS: PartnerStatic[] = [
+  {
+    name: 'Dubai Police',
+    photo: {
+      slug: 'https://cdn-1bfs.imgix.net/dubai-police.png',
+    },
+    link: '',
+  },
+  {
+    name: 'Dubai Civil Defense',
+    photo: {
+      slug: 'https://cdn-1bfs.imgix.net/dcd-logo.png',
+    },
+    link: '',
+  },
+]
+
 const OurPartners = ({partners}: SectionProps) => {
   // gsap.registerPlugin(ScrollTrigger);
   // const [partnerContainerRef, setPartnerContainerRef] =
@@ -73,6 +90,28 @@ const OurPartners = ({partners}: SectionProps) => {
 
   const renderStrategicPartners = useMemo(() => {
     return STRATEGIC_PARTNERS.map((data, index) => (
+      <Col
+        key={data.name}
+        className='align-content-center align-self-center text-center'
+        sm={3}
+        xs={3}
+      >
+        <Link href={'/'}>
+          <Image
+            alt={data.name}
+            src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
+            className={`img-fluid ${clsx(`${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`)}`}
+            width={150}
+            height={150}
+            loading='lazy'
+          />
+        </Link>
+      </Col>
+    ))
+  }, [])
+
+  const renderSupporters = useMemo(() => {
+    return OFFICIAL_SUPPORTERS.map((data, index) => (
       <Col
         key={data.name}
         className='align-content-center align-self-center text-center'
@@ -301,6 +340,20 @@ const OurPartners = ({partners}: SectionProps) => {
               </Col>
             </Row>
             <Row className='d-flex justify-content-center'>{renderPartners}</Row>
+          </Container>
+        </Col>
+      </Row>
+      <Row>
+        <Col>
+          <Container fluid='xl' className='p-4 mb-5'>
+            <Row>
+              <Col className='text-center'>
+                <h1 className={`${monumentExtendedRegular.className} mb-4 partner-header`}>
+                  OFFICIAL SUPPORTERS
+                </h1>
+              </Col>
+            </Row>
+            <Row className='d-flex justify-content-center'>{renderSupporters}</Row>
           </Container>
         </Col>
       </Row>
