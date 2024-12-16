@@ -82,7 +82,7 @@ export default function FollowersSummitPage({
   const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
   const [duratn, setDuratn] = useState<any>()
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
+    return `${PUBLIC_FILE_URL}/bg-new-landing.png?fit=cover&w=360&h=130&auto=format`
   }, [])
 
   const daysLeft = useMemo(() => {
@@ -118,8 +118,8 @@ export default function FollowersSummitPage({
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='60vh' src={'bg-1m-dollar.jpg'}>
-          <Container fluid='xl' className='mb-5'>
+        <ContainerWrapper height='60vh' src={'bg-new-landing.png'}>
+          <Container fluid='xl' className='mb-5 position-relative'>
             <Row>
               <Col sm={12} xs={12} className='text-center'>
                 <h1
@@ -165,11 +165,23 @@ export default function FollowersSummitPage({
                 </div>
               </Col>
             </Row>
-            <Row className='d-flex align-items-center'>
+            <Row
+              style={{
+                zIndex: '999',
+                top: '57%',
+                left: '50%',
+                transform: 'translate(-50%, 0)',
+              }}
+              className='align-items-center position-fixed d-none d-sm-flex'
+            >
               <Col sm={12} xs={12} className='d-none d-md-flex justify-content-center'>
                 <div
                   className='text-white d-flex align-items-center justify-content-center gap-5 p-2'
-                  style={{background: '#323438', borderRadius: '15px', marginTop: '100px'}}
+                  style={{
+                    background: '#222222CC',
+                    borderRadius: '15px',
+                    // marginTop: '100px'
+                  }}
                 >
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
@@ -225,7 +237,7 @@ export default function FollowersSummitPage({
               <Col sm={12} xs={12} className='d-md-none d-sm-flex justify-content-center timer-bg'>
                 <div
                   className='text-white d-flex align-items-center justify-content-center gap-3 p-sm-2 p-1 fs-12px mt-5 fs-10px '
-                  style={{background: '#323438', borderRadius: '15px'}}
+                  style={{background: '#222222CC', borderRadius: '15px'}}
                 >
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center `}
