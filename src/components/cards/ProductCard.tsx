@@ -99,7 +99,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
             <Col className='d-flex flex-grow-1 mt-3 mb-4 mb-md-4 mb-xl-4 mb-lg-4 py-3 position-relative ps-2 pe-0'>
               <Row>
                 <Col
-                  className={`h-25px px-2 w-150px py-0 align-items-center justify-content-end d-flex bg-${backgroundColor?.toLowerCase()}`}
+                  className={` px-2 w-150px py-0 align-items-center justify-content-end d-flex bg-${backgroundColor?.toLowerCase()}`}
                 >
                   <div className='d-flex flex-row align-items-center '>
                     {product.price && product.price > 0 ? (
@@ -108,7 +108,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                         <h6 className='mb-0 fs-16px text-white'>{product?.price}</h6>
                       </>
                     ) : (
-                      <h6 className='mb-0 fs-16px text-white'>INCLUSIVE</h6>
+                      <h6 className='mb-0 fs-12px text-white'>INCLUDED WITH SUMMIT TICKET</h6>
                     )}
                   </div>
                 </Col>
