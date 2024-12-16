@@ -137,7 +137,7 @@ export const ProductDetailsModal = ({
                       }}
                       className={`mb-0 ms-3 fs-16px align-content-center inclusive-blink ${robotoCondensedBold.className}`}
                     >
-                      INCLUSIVE
+                      INCLUDED WITH SUMMIT TICKET
                     </h5>
                   )}
                 </Col>
