@@ -45,7 +45,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/un-learn.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/un-learn.png?fit=crop&crop=faces&w=800&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/un-learn.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -60,7 +60,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/real-world.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/real-world.png?fit=crop&crop=faces&w=800&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/real-world.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -95,7 +95,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/funding-grwth.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/funding-grwth.png?fit=crop&crop=faces&w=800&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/funding-grwth.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -130,7 +130,8 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/hands-on.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/hands-on.png?fit=crop&crop=faces&w=800&h=200)`,
+                    // src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=240&h=260&auto=format`}
                     // backgroundImage: `url(static/images/1b-followers/hands-on.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -147,7 +148,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/card-inspire.png?fit=crop&w=500&h=250)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/card-inspire.png?fit=crop&crop=faces&w=500&h=250)`,
                     // backgroundImage: `url(static/images/1b-followers/community-conn.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',

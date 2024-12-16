@@ -1,13 +1,11 @@
 import {Layout} from '@/components/Layout'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
-import {Button, Col, Container, Row} from 'react-bootstrap'
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import Link from 'next/link'
+import {Col, Container, Row} from 'react-bootstrap'
+import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {useEffect, useMemo, useState} from 'react'
+import {useMemo} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import moment from 'moment'
 import {KTSVG} from '@/components/icon/KSTVG'
 import AboutSection from '@/components/1b-followers/AboutSection'
 import ExploreSection from '@/components/1b-followers/ExploreSection'
@@ -27,6 +25,7 @@ import MemoriesSection from '@/components/1b-followers/MemoriesSection'
 import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'
 import {ProductCategory} from '@/data/types/ProductCategory'
+import FloatingTimer from '@/components/1b-followers/FloatingTimer'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -53,8 +52,8 @@ export const getServerSideProps = async () => {
     const productCategory = await GetProductsGroupByCategory({
       filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
     })
-    const findInd =
-      productCategory.length && productCategory?.findIndex((item) => item.name === 'TRACK ACCESS')
+    // const findInd =
+    //   productCategory.length && productCategory?.findIndex((item) => item.name === 'TRACK ACCESS')
     return {
       props: {
         appData,
@@ -64,7 +63,7 @@ export const getServerSideProps = async () => {
           productCategories.length && productCategories[0].products.length
             ? productCategories[0].products
             : [],
-        productCategory: findInd > -1 ? [productCategory[findInd]] : [],
+        productCategory: productCategory,
       },
     }
   } catch (er) {
@@ -79,33 +78,8 @@ export default function FollowersSummitPage({
   workshops,
   productCategory,
 }: PageProps) {
-  const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
-  const [duratn, setDuratn] = useState<any>()
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
-  }, [])
-
-  const daysLeft = useMemo(() => {
-    const currentDate = moment(new Date()).format('YYYY-MM-DD')
-    const lastPriceDate = moment('2025-1-15 00:00:00')
-    return lastPriceDate.diff(currentDate, 'days')
-  }, [])
-
-  useEffect(() => {
-    const currentDate = moment().unix()
-    const lastPriceDate = moment('2025-01-15 00:00:00').unix()
-    const diffTime = lastPriceDate - currentDate
-    let duration: any = moment.duration(diffTime * 1000, 'milliseconds')
-    const interval = 1000
-
-    setInterval(() => {
-      duration = moment.duration(duration - interval, 'milliseconds')
-      setDuratn({
-        hours: duration.hours(),
-        mins: duration.minutes(),
-        seconds: duration.seconds(),
-      })
-    }, interval)
+    return `${PUBLIC_FILE_URL}/bg-new-landing.png?fit=cover&w=360&h=130&auto=format`
   }, [])
 
   return (
@@ -118,8 +92,8 @@ export default function FollowersSummitPage({
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='60vh' src={'bg-1m-dollar.jpg'}>
-          <Container fluid='xl' className='mb-5'>
+        <ContainerWrapper height='60vh' src={'bg-new-landing.png'}>
+          <Container fluid='xl' className='mb-5 '>
             <Row>
               <Col sm={12} xs={12} className='text-center'>
                 <h1
@@ -148,7 +122,7 @@ export default function FollowersSummitPage({
                     </span>
                   </div>
                 </div>
-                <div className='d-flex text-white d-sm-none justify-content-center flex-column fs-15px'>
+                <div className='d-flex text-white d-sm-none flex-column fs-20px mt-4'>
                   <div className=''>
                     <KTSVG path='/static/icons/calendar.svg' />
 
@@ -165,132 +139,6 @@ export default function FollowersSummitPage({
                 </div>
               </Col>
             </Row>
-            <Row className='d-flex align-items-center'>
-              <Col sm={12} xs={12} className='d-none d-md-flex justify-content-center'>
-                <div
-                  className='text-white d-flex align-items-center justify-content-center gap-5 p-2'
-                  style={{background: '#323438', borderRadius: '15px', marginTop: '100px'}}
-                >
-                  <div
-                    className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
-                  >
-                    <span>HURRY UP!</span>
-                    <span>TIME IS</span>
-                    <span>RUNNING</span>
-                  </div>
-
-                  <div className='d-flex gap-2'>
-                    <div
-                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
-                    >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{daysLeft}</h3>
-                      <span className='fs-15px'>DAYS</span>
-                    </div>
-                    <div className=' fs-20px'>:</div>
-                    <div
-                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
-                    >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
-                      <span className='fs-15px'>HOURS</span>
-                    </div>
-                    <div className=' fs-20px'>:</div>
-                    <div
-                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
-                    >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
-                      <span className='fs-15px'>MINUTES</span>
-                    </div>
-                    <div className=' fs-20px'>:</div>
-                    <div
-                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
-                    >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
-                      <span className='fs-15px'>SECONDS</span>
-                    </div>
-                  </div>
-                  <div>
-                    <Link href={'/tickets'} className={monumentExtendedRegular.className}>
-                      <Button
-                        style={{height: '40px', borderColor: '#2977A9'}}
-                        className='join-ticket-button border-1 text-white fs-14px'
-                        size='lg'
-                      >
-                        {BTN_TEXT}
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </Col>
-
-              <Col sm={12} xs={12} className='d-md-none d-sm-flex justify-content-center timer-bg'>
-                <div
-                  className='text-white d-flex align-items-center justify-content-center gap-3 p-sm-2 p-1 fs-12px mt-5 fs-10px '
-                  style={{background: '#323438', borderRadius: '15px'}}
-                >
-                  <div
-                    className={`${robotoCondensed.className} d-flex flex-column align-items-center `}
-                  >
-                    <span>HURRY UP!</span>
-                    <span>TIME IS</span>
-                    <span>RUNNING</span>
-                  </div>
-
-                  <div className='d-flex gap-1'>
-                    <div
-                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
-                    >
-                      {daysLeft && (
-                        <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{daysLeft}</h3>
-                      )}
-                      <span>DAYS</span>
-                    </div>
-                    <div className=' fs-20px'>:</div>
-                    <div
-                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
-                    >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
-                      <span>HOURS</span>
-                    </div>
-                    <div className=' fs-20px'>:</div>
-                    <div
-                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
-                    >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
-                      <span>MINUTES</span>
-                    </div>
-                    <div className=' fs-20px'>:</div>
-                    <div
-                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
-                    >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
-                      <span>SECONDS</span>
-                    </div>
-                  </div>
-                  <div className='d-none d-sm-block'>
-                    <Link href={'/tickets'} className={monumentExtendedRegular.className}>
-                      <Button
-                        style={{height: '40px', borderColor: '#2977A9'}}
-                        className='join-ticket-button border-1 text-white fs-12px'
-                        size='lg'
-                      >
-                        {BTN_TEXT}
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </Col>
-              <Col sm={12} xs={12} className='d-sm-none d-block text-center'>
-                <Link href={'/tickets'} className={monumentExtendedRegular.className}>
-                  <Button
-                    style={{height: '40px', borderColor: '#2977A9'}}
-                    className='join-ticket-button border-1 text-white fs-12px mt-2'
-                    size='lg'
-                  >
-                    {BTN_TEXT}
-                  </Button>
-                </Link>
-              </Col>
-            </Row>
           </Container>
         </ContainerWrapper>
         <AboutSection />
@@ -304,6 +152,7 @@ export default function FollowersSummitPage({
         <OurPartnersSection />
         <MemoriesSection />
         <TicketSection productCategory={productCategory} />
+        <FloatingTimer />
       </Layout>
     </>
   )

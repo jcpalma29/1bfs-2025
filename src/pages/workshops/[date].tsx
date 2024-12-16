@@ -32,9 +32,7 @@ export const getServerSideProps = async (context: any) => {
     if (moment(date).isValid()) {
       productCategoryData = await GetProductsGroupByCategory({
         filters: {
-          refCodes: fromTicketPage
-            ? [WORKSHOP_REF_CODES, OFF_SUMMIT_REF_CODES]
-            : WORKSHOP_REF_CODES,
+          refCodes: fromTicketPage ? OFF_SUMMIT_REF_CODES : WORKSHOP_REF_CODES,
           day: date,
           excludeFree: fromTicketPage,
           isFree: !fromTicketPage,
