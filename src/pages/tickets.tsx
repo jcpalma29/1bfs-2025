@@ -55,7 +55,7 @@ const Tickets = ({appData, productCategories}: PageProps) => {
     return (
       productCategories?.length &&
       productCategories?.map((data, idx) => (
-        <Col key={idx} lg={6} sm={6} xs={12} className='align-content-stretch'>
+        <Col key={idx} lg={3} sm={6} xs={12} className='align-content-stretch'>
           <ProductCategoryCard
             productCategory={data}
             loading={loading}
@@ -119,7 +119,7 @@ const Tickets = ({appData, productCategories}: PageProps) => {
                 ))}
             </Row>
             <Row>
-              <Col lg={8} sm={12} xs={12}>
+              <Col lg={12} sm={12} xs={12}>
                 <Container fluid='xl' className='px-0 pt-5'>
                   <Row className='align-content-stretch gx-3 gy-3'>{renderProductCategory}</Row>
                 </Container>
