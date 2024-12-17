@@ -144,12 +144,12 @@ const OurPartners = ({partners}: SectionProps) => {
           <Link href={data?.link} target='_blank'>
             <Image
               alt={data.name}
-              src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150&auto=format`}
+              src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=600&h=600&auto=format`}
               className={`img-fluid ${clsx(
                 `${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`
               )}`}
-              width={150}
-              height={150}
+              width={600}
+              height={600}
               loading='lazy'
             />
           </Link>

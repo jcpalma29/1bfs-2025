@@ -22,46 +22,46 @@ const OurPartnersSection = () => {
       </Row>
       <Container className='my-5'>
         <Row className='d-flex justify-content-center'>
-          <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+          <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
             <KTSVG path='/static/images/icons/socialMedia/Yango.svg' />
           </Col>
-          <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+          <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
             <KTSVG path='/static/images/icons/socialMedia/Tiktok-Big.svg' />
           </Col>
-          <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+          <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
             <KTSVG path='/static/images/icons/socialMedia/X-big.svg' />
           </Col>
-          <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+          <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
             <KTSVG path='/static/images/icons/socialMedia/Meta.svg' />
           </Col>
-          <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+          <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
             <KTSVG path='/static/images/icons/socialMedia/instagram-line.svg' />
           </Col>
-          <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+          <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
             <KTSVG path='/static/images/icons/socialMedia/snapchat-line.svg' />
           </Col>
         </Row>
       </Container>
       <Row className='d-flex justify-content-center py-5'>
-        <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+        <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
           <KTSVG path='/static/images/icons/socialMedia/redbull-1.svg' />
         </Col>
-        <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+        <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
           <KTSVG path='/static/images/icons/socialMedia/2nd-btm.svg' />
         </Col>
-        <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+        <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
           <KTSVG path='/static/images/icons/socialMedia/alfan.svg' />
         </Col>
-        <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+        <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
           <KTSVG path='/static/images/icons/socialMedia/studio.svg' />
         </Col>
-        <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+        <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
           <KTSVG path='/static/images/icons/socialMedia/roster.svg' />
         </Col>
-        <Col className='align-content-center align-self-center text-center' sm={2} xs={3}>
+        <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
           <KTSVG path='/static/images/icons/socialMedia/abtalks.svg' />
         </Col>
-        <Col className='align-content-center align-self-center text-center mt-5' sm={2} xs={3}>
+        <Col className='align-content-center align-self-center text-center mb-3' sm={2} xs={3}>
           <KTSVG path='/static/images/icons/socialMedia/science.svg' />
         </Col>
       </Row>

@@ -92,7 +92,7 @@ export default function FollowersSummitPage({
                   prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
-      <Layout appData={appData}>
+      <Layout appData={appData} showMenu={false}>
         <ContainerWrapper height='60vh' src={'bg-new-landing.png'} showMenu={false}>
           <Container fluid='xl' className='mb-5 '>
             <Row>

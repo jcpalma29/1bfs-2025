@@ -4,10 +4,13 @@ import {Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
 import dynamic from 'next/dynamic'
 const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
-import {useRef} from 'react'
+import {useRef, useState} from 'react'
+import Image from 'next/image'
 
 const AboutSection = () => {
   const playerRef = useRef(null)
+  const [playing, setPlaying] = useState<boolean>(false)
+
   return (
     <Container
       fluid
@@ -77,20 +80,31 @@ const AboutSection = () => {
                   <ReactPlayer
                     className='react-player-follower'
                     ref={playerRef}
-                    playing={false}
+                    playing={playing}
                     playsinline={true}
                     url={
                       'https://customer-aie0wiu5d9z69zg0.cloudflarestream.com/9625d95baa4e59709bf1bc27e013217d/manifest/video.m3u8'
                     }
-                    muted={true}
+                    muted={false}
                     height={'100%'}
                     width={'100%'}
                     controls={true}
-                    loop={true}
+                    loop={false}
                     pip={false}
-                    onReady={() => {
-                      //   setPlaying(true)
-                      //   setFinishedLoading(true)
+                    light={
+                      <Image
+                        src='https://cdn-1bfs.imgix.net/favo-card-2.png?fit=crop&crop=faces&w=900&h=510'
+                        alt='Thumbnail'
+                        className='img-fluid br-15px'
+                        width={900}
+                        height={510}
+                        style={{
+                          height: '100%',
+                        }}
+                      />
+                    }
+                    onClickPreview={() => {
+                      setPlaying(true)
                     }}
                   />
                 </div>

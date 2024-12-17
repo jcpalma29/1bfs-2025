@@ -15,9 +15,10 @@ import {AuthModel} from '../models/AuthModel'
 
 interface FooterProps {
   appData?: DefaulLayoutDataProps
+  showMenu?: boolean
 }
 
-const Footer = ({appData}: FooterProps) => {
+const Footer = ({appData, showMenu = true}: FooterProps) => {
   const {push} = useAlerts()
   const auth = useAppSelector((state: RootState) => state.auth.auth)
   const [email, setEmail] = useState('')
@@ -79,136 +80,137 @@ const Footer = ({appData}: FooterProps) => {
           <Container>
             <Row>
               <Col>
-                <Row>
-                  <Col
-                    xs={6}
-                    sm={6}
-                    md={4}
-                    lg={4}
-                    xl={4}
-                    className='d-flex flex-column p-0 text-center'
-                  >
-                    <Link
-                      href='/speakers'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Speakers'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                {showMenu && (
+                  <Row>
+                    <Col
+                      xs={6}
+                      sm={6}
+                      md={4}
+                      lg={4}
+                      xl={4}
+                      className='d-flex flex-column p-0 text-center'
                     >
-                      SPEAKERS
-                    </Link>
-                    <Link
-                      href='/exhibitors'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none d-contents`}
-                      aria-label='Exhibitors'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      EXHIBITORS
-                    </Link>
-                    <Link
-                      href='https://pitch.1billionsummit.com/'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
-                      aria-label='1B Pitches'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      1B PITCHES
-                    </Link>
-                    <Link
-                      href='/workshops'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
-                      aria-label='Workshops'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      WORKSHOPS
-                    </Link>
-                    <Link
-                      href='https://volunteers.1billionsummit.com/'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
-                      aria-label='VOLUNTEERS'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      VOLUNTEERS
-                    </Link>
-                    {/* <Link
+                      <Link
+                        href='/speakers'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                        aria-label='Speakers'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        SPEAKERS
+                      </Link>
+                      <Link
+                        href='/exhibitors'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none d-contents`}
+                        aria-label='Exhibitors'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        EXHIBITORS
+                      </Link>
+                      <Link
+                        href='https://pitch.1billionsummit.com/'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
+                        aria-label='1B Pitches'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        1B PITCHES
+                      </Link>
+                      <Link
+                        href='/workshops'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
+                        aria-label='Workshops'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        WORKSHOPS
+                      </Link>
+                      <Link
+                        href='https://volunteers.1billionsummit.com/'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
+                        aria-label='VOLUNTEERS'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        VOLUNTEERS
+                      </Link>
+                      {/* <Link
                       href='/sponsors'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Sponsors'
                     >
                       SPONSORS
                     </Link> */}
-                    {/* mobile: */}
-                    <Link
-                      href='/1b-awards'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
-                      aria-label='1B Awards'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      {/* mobile: */}
+                      <Link
+                        href='/1b-awards'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
+                        aria-label='1B Awards'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        1B AWARD
+                      </Link>
+                      <Link
+                        href='/faq'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                        aria-label='Faqs'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        FAQS
+                      </Link>
+                    </Col>
+                    <Col
+                      xs={6}
+                      sm={6}
+                      md={4}
+                      lg={4}
+                      xl={4}
+                      className='d-flex flex-column p-0 text-center'
                     >
-                      1B AWARD
-                    </Link>
-                    <Link
-                      href='/faq'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
-                      aria-label='Faqs'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      FAQS
-                    </Link>
-                  </Col>
-                  <Col
-                    xs={6}
-                    sm={6}
-                    md={4}
-                    lg={4}
-                    xl={4}
-                    className='d-flex flex-column p-0 text-center'
-                  >
-                    {/* <Link
+                      {/* <Link
                       href='/agenda'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Agenda'
                     >
                       AGENDA
                     </Link> */}
-                    <Link
-                      href='/sponsors'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Sponsors'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      SPONSORS
-                    </Link>
-                    {/* <Link
+                      <Link
+                        href='/sponsors'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                        aria-label='Sponsors'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        SPONSORS
+                      </Link>
+                      {/* <Link
                       href='/workshops'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Workshops'
                     >
                       WORKSHOPS
                     </Link> */}
-                    <Link
-                      href='https://pitch.1billionsummit.com/'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
-                      aria-label='1B Pitches'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      1B PITCHES
-                    </Link>
-                    <Link
-                      href='/exhibitors'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
-                      aria-label='Exhibitors'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      EXHIBITORS
-                    </Link>
-                    <Link
-                      href='/news'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Sponsors'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      NEWS
-                    </Link>
+                      <Link
+                        href='https://pitch.1billionsummit.com/'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
+                        aria-label='1B Pitches'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        1B PITCHES
+                      </Link>
+                      <Link
+                        href='/exhibitors'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-none d-xl-block d-lg-block d-md-block`}
+                        aria-label='Exhibitors'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        EXHIBITORS
+                      </Link>
+                      <Link
+                        href='/news'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                        aria-label='Sponsors'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        NEWS
+                      </Link>
 
-                    {/* <Link
+                      {/* <Link
                       href='/off-summit-events'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
                       aria-label='Off-Summit Events'
@@ -216,71 +218,72 @@ const Footer = ({appData}: FooterProps) => {
                       OFF-SUMMIT EVENTS
                     </Link>
                     */}
-                    {authState ? (
-                      <Link
-                        href='/portal/tickets'
-                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
-                        aria-label='Log In'
-                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                      >
-                        MY TICKETS
-                      </Link>
-                    ) : (
-                      <Link
-                        href='/portal/login'
-                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
-                        aria-label='Log In'
-                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                      >
-                        LOG IN
-                      </Link>
-                    )}
-                  </Col>
-                  <Col
-                    xs={6}
-                    sm={6}
-                    md={4}
-                    lg={4}
-                    xl={4}
-                    className='flex-column p-0 text-center d-none d-lg-flex d-xl-flex d-md-flex'
-                  >
-                    <Link
-                      href='/1b-awards'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
-                      aria-label='1B Awards'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      {authState ? (
+                        <Link
+                          href='/portal/tickets'
+                          className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                          aria-label='Log In'
+                          style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                        >
+                          MY TICKETS
+                        </Link>
+                      ) : (
+                        <Link
+                          href='/portal/login'
+                          className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
+                          aria-label='Log In'
+                          style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                        >
+                          LOG IN
+                        </Link>
+                      )}
+                    </Col>
+                    <Col
+                      xs={6}
+                      sm={6}
+                      md={4}
+                      lg={4}
+                      xl={4}
+                      className='flex-column p-0 text-center d-none d-lg-flex d-xl-flex d-md-flex'
                     >
-                      1B AWARD
-                    </Link>
-                    <Link
-                      href='/faq'
-                      className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
-                      aria-label='Faqs'
-                      style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                    >
-                      FAQS
-                    </Link>
-                    {authState ? (
                       <Link
-                        href='/portal/tickets'
-                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
-                        aria-label='Log In'
+                        href='/1b-awards'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
+                        aria-label='1B Awards'
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
-                        MY TICKETS
+                        1B AWARD
                       </Link>
-                    ) : (
                       <Link
-                        href='/portal/login'
+                        href='/faq'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
-                        aria-label='Log In'
+                        aria-label='Faqs'
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
-                        LOG IN
+                        FAQS
                       </Link>
-                    )}
-                  </Col>
-                </Row>
+                      {authState ? (
+                        <Link
+                          href='/portal/tickets'
+                          className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                          aria-label='Log In'
+                          style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                        >
+                          MY TICKETS
+                        </Link>
+                      ) : (
+                        <Link
+                          href='/portal/login'
+                          className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
+                          aria-label='Log In'
+                          style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                        >
+                          LOG IN
+                        </Link>
+                      )}
+                    </Col>
+                  </Row>
+                )}
                 <Row className='pt-5'>
                   <Col
                     xs={12}
@@ -390,58 +393,59 @@ const Footer = ({appData}: FooterProps) => {
                       )}
                     </Stack>
                   </Col>
+                  {showMenu && (
+                    <Col
+                      xs={12}
+                      sm={12}
+                      md={4}
+                      lg={4}
+                      xl={4}
+                      className='d-flex flex-column text-center p-0'
+                    >
+                      <p className={`text-white fs-4 ${robotoCondensedBold.className} mb-0`}>
+                        STAY UP TO DATE
+                      </p>
+                      <p className={`text-white ${robotoCondensed.className}`}>
+                        SUBSCRIBE TO OUR NEWSLETTER
+                      </p>
 
-                  <Col
-                    xs={12}
-                    sm={12}
-                    md={4}
-                    lg={4}
-                    xl={4}
-                    className='d-flex flex-column text-center p-0'
-                  >
-                    <p className={`text-white fs-4 ${robotoCondensedBold.className} mb-0`}>
-                      STAY UP TO DATE
-                    </p>
-                    <p className={`text-white ${robotoCondensed.className}`}>
-                      SUBSCRIBE TO OUR NEWSLETTER
-                    </p>
-
-                    <Stack direction='vertical' gap={2} className='d-flex align-items-center'>
-                      <TextInput
-                        style={{
-                          borderRadius: 25,
-                          width: 220,
-                          height: 40,
-                        }}
-                        className={`${robotoCondensed.className}`}
-                        inputClassName='py-2 border-0'
-                        value={email}
-                        noMargin
-                        placeholder='Enter your email'
-                        onChange={(e) => setEmail(e.target.value)}
-                        disabled={isLoading}
-                      />
-                      <Button
-                        style={{
-                          borderRadius: 25,
-                          borderColor: 'white',
-                          backgroundColor: 'transparent',
-                          width: 220,
-                        }}
-                        className={`${monumentExtendedRegular.className} text-white`}
-                        onClick={onPressSubscribe}
-                        disabled={validateEmail}
-                        aria-label='Subcribe to 1 Billion Newsletter'
-                      >
-                        {isLoading && (
-                          <span className='pe-1'>
-                            <Spinner animation='border' size='sm' />
-                          </span>
-                        )}
-                        <span className='py-0 my-0'>SUBMIT</span>
-                      </Button>
-                    </Stack>
-                  </Col>
+                      <Stack direction='vertical' gap={2} className='d-flex align-items-center'>
+                        <TextInput
+                          style={{
+                            borderRadius: 25,
+                            width: 220,
+                            height: 40,
+                          }}
+                          className={`${robotoCondensed.className}`}
+                          inputClassName='py-2 border-0'
+                          value={email}
+                          noMargin
+                          placeholder='Enter your email'
+                          onChange={(e) => setEmail(e.target.value)}
+                          disabled={isLoading}
+                        />
+                        <Button
+                          style={{
+                            borderRadius: 25,
+                            borderColor: 'white',
+                            backgroundColor: 'transparent',
+                            width: 220,
+                          }}
+                          className={`${monumentExtendedRegular.className} text-white`}
+                          onClick={onPressSubscribe}
+                          disabled={validateEmail}
+                          aria-label='Subcribe to 1 Billion Newsletter'
+                        >
+                          {isLoading && (
+                            <span className='pe-1'>
+                              <Spinner animation='border' size='sm' />
+                            </span>
+                          )}
+                          <span className='py-0 my-0'>SUBMIT</span>
+                        </Button>
+                      </Stack>
+                    </Col>
+                  )}
                 </Row>
               </Col>
             </Row>

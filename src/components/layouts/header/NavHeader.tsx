@@ -418,13 +418,6 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
     return (
       <Nav className='align-items-center'>
         <div className='avatar-img-container'>{renderAvatar}</div>
-        {currentPathName !== '/tickets' && (
-          <Nav.Link href='/tickets' aria-label='Summit Sale Tickets - Book Now'>
-            <Button className='nav-booking' size='lg'>
-              <span className={`${robotoCondensed.className}`}>BOOK YOUR TICKET</span>
-            </Button>
-          </Nav.Link>
-        )}
         {user && (
           <>
             <Nav.Link
