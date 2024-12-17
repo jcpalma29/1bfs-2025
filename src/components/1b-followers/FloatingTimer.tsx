@@ -1,6 +1,5 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import Link from 'next/link'
-import {useEffect, useState} from 'react'
+import {useCallback, useEffect, useState} from 'react'
 import {Button, Col} from 'react-bootstrap'
 import moment from 'moment'
 
@@ -8,6 +7,15 @@ const FloatingTimer = () => {
   const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
   const [duratn, setDuratn] = useState<any>()
   const [showButton, setShowButton] = useState(false)
+
+  const handleGotoTickets = useCallback(() => {
+    const yOffset = -100
+    const element = document.getElementById('tickets')
+    if (element) {
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+      window.scrollTo({top: y, behavior: 'smooth'})
+    }
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -95,15 +103,14 @@ const FloatingTimer = () => {
           </div>
         </div>
         <div>
-          <Link href={'/tickets'} className={monumentExtendedRegular.className}>
-            <Button
-              style={{height: '50px', borderColor: '#2977A9'}}
-              className='join-ticket-button border-1 text-white fs-14px'
-              size='lg'
-            >
-              {BTN_TEXT}
-            </Button>
-          </Link>
+          <Button
+            style={{height: '50px', borderColor: '#2977A9'}}
+            className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
+            size='lg'
+            onClick={handleGotoTickets}
+          >
+            {BTN_TEXT}
+          </Button>
         </div>
       </div>
     </Col>
@@ -158,15 +165,14 @@ const FloatingTimer = () => {
           </div>
         </div>
         <div>
-          <Link href={'/tickets'} className={monumentExtendedRegular.className}>
-            <Button
-              style={{height: '50px', borderColor: '#2977A9'}}
-              className='join-ticket-button border-1 text-white fs-14px'
-              size='lg'
-            >
-              {BTN_TEXT}
-            </Button>
-          </Link>
+          <Button
+            style={{height: '50px', borderColor: '#2977A9'}}
+            className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
+            size='lg'
+            onClick={handleGotoTickets}
+          >
+            {BTN_TEXT}
+          </Button>
         </div>
       </div>
     </Col>

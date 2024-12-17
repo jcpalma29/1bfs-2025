@@ -109,6 +109,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
       style={{
         background: '#17292D',
       }}
+      id='tickets'
     >
       <Row>
         <Col style={{zIndex: '9', marginTop: '-20px'}}>

@@ -13,7 +13,11 @@ import {PUBLIC_FILE_URL} from '@/config/env'
 import {useAppDispatch, useAppSelector} from '@/setup/redux/Store'
 import Image from 'next/image'
 
-export const NavHeader = () => {
+interface NavHeaderProps {
+  showMenu?: boolean
+}
+
+export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
   const currentPathName = usePathname()
   const router = useRouter()
   const dispatch = useAppDispatch()
@@ -410,6 +414,50 @@ export const NavHeader = () => {
     )
   }, [renderAvatar, user, currentPathName, handleLogout])
 
+  const joinMenu = useMemo(() => {
+    return (
+      <Nav className='align-items-center'>
+        <div className='avatar-img-container'>{renderAvatar}</div>
+        {user && (
+          <>
+            <Nav.Link
+              href='#'
+              className={`${robotoCondensed.className} offcanvas-login-user`}
+              onClick={handleShowCanvas}
+              aria-controls='offcanvas-login-user'
+              aria-label='Summit Account Profile'
+            >
+              {user?.photo ? (
+                <Image
+                  alt={user?.name}
+                  src={`${PUBLIC_FILE_URL}/${user?.photo?.slug}?w=40&h=40&auto=format`}
+                  width={40}
+                  height={40}
+                  className='img-fluid avatar-img wh-40px'
+                  loading='lazy'
+                />
+              ) : (
+                <div
+                  className={`avatar-code wh-40px align-content-center text-center rounded-circle ${robotoCondensedBold.className}`}
+                >
+                  <span>{user?.avatarCode}</span>
+                </div>
+              )}
+            </Nav.Link>
+            <Nav.Link
+              href={'/'}
+              onClick={handleLogout}
+              className={`${robotoCondensed.className} mt-5 pt-5 offcanvas-user-link`}
+              aria-label='Summit Account Logout'
+            >
+              LOGOUT
+            </Nav.Link>
+          </>
+        )}
+      </Nav>
+    )
+  }, [renderAvatar, user, currentPathName, handleLogout])
+
   return (
     <>
       <Offcanvas placement='end' show={loginCanvas} onHide={handleHideCanvas}>
@@ -484,7 +532,7 @@ export const NavHeader = () => {
               </Offcanvas.Title>
             </Offcanvas.Header>
             <Offcanvas.Body className='align-self-end'>
-              {isLargeScreen ? menuItems : canvasMenuItems}
+              {showMenu ? (isLargeScreen ? menuItems : canvasMenuItems) : joinMenu}
             </Offcanvas.Body>
           </Navbar.Offcanvas>
         </Container>

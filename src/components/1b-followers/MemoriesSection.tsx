@@ -65,7 +65,7 @@ const MemoriesSection = () => {
         </Col>
       </Row>
       <Row className='position-relative'>
-        <Col sm={2} className='d-flex flex-column ps-0'>
+        <Col sm={2} className='d-flex flex-column px-0'>
           <div
             style={{
               backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-5.png?fit=crop&w=600&h=300)`,

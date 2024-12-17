@@ -12,6 +12,7 @@ interface ContainerWrapperProps {
   isVideo?: boolean
   src?: string
   thumbnail?: string
+  showMenu?: boolean
 }
 
 export const ContainerWrapper = ({
@@ -20,6 +21,7 @@ export const ContainerWrapper = ({
   isVideo,
   src,
   thumbnail,
+  showMenu,
 }: ContainerWrapperProps) => {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/${src}?auto=format`
@@ -40,7 +42,7 @@ export const ContainerWrapper = ({
             />
           ) : null}
           <GradientBackground>
-            <NavHeader />
+            <NavHeader showMenu={showMenu} />
             <Container fluid={'xl'}>
               <Row className='my-5'>
                 <Col className='my-5'>{children}</Col>

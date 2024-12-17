@@ -93,7 +93,7 @@ const ExperienceSection = () => {
                 sm={12}
                 className='d-flex flex-column position-relative p-4 pb-md-5 experience-card'
               >
-                <span className={`${robotoCondensedBold.className} exp-gradient-pitches fs-20px`}>
+                <span className={`${robotoCondensedBold.className} exp-gradient-award fs-20px`}>
                   1B AWARDS
                 </span>
                 <span className={`${robotoCondensedBold.className} mb-2 text-black fs-20px`}>
