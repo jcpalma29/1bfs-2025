@@ -61,7 +61,7 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
 const FavouriteSection = () => {
   const renderStrategicPartners = useMemo(() => {
     return STRATEGIC_PARTNERS.map((data, index) => (
-      <Col key={`${data.name}-${index}`} className='px-3'>
+      <Col key={`${data.name}-${index}`} className='px-0'>
         <div
           style={{
             backgroundImage: `url(${data?.photo?.slug}?w=150&h=150&auto=format)`,

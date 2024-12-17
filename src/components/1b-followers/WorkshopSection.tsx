@@ -260,7 +260,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
             <Row>
               <Col sm={12} className='text-center'>
                 <h1
-                  className={`${monumentExtendedRegular.className} mb-4 mt-5 follower-speak-heading `}
+                  className={`${monumentExtendedRegular.className} mb-4 mt-5 follower-work-heading `}
                 >
                   WORKSHOPS
                 </h1>

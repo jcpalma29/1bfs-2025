@@ -72,9 +72,10 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
               backgroundPosition: 'center',
               width: '100%',
               position: 'relative',
-              minHeight: '350px',
+              minHeight: '300px',
               maxHeight: '100%',
               backgroundRepeat: 'no-repeat',
+              backgroundSize: 'contain',
             }}
           >
             <div className='d-flex flex-column text-center text-white h-100'>

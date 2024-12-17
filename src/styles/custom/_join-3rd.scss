@@ -81,6 +81,12 @@
   -webkit-text-fill-color: transparent;
   display: inline-block;
 }
+.follower-work-heading {
+  background: linear-gradient(90.42deg, #bf53f9 33.73%, #17daf7 64.53%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
 
 .speaker-button-follower {
   background: linear-gradient(90.85deg, #1c70a7 1.77%, #7b3bd9 99.79%);
@@ -112,8 +118,14 @@
 }
 
 .exp-gradient-pitches {
-  background: linear-gradient(91.5deg, #09bc8e 1.22%, #0185e1 30.07%);
+  background: linear-gradient(90.13deg, #28909c 2.63%, #1638b1 97.8%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
 
+.exp-gradient-award {
+  background: linear-gradient(91.49deg, #038ed2 0.29%, #76349a 30.52%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -200,27 +212,27 @@
 }
 @media (max-width: 575px) {
   .experience-card {
-    min-height: 300px;
+    min-height: 350px;
   }
   .experience-img-1 {
     width: 200px;
     height: 175px;
-    right: -14%;
-    bottom: -15%;
+    right: -13%;
+    bottom: -4%;
   }
   .experience-img-2 {
     width: 220px;
     height: 220px;
     z-index: 2;
     right: 6%;
-    bottom: -34%;
+    bottom: -21%;
   }
   .experience-img-3 {
     width: 220px;
     height: 220px;
     z-index: 1;
-    right: 31%;
-    bottom: -39%;
+    right: 30%;
+    bottom: -26%;
   }
   .timer-bg {
     padding-left: 40px !important;
@@ -230,7 +242,7 @@
 
 @media (max-width: 375px) {
   .experience-card {
-    min-height: 350px;
+    min-height: 400px;
   }
   .nomination-hashtag {
     width: 70% !important;
@@ -238,22 +250,22 @@
   .experience-img-1 {
     width: 200px;
     height: 150px;
-    right: -31%;
-    bottom: -11%;
+    right: -30%;
+    bottom: -3%;
   }
   .experience-img-2 {
     width: 220px;
     height: 220px;
     z-index: 2;
-    right: -12%;
-    bottom: -37%;
+    right: -9%;
+    bottom: -24%;
   }
   .experience-img-3 {
     width: 220px;
     height: 220px;
     z-index: 1;
-    right: 10%;
-    bottom: -41%;
+    right: 17%;
+    bottom: -28%;
   }
   .timer-bg {
     padding-left: 10px !important;
