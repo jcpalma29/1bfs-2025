@@ -1,5 +1,4 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import Link from 'next/link'
 import {useCallback, useEffect, useState} from 'react'
 import {Button, Col} from 'react-bootstrap'
 import moment from 'moment'
