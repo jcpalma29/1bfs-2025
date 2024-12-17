@@ -50,6 +50,8 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
       setHasMore(false)
     }
   }, [totalSpeakers, speakers])
+  //   background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
+  // border-radius: 230px;
 
   const renderCards = useMemo(() => {
     return speakerList?.map((item, index) => {
@@ -63,7 +65,17 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
             ?.split(':')[1]
         : ''
       return (
-        <Col sm={6} md={3} xs={12} className='mb-3 d-flex' key={`${item.name}-${index}`}>
+        <Col
+          // style={{
+          //   background: 'linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4)',
+          //   borderRadius: '230px',
+          // }}
+          sm={6}
+          md={3}
+          xs={12}
+          className='mb-3 d-flex'
+          key={`${item.name}-${index}`}
+        >
           <div
             className=''
             style={{
@@ -72,9 +84,10 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
               backgroundPosition: 'center',
               width: '100%',
               position: 'relative',
-              minHeight: '350px',
+              minHeight: '300px',
               maxHeight: '100%',
               backgroundRepeat: 'no-repeat',
+              backgroundSize: 'contain',
             }}
           >
             <div className='d-flex flex-column text-center text-white h-100'>

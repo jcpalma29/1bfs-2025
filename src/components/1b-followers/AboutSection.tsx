@@ -4,10 +4,13 @@ import {Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
 import dynamic from 'next/dynamic'
 const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
-import {useRef} from 'react'
+import {useRef, useState} from 'react'
+import Image from 'next/image'
 
 const AboutSection = () => {
   const playerRef = useRef(null)
+  const [playing, setPlaying] = useState<boolean>(false)
+
   return (
     <Container
       fluid
@@ -73,24 +76,38 @@ const AboutSection = () => {
                 </div>
               </Col>
               <Col md={6} sm={12} className='cs-pad-60 px-0 order-1 order-md-2 mb-5'>
-                <div className='d-flex h-100 justify-content-center'>
+                <div
+                  style={{
+                    maxHeight: '500px',
+                  }}
+                  className='d-flex h-100 justify-content-center'
+                >
                   <ReactPlayer
                     className='react-player-follower'
                     ref={playerRef}
-                    playing={false}
+                    playing={playing}
                     playsinline={true}
-                    url={
-                      'https://customer-aie0wiu5d9z69zg0.cloudflarestream.com/9625d95baa4e59709bf1bc27e013217d/manifest/video.m3u8'
-                    }
-                    muted={true}
+                    url={`https://customer-3pcvup48na087mhu.cloudflarestream.com/417f101c473245ffdb1873712424fb1e/manifest/video.m3u8`}
+                    muted={false}
+                    width={''}
                     height={'100%'}
-                    width={'100%'}
                     controls={true}
-                    loop={true}
+                    loop={false}
                     pip={false}
-                    onReady={() => {
-                      //   setPlaying(true)
-                      //   setFinishedLoading(true)
+                    light={
+                      <Image
+                        src='https://cdn-1bfs.imgix.net/favo-card-2.png?fit=crop&crop=faces&w=900&h=510'
+                        alt='Thumbnail'
+                        className='img-fluid br-15px'
+                        width={900}
+                        height={510}
+                        style={{
+                          height: '100%',
+                        }}
+                      />
+                    }
+                    onClickPreview={() => {
+                      setPlaying(true)
                     }}
                   />
                 </div>

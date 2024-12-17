@@ -149,9 +149,9 @@ const WorkshopSection = ({workshops}: SectionProps) => {
 
                             return (
                               <Col
-                                sm={6}
+                                sm={5}
                                 md={3}
-                                xs={12}
+                                xs={8}
                                 className='d-flex'
                                 key={`${item.title}-${i}`}
                               >
@@ -260,7 +260,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
             <Row>
               <Col sm={12} className='text-center'>
                 <h1
-                  className={`${monumentExtendedRegular.className} mb-4 mt-5 follower-speak-heading `}
+                  className={`${monumentExtendedRegular.className} mb-4 mt-5 follower-work-heading `}
                 >
                   WORKSHOPS
                 </h1>
@@ -290,7 +290,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
               </Col>
             </Row>
             <Row>
-              <Col>
+              <Col className='px-0'>
                 <Accordion className='speaker-accordion px-0' defaultActiveKey='0'>
                   {workshops?.length ? (
                     desktopCardContent(workshops)

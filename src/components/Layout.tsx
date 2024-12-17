@@ -1,61 +1,60 @@
-import clsx from "clsx";
-import React from "react";
-import * as _redux from "../setup";
-import { ReactNode, useEffect } from "react";
-import { useRouter } from "next/router";
-import { useScroll } from "../hooks/useScroll";
+import clsx from 'clsx'
+import React from 'react'
+import * as _redux from '../setup'
+import {ReactNode, useEffect} from 'react'
+import {useRouter} from 'next/router'
+import {useScroll} from '../hooks/useScroll'
 // import { useBreakpoint } from "../hooks/useBreakPoints"
 // import {AlertContainer} from './alerts/AlertContainer'
-import axios from "axios";
-import { LayoutProvider } from "@/hooks/useLayoutContext";
-import Footer from "./footer/Footer";
-import { Container } from "react-bootstrap";
-import { montserrat } from "@/utils/Fonts";
-import { DefaulLayoutDataProps } from "@/data";
+import axios from 'axios'
+import {LayoutProvider} from '@/hooks/useLayoutContext'
+import Footer from './footer/Footer'
+import {Container} from 'react-bootstrap'
+import {montserrat} from '@/utils/Fonts'
+import {DefaulLayoutDataProps} from '@/data'
 
 // import store from '../setup/redux/Store'
 
 export interface LayoutProps {
-  children: ReactNode;
-  className?: string;
-  appData?: DefaulLayoutDataProps;
+  children: ReactNode
+  className?: string
+  appData?: DefaulLayoutDataProps
+  showMenu?: boolean
 }
-_redux.setupAxios(axios);
+_redux.setupAxios(axios)
 
-export const Layout = ({ children, className, appData }: LayoutProps) => {
-  const router = useRouter();
-  const { handleClickScroll } = useScroll();
+export const Layout = ({children, className, appData, showMenu}: LayoutProps) => {
+  const router = useRouter()
+  const {handleClickScroll} = useScroll()
 
   useEffect(() => {
-    const { asPath } = router;
-    if (!asPath.includes("#")) {
+    const {asPath} = router
+    if (!asPath.includes('#')) {
       setTimeout(() => {
-        window.scrollTo(0, 0);
-      }, 200);
+        window.scrollTo(0, 0)
+      }, 200)
     } else {
       setTimeout(() => {
-        const index = asPath.indexOf("#");
-        handleClickScroll(
-          asPath.substring(index + 1, asPath.length).replaceAll("-", "_")
-        );
-      }, 400);
+        const index = asPath.indexOf('#')
+        handleClickScroll(asPath.substring(index + 1, asPath.length).replaceAll('-', '_'))
+      }, 400)
     }
-  }, [handleClickScroll, router, router.events]);
+  }, [handleClickScroll, router, router.events])
 
   return (
     <LayoutProvider>
-      <Container fluid className="gx-0 my-0 overflow-x-hidden">
+      <Container fluid className='gx-0 my-0 overflow-x-hidden'>
         <div
           className={clsx(
-            "d-flex flex-column justify-content-between mh-100vh",
+            'd-flex flex-column justify-content-between mh-100vh',
             className,
             montserrat.className
           )}
         >
           <main>{children}</main>
-          <Footer appData={appData} />
+          <Footer appData={appData} showMenu={showMenu} />
         </div>
       </Container>
     </LayoutProvider>
-  );
-};
+  )
+}

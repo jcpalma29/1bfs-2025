@@ -90,7 +90,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
 
     return _cartItems
   })
-  const maxItem = 5
+  const maxItem = 100
 
   const handleRemoveVoucher = useCallback(() => {
     setDiscountType('')

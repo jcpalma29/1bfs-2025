@@ -23,7 +23,13 @@ export const getServerSideProps = async () => {
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
     })
-    return {props: {appData, productCategories}}
+    productCategories?.filter((item) => item.name !== 'TRACK ACCESS')
+    return {
+      props: {
+        appData,
+        productCategories: productCategories?.filter((item) => item.name !== 'TRACK ACCESS'),
+      },
+    }
   } catch (er) {
     return {props: {appData: {}, productCategories: []}}
   }
@@ -49,7 +55,7 @@ const Tickets = ({appData, productCategories}: PageProps) => {
     return (
       productCategories?.length &&
       productCategories?.map((data, idx) => (
-        <Col key={idx} lg={4} sm={6} xs={12} className='align-content-stretch'>
+        <Col key={idx} lg={3} sm={6} xs={12} className='align-content-stretch'>
           <ProductCategoryCard
             productCategory={data}
             loading={loading}
@@ -113,7 +119,7 @@ const Tickets = ({appData, productCategories}: PageProps) => {
                 ))}
             </Row>
             <Row>
-              <Col>
+              <Col lg={12} sm={12} xs={12}>
                 <Container fluid='xl' className='px-0 pt-5'>
                   <Row className='align-content-stretch gx-3 gy-3'>{renderProductCategory}</Row>
                 </Container>

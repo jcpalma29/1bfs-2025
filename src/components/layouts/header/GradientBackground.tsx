@@ -1,20 +1,25 @@
-import React, { ReactNode } from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import React, {ReactNode} from 'react'
+import {Col, Container, Row} from 'react-bootstrap'
 
 interface GradientLayoutProps {
-  children: ReactNode;
-  className?: string;
+  children: ReactNode
+  className?: string
+  showMenu?: boolean
 }
 
-export const GradientBackground = ({ children }: GradientLayoutProps) => {
+export const GradientBackground = ({children, showMenu = true}: GradientLayoutProps) => {
   return (
     <Container
       fluid
-      className="z-2 p-0 gradient-bg flex-grow-1 d-flex flex-column"
+      className={`${
+        showMenu
+          ? `z-2 p-0 gradient-bg flex-grow-1 d-flex flex-column`
+          : `z-2 p-0 flex-grow-1 d-flex flex-column`
+      }`}
     >
-      <Row className="flex-grow-1">
-        <Col className="d-flex flex-column">{children}</Col>
+      <Row className='flex-grow-1'>
+        <Col className='d-flex flex-column'>{children}</Col>
       </Row>
     </Container>
-  );
-};
+  )
+}

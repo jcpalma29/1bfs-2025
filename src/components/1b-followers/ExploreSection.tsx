@@ -1,7 +1,8 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import {useRef} from 'react'
+import {useRef, useState} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
 import dynamic from 'next/dynamic'
+import Image from 'next/image'
 const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
 
 export const CARDS_DATA: any[] = [
@@ -23,6 +24,7 @@ export const CARDS_DATA: any[] = [
 ]
 const ExploreSection = () => {
   const playerRef = useRef(null)
+  const [playing, setPlaying] = useState<boolean>(false)
 
   return (
     <Container fluid className='px-0 bg-white'>
@@ -55,7 +57,7 @@ const ExploreSection = () => {
               </Col>
             </Row>
             <Row>
-              <Col md={4} sm={6} className='order-2 order-sm-1'>
+              <Col md={4} sm={6} className='order-2 order-sm-1 px-sm-2 px-0'>
                 <div
                   className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3 mb-3`}
                   style={{
@@ -110,22 +112,37 @@ const ExploreSection = () => {
                   </div>
                 </div>
               </Col>
-              <Col md={8} sm={6} className='order-1 order-sm-2 mb-3'>
+              <Col md={8} sm={6} className='order-1 order-sm-2 mb-sm-0 mb-3 px-sm-2 px-0'>
                 <div className='d-flex h-100 justify-content-center '>
                   <ReactPlayer
                     className='react-player-follower'
                     ref={playerRef}
-                    playing={false}
+                    playing={playing}
                     playsinline={true}
                     url={
                       'https://customer-aie0wiu5d9z69zg0.cloudflarestream.com/9625d95baa4e59709bf1bc27e013217d/manifest/video.m3u8'
                     }
-                    muted={true}
+                    muted={false}
                     height={'100%'}
                     width={'100%'}
                     controls={true}
-                    loop={true}
+                    loop={false}
                     pip={false}
+                    light={
+                      <Image
+                        src='https://cdn-1bfs.imgix.net/favo-card-4.png?fit=crop&crop=faces&w=900&h=510'
+                        alt='Thumbnail'
+                        className='img-fluid br-15px'
+                        width={900}
+                        height={510}
+                        style={{
+                          height: '100%',
+                        }}
+                      />
+                    }
+                    onClickPreview={() => {
+                      setPlaying(true)
+                    }}
                     onReady={() => {
                       //   setPlaying(true)
                       //   setFinishedLoading(true)

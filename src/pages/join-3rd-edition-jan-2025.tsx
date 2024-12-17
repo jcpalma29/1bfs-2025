@@ -4,7 +4,6 @@ import {Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {useMemo} from 'react'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {KTSVG} from '@/components/icon/KSTVG'
 import AboutSection from '@/components/1b-followers/AboutSection'
@@ -26,6 +25,8 @@ import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'
 import {ProductCategory} from '@/data/types/ProductCategory'
 import FloatingTimer from '@/components/1b-followers/FloatingTimer'
+import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
+import {useMemo} from 'react'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -46,7 +47,7 @@ export const getServerSideProps = async () => {
       filters: {
         refCodes: WORKSHOP_REF_CODES,
         //  excludeFree: fromTicketPage,
-        //  isFree: !fromTicketPage,
+        isFree: true,
       },
     })
     const productCategory = await GetProductsGroupByCategory({
@@ -79,7 +80,7 @@ export default function FollowersSummitPage({
   productCategory,
 }: PageProps) {
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/bg-new-landing.png?fit=cover&w=360&h=130&auto=format`
+    return `${PUBLIC_FILE_URL}/bg-about-us.png?fit=cover&w=360&h=130&auto=format`
   }, [])
 
   return (
@@ -91,8 +92,8 @@ export default function FollowersSummitPage({
                   prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
-      <Layout appData={appData}>
-        <ContainerWrapper height='60vh' src={'bg-new-landing.png'}>
+      <Layout appData={appData} showMenu={false}>
+        <ContainerWrapper height='60vh' src={'bg-about-us.png'} showMenu={false}>
           <Container fluid='xl' className='mb-5 '>
             <Row>
               <Col sm={12} xs={12} className='text-center'>
@@ -153,6 +154,7 @@ export default function FollowersSummitPage({
         <MemoriesSection />
         <TicketSection productCategory={productCategory} />
         <FloatingTimer />
+        <FloatingTimerMobile />
       </Layout>
     </>
   )
