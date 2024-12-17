@@ -41,7 +41,7 @@ export const ContainerWrapper = ({
               className='bg-image'
             />
           ) : null}
-          <GradientBackground>
+          <GradientBackground showMenu={showMenu}>
             <NavHeader showMenu={showMenu} />
             <Container fluid={'xl'}>
               <Row className='my-5'>
