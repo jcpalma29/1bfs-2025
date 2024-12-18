@@ -27,8 +27,8 @@ const ExperienceSection = () => {
             <Row className='text-center'>
               <Col>
                 <h4 className={`${robotoCondensed.className} mb-5`}>
-                  Get your ticket to experience these unforgettable moments and connect with the
-                  best in the creator world.
+                  Book your summit ticket to experience these unforgettable moments and connect with
+                  the best in the creator world.
                 </h4>
               </Col>
             </Row>

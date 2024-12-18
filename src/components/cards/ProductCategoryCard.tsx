@@ -72,6 +72,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
         xlink += `?code=${COUPON_CODE}`
       }
     }
+
     router.push(`/tickets/${xlink}`)
   }
   const GetVoucherDetails = (product?: ProductModel) => {

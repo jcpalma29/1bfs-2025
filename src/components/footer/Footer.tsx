@@ -454,14 +454,16 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
       </Row>
       <Row className='mt-4'>
         <Col className='text-center ps-0 mt-4 mt-xl-0 mt-lg-0 mt-md-0'>
-          <Link
-            href='https://solaax.com'
-            target='_blank'
-            className='p-0 mt-5'
-            aria-label='SolaaX - Event Platform Solution an Experience to Remember'
-          >
-            <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />
-          </Link>
+          {showMenu && (
+            <Link
+              href='https://solaax.com'
+              target='_blank'
+              className='p-0 mt-5'
+              aria-label='SolaaX - Event Platform Solution an Experience to Remember'
+            >
+              <KTSVG path='/static/icons/solaax.svg' svgClassName='w-100px p-0' />
+            </Link>
+          )}
           <p
             className={`text-center text-white copyright mb-2 pt-3 ${robotoCondensedBold.className}`}
           >

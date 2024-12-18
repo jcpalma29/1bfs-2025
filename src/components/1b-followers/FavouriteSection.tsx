@@ -1,10 +1,8 @@
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import {useMemo, useRef, useState} from 'react'
+import {useMemo} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import dynamic from 'next/dynamic'
-import Image from 'next/image'
-const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
+
 import {PartnerStatic} from '@/data/types/Partner'
 
 export const STRATEGIC_PARTNERS: PartnerStatic[] = [
@@ -61,11 +59,9 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
 ]
 
 const FavouriteSection = () => {
-  const playerRef = useRef(null)
-  const [playing, setPlaying] = useState<boolean>(false)
   const renderStrategicPartners = useMemo(() => {
     return STRATEGIC_PARTNERS.map((data, index) => (
-      <Col key={`${data.name}-${index}`} className='px-0'>
+      <Col key={`${data.name}-${index}`}>
         <div
           style={{
             backgroundImage: `url(${data?.photo?.slug}?w=150&h=150&auto=format)`,
@@ -102,8 +98,10 @@ const FavouriteSection = () => {
             <Row className='text-center'>
               <Col>
                 <h4 className={`${robotoCondensed.className} mb-5`}>
-                  Join conversations and collaborations on the biggest social platforms, all in one
-                  place.
+                  Each platform will host its own dedicated space, bringing you a unique agenda
+                  filled with engaging sessions, interactive activities, and exclusive insights.
+                  Discover the latest trends and witness the innovation driving the future of the
+                  digital world-all under one roof.{' '}
                 </h4>
               </Col>
             </Row>
@@ -112,10 +110,10 @@ const FavouriteSection = () => {
               {renderStrategicPartners}
             </Row>
             <Row>
-              <Col sm={3} className='d-flex flex-column pe-0'>
+              <Col sm={5} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-1.png?fit=crop&w=400&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-1.png?fit=crop&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/favo-card-1.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'top center',
@@ -124,7 +122,7 @@ const FavouriteSection = () => {
                 ></div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-2.png?fit=crop&crop=faces&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-2.png?fit=crop&crop=faces&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/favo-card-2.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -132,20 +130,11 @@ const FavouriteSection = () => {
                   }}
                   className='h-100 unlock-img unlock-wide mb-3 br-15px d-none d-sm-block'
                 ></div>
-                <div
-                  style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-2.png?fit=crop&w=800&h=300)`,
-                    // backgroundImage: `url(static/images/1b-followers/favo-card-2.png)`,
-                    backgroundRepeat: 'no-repeat',
-                    backgroundPosition: 'center',
-                  }}
-                  className='h-100 unlock-img unlock-wide mb-3 br-15px  d-block d-sm-none'
-                ></div>
               </Col>
-              <Col sm={3} className='d-flex flex-column pe-0'>
+              <Col sm={7} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-3.png?fit=crop&crop=faces&w=400&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-3.png?fit=crop&crop=faces&w=750&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/favo-card-3.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'top center',
@@ -154,23 +143,15 @@ const FavouriteSection = () => {
                 ></div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-4.png?fit=crop&w=500&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-4.png?fit=crop&w=800&h=300)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}
                   className='h-100 unlock-img unlock-wide mb-3 br-15px'
                 ></div>
               </Col>
-              <Col sm={6} className='d-flex flex-column'>
-                {/* <div
-                  style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-3.png?fit=crop&crop=faces&w=400&h=800)`,
-                    // backgroundImage: `url(static/images/1b-followers/favo-card-3.png)`,
-                    backgroundRepeat: 'no-repeat',
-                    backgroundPosition: 'center',
-                  }}
-                  className='h-100 unlock-img unlock-wide mb-3 br-15px'
-                ></div> */}
+              {/* <Col sm={6} className='d-flex flex-column'>
+               
                 <ReactPlayer
                   className='react-player-follower mb-3'
                   ref={playerRef}
@@ -201,11 +182,10 @@ const FavouriteSection = () => {
                     setPlaying(true)
                   }}
                   onReady={() => {
-                    //   setPlaying(true)
-                    //   setFinishedLoading(true)
+                   
                   }}
                 />
-              </Col>
+              </Col> */}
             </Row>
             <Row>
               <Col sm={6} className='d-flex flex-column pe-0'>

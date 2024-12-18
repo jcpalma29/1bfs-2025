@@ -78,7 +78,7 @@ const AboutSection = () => {
               <Col md={6} sm={12} className='cs-pad-60 px-0 order-1 order-md-2 mb-5'>
                 <div
                   style={{
-                    maxHeight: '500px',
+                    maxHeight: '450px',
                   }}
                   className='d-flex h-100 justify-content-center'
                 >

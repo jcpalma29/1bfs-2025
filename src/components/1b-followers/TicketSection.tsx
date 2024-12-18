@@ -4,7 +4,6 @@ import Marquee from 'react-fast-marquee'
 import {useCallback, useState} from 'react'
 import {KTSVG} from '../icon/KSTVG'
 import Image from 'next/image'
-import Link from 'next/link'
 import SelectTicketModal from '../modals/SelectTicketModal'
 import {ProductCategory} from '@/data/types/ProductCategory'
 import {useRouter} from 'next/router'
@@ -63,7 +62,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
   }, [])
 
   const bookNow = useCallback(
-    (name: string) => {
+    async (name: string) => {
       setIsLoading(true)
       const findInd =
         productCategory &&
@@ -75,10 +74,12 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
         xlink = product ? `${product.code}-${product.name.replaceAll(' ', '-').toLowerCase()}` : ''
         if (product) {
           const {COUPON_CODE} = GetVoucherDetails(product)
+
           if (COUPON_CODE) {
             xlink += `?code=${COUPON_CODE}`
           }
         }
+
         router.push(`/tickets/${xlink}`)
       }
     },
@@ -109,7 +110,6 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
       style={{
         background: '#17292D',
       }}
-      id='tickets'
     >
       <Row>
         <Col style={{zIndex: '9', marginTop: '-20px'}}>
@@ -141,7 +141,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                 </h1>
               </Col>
             </Row>
-            <Row className='d-flex justify-content-center'>
+            <Row className='d-flex justify-content-center' id='tickets'>
               {/* <Col xl={3} sm={6} xs={12} md={6} lg={4} className='pt-5'>
                 <Container
                   className=' br-15px p-4'
@@ -368,29 +368,27 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                   </Row>
                   <Row>
                     <Col className=' mt-5'>
-                      <Link href={'/tickets'}>
-                        <Button
-                          type='button'
-                          onClick={() => bookNow('VIP')}
-                          className={`px-4 my-auto h-50px w-100 border-0`}
-                          style={{
-                            background: 'linear-gradient(91.39deg, #C4832B 2.77%, #8F530E 99.73%)',
-                          }}
-                          disabled={loading}
-                        >
-                          {loading && (
-                            <Spinner
-                              className='me-2'
-                              animation='grow'
-                              size='sm'
-                              variant='secondary'
-                            />
-                          )}
-                          <span className={`${monumentExtendedRegular.className} text-white`}>
-                            BOOK NOW
-                          </span>
-                        </Button>
-                      </Link>
+                      <Button
+                        type='button'
+                        onClick={() => bookNow('VIP')}
+                        className={`px-4 my-auto h-50px w-100 border-0`}
+                        style={{
+                          background: 'linear-gradient(91.39deg, #C4832B 2.77%, #8F530E 99.73%)',
+                        }}
+                        disabled={loading}
+                      >
+                        {loading && (
+                          <Spinner
+                            className='me-2'
+                            animation='grow'
+                            size='sm'
+                            variant='secondary'
+                          />
+                        )}
+                        <span className={`${monumentExtendedRegular.className} text-white`}>
+                          BOOK NOW
+                        </span>
+                      </Button>
                     </Col>
                   </Row>
                 </Container>

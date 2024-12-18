@@ -33,7 +33,7 @@ const MemoriesSection = () => {
         <Col sm={4} className='d-flex flex-column px-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-2.png?fit=crop&w=600&h=300)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-2.png?fit=crop&w=700&h=300)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-2.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -55,7 +55,7 @@ const MemoriesSection = () => {
         <Col sm={2} className='d-flex flex-column pe-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-4.png?fit=crop&w=600&h=300)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-4.png?fit=crop&w=500&h=300)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-4.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -65,7 +65,7 @@ const MemoriesSection = () => {
         </Col>
       </Row>
       <Row className='position-relative'>
-        <Col sm={2} className='d-flex flex-column px-0'>
+        <Col sm={2} className='d-flex flex-column '>
           <div
             style={{
               backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-5.png?fit=crop&w=600&h=300)`,
@@ -79,7 +79,7 @@ const MemoriesSection = () => {
         <Col sm={4} className='d-flex flex-column px-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-6.png?fit=crop&crop=faces&w=500&h=300)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-6.png?fit=crop&w=600&h=300)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-6.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'top center',
