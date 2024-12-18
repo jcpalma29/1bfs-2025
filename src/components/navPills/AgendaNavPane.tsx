@@ -1,4 +1,4 @@
-import React, {useMemo, useEffect, useState, useCallback} from 'react'
+import React, {useEffect, useState, useCallback} from 'react'
 import {Col, Row} from 'react-bootstrap'
 import moment from 'moment'
 import {AgendaModel} from '@/data/types/Agenda'
@@ -24,23 +24,23 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
   const [loaded, setLoaded] = useState(false)
   const [topics, setTopics] = useState<Topic[]>([])
 
-  const topics1 = useMemo(() => {
-    if (agenda && agenda.length > 0) {
-      let _agenda: Topic[] | undefined = []
-      for (let i = 0; i < agenda.length; i++) {
-        if (agenda[i].topics?.length) {
-          const _topics: Topic[] = agenda[i]?.topics || []
-          for (const d of _topics) {
-            d.isOpen = false
-          }
-          _agenda = [..._agenda, ..._topics]
-        }
-      }
-      return _agenda
-    }
+  // const topics1 = useMemo(() => {
+  //   if (agenda && agenda.length > 0) {
+  //     let _agenda: Topic[] | undefined = []
+  //     for (let i = 0; i < agenda.length; i++) {
+  //       if (agenda[i].topics?.length) {
+  //         const _topics: Topic[] = agenda[i]?.topics || []
+  //         for (const d of _topics) {
+  //           d.isOpen = false
+  //         }
+  //         _agenda = [..._agenda, ..._topics]
+  //       }
+  //     }
+  //     return _agenda
+  //   }
 
-    return []
-  }, [agenda])
+  //   return []
+  // }, [agenda])
 
   const hanldeReadMore = useCallback(
     (data: Topic) => {
