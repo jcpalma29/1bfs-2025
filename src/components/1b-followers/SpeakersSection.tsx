@@ -7,6 +7,7 @@ import {KTSVG} from '../icon/KSTVG'
 import {Speaker} from '@/data/types/Speaker'
 import {GetSpeakerListNewPage} from '@/data/api/Speakers'
 import _ from 'lodash'
+import Image from 'next/image'
 
 interface SpeakersSectionProps {
   speakers?: Speaker[]
@@ -66,17 +67,75 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
         : ''
       return (
         <Col
-          // style={{
-          //   background: 'linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4)',
-          //   borderRadius: '230px',
-          // }}
-          sm={6}
-          md={3}
           xs={12}
-          className='mb-3 d-flex'
+          md={6}
+          sm={6}
+          lg={4}
+          xl={3}
+          className='mb-3 d-flex justify-content-center '
           key={`${item.name}-${index}`}
         >
           <div
+            style={{
+              minHeight: '180px',
+              minWidth: '250px',
+              background: 'linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4)',
+              borderRadius: '5px',
+            }}
+            className='text-center position-relative my-5'
+          >
+            <Image
+              style={{
+                minHeight: '250px',
+                color: 'transparent',
+                borderRadius: '5px',
+                position: 'absolute',
+                top: '30%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                zIndex: 1,
+              }}
+              src={imageUrl}
+              height={280}
+              width={280}
+              className='img-fluid'
+              alt={`${item?.firstName} ${item?.lastName}`}
+              loading='lazy'
+            />
+            <div
+              style={{zIndex: 2}}
+              className='d-flex flex-column text-center text-white h-100 position-relative '
+            >
+              <span
+                style={{
+                  background: 'rgb(0, 0, 0, 50%)',
+                }}
+                className={`${robotoCondensedBold.className} fs-22px mt-auto`}
+              >
+                {item.name?.toUpperCase()}
+              </span>
+              <span
+                style={{
+                  background: 'rgb(0, 0, 0, 50%)',
+                }}
+                className={`${robotoCondensed.className} `}
+              >
+                {item.designation}
+              </span>
+              <div
+                style={{
+                  background: 'rgb(0, 0, 0, 50%)',
+                }}
+                className='d-flex gap-2 justify-content-center'
+              >
+                <KTSVG path='/static/icons/followers.svg' className='' />
+                <span className={`${robotoCondensed.className} fw-bold`}>
+                  {followers} Followers
+                </span>
+              </div>
+            </div>
+          </div>
+          {/* <div
             className=''
             style={{
               borderRadius: '20px',
@@ -100,7 +159,7 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
                 <span className={`${robotoCondensed.className} `}>{followers}</span>
               </div>
             </div>
-          </div>
+          </div> */}
         </Col>
       )
     })

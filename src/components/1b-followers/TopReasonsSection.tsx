@@ -1,9 +1,18 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import Link from 'next/link'
+import {useCallback} from 'react'
 
 const TopReasonsSection = () => {
+  const handleGotoTickets = useCallback(() => {
+    const yOffset = -100
+    const element = document.getElementById('tickets')
+    if (element) {
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+      window.scrollTo({top: y, behavior: 'smooth'})
+    }
+  }, [])
+
   return (
     <Container fluid className='px-0 bg-white'>
       <Row>
@@ -45,7 +54,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/un-learn.png?fit=crop&crop=faces&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/un-learn.png?fit=crop&crop=faces&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/un-learn.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -60,7 +69,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/real-world.png?fit=crop&crop=faces&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/real-world.png?fit=crop&crop=faces&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/real-world.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -79,7 +88,7 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/inv-insights.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/inv-insights.png?fit=crop&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/inv-insights.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -95,7 +104,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/funding-grwth.png?fit=crop&crop=faces&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/funding-grwth.png?fit=crop&crop=faces&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/funding-grwth.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -111,7 +120,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/interactive.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/interactive.png?fit=crop&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/interactive.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -182,7 +191,7 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/pitches-bottom-bg.png?fit=crop&w=700&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/pitches-bottom-bg.png?fit=crop&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/global-recog.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -198,7 +207,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/energized.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/energized.png?fit=crop&w=600&h=300)`,
                     // backgroundImage: `url(static/images/1b-followers/energized.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -215,7 +224,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/unlock-image3.jpg?fit=crop&w=600&h=400)`,
+                    backgroundImage: `url(${PUBLIC_FILE_URL}/unlock-image3.jpg?fit=crop&w=500&h=400)`,
                     // backgroundImage: `url(static/images/1b-pitches/prevent-card.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'left bottom',
@@ -249,25 +258,20 @@ const TopReasonsSection = () => {
                     <h3 className={`${robotoCondensed.className} text-white mb-4`}>
                       TO UNCLOCK A WORLD OF ENDLESS POTENTIAL!
                     </h3>
-                    <Link
-                      href={'/tickets'}
-                      //   target='_blank'
-                      className={`${robotoCondensedBold.className} `}
+
+                    <Button
+                      type='button'
+                      onClick={handleGotoTickets}
+                      style={{
+                        background:
+                          'linear-gradient(90deg, rgba(18, 175, 170, 0.7) 0%, rgba(102, 70, 190, 0.7) 100%)',
+                        borderRadius: '25px',
+                        borderColor: 'rgba(18, 175, 170, 0.7) ',
+                      }}
+                      className={`text-white px-4 my-auto h-50px`}
                     >
-                      <Button
-                        type='button'
-                        onClick={() => {}}
-                        style={{
-                          background:
-                            'linear-gradient(90deg, rgba(18, 175, 170, 0.7) 0%, rgba(102, 70, 190, 0.7) 100%)',
-                          borderRadius: '25px',
-                          borderColor: 'rgba(18, 175, 170, 0.7) ',
-                        }}
-                        className={`text-white px-4 my-auto h-50px`}
-                      >
-                        BOOK YOUR TICKET NOW
-                      </Button>
-                    </Link>
+                      BOOK YOUR TICKET NOW
+                    </Button>
                   </div>
                 </div>
               </Col>

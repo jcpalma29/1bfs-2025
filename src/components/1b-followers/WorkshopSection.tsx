@@ -259,21 +259,21 @@ const WorkshopSection = ({workshops}: SectionProps) => {
           <Container fluid='xl' className='px-4 py-5 mt-0 mt-sm-5'>
             <Row>
               <Col sm={12} className='text-center'>
-                <h1
+                <h2
                   className={`${monumentExtendedRegular.className} mb-4 mt-5 follower-work-heading `}
                 >
-                  WORKSHOPS
-                </h1>
-                <h1 className={`${monumentExtendedRegular.className} text-white mb-5`}>
-                  LEARN, CREATE, & TRANSFORM
-                </h1>
+                  WORKSHOPS INCLUDED WITH A SUMMIT TICKET
+                </h2>
+                <h3 className={`${monumentExtendedRegular.className} text-white mb-5`}>
+                  LEARN, CREATE, & TRANSFORM.
+                </h3>
               </Col>
             </Row>
             <Row>
-              <Col md={8} sm={6} className='text-start'>
+              <Col md={12} sm={12} className='text-center'>
                 <h5 className={`${robotoCondensed.className} mb-5 text-white`}>
-                  Book your ticket to join over 20 immersive workshops at the 1 Billion Summit,
-                  designed to inspire, educate, and empower.
+                  Book your ticket and get access to over 20 immersive workshops at the 1 Billion
+                  Summit, designed to inspire, educate, and empower.
                 </h5>
               </Col>
               <Col md={4} sm={6}>
