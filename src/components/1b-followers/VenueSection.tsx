@@ -45,7 +45,7 @@ const VenueSection = () => {
                 <h1
                   className={`${monumentExtendedRegular.className} mb-4 economy-gradient-heading`}
                 >
-                  TRADE CENTRE, DUBAI
+                  DUBAI
                 </h1>
                 <div
                   style={{
@@ -55,10 +55,10 @@ const VenueSection = () => {
                   }}
                   className='ps-4'
                 >
-                  <h3 className={`${robotoCondensed.className} mb-4 `}>EMIRATES TOWER</h3>
+                  <h3 className={`${robotoCondensed.className} mb-4 `}>EMIRATES TOWERS</h3>
                   <h3 className={`${robotoCondensed.className} mb-4 `}>MUSEUM OF THE FUTURE</h3>
                   <h3 className={`${robotoCondensed.className} mb-4 `}>
-                    DUBAI INTERNATIONAL FINANCE CENTRE
+                    DUBAI INTERNATIONAL FINANCE CENTRE (DIFC)
                   </h3>
                 </div>
               </Col>

@@ -180,17 +180,17 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
               <h6 className='py-3 m-0'>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>
-                  BOOK TICKETS NOW
+                  BOOK YOUR TICKET NOW
                 </span>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>
                   {' '}
-                  BOOK TICKETS NOW
+                  BOOK YOUR TICKET NOW
                 </span>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>
                   {' '}
-                  BOOK TICKETS NOW
+                  BOOK YOUR TICKET NOW
                 </span>
               </h6>
             </Marquee>

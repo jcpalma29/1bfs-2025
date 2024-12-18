@@ -1,4 +1,4 @@
-import React, {useMemo, useEffect, useState} from 'react'
+import React, {useMemo, useEffect, useState, useCallback} from 'react'
 import {Col, Row} from 'react-bootstrap'
 import moment from 'moment'
 import {AgendaModel} from '@/data/types/Agenda'
@@ -12,6 +12,7 @@ import {
 import {KTSVG} from '../icon/KSTVG'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import Image from 'next/image'
+import {useOnChange} from '@/hooks/useOnChange'
 
 interface AgendaNavPaneProps {
   agenda?: AgendaModel[]
@@ -21,13 +22,17 @@ interface AgendaNavPaneProps {
 
 const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
   const [loaded, setLoaded] = useState(false)
+  const [topics, setTopics] = useState<Topic[]>([])
 
-  const topics = useMemo(() => {
+  const topics1 = useMemo(() => {
     if (agenda && agenda.length > 0) {
       let _agenda: Topic[] | undefined = []
       for (let i = 0; i < agenda.length; i++) {
         if (agenda[i].topics?.length) {
           const _topics: Topic[] = agenda[i]?.topics || []
+          for (const d of _topics) {
+            d.isOpen = false
+          }
           _agenda = [..._agenda, ..._topics]
         }
       }
@@ -36,6 +41,34 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
 
     return []
   }, [agenda])
+
+  const hanldeReadMore = useCallback(
+    (data: Topic) => {
+      const newValues: any = topics.map((item) => {
+        if (item.code === data.code) {
+          item.isOpen = true
+        }
+        return item
+      })
+
+      setTopics(newValues)
+    },
+    [topics]
+  )
+
+  const hanldeReadLess = useCallback(
+    (data: Topic) => {
+      const newValues: any = topics.map((item) => {
+        if (item.code === data.code) {
+          item.isOpen = false
+        }
+        return item
+      })
+
+      setTopics(newValues)
+    },
+    [topics]
+  )
 
   useEffect(() => {
     setLoaded(false)
@@ -87,6 +120,22 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
 
     return classMap[classType][topicTypeCode] || classMap[classType].default
   }
+  useOnChange(agenda, () => {
+    if (agenda && agenda.length > 0) {
+      let _agenda: Topic[] | undefined = []
+      for (let i = 0; i < agenda.length; i++) {
+        if (agenda[i].topics?.length) {
+          const _topics: Topic[] = agenda[i]?.topics || []
+          for (const d of _topics) {
+            d.isOpen = false
+          }
+          _agenda = [..._agenda, ..._topics]
+        }
+      }
+      setTopics(_agenda)
+      //  return _agenda
+    }
+  })
 
   return (
     <div className='px-2 mx-1'>
@@ -193,13 +242,69 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                   {topic.title}
                 </h3>
                 {topic.description && (
-                  <h4
-                    className={`topic-description ${robotoCondensed.className} ${
-                      loaded ? 'slide-in-left-7' : ''
-                    }`}
-                  >
-                    {topic.description}
-                  </h4>
+                  <>
+                    {isPlatform ? (
+                      <h4
+                        className={`topic-description ${robotoCondensed.className} ${
+                          loaded ? 'slide-in-left-7' : ''
+                        }`}
+                      >
+                        {topic.description}
+                      </h4>
+                    ) : (
+                      <>
+                        <h4
+                          className={`topic-description d-none d-sm-block ${
+                            robotoCondensed.className
+                          } ${loaded ? 'slide-in-left-7' : ''}`}
+                        >
+                          {topic.description}
+                        </h4>
+                        {topic.isOpen ? (
+                          <h4
+                            className={`topic-description d-block d-sm-none ${
+                              robotoCondensed.className
+                            } ${loaded ? 'slide-in-left-7' : ''}`}
+                          >
+                            {topic.description}
+                          </h4>
+                        ) : (
+                          <h4
+                            className={`topic-description d-block d-sm-none ${
+                              robotoCondensed.className
+                            } ${loaded ? 'slide-in-left-7' : ''}`}
+                          >
+                            <span className='agenda-description overflow-hidden'>
+                              {topic.description}
+                            </span>
+                          </h4>
+                        )}
+                        <div style={{float: 'right'}} className='d-block d-sm-none'>
+                          {topic.isOpen ? (
+                            <span
+                              onClick={() => hanldeReadLess(topic)}
+                              style={{
+                                cursor: 'pointer',
+                              }}
+                              className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
+                            >
+                              READ LESS&#8594;
+                            </span>
+                          ) : (
+                            <span
+                              onClick={() => hanldeReadMore(topic)}
+                              style={{
+                                cursor: 'pointer',
+                              }}
+                              className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
+                            >
+                              READ MORE&#8594;
+                            </span>
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </>
                 )}
 
                 {/* speaker and moderator section */}
