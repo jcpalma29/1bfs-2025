@@ -150,7 +150,7 @@ export default function FollowersSummitPage({
                   <div>
                     <KTSVG path='/static/icons/location.svg' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
-                      Dubai - Emirates Tower, Museum of the Future & DIFC
+                      Dubai - Emirates Towers, Museum of the Future & DIFC
                     </span>
                   </div>
                 </div>
@@ -165,7 +165,7 @@ export default function FollowersSummitPage({
                   <div>
                     <KTSVG path='/static/icons/location.svg' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
-                      Dubai - Emirates Tower, Museum of the Future & DIFC
+                      Dubai - Emirates Towers, Museum of the Future & DIFC
                     </span>
                   </div>
                 </div>
