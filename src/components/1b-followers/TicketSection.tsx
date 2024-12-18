@@ -10,40 +10,41 @@ import {useRouter} from 'next/router'
 
 import {Validators} from '@/utils/Validators'
 import {ProductModel} from '@/data/types/Product'
+import {Badge} from '../badge/Badge'
 
 const STANDARD_DESC = [
   {
-    desc: 'Track Specific sessions',
+    desc: 'All Tracks Sessions',
   },
   {
-    desc: 'Track Specific Workshops',
+    desc: 'All Tracks Workshops',
   },
   {
     desc: 'Networking Opportunities',
   },
   {
-    desc: '10% discount on off-summit events',
+    desc: '20% Discount on Off-Summit Events',
   },
   {
-    desc: '10% discount on closing ceremony',
+    desc: 'Access to Closing Ceremony',
+  },
+  {
+    desc: "Includes Entry to Cairokee's Concert",
   },
 ]
 
 const VIP_DESC = [
   {
-    desc: 'Track Specific sessions',
+    desc: 'Access to Speakers Lounge',
   },
   {
-    desc: 'Track Specific Workshops',
+    desc: 'Exclusive Netoworking Opportunities',
   },
   {
-    desc: 'Networking Opportunities',
+    desc: 'Valet Parking at Venue',
   },
   {
-    desc: '10% discount on off-summit events',
-  },
-  {
-    desc: '10% discount on closing ceremony',
+    desc: 'Access to All Off-Summit Events',
   },
 ]
 
@@ -118,7 +119,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
               <h6 className='py-3 m-0'>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>
-                  BOOK TICKETS NOW
+                  BOOK YOUR TICKET NOW
                 </span>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>
@@ -239,17 +240,43 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                   >
                     <Row>
                       <Col>
-                        <KTSVG path='/static/images/icons/socialMedia/most-popular-ticket.svg' />
-                        <h2 className={`${robotoCondensed.className} mt-3`}>All track Access</h2>
-                        <span className={`${robotoCondensed.className} fs-30px`}>{` `}</span>
+                        <div
+                          style={{
+                            justifyContent: 'space-between',
+                          }}
+                          className='d-flex'
+                        >
+                          <KTSVG path='/static/images/icons/socialMedia/most-popular-ticket.svg' />
+                          <Badge
+                            uppercase
+                            className={`text-center badge-status p-1 fs-14px align-self-center p-2 mb-4`}
+                            variant={'white'}
+                          >
+                            <span
+                              style={{color: 'red'}}
+                              className={`fw-bold ${robotoCondensed.className}`}
+                            >
+                              TILL DEC 20, 2024
+                            </span>
+                          </Badge>
+                        </div>
+
+                        <h2 className={`${monumentExtendedRegular.className} mt-3`}>PREMIUM</h2>
+                        <span className={`${robotoCondensed.className} fs-20px`}>
+                          All Track Access
+                        </span>
                         <div className='d-flex flex-row align-items-baseline mt-3'>
-                          <span className={`${robotoCondensedBold.className} me-2 mb-0`}>AED</span>
-                          <h1 className='mb-0 me-2'>750</h1>
-                          <h6
+                          <span className={`${robotoCondensedBold.className} me-2 mb-0 fs-20px`}>
+                            AED
+                          </span>
+                          <span className={`${robotoCondensedBold.className} me-2 mb-0 fs-45px`}>
+                            900
+                          </span>
+                          <h4
                             className={`${robotoCondensed.className} text-center mb-0 text-danger`}
                           >
                             <del>AED 1500</del>
-                          </h6>
+                          </h4>
                         </div>
                       </Col>
                     </Row>
@@ -273,7 +300,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                               key={`desc-${index}`}
                             >
                               <Image
-                                src='/static/images/icons/check-mark-circle.svg'
+                                src='/static/images/icons/check-mark-circle-blue.svg'
                                 alt=''
                                 width={15}
                                 height={15}
@@ -318,19 +345,23 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                 <Container
                   className=' br-15px p-4'
                   style={{
-                    background: '#F6A94C',
+                    background: 'linear-gradient(to bottom right, #faca86, #f1d9c1',
                   }}
                 >
                   <Row>
                     <Col>
                       <KTSVG path='/static/images/icons/socialMedia/vip-ticket.svg' />
                       <h2 className={`${monumentExtendedRegular.className} mt-3`}>VIP</h2>
-                      <span className={`${robotoCondensed.className} fs-30px`}>
+                      <span className={`${robotoCondensed.className} fs-20px`}>
                         All Track Access
                       </span>
                       <div className='d-flex flex-row align-items-baseline mt-3'>
-                        <span className={`${robotoCondensedBold.className} me-2 mb-0`}>AED</span>
-                        <h1 className='mb-0 me-2'>10,000</h1>
+                        <span className={`${robotoCondensedBold.className} me-2 mb-0 fs-20px`}>
+                          AED
+                        </span>
+                        <span className={`${robotoCondensedBold.className} me-2 mb-0 fs-45px`}>
+                          10,000
+                        </span>
                       </div>
                     </Col>
                   </Row>
@@ -339,9 +370,13 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                       style={{
                         borderTop: '1px solid',
                         borderColor: '#DCB28E',
+                        paddingTop: '20px',
                       }}
-                      className={`${robotoCondensed.className} mt-3 `}
+                      className={`${robotoCondensed.className} mt-3`}
                     >
+                      <span className={`${robotoCondensed.className} fs-15px fw-bold`}>
+                        Everything in Premium Plus
+                      </span>
                       {VIP_DESC.map((item, index) => {
                         return (
                           <span
@@ -354,7 +389,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                             key={`desc-${index}`}
                           >
                             <Image
-                              src='/static/images/icons/check-mark-circle.svg'
+                              src='/static/images/icons/check-mark-circle-gold.svg'
                               alt=''
                               width={15}
                               height={15}

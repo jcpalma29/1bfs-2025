@@ -58,7 +58,7 @@ const AboutSection = () => {
                 </h4>
                 <div className={`d-flex text-center gap-4`}>
                   <div className='d-flex flex-column '>
-                    <span className={`${robotoCondensedBold.className} fs-40px`}>1500+</span>
+                    <span className={`${robotoCondensedBold.className} fs-40px`}>15000+</span>
                     <span className={`fs-20px ${robotoCondensed.className}`}>ATTENDEES</span>
                   </div>
                   <div className='d-flex flex-column'>
@@ -66,12 +66,12 @@ const AboutSection = () => {
                     <span className={`fs-20px ${robotoCondensed.className}`}>CONTENT CREATORS</span>
                   </div>
                   <div className='d-none d-sm-flex flex-column'>
-                    <span className={`${robotoCondensedBold.className} fs-40px`}>195</span>
+                    <span className={`${robotoCondensedBold.className} fs-40px`}>250+</span>
                     <span className={`fs-20px ${robotoCondensed.className}`}>SPEAKERS</span>
                   </div>
                 </div>
                 <div className='d-flex d-sm-none flex-column mt-4'>
-                  <span className={`${robotoCondensedBold.className} fs-40px`}>195</span>
+                  <span className={`${robotoCondensedBold.className} fs-40px`}>250+</span>
                   <span className={`fs-20px ${robotoCondensed.className}`}>SPEAKERS</span>
                 </div>
               </Col>
