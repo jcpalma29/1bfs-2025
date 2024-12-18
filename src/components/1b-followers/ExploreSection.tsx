@@ -1,9 +1,5 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import {useRef, useState} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
-import dynamic from 'next/dynamic'
-import Image from 'next/image'
-const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
 
 export const CARDS_DATA: any[] = [
   {
@@ -23,9 +19,6 @@ export const CARDS_DATA: any[] = [
   },
 ]
 const ExploreSection = () => {
-  const playerRef = useRef(null)
-  const [playing, setPlaying] = useState<boolean>(false)
-
   return (
     <Container fluid className='px-0 bg-white'>
       <Row>
@@ -33,31 +26,147 @@ const ExploreSection = () => {
           <Container className='p-4 my-5' fluid='xl'>
             <Row className='text-center'>
               <Col>
-                <h1 className={`${monumentExtendedRegular.className} text-black`}>
-                  EXPLORE YOUR PATH TO SUCCESS
-                </h1>
-              </Col>
-            </Row>
-            <Row className='text-center'>
-              <Col>
-                <h1
+                <h3
                   className={`${monumentExtendedRegular.className} mb-3 economy-gradient-heading`}
                 >
-                  TAILORED TRACKS FOR EVERY CREATOR
-                </h1>
+                  NEW THIS YEAR
+                </h3>
+              </Col>
+            </Row>{' '}
+            <Row className='text-center'>
+              <Col>
+                <h2 className={`${monumentExtendedRegular.className} text-black`}>
+                  THREE TRACKS TAILORED FOR CREATORS
+                </h2>
               </Col>
             </Row>
-
             <Row className='text-center'>
               <Col>
                 <h5 className={`${robotoCondensed.className} mb-5`}>
-                  Delve into specialized tracks designed to fuel your journey in <br />
-                  technology, content creation and the digital economy.
+                  Delve into specialized tracks designed to fuel your journey in technology, content
+                  creation and the digital economy. <br />
+                  All tickets provide you with access to sessions from all tracks.
                 </h5>
               </Col>
             </Row>
             <Row>
-              <Col md={4} sm={6} className='order-2 order-sm-1 px-sm-2 px-0'>
+              {/* <div className='d-flex justify-content-center  gap-3 '>
+                <div
+                  className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3 mb-3`}
+                  style={{
+                    background: 'linear-gradient(257.35deg, #ED1D67 2.81%, #F69727 97.13%)',
+
+                    borderRadius: '15px',
+                  }}
+                >
+                  <span className={`fs-20px mb-2 ${robotoCondensedBold.className}`}>CONTENT</span>
+                  <span className='mb-2'>
+                    Dive into strategies for storytelling, audience growth & brand-building to
+                    amplify your reach.
+                  </span>
+                  <div className='col-md-6'>
+                    <span className='me-3'>{`#ContentStrategy`}</span>
+                    <span>#BuildingAudience</span>
+                  </div>
+                </div>
+                <div
+                  className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3 mb-3`}
+                  style={{
+                    background: 'linear-gradient(257.35deg, #ED1D67 2.81%, #F69727 97.13%)',
+
+                    borderRadius: '15px',
+                  }}
+                >
+                  <span className={`fs-20px mb-2 ${robotoCondensedBold.className}`}>CONTENT</span>
+                  <span className='mb-2'>
+                    Dive into strategies for storytelling, audience growth & brand-building to
+                    amplify your reach.
+                  </span>
+                  <div className='col-md-6'>
+                    <span className='me-3'>{`#ContentStrategy`}</span>
+                    <span>#BuildingAudience</span>
+                  </div>
+                </div>
+                <div
+                  className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3 mb-3`}
+                  style={{
+                    background: 'linear-gradient(257.35deg, #ED1D67 2.81%, #F69727 97.13%)',
+
+                    borderRadius: '15px',
+                  }}
+                >
+                  <span className={`fs-20px mb-2 ${robotoCondensedBold.className}`}>CONTENT</span>
+                  <span className='mb-2'>
+                    Dive into strategies for storytelling, audience growth & brand-building to
+                    amplify your reach.
+                  </span>
+                  <div className='col-md-6'>
+                    <span className='me-3'>{`#ContentStrategy`}</span>
+                    <span>#BuildingAudience</span>
+                  </div>
+                </div>
+              </div> */}
+              <Col md={4} sm={6} className=' order-2 order-sm-1 px-sm-2 px-0'>
+                <div
+                  className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3 mb-3`}
+                  style={{
+                    background: 'linear-gradient(257.35deg, #70267E 12.9%, #0C9DC8 97.13%)',
+                    borderRadius: '15px',
+                  }}
+                >
+                  <span className={`fs-20px mb-2 ${robotoCondensedBold.className}`}>
+                    TECHNOLOGY
+                  </span>
+                  <span className='mb-2'>
+                    Explore the latest in AI, media tools, and tech innovations shaping the future
+                    of content.
+                  </span>
+                  <div>
+                    <span className='me-3'>{`#AI`}</span>
+                    <span>#NewMediaTools</span>
+                  </div>
+                </div>
+              </Col>
+              <Col md={4} sm={6} className=' order-2 order-sm-2 px-0'>
+                <div
+                  className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3 mb-3`}
+                  style={{
+                    background: 'linear-gradient(257.35deg, #ED1D67 2.81%, #F69727 97.13%)',
+
+                    borderRadius: '15px',
+                  }}
+                >
+                  <span className={`fs-20px mb-2 ${robotoCondensedBold.className}`}>CONTENT</span>
+                  <span className='mb-2'>
+                    Dive into strategies for storytelling, audience growth & brand-building to
+                    amplify your reach.
+                  </span>
+
+                  <div className=''>
+                    <span className='me-lg-3 me-1'>{`#ContentStrategy`}</span>
+                    <span className='col-sm-5'>#BuildingAudience</span>
+                  </div>
+                </div>
+              </Col>
+              <Col md={4} sm={12} className=' order-2 order-sm-3 px-sm-2 px-0'>
+                <div
+                  className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3`}
+                  style={{
+                    background: 'linear-gradient(257.35deg, #6BC512 2.81%, #D7A027 97.13%)',
+                    borderRadius: '15px',
+                  }}
+                >
+                  <span className={`fs-20px mb-2 ${robotoCondensedBold.className}`}>ECONOMY</span>
+                  <span className='mb-2'>
+                    Learn how to monetize your creativity and build sustainable revenue streams.
+                  </span>
+                  <div>
+                    <span className='me-3'>{`#RevenueModels`}</span>
+                    <span>#Monetization</span>
+                  </div>
+                </div>
+              </Col>
+              {/* <Col md={4} sm={6} className='order-2 order-sm-1 px-sm-2 px-0'>
                 <div
                   className={`text-center text-white ${robotoCondensed.className} d-flex flex-column p-3 mb-3`}
                   style={{
@@ -111,8 +220,8 @@ const ExploreSection = () => {
                     <span>#Monetization</span>
                   </div>
                 </div>
-              </Col>
-              <Col md={8} sm={6} className='order-1 order-sm-2 mb-sm-0 mb-3 px-sm-2 px-0'>
+              </Col> */}
+              {/* <Col md={8} sm={6} className='order-1 order-sm-2 mb-sm-0 mb-3 px-sm-2 px-0'>
                 <div className='d-flex h-100 justify-content-center '>
                   <ReactPlayer
                     className='react-player-follower'
@@ -149,7 +258,7 @@ const ExploreSection = () => {
                     }}
                   />
                 </div>
-              </Col>
+              </Col> */}
             </Row>
           </Container>
         </Col>

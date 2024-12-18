@@ -20,12 +20,15 @@ const VenueSection = () => {
               <h6 className='py-3 m-0'>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>
-                  DUBAI - TRADE CENTER
+                  JUMEIRAH EMIRATES TOWERS
                 </span>
                 <span className='px-3'>&#10023;</span>
-                <span className={`${monumentExtendedRegular.className} ls-3`}> VENUE</span>
-                {/* <span className='px-3'>&#10023;</span>
-                <span className={`${monumentExtendedRegular.className} ls-3`}> TRADE CENTER</span> */}
+                <span className={`${monumentExtendedRegular.className} ls-3`}>
+                  {' '}
+                  MUSEUM OF THE FUTURE
+                </span>
+                <span className='px-3'>&#10023;</span>
+                <span className={`${monumentExtendedRegular.className} ls-3`}> DIFC</span>
               </h6>
             </Marquee>
           </div>
@@ -62,12 +65,14 @@ const VenueSection = () => {
               <Col md={6} sm={12} className='order-2 order-md-2'>
                 <div className='d-flex h-100 justify-content-center'>
                   <Image
-                    // src={'/static/images/1b-followers/cover-big.png'}
+                    style={{
+                      width: '100%',
+                    }}
                     src={`${PUBLIC_FILE_URL}/cover-big.png`}
                     height={500}
                     width={500}
                     className='img-fluid br-15px'
-                    alt={`Inspire`}
+                    alt={`Dubai`}
                     loading='lazy'
                   />
                 </div>

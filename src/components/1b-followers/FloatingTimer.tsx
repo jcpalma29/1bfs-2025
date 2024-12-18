@@ -22,7 +22,7 @@ const FloatingTimer = () => {
       const windowHeight = window.innerHeight
       const windoscrollY = window.scrollY
 
-      const bottom = windowHeight + windoscrollY - document.body.offsetHeight >= 350
+      const bottom = windowHeight + windoscrollY - document.body.offsetHeight >= 700
 
       if (bottom == true) {
         setShowButton(true)
@@ -114,69 +114,68 @@ const FloatingTimer = () => {
         </div>
       </div>
     </Col>
-  ) : (
-    <Col
-      style={{
-        zIndex: '99',
-        top: '55%',
-        left: '50%',
-        transform: 'translate(-50%, 0)',
-      }}
-      sm={12}
-      xs={12}
-      className='d-none d-sm-flex justify-content-center px-0 position-fixed'
-    >
-      <div
-        className='text-white d-flex align-items-center p-2'
-        style={{
-          background: '#222222CC',
-          borderRadius: '15px',
-          minWidth: '650px',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div
-          className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
-        >
-          <span>HURRY UP!</span>
-          <span>TIME IS</span>
-          <span>RUNNING</span>
-        </div>
+  ) : null
+  //  <Col
+  //     style={{
+  //       zIndex: '99',
+  //       top: '55%',
+  //       left: '50%',
+  //       transform: 'translate(-50%, 0)',
+  //     }}
+  //     sm={12}
+  //     xs={12}
+  //     className='d-none d-sm-flex justify-content-center px-0 position-fixed'
+  //   >
+  //     <div
+  //       className='text-white d-flex align-items-center p-2'
+  //       style={{
+  //         background: '#222222CC',
+  //         borderRadius: '15px',
+  //         minWidth: '650px',
+  //         justifyContent: 'space-between',
+  //       }}
+  //     >
+  //       <div
+  //         className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
+  //       >
+  //         <span>HURRY UP!</span>
+  //         <span>TIME IS</span>
+  //         <span>RUNNING</span>
+  //       </div>
 
-        <div className='d-flex gap-2'>
-          <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
-            <span className='fs-15px'>DAYS</span>
-          </div>
-          <div className=' fs-20px'>:</div>
-          <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
-            <span className='fs-15px'>HOURS</span>
-          </div>
-          <div className=' fs-20px'>:</div>
-          <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
-            <span className='fs-15px'>MINUTES</span>
-          </div>
-          <div className=' fs-20px'>:</div>
-          <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
-            <span className='fs-15px'>SECONDS</span>
-          </div>
-        </div>
-        <div>
-          <Button
-            style={{height: '50px', borderColor: '#2977A9'}}
-            className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
-            size='lg'
-            onClick={handleGotoTickets}
-          >
-            {BTN_TEXT}
-          </Button>
-        </div>
-      </div>
-    </Col>
-  )
+  //       <div className='d-flex gap-2'>
+  //         <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
+  //           <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
+  //           <span className='fs-15px'>DAYS</span>
+  //         </div>
+  //         <div className=' fs-20px'>:</div>
+  //         <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
+  //           <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
+  //           <span className='fs-15px'>HOURS</span>
+  //         </div>
+  //         <div className=' fs-20px'>:</div>
+  //         <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
+  //           <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
+  //           <span className='fs-15px'>MINUTES</span>
+  //         </div>
+  //         <div className=' fs-20px'>:</div>
+  //         <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
+  //           <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
+  //           <span className='fs-15px'>SECONDS</span>
+  //         </div>
+  //       </div>
+  //       <div>
+  //         <Button
+  //           style={{height: '50px', borderColor: '#2977A9'}}
+  //           className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
+  //           size='lg'
+  //           onClick={handleGotoTickets}
+  //         >
+  //           {BTN_TEXT}
+  //         </Button>
+  //       </div>
+  //     </div>
+  //   </Col>
 }
 
 export default FloatingTimer
