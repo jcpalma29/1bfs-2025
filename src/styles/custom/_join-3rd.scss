@@ -156,6 +156,14 @@
   bottom: -61%;
 }
 
+.top-card-label {
+  background: rgb(0, 0, 0, 50%);
+  margin-bottom: -1px;
+  border-bottom-right-radius: 15px;
+  border-bottom-left-radius: 15px;
+  padding-top: 5px;
+}
+
 .workshop-bg-content {
   background: var(--linear-content-45);
   -webkit-background-clip: text;
