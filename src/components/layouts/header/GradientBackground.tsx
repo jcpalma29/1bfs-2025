@@ -14,7 +14,7 @@ export const GradientBackground = ({children, showMenu = true}: GradientLayoutPr
       className={`${
         showMenu
           ? `z-2 p-0 gradient-bg flex-grow-1 d-flex flex-column`
-          : `z-2 p-0 flex-grow-1 d-flex flex-column`
+          : `z-2 p-0 gradient-bg-join flex-grow-1 d-flex flex-column`
       }`}
     >
       <Row className='flex-grow-1'>
