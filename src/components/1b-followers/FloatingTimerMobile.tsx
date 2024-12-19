@@ -1,7 +1,7 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {useCallback, useEffect, useState} from 'react'
 import {Button, Col} from 'react-bootstrap'
-import moment from 'moment'
+import moment from 'moment-timezone'
 
 const FloatingTimerMobile = () => {
   const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
@@ -35,19 +35,17 @@ const FloatingTimerMobile = () => {
   }, [showButton])
 
   useEffect(() => {
-    const currentDate = moment().unix()
-    const lastPriceDate = moment('2025-01-15 00:00:00').unix()
-    const diffTime = lastPriceDate - currentDate
-    let duration: any = moment.duration(diffTime * 1000, 'milliseconds')
+    const targetDate = moment.tz('2025-01-11 10:00:00', 'Asia/Dubai')
     const interval = 1000
 
     setInterval(() => {
-      duration = moment.duration(duration - interval, 'milliseconds')
+      const now = moment.tz('Asia/Dubai')
+      const diffTime = moment.duration(targetDate.diff(now))
       setDuratn({
-        days: duration.days(),
-        hours: duration.hours(),
-        mins: duration.minutes(),
-        seconds: duration.seconds(),
+        days: Math.floor(diffTime.days()),
+        hours: diffTime.hours(),
+        mins: diffTime.minutes(),
+        seconds: diffTime.seconds(),
       })
     }, interval)
   }, [])
