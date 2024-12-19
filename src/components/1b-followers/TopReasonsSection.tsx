@@ -47,7 +47,9 @@ const TopReasonsSection = () => {
                   className='h-100 unlock-img unlock-wide mb-3 br-15px'
                 >
                   <div className='h-100 d-flex flex-column text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       EXCLUSIVE <br /> NETWORKING
                     </h5>
                   </div>
@@ -62,7 +64,9 @@ const TopReasonsSection = () => {
                   className='h-100 unlock-img unlock-wide mb-3 br-15px'
                 >
                   <div className='h-100 d-flex flex-column  text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       UNMATCHED <br /> LEARNING
                     </h5>
                   </div>
@@ -78,7 +82,9 @@ const TopReasonsSection = () => {
                   className='h-100 unlock-img unlock-wide mb-3 br-15px'
                 >
                   <div className='h-100 d-flex flex-column  text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`top-card-label text-white mt-auto ${robotoCondensedBold.className}`}
+                    >
                       REAL-WORLD <br /> IMPACT
                     </h5>
                   </div>
@@ -97,7 +103,9 @@ const TopReasonsSection = () => {
                   className=' unlock-img unlock-wide mb-3 br-15px'
                 >
                   <div className='h-100 d-flex flex-column  text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       INVALUABLE <br /> INSIGHTS
                     </h5>
                   </div>
@@ -113,8 +121,10 @@ const TopReasonsSection = () => {
                 >
                   {/* <div className='h-100 jrny-bg-bottom-card br-15px px-4 py-5 p-sm-5'></div> */}
                   <div className='h-100 d-flex flex-column text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
-                      FUNDING AND GROWTH OPPORTUNITIES
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
+                      FUNDING AND <br /> GROWTH OPPORTUNITIES
                     </h5>
                   </div>
                 </div>
@@ -129,7 +139,9 @@ const TopReasonsSection = () => {
                 >
                   {/* <div className='h-100 jrny-bg-bottom-card br-15px px-4 py-5 p-sm-5'></div> */}
                   <div className='h-100 d-flex flex-column text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       INTERACTIVE <br /> WORKSHOPS
                     </h5>
                   </div>
@@ -149,7 +161,9 @@ const TopReasonsSection = () => {
                 >
                   {/* <div className='h-100 jrny-bg-bottom-card br-15px px-4 py-5 p-sm-5'></div> */}
                   <div className='h-100 d-flex flex-column text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       HANDS-ON
                       <br /> LEARNING
                     </h5>
@@ -165,7 +179,9 @@ const TopReasonsSection = () => {
                   className='h-100 unlock-img unlock-wide mb-3 br-15px'
                 >
                   <div className='h-100 d-flex flex-column  text-center'>
-                    <h5 className={`text-white  mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       COMMUNITY <br /> CONNECTIONS
                     </h5>
                   </div>
@@ -180,8 +196,10 @@ const TopReasonsSection = () => {
                   }}
                   className=' unlock-img unlock-wide mb-3 br-15px'
                 >
-                  <div className='h-100 d-flex flex-column  text-center'>
-                    <h5 className={`text-white mt-auto ${robotoCondensedBold.className}`}>
+                  <div className='h-100 d-flex flex-column text-center'>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       COMMUNITY OF <br /> INNOVATORS
                     </h5>
                   </div>
@@ -200,7 +218,9 @@ const TopReasonsSection = () => {
                   className=' unlock-img unlock-wide mb-3 br-15px'
                 >
                   <div className='h-100 d-flex flex-column  text-center'>
-                    <h5 className={`text-white mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       GLOBAL <br /> RECOGNIZATION
                     </h5>
                   </div>
@@ -216,7 +236,9 @@ const TopReasonsSection = () => {
                 >
                   {/* <div className='h-100 jrny-bg-bottom-card br-15px px-4 py-5 p-sm-5'></div> */}
                   <div className='h-100 d-flex flex-column text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       GET
                       <br /> ENERGIZED
                     </h5>
@@ -233,7 +255,9 @@ const TopReasonsSection = () => {
                 >
                   {/* <div className='h-100 jrny-bg-bottom-card br-15px px-4 py-5 p-sm-5'></div> */}
                   <div className='h-100 d-flex flex-column text-center'>
-                    <h5 className={`text-white pt-4 mt-auto ${robotoCondensedBold.className}`}>
+                    <h5
+                      className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
+                    >
                       EXCLUSIVE SUMMIT <br />
                       EXPERIENCE
                     </h5>

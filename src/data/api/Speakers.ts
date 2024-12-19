@@ -39,7 +39,13 @@ const GetSpeakerList = async (page: number): Promise<GlobalSearchModel<Speaker>>
   try {
     const res = await fetchPlus(`/speaker/list`, {
       method: 'POST',
-      body: JSON.stringify({filters: {event: EVENT_CODE}, page, limit: 12}),
+      body: JSON.stringify({
+        filters: {event: EVENT_CODE},
+        page,
+        limit: 12,
+        sortField: 'order',
+        sortOrder: 'DESC',
+      }),
     })
 
     const data = (await res.json()) as GlobalSearchModel<Speaker>
@@ -60,9 +66,11 @@ const GetSpeakerListNewPage = async (page: number): Promise<GlobalSearchModel<Sp
     const res = await fetchPlus(`/speaker/list`, {
       method: 'POST',
       body: JSON.stringify({
-        filters: {event: EVENT_CODE, refCodes: '1B.FOLLOWER'},
+        filters: {event: EVENT_CODE},
         page,
         limit: 12,
+        sortField: 'order',
+        sortOrder: 'DESC',
       }),
     })
 
