@@ -124,7 +124,7 @@ const TopReasonsSection = () => {
                     <h5
                       className={`text-white top-card-label mt-auto ${robotoCondensedBold.className}`}
                     >
-                      FUNDING AND GROWTH OPPORTUNITIES
+                      FUNDING AND <br /> GROWTH OPPORTUNITIES
                     </h5>
                   </div>
                 </div>

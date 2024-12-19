@@ -51,8 +51,6 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
       setHasMore(false)
     }
   }, [totalSpeakers, speakers])
-  //   background: linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4);
-  // border-radius: 230px;
 
   const renderCards = useMemo(() => {
     return speakerList?.map((item, index) => {
@@ -72,25 +70,25 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
           sm={6}
           lg={4}
           xl={3}
-          className='mb-3 d-flex justify-content-center '
+          className='d-flex justify-content-center mt-5'
           key={`${item.name}-${index}`}
         >
           <div
             style={{
               minHeight: '180px',
-              minWidth: '250px',
+              minWidth: '280px',
+              maxWidth: '290px',
               background: 'linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4)',
               borderRadius: '5px',
             }}
-            className='text-center position-relative my-5'
+            className='text-center position-relative  my-5'
           >
             <Image
               style={{
-                minHeight: '250px',
                 color: 'transparent',
                 borderRadius: '5px',
                 position: 'absolute',
-                top: '30%',
+                top: '22%',
                 left: '50%',
                 transform: 'translate(-50%, -50%)',
                 zIndex: 1,
@@ -98,7 +96,7 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
               src={imageUrl}
               height={280}
               width={280}
-              className='img-fluid'
+              className=''
               alt={`${item?.firstName} ${item?.lastName}`}
               loading='lazy'
             />
@@ -110,7 +108,7 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
                 style={{
                   background: 'rgb(0, 0, 0, 50%)',
                 }}
-                className={`${robotoCondensedBold.className} fs-22px mt-auto`}
+                className={`${robotoCondensedBold.className} fs-22px mt-auto `}
               >
                 {item.name?.toUpperCase()}
               </span>
@@ -118,7 +116,7 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
                 style={{
                   background: 'rgb(0, 0, 0, 50%)',
                 }}
-                className={`${robotoCondensed.className} `}
+                className={`${robotoCondensed.className} px-sm-3 px-5`}
               >
                 {item.designation}
               </span>
@@ -180,16 +178,6 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
               <h6 className='py-3 m-0'>
                 <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>
-                  BOOK YOUR TICKET NOW
-                </span>
-                <span className='px-3'>&#10023;</span>
-                <span className={`${monumentExtendedRegular.className} ls-3`}>
-                  {' '}
-                  BOOK YOUR TICKET NOW
-                </span>
-                <span className='px-3'>&#10023;</span>
-                <span className={`${monumentExtendedRegular.className} ls-3`}>
-                  {' '}
                   BOOK YOUR TICKET NOW
                 </span>
               </h6>

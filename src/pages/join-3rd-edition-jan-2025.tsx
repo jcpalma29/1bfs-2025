@@ -27,7 +27,7 @@ import {ProductCategory} from '@/data/types/ProductCategory'
 import FloatingTimer from '@/components/1b-followers/FloatingTimer'
 import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import moment from 'moment'
+import moment from 'moment-timezone'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -54,8 +54,6 @@ export const getServerSideProps = async () => {
     const productCategory = await GetProductsGroupByCategory({
       filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
     })
-    // const findInd =
-    //   productCategory.length && productCategory?.findIndex((item) => item.name === 'TRACK ACCESS')
     return {
       props: {
         appData,
@@ -97,19 +95,17 @@ export default function FollowersSummitPage({
   }, [])
 
   useEffect(() => {
-    const currentDate = moment().unix()
-    const lastPriceDate = moment('2025-01-15 00:00:00').unix()
-    const diffTime = lastPriceDate - currentDate
-    let duration: any = moment.duration(diffTime * 1000, 'milliseconds')
+    const targetDate = moment.tz('2025-01-11 10:00:00', 'Asia/Dubai')
     const interval = 1000
 
     setInterval(() => {
-      duration = moment.duration(duration - interval, 'milliseconds')
+      const now = moment.tz('Asia/Dubai')
+      const diffTime = moment.duration(targetDate.diff(now))
       setDuratn({
-        days: duration.days(),
-        hours: duration.hours(),
-        mins: duration.minutes(),
-        seconds: duration.seconds(),
+        days: Math.floor(diffTime.days()),
+        hours: diffTime.hours(),
+        mins: diffTime.minutes(),
+        seconds: diffTime.seconds(),
       })
     }, interval)
   }, [])
@@ -139,7 +135,7 @@ export default function FollowersSummitPage({
                 <h2 className={` ${monumentExtendedRegular.className} text-white`}>
                   CONTENT CREATOR EXPO
                 </h2>
-                <div className='d-none text-white d-sm-flex justify-content-center gap-4 fs-20px'>
+                <div className='d-none text-white d-sm-flex justify-content-center gap-3 fs-20px'>
                   <div className=''>
                     <KTSVG path='/static/icons/calendar.svg' />
 
@@ -170,17 +166,7 @@ export default function FollowersSummitPage({
                   </div>
                 </div>
               </Col>
-              <Col
-                // style={{
-                //   zIndex: '99',
-                //   top: '55%',
-                //   left: '50%',
-                //   transform: 'translate(-50%, 0)',
-                // }}
-                sm={12}
-                xs={12}
-                className='d-none d-sm-flex justify-content-center px-0 mt-5'
-              >
+              <Col sm={12} xs={12} className='d-none d-sm-flex justify-content-center px-0 mt-5'>
                 <div
                   className='text-white d-flex align-items-center p-2 mt-5'
                   style={{
@@ -241,12 +227,6 @@ export default function FollowersSummitPage({
               </Col>
 
               <Col
-                // style={{
-                //   zIndex: '99',
-                //   top: '55%',
-                //   left: '50%',
-                //   transform: 'translate(-50%, 0)',
-                // }}
                 sm={12}
                 xs={12}
                 className='d-flex d-sm-none justify-content-center flex-column px-3 mt-5'
