@@ -12,7 +12,7 @@ import {Validators} from '@/utils/Validators'
 import Image from 'next/image'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import moment from 'moment'
-import {Badge} from '../badge/Badge'
+// import {Badge} from '../badge/Badge'
 
 interface Props {
   productCategory: ProductCategory
@@ -23,7 +23,7 @@ interface Props {
 
 const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}: Props) => {
   const [total, setTotal] = useState<number>(0)
-  const [maxTracked] = useState<number>(2)
+  const [maxTracked] = useState<number>(1)
   const productRef = useRef(false)
   const [trackSelected, setTrackSelected] = useState<ProductModel[]>([])
   const router = useRouter()
@@ -146,15 +146,14 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
             {products &&
               products?.map((product: ProductModel, idx) => {
                 return (
-                  <Col key={idx} className='multiple align-content-center'>
+                  <Col key={idx} className='multiple align-content-center py-2'>
                     <Row
                       className='align-items-center h-100 px-3 cursor-pointer'
-                      // onClick={() =>
-                      //   product.name === 'TECHNOLOGY' || product.name === 'ECONOMY'
-                      //     ? undefined
-                      //     : handleMultiProductSelection(product)
-                      // }
-                      onClick={undefined}
+                      onClick={() =>
+                        product.name === 'TECHNOLOGY' || product.name === 'ECONOMY'
+                          ? undefined
+                          : handleMultiProductSelection(product)
+                      }
                     >
                       <Col className='px-0'>
                         <div style={{justifyContent: 'space-between'}} className='d-xl-flex'>
@@ -181,13 +180,13 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                               80% SOLD
                             </Badge>
                           )} */}
-                          <Badge
+                          {/* <Badge
                             uppercase
                             className={`text-center badge-status p-1 fs-14px`}
                             variant={'gray'}
                           >
                             SOLD OUT
-                          </Badge>
+                          </Badge> */}
                         </div>
                       </Col>
                       <Col xs={4} className='px-0 me-1'>
@@ -206,19 +205,19 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                           onClick={(e) => e.stopPropagation()}
                         >
                           <input
-                            type='checkbox'
+                            type='radio'
                             // className='custom-checkbox-as-radio align-self-center'
                             className='form-check-input align-self-center'
                             id={`product-${product.code}`}
-                            // checked={trackSelected.includes(product)}
+                            checked={trackSelected.includes(product)}
                             onChange={() => handleMultiProductSelection(product)}
-                            // disabled={
-                            //   (trackSelected.length === maxTracked &&
-                            //     !trackSelected.includes(product)) ||
-                            //   product.name === 'TECHNOLOGY' ||
-                            //   product.name === 'ECONOMY'
-                            // }
-                            disabled={true}
+                            disabled={
+                              (trackSelected.length === maxTracked &&
+                                !trackSelected.includes(product)) ||
+                              product.name === 'TECHNOLOGY' ||
+                              product.name === 'ECONOMY'
+                            }
+                            // disabled={true}
                           />
                         </div>
                       </Col>
@@ -230,7 +229,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
         </Container>
       )
     },
-    [handleMultiProductSelection]
+    [handleMultiProductSelection, maxTracked, trackSelected]
   )
 
   const renderItems = useCallback(

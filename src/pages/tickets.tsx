@@ -9,12 +9,14 @@ import ProductCategoryCard from '@/components/cards/ProductCategoryCard'
 import {useCallback, useMemo, useState} from 'react'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {BOOK_YOUR_TICKET_REF_CODES} from '@/data/types/Constant'
-import {useRouter} from 'next/router'
+// import {useRouter} from 'next/router'
 import clsx from 'clsx'
+import FloatingButtonTickets from '@/components/FloatingButton/FloatingButtonTickets'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   productCategories?: ProductCategory[]
+  productCategoriesOff?: ProductCategory[]
 }
 
 export const getServerSideProps = async () => {
@@ -23,11 +25,18 @@ export const getServerSideProps = async () => {
     const productCategories = await GetProductsGroupByCategory({
       filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
     })
-    productCategories?.filter((item) => item.name !== 'TRACK ACCESS')
+
+    const productCategoriesOff = await GetProductsGroupByCategory({
+      filters: {
+        refCodes: 'PC.OFF.SUMMIT',
+        excludeFree: true,
+      },
+    })
     return {
       props: {
         appData,
         productCategories: productCategories?.filter((item) => item.name !== 'TRACK ACCESS'),
+        productCategoriesOff,
       },
     }
   } catch (er) {
@@ -35,22 +44,35 @@ export const getServerSideProps = async () => {
   }
 }
 
-const Tickets = ({appData, productCategories}: PageProps) => {
-  const router = useRouter()
+const Tickets = ({appData, productCategories, productCategoriesOff}: PageProps) => {
+  // const router = useRouter()
   const [activeTab, setActiveTab] = useState('TICKETS')
   const [loading, setLoading] = useState(false)
-  const [tabLoading, setTabLoading] = useState(false)
+  // const [tabLoading, setTabLoading] = useState(false)
 
-  const handleSelectTab = useCallback(
-    (tab: any) => {
-      setActiveTab(tab.code)
-      if (tab.isLink && tab.link) {
-        setTabLoading(true)
-        router.push(tab.link)
-      }
-    },
-    [router]
-  )
+  // const handleSelectTab = useCallback(
+  //   (tab: any) => {
+  //     setActiveTab(tab.code)
+  //     if (tab.isLink && tab.link) {
+  //       setTabLoading(true)
+  //       router.push(tab.link)
+  //     }
+  //   },
+  //   [router]
+  // )
+
+  const handleGoToOff = useCallback((tab: any) => {
+    setActiveTab(tab.code)
+    const idTogo = tab.code === 'TICKETS' ? 'tickets' : 'offsummits'
+
+    const yOffset = -100
+    const element = document.getElementById(idTogo)
+    if (element) {
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+      window.scrollTo({top: y, behavior: 'smooth'})
+    }
+  }, [])
+
   const renderProductCategory = useMemo(() => {
     return (
       productCategories?.length &&
@@ -59,13 +81,29 @@ const Tickets = ({appData, productCategories}: PageProps) => {
           <ProductCategoryCard
             productCategory={data}
             loading={loading}
-            tabLoading={tabLoading}
+            tabLoading={false}
             setLoading={setLoading}
           />
         </Col>
       ))
     )
-  }, [loading, productCategories, tabLoading])
+  }, [loading, productCategories])
+
+  const renderProductCategoryOffSummit = useMemo(() => {
+    return (
+      productCategoriesOff?.length &&
+      productCategoriesOff?.map((data, idx) => (
+        <Col key={idx} lg={3} sm={6} xs={12} className='align-content-stretch'>
+          <ProductCategoryCard
+            productCategory={data}
+            loading={loading}
+            tabLoading={false}
+            setLoading={setLoading}
+          />
+        </Col>
+      ))
+    )
+  }, [loading, productCategoriesOff])
 
   return (
     <>
@@ -75,14 +113,14 @@ const Tickets = ({appData, productCategories}: PageProps) => {
       />
       <main className='bg-linear'>
         <Layout appData={appData}>
-          <Container fluid='xl' className='mb-5 pb-5'>
+          <Container fluid='xl' className='mb-5 pb-5 position-relative'>
             <Row>
               <Col>
                 <NavHeader />
               </Col>
             </Row>
             <Row>
-              <Col>
+              <Col id='tickets'>
                 <h1
                   className={`text-white text-center ls-3 p-3 my-5 pt-5 ${monumentExtendedBold.className}`}
                 >
@@ -97,15 +135,16 @@ const Tickets = ({appData, productCategories}: PageProps) => {
                   <Col key={i} lg={2} md={3} sm={3} xs={2} xl={2}>
                     <Button
                       size='sm'
-                      onClick={() => handleSelectTab(tab)}
-                      disabled={tabLoading}
+                      // onClick={() => handleSelectTab(tab)}
+                      onClick={() => handleGoToOff(tab)}
+                      disabled={false}
                       className={clsx(
-                        !tabLoading && 'me-5 ',
+                        !false && 'me-5 ',
                         'ticket-btn d-flex align-items-center me-5 ticket-text',
                         activeTab === tab.code && 'active'
                       )}
                     >
-                      {tabLoading && activeTab === tab.code && (
+                      {false && activeTab === tab.code && (
                         <Spinner
                           animation='grow'
                           size='sm'
@@ -125,6 +164,25 @@ const Tickets = ({appData, productCategories}: PageProps) => {
                 </Container>
               </Col>
             </Row>
+            <Row>
+              <Col>
+                <h2
+                  className={`text-white text-center ls-3 p-3 my-5 pt-5 ${monumentExtendedBold.className}`}
+                >
+                  {`OFF SUMMIT TICKETS`}
+                </h2>
+              </Col>
+            </Row>
+            <Row>
+              <Col lg={12} sm={12} xs={12}>
+                <Container fluid='xl' className='px-0 pt-5'>
+                  <Row className='align-content-stretch gx-3 gy-3' id='offsummits'>
+                    {renderProductCategoryOffSummit}
+                  </Row>
+                </Container>
+              </Col>
+            </Row>
+            <FloatingButtonTickets activeTab={activeTab} setActiveTab={setActiveTab} />
           </Container>
         </Layout>
       </main>
