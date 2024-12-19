@@ -1,7 +1,8 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
-import {useCallback, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {KTSVG} from '../icon/KSTVG'
 import Image from 'next/image'
 import SelectTicketModal from '../modals/SelectTicketModal'
@@ -10,7 +11,7 @@ import {useRouter} from 'next/router'
 
 import {Validators} from '@/utils/Validators'
 import {ProductModel} from '@/data/types/Product'
-import {Badge} from '../badge/Badge'
+import {usePriceFormatter} from '@/hooks/usePriceFormatter'
 
 const STANDARD_DESC = [
   {
@@ -55,9 +56,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
   const [loading, setIsLoading] = useState<boolean>(false)
   const [show, setShow] = useState<boolean>(false)
   const router = useRouter()
-  //   const handleOpen = useCallback(() => {
-  //     setShow(true)
-  //   }, [])
+
   const handleClose = useCallback(() => {
     setShow(false)
   }, [])
@@ -103,6 +102,65 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
     }
     return {DISCOUNT, COUPON_CODE, PRICE}
   }
+  const renderPrice = (price: number | null | undefined) => {
+    return price ? usePriceFormatter(price?.toString()) : null
+  }
+
+  const lastPriceDate = useMemo(() => {
+    if (productCategory?.length) {
+      const premiumProductIndex = productCategory?.findIndex(
+        (item) => item.name === PREMIUM_PRODUCT
+      )
+      if (premiumProductIndex > -1) {
+        const lastPriceDate = productCategory[
+          premiumProductIndex
+        ].products[0].customFieldValues.find(
+          (_item) => _item.customFieldCode === LAST_PRICE_DATE_CODE
+        )
+        return lastPriceDate?.value
+      }
+    }
+  }, [productCategory])
+
+  const lastPrice = useMemo(() => {
+    if (productCategory?.length) {
+      const premiumProductIndex = productCategory?.findIndex(
+        (item) => item.name === PREMIUM_PRODUCT
+      )
+      if (premiumProductIndex > -1) {
+        const lastPrice = productCategory[premiumProductIndex].products[0].customFieldValues.find(
+          (_item) => _item.customFieldCode === LAST_PRICE_CODE
+        )
+        return lastPrice?.value
+      }
+    }
+  }, [productCategory])
+
+  const premiumProduct = useMemo(() => {
+    if (productCategory?.length) {
+      const _premiumProduct = productCategory?.find((item) => item.name === PREMIUM_PRODUCT)
+      if (_premiumProduct?.products.length) {
+        const {PRICE} = GetVoucherDetails(_premiumProduct.products[0])
+        return {
+          product: _premiumProduct?.products[0],
+          price: PRICE,
+        }
+      }
+    }
+  }, [productCategory])
+
+  const vipProduct = useMemo(() => {
+    if (productCategory?.length) {
+      const _vipProduct = productCategory?.find((item) => item.name === VIP_PRODUCT)
+      if (_vipProduct?.products.length) {
+        const {PRICE} = GetVoucherDetails(_vipProduct.products[0])
+        return {
+          product: _vipProduct?.products[0],
+          price: PRICE,
+        }
+      }
+    }
+  }, [productCategory])
 
   return (
     <Container
@@ -247,21 +305,44 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                           className='d-flex'
                         >
                           <KTSVG path='/static/images/icons/socialMedia/most-popular-ticket.svg' />
-                          <Badge
+                          {/* <Badge
                             uppercase
                             className={`text-center badge-status p-1 fs-14px align-self-center p-2 mb-4`}
                             variant={'white'}
                           >
-                            <span
-                              style={{color: 'red'}}
-                              className={`fw-bold ${robotoCondensed.className}`}
-                            >
-                              TILL DEC 20, 2024
-                            </span>
-                          </Badge>
+                            {lastPriceDate && (
+                              <span
+                                style={{color: 'red'}}
+                                className={`fw-bold ${robotoCondensed.className}`}
+                              >
+                                {lastPriceDate}
+                              </span>
+                            )}
+                          </Badge> */}
+                          <div
+                            style={{
+                              background: '#FFECEC80',
+                              borderRadius: '10px',
+                              verticalAlign: 'baseline',
+                            }}
+                            className='text-uppercase mb-4 p-2'
+                          >
+                            {lastPriceDate && (
+                              <span
+                                style={{
+                                  color: 'red',
+                                }}
+                                className={`fw-bold ${robotoCondensed.className}`}
+                              >
+                                {lastPriceDate}
+                              </span>
+                            )}
+                          </div>
                         </div>
 
-                        <h2 className={`${monumentExtendedRegular.className} mt-3`}>PREMIUM</h2>
+                        <h2 className={`${monumentExtendedRegular.className} mt-3`}>
+                          {premiumProduct?.product.productCategory.name}
+                        </h2>
                         <span className={`${robotoCondensed.className} fs-20px`}>
                           All Track Access
                         </span>
@@ -270,13 +351,15 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                             AED
                           </span>
                           <span className={`${robotoCondensedBold.className} me-2 mb-0 fs-45px`}>
-                            900
+                            {renderPrice(premiumProduct?.price)}
                           </span>
-                          <h4
-                            className={`${robotoCondensed.className} text-center mb-0 text-danger`}
-                          >
-                            <del>AED 1500</del>
-                          </h4>
+                          {lastPrice && (
+                            <h4
+                              className={`${robotoCondensed.className} text-center mb-0 text-danger`}
+                            >
+                              <del>{lastPrice}</del>
+                            </h4>
+                          )}
                         </div>
                       </Col>
                     </Row>
@@ -316,7 +399,9 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                       <Col className=' mt-5'>
                         <Button
                           type='button'
-                          onClick={() => bookNow('PREMIUM')}
+                          onClick={() =>
+                            bookNow(premiumProduct?.product.productCategory.name || PREMIUM_PRODUCT)
+                          }
                           className={`px-4 my-auto h-50px w-100 border-0`}
                           style={{
                             background: 'linear-gradient(90deg, #2B449D 0%, #0B1D5D 100%)',
@@ -341,7 +426,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                 </div>
               </Col>
               {/* vip */}
-              <Col xl={3} sm={6} xs={12} md={6} lg={4} className='pt-5'>
+              <Col xl={3} sm={6} xs={12} md={6} lg={4} className='pt-5 mt-auto'>
                 <Container
                   className=' br-15px p-4'
                   style={{
@@ -351,7 +436,9 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                   <Row>
                     <Col>
                       <KTSVG path='/static/images/icons/socialMedia/vip-ticket.svg' />
-                      <h2 className={`${monumentExtendedRegular.className} mt-3`}>VIP</h2>
+                      <h2 className={`${monumentExtendedRegular.className} mt-3`}>
+                        {vipProduct?.product.productCategory.name || VIP_PRODUCT}
+                      </h2>
                       <span className={`${robotoCondensed.className} fs-20px`}>
                         All Track Access
                       </span>
@@ -360,7 +447,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                           AED
                         </span>
                         <span className={`${robotoCondensedBold.className} me-2 mb-0 fs-45px`}>
-                          10,000
+                          {renderPrice(vipProduct?.price)}
                         </span>
                       </div>
                     </Col>
@@ -405,7 +492,9 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                     <Col className=' mt-5'>
                       <Button
                         type='button'
-                        onClick={() => bookNow('VIP')}
+                        onClick={() =>
+                          bookNow(vipProduct?.product.productCategory.name || VIP_PRODUCT)
+                        }
                         className={`px-4 my-auto h-50px w-100 border-0`}
                         style={{
                           background: 'linear-gradient(91.39deg, #C4832B 2.77%, #8F530E 99.73%)',
@@ -443,3 +532,8 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
 }
 
 export default TicketSection
+
+export const LAST_PRICE_CODE = 'LASTPRICE'
+export const LAST_PRICE_DATE_CODE = 'LASTPRICEDATE'
+export const VIP_PRODUCT = 'VIP'
+export const PREMIUM_PRODUCT = 'PREMIUM'
