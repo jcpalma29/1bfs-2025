@@ -13,6 +13,7 @@ interface ContainerWrapperProps {
   src?: string
   thumbnail?: string
   showMenu?: boolean
+  isBlack?: boolean
 }
 
 export const ContainerWrapper = ({
@@ -22,6 +23,7 @@ export const ContainerWrapper = ({
   src,
   thumbnail,
   showMenu,
+  isBlack,
 }: ContainerWrapperProps) => {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/${src}?auto=format`
@@ -41,7 +43,7 @@ export const ContainerWrapper = ({
               className='bg-image'
             />
           ) : null}
-          <GradientBackground showMenu={showMenu}>
+          <GradientBackground isBlack={isBlack}>
             <NavHeader showMenu={showMenu} />
             <Container fluid={'xl'}>
               <Row className='my-5'>

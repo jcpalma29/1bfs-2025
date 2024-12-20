@@ -120,7 +120,12 @@ export default function FollowersSummitPage({
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
       <Layout appData={appData} showMenu={false}>
-        <ContainerWrapper height='60vh' src={'bg-new-landing-pro.png'} showMenu={false}>
+        <ContainerWrapper
+          height='60vh'
+          src={'bg-new-landing-pro.png'}
+          showMenu={false}
+          isBlack={true}
+        >
           <Container fluid='xl' className='mb-5 '>
             <Row>
               <Col sm={12} xs={12} className='text-center'>
