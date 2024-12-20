@@ -231,7 +231,7 @@ const BookingPage = ({appData, productsBooked, countries}: PageProps) => {
     (cartItem: CartItem) => {
       const _cartItems: CartItem[] = []
       cartItems.map((item) => {
-        if (item.code === cartItem.code && item.qty != 1) {
+        if (item.code === cartItem.code && item.qty != 1 && item.qty != 0) {
           item.isMax = false
           item.qty--
         }

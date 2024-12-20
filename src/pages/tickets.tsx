@@ -6,7 +6,7 @@ import {ProductCategory} from '@/data/types/ProductCategory'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {monumentExtendedBold, monumentExtendedRegular} from '@/utils/Fonts'
 import ProductCategoryCard from '@/components/cards/ProductCategoryCard'
-import {useCallback, useMemo, useState} from 'react'
+import {useCallback, useEffect, useMemo, useState} from 'react'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {BOOK_YOUR_TICKET_REF_CODES} from '@/data/types/Constant'
 // import {useRouter} from 'next/router'
@@ -48,6 +48,23 @@ const Tickets = ({appData, productCategories, productCategoriesOff}: PageProps) 
   // const router = useRouter()
   const [activeTab, setActiveTab] = useState('TICKETS')
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    const sections = document.querySelectorAll('div')
+    window.onscroll = () => {
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop
+        if (scrollY >= sectionTop - 200) {
+          if (section.getAttribute('id') === 'offsummits') {
+            setActiveTab('WORKSHOP')
+          }
+          if (section.getAttribute('id') === 'tickets') {
+            setActiveTab('TICKETS')
+          }
+        }
+      })
+    }
+  }, [])
   // const [tabLoading, setTabLoading] = useState(false)
 
   // const handleSelectTab = useCallback(

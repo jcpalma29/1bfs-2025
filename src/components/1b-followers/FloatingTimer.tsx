@@ -51,15 +51,13 @@ const FloatingTimer = () => {
   }, [])
 
   return showButton ? (
-    <Col
+    <div
       style={{
         zIndex: '99',
         bottom: '10%',
         left: '50%',
         transform: 'translate(-50%, 0)',
       }}
-      sm={12}
-      xs={12}
       className='d-none d-sm-flex justify-content-center px-0 position-fixed'
     >
       <div
@@ -111,7 +109,7 @@ const FloatingTimer = () => {
           </Button>
         </div>
       </div>
-    </Col>
+    </div>
   ) : null
   //  <Col
   //     style={{

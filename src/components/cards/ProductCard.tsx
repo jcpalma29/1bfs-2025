@@ -100,7 +100,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
         }
       }
 
-      return langs.join(',')
+      return langs.join(', ')
     }
 
     return 'ARABIC'
@@ -353,6 +353,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
         isOpen={isOpen}
         onClose={handleCloseModal}
         type={type}
+        language={language}
       />
     </>
   )

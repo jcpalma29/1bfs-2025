@@ -24,8 +24,9 @@
     border-radius: var(--border-radius);
     border: var(--bg-inner-border);
     .product {
-      // height: 175px; //from 150px
-      height: 100%; //from 150px
+      min-height: 175px; //from 150px
+      // height: 150px;
+      max-height: 100%;
       .multiple {
         border-bottom: var(--bg-inner-border);
         .name {

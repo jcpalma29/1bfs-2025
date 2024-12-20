@@ -19,6 +19,7 @@ export interface ProductDetailsModalProps extends TableActionModalProps {
   loading: boolean
   product: ProductModel
   type?: 'workshops' | 'off-summit'
+  language?: string
 }
 
 export const ProductDetailsModal = ({
@@ -28,6 +29,7 @@ export const ProductDetailsModal = ({
   loading,
   product,
   type,
+  language,
 }: ProductDetailsModalProps) => {
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
@@ -209,6 +211,18 @@ export const ProductDetailsModal = ({
                     </Row>
                     <Row className='mt-4 px-0 h-100'>
                       <Col md={6} xs={12} className='px-0'>
+                        {language && (
+                          <div className='py-0 d-flex align-items-center'>
+                            <div className='mb-1 me-2'>
+                              <KTSVG path='/static/icons/lang.svg' />
+                            </div>
+                            <h6
+                              className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
+                            >
+                              {language}
+                            </h6>
+                          </div>
+                        )}
                         <div className='py-0 d-flex align-items-center'>
                           <div className='mb-1 me-2'>
                             <KTSVG path='/static/icons/time.svg' />
