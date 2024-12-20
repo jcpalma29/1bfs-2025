@@ -1,16 +1,20 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-
 import {Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
 import dynamic from 'next/dynamic'
 const ReactPlayer = dynamic(() => import('react-player/lazy'), {ssr: false})
 import {useRef, useState} from 'react'
 import Image from 'next/image'
+import {usePriceFormatter} from '@/hooks/usePriceFormatter'
 
 const AboutSection = () => {
   const playerRef = useRef(null)
   const [playing, setPlaying] = useState<boolean>(false)
 
+  const renderNumbers = (price: number | null | undefined) => {
+    return price ? usePriceFormatter(price?.toString()) : null
+  }
   return (
     <Container
       fluid
@@ -58,20 +62,28 @@ const AboutSection = () => {
                 </h4>
                 <div className={`d-flex text-center gap-4`}>
                   <div className='d-flex flex-column '>
-                    <span className={`${robotoCondensedBold.className} fs-40px`}>15000+</span>
+                    <span className={`${robotoCondensedBold.className} fs-40px`}>
+                      {renderNumbers(15000)}+
+                    </span>
                     <span className={`fs-20px ${robotoCondensed.className}`}>ATTENDEES</span>
                   </div>
                   <div className='d-flex flex-column'>
-                    <span className={`${robotoCondensedBold.className} fs-40px`}>5000+</span>
+                    <span className={`${robotoCondensedBold.className} fs-40px`}>
+                      {renderNumbers(5000)}+
+                    </span>
                     <span className={`fs-20px ${robotoCondensed.className}`}>CONTENT CREATORS</span>
                   </div>
                   <div className='d-none d-sm-flex flex-column'>
-                    <span className={`${robotoCondensedBold.className} fs-40px`}>250+</span>
+                    <span className={`${robotoCondensedBold.className} fs-40px`}>
+                      {renderNumbers(350)}+
+                    </span>
                     <span className={`fs-20px ${robotoCondensed.className}`}>SPEAKERS</span>
                   </div>
                 </div>
                 <div className='d-flex d-sm-none flex-column mt-4'>
-                  <span className={`${robotoCondensedBold.className} fs-40px`}>250+</span>
+                  <span className={`${robotoCondensedBold.className} fs-40px`}>
+                    {renderNumbers(350)}+
+                  </span>
                   <span className={`fs-20px ${robotoCondensed.className}`}>SPEAKERS</span>
                 </div>
               </Col>
