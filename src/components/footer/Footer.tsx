@@ -139,7 +139,8 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                     </Link> */}
                       {/* mobile: */}
                       <Link
-                        href='/1b-awards'
+                        // href='/1b-awards'
+                        href='https://vote.1billionsummit.com'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
                         aria-label='1B Awards'
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
@@ -247,7 +248,8 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                       className='flex-column p-0 text-center d-none d-lg-flex d-xl-flex d-md-flex'
                     >
                       <Link
-                        href='/1b-awards'
+                        // href='/1b-awards'
+                        href='https://vote.1billionsummit.com'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
                         aria-label='1B Awards'
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
