@@ -44,15 +44,16 @@ const SpeakerCard = ({speaker}: SpeakerProps) => {
             <Container className='px-0 p-0 d-flex speaker-img-container'>
               <Row className='px-0 d-flex flex-grow-1'>
                 <Col className='d-flex flex-1 justify-content-end align-items-end'>
-                  <Image
-                    src={imageUrl}
-                    height={280}
-                    width={280}
-                    className='img-fluid card-img-top'
-                    alt={`${speaker?.firstName} ${speaker?.lastName}`}
-                    loading='lazy'
-                  />
-
+                  {imageUrl && (
+                    <Image
+                      src={imageUrl}
+                      height={280}
+                      width={280}
+                      className='img-fluid card-img-top'
+                      alt={`${speaker?.firstName} ${speaker?.lastName}`}
+                      loading='lazy'
+                    />
+                  )}
                   {followersTag ? (
                     <div className='z-2 px-4 py-0 mb-2 follower-text justify-content-end flex-grow-1'>
                       <h4
