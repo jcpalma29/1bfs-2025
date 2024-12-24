@@ -122,7 +122,7 @@ const OurPartners = ({partners}: SectionProps) => {
           <Image
             alt={data.name}
             src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
-            className={`img-fluid ${clsx(`${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`)}`}
+            className={`img-fluid`}
             width={150}
             height={150}
             loading='lazy'
@@ -241,42 +241,26 @@ const OurPartners = ({partners}: SectionProps) => {
           <Container fluid='xl' className='p-4 mt-5'>
             <Row>
               <Col className='text-center'>
-                <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
+                <h1 className={`${monumentExtendedRegular.className} partner-header`}>
                   OUR STRATEGIC PARTNERS
                 </h1>
               </Col>
             </Row>
             <Row className='mb-3'>
-              <Col className='align-content-center align-self-center text-center d-none d-md-flex gap-5 justify-content-center'>
+              {/* mobile */}
+              <Col xs={4} className='align-content-center align-self-center text-center '>
                 <Link href={''}>
                   <Image
-                    alt={'Etihad'}
-                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=200&auto=format`}
-                    // src={`https://logos-world.net/wp-content/uploads/2023/01/Etihad-Airways-Logo.png`}
-                    // className={`me-md-5`}
-                    style={{
-                      minHeight: '180px',
-                    }}
-                    width={350}
-                    height={150}
-                    loading='lazy'
-                  />
-                </Link>
-                <Link href={''}>
-                  <Image
-                    alt={'Yango Play'}
-                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=300&auto=format`}
-                    // className={`ms-md-5`}
-                    style={{
-                      minHeight: '200px',
-                    }}
+                    alt={'WCW'}
+                    src={`https://cdn-1bfs.imgix.net/ajamal-shitaa.png?w=350&h=200&auto=format`}
+                    className={`img-fluid`}
                     width={350}
                     height={150}
                     loading='lazy'
                   />
                 </Link>
               </Col>
-              <Col className='align-content-center align-self-center text-center d-md-none'>
+              <Col xs={4} className='align-content-center align-self-center text-center '>
                 <Link href={''}>
                   <Image
                     alt={'Etihad'}
@@ -288,7 +272,31 @@ const OurPartners = ({partners}: SectionProps) => {
                   />
                 </Link>
               </Col>
-              <Col className='align-content-center align-self-center text-center  d-md-none'>
+              <Col xs={4} className='align-content-center align-self-center text-center '>
+                <Link href={''}>
+                  <Image
+                    alt={'Dubai Chamber'}
+                    src={`https://cdn-1bfs.imgix.net/dc.png?w=350&h=200&auto=format`}
+                    className={`img-fluid`}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link>
+              </Col>
+              <Col xs={4} className='align-content-center align-self-center text-center '>
+                <Link href={''}>
+                  <Image
+                    alt={'Monify'}
+                    src={`https://cdn-1bfs.imgix.net/moniify.png?w=350&h=200&auto=format`}
+                    className={`img-fluid`}
+                    width={350}
+                    height={150}
+                    loading='lazy'
+                  />
+                </Link>
+              </Col>
+              <Col xs={4} className='align-content-center align-self-center text-center '>
                 <Link href={''}>
                   <Image
                     alt={'Yango Play'}
@@ -300,11 +308,11 @@ const OurPartners = ({partners}: SectionProps) => {
                   />
                 </Link>
               </Col>
-              {/* <Col className='align-content-center align-self-center text-center ps-0 pe-5'>
+              <Col xs={4} className='align-content-center align-self-center text-center  '>
                 <Link href={''}>
                   <Image
-                    alt={'Etihad'}
-                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=250&auto=format`}
+                    alt={'Yango Play'}
+                    src={`https://cdn-1bfs.imgix.net/imi-logo.png?w=350&h=300&auto=format`}
                     className={`img-fluid`}
                     width={350}
                     height={150}
@@ -312,18 +320,6 @@ const OurPartners = ({partners}: SectionProps) => {
                   />
                 </Link>
               </Col>
-              <Col className='align-content-center align-self-center text-center ps-0 pe-5'>
-                <Link href={''}>
-                  <Image
-                    alt={'Yango Play'}
-                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=250&auto=format`}
-                    className={`img-fluid`}
-                    width={350}
-                    height={150}
-                    loading='lazy'
-                  />
-                </Link>
-              </Col> */}
             </Row>
             <Row className='d-flex justify-content-center'>{renderStrategicPartners}</Row>
           </Container>
@@ -334,7 +330,7 @@ const OurPartners = ({partners}: SectionProps) => {
           <Container fluid='xl' className='p-4 mb-5'>
             <Row>
               <Col className='text-center'>
-                <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
+                <h1 className={`${monumentExtendedRegular.className} my-5 partner-header`}>
                   OUR PARTNERS
                 </h1>
               </Col>
