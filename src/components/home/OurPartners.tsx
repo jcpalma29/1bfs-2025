@@ -111,7 +111,7 @@ const OurPartners = ({partners}: SectionProps) => {
   }, [])
 
   const renderSupporters = useMemo(() => {
-    return OFFICIAL_SUPPORTERS.map((data, index) => (
+    return OFFICIAL_SUPPORTERS.map((data) => (
       <Col
         key={data.name}
         className='align-content-center align-self-center text-center'
