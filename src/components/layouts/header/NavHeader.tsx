@@ -463,10 +463,18 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
       <Offcanvas placement='end' show={loginCanvas} onHide={handleHideCanvas}>
         <Offcanvas.Header closeButton>
           <Offcanvas.Title>
-            <Image
+            {/* <Image
               alt={user?.name || '1BFS'}
               src='/static/icons/logo-blue.svg'
               width={100}
+              height={100}
+              loading='lazy'
+              className='img-fluid'
+            /> */}
+            <Image
+              alt={user?.name || '1BFS'}
+              src='/static/icons/solaax-colored.svg'
+              width={200}
               height={100}
               loading='lazy'
               className='img-fluid'
@@ -528,7 +536,16 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           >
             <Offcanvas.Header closeButton>
               <Offcanvas.Title>
-                <KTSVG path='/static/icons/logo-blue.svg' />
+                {/* <KTSVG path='/static/icons/logo-blue.svg' /> */}
+                {/* <KTSVG path='/static/icons/solaax-colored.svg' /> */}
+                <Image
+                  alt={user?.name || '1BFS'}
+                  src='/static/icons/solaax-colored.svg'
+                  width={200}
+                  height={150}
+                  loading='lazy'
+                  className='img-fluid'
+                />
               </Offcanvas.Title>
             </Offcanvas.Header>
             <Offcanvas.Body className='align-self-end'>
