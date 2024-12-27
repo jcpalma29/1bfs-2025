@@ -18,8 +18,6 @@ import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {ProductModel} from '@/components/models/ProductModel'
 import TopReasonsSection from '@/components/1b-followers/TopReasonsSection'
 import VenueSection from '@/components/1b-followers/VenueSection'
-import OurPartnersSection from '@/components/1b-followers/OurPartnersSection'
-
 import MemoriesSection from '@/components/1b-followers/MemoriesSection'
 import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'

@@ -1,6 +1,6 @@
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {useCallback, useEffect, useState} from 'react'
-import {Button, Col} from 'react-bootstrap'
+import {Button} from 'react-bootstrap'
 import moment from 'moment-timezone'
 
 const FloatingTimer = () => {
