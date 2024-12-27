@@ -8,6 +8,7 @@ import {ProductModel} from '../models/ProductModel'
 import {KTSVG} from '../icon/KSTVG'
 
 import {CUSTOM_FIELD_HOST_CODE} from '@/data/types/Constant'
+import {ProductDetailsModal} from '../modals/ProductDetailsModal'
 
 // const locations = [
 //   {
@@ -33,7 +34,12 @@ const WorkshopSection = ({workshops}: SectionProps) => {
   const [isAtStart, setIsAtStart] = useState(true)
   const [isAtEnd, setIsAtEnd] = useState(false)
   // const [workshopType, setWorkshopType] = useState<any>('')
+  const [isOpen, setIspoen] = useState<boolean>(false)
+  const [product, setProduct] = useState<ProductModel>()
 
+  const handleCloseModal = useCallback(() => {
+    setIspoen(false)
+  }, [])
   const handleScroll = () => {
     if (scrollRef.current) {
       const {scrollLeft, scrollWidth, clientWidth} = scrollRef.current
@@ -113,7 +119,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                     maxWidth: '100%',
                     flexGrow: 1,
                     gap: '10px',
-                    height: '385px',
+                    height: '400px',
                   }}
                 >
                   <div className='d-flex stack-row align-items-center justify-content-start flex-row'>
@@ -159,12 +165,15 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                   className='d-flex flex-column seeking-cards w-100'
                                   style={{borderRadius: '20px', background: 'white'}}
                                 >
-                                  <div className='flex-end'>
+                                  <div
+                                    className={`flex-end join-bg-${backgroundColor?.toLowerCase()}`}
+                                  >
                                     <Image
                                       style={{
                                         borderRadius: '20px',
-                                        height: '180px',
+                                        // height: '180px',
                                         // maxHeight: '210px',
+                                        color: 'transparent',
                                       }}
                                       src={`${PUBLIC_FILE_URL}/${item.emsFile?.slug}`}
                                       height={250}
@@ -174,7 +183,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                       loading='lazy'
                                     />
                                   </div>
-                                  <div className='p-3'>
+                                  <div className='px-2 mt-2 flex-grow-1'>
                                     <span className={`${robotoCondensed.className} fs-12px`}>
                                       {hostName}
                                     </span>
@@ -183,6 +192,20 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                         className={`${robotoCondensedBold.className} card-text-color-title text-align-left fs-14px `}
                                       >
                                         {item.name}
+                                      </span>
+                                    </div>
+                                    <div style={{float: 'right'}}>
+                                      <span
+                                        onClick={() => {
+                                          setIspoen(true)
+                                          setProduct(item)
+                                        }}
+                                        style={{
+                                          cursor: 'pointer',
+                                        }}
+                                        className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
+                                      >
+                                        READ MORE &#8594;
                                       </span>
                                     </div>
                                   </div>
@@ -305,6 +328,16 @@ const WorkshopSection = ({workshops}: SectionProps) => {
           </Container>
         </Col>
       </Row>
+      {product && (
+        <ProductDetailsModal
+          loading={false}
+          // onBookProduct={onBookProduct}
+          product={product}
+          isOpen={isOpen}
+          onClose={handleCloseModal}
+          // type={type}
+        />
+      )}
     </Container>
   )
 }

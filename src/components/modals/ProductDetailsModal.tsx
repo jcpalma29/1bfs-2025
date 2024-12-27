@@ -15,7 +15,7 @@ import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_TIMINGS_CODE} from '@/data/types/Co
 import {KTSVG} from '../icon/KSTVG'
 
 export interface ProductDetailsModalProps extends TableActionModalProps {
-  onBookProduct: (value: any) => void
+  onBookProduct?: (value: any) => void
   loading: boolean
   product: ProductModel
   type?: 'workshops' | 'off-summit'
