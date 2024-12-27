@@ -28,10 +28,13 @@ import FloatingTimer from '@/components/1b-followers/FloatingTimer'
 import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import moment from 'moment-timezone'
+import OurPartners from '@/components/home/OurPartners'
+import {Partner} from '@/data/types/Partner'
+import {GetPartners} from '@/data/api/Partners'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
-
+  partners?: Partner[]
   speakers?: Speaker[]
   workshops?: ProductModel[]
   totalSpeakers?: number
@@ -43,7 +46,7 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const speakerData = await GetSpeakerListNewPage(1)
-
+    const partners = await GetPartners()
     const productCategories = await GetProductsGroupByCategory({
       filters: {
         refCodes: WORKSHOP_REF_CODES,
@@ -58,6 +61,7 @@ export const getServerSideProps = async () => {
       props: {
         appData,
         speakers: speakerData.data,
+        partners,
         totalSpeakers: speakerData.total,
         workshops:
           productCategories.length && productCategories[0].products.length
@@ -74,6 +78,7 @@ export const getServerSideProps = async () => {
 export default function FollowersSummitPage({
   appData,
   speakers,
+  partners,
   totalSpeakers,
   workshops,
   productCategory,
@@ -304,7 +309,8 @@ export default function FollowersSummitPage({
         <FavouriteSection />
         <TopReasonsSection />
         <VenueSection />
-        <OurPartnersSection />
+        {/* <OurPartnersSection /> */}
+        <OurPartners partners={partners} />
         <MemoriesSection />
         <TicketSection productCategory={productCategory} />
         <FloatingTimer />

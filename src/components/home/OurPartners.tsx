@@ -5,10 +5,7 @@ import Link from 'next/link'
 import {useMemo} from 'react'
 import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
-// import gsap from "gsap";
 import clsx from 'clsx'
-// import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
-// import ScrollTrigger from "gsap/dist/ScrollTrigger";
 
 interface SectionProps {
   partners?: Partner[]
@@ -84,10 +81,6 @@ export const OFFICIAL_SUPPORTERS: PartnerStatic[] = [
 ]
 
 const OurPartners = ({partners}: SectionProps) => {
-  // gsap.registerPlugin(ScrollTrigger);
-  // const [partnerContainerRef, setPartnerContainerRef] =
-  //   useState<HTMLElement | null>(null);
-
   const renderStrategicPartners = useMemo(() => {
     return STRATEGIC_PARTNERS.map((data, index) => (
       <Col
@@ -111,124 +104,87 @@ const OurPartners = ({partners}: SectionProps) => {
   }, [])
 
   const renderSupporters = useMemo(() => {
-    return OFFICIAL_SUPPORTERS.map((data, index) => (
-      <Col
-        key={data.name}
-        className='align-content-center align-self-center text-center'
-        sm={3}
-        xs={3}
-      >
-        <Link href={'/'}>
-          <Image
-            alt={data.name}
-            src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
-            className={`img-fluid ${clsx(`${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`)}`}
-            width={150}
-            height={150}
-            loading='lazy'
-          />
-        </Link>
-      </Col>
-    ))
-  }, [])
-
-  const renderPartners = useMemo(() => {
-    return partners?.map((data, index) => (
-      <Col
-        key={data.code}
-        className='align-content-center align-self-center text-center'
-        sm={2}
-        xs={3}
-      >
-        {data?.link ? (
-          <Link href={data?.link} target='_blank'>
+    return partners
+      ?.filter((item) => item.partnerCategory?.slug === 'Supporters')
+      .map((data) => (
+        <Col
+          key={data.name}
+          className='align-content-center align-self-center text-center'
+          sm={3}
+          xs={3}
+        >
+          <Link href={'/'}>
             <Image
               alt={data.name}
-              src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=600&h=600&auto=format`}
-              className={`img-fluid ${clsx(
-                `${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`
-              )}`}
-              width={600}
-              height={600}
+              // src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
+              src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=800&h=800&auto=format`}
+              className={`img-fluid`}
+              width={150}
+              height={150}
               loading='lazy'
             />
           </Link>
-        ) : (
-          <Image
-            alt={data.name}
-            src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150&auto=format`}
-            className={`img-fluid ${clsx(`${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`)}`}
-            width={150}
-            height={150}
-            loading='lazy'
-          />
-        )}
-      </Col>
-    ))
+        </Col>
+      ))
   }, [partners])
 
-  // useIsomorphicLayoutEffect(() => {
-  //   const timeline = gsap
-  //     .timeline({
-  //       scrollTrigger: {
-  //         trigger: ".partner-animation",
-  //         start: "top-=20px bottom-=150px",
-  //         end: "top+=20px bottom-=150px",
-  //         scrub: true,
-  //       },
-  //     })
-  //     .fromTo(
-  //       ".partner-header",
-  //       {
-  //         x: "-2000",
-  //         opacity: 0,
-  //         transformOrigin: "right",
-  //         transition: "all 1s",
-  //         delay: 2,
-  //         width: "0%",
-  //       },
-  //       {
-  //         x: "0",
-  //         width: "100%",
-  //         opacity: 1,
-  //         transition: "all 1s",
-  //         delay: 2,
-  //       }
-  //     )
-  //     .fromTo(
-  //       ".left-right-logo",
-  //       {
-  //         x: "100",
-  //         opacity: 0,
-  //         transition: "all 2s",
-  //         duration: 2,
-  //       },
-  //       {
-  //         x: "0",
-  //         opacity: 1,
-  //         transition: "all 2s",
-  //         duration: 2,
-  //       }
-  //     )
-  //     .fromTo(
-  //       ".top-bottom-logo",
-  //       {
-  //         y: "100",
-  //         opacity: 0,
-  //         transition: "all 2s",
-  //         duration: 0.5,
-  //       },
-  //       {
-  //         y: "0",
-  //         opacity: 1,
-  //         transition: "all 2s",
-  //         duration: 0.5,
-  //       }
-  //     );
-  //   return () => {
-  //     timeline.kill();
-  //   };
-  // }, [partnerContainerRef]);
+  // const renderStrategicBig = useMemo(() => {
+  //   return partners
+  //     ?.filter((item) => item.partnerCategory?.slug === 'Strategic Partners')
+  //     .map((data) => (
+  //       <Col xs={4} className='align-content-center align-self-center text-center '>
+  //         <Link href={''}>
+  //           <Image
+  //             alt={`${data.name}`}
+  //             src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=350&h=200`}
+  //             className={`img-fluid`}
+  //             width={350}
+  //             height={150}
+  //             loading='lazy'
+  //           />
+  //         </Link>
+  //       </Col>
+  //     ))
+  // }, [partners])
+
+  const renderPartners = useMemo(() => {
+    return partners
+      ?.filter((item) => item.partnerCategory?.slug === 'Partners')
+      .map((data, index) => (
+        <Col
+          key={data.code}
+          className='align-content-center align-self-center text-center'
+          sm={2}
+          xs={3}
+        >
+          {data?.link ? (
+            <Link href={data?.link} target='_blank'>
+              <Image
+                alt={data.name}
+                src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=600&h=600&auto=format`}
+                className={`img-fluid ${clsx(
+                  `${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`
+                )}`}
+                width={600}
+                height={600}
+                loading='lazy'
+              />
+            </Link>
+          ) : (
+            <Image
+              alt={data.name}
+              src={`${PUBLIC_FILE_URL}/${data?.photo?.slug}?w=150&h=150&auto=format`}
+              className={`img-fluid ${clsx(
+                `${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`
+              )}`}
+              width={150}
+              height={150}
+              loading='lazy'
+            />
+          )}
+        </Col>
+      ))
+  }, [partners])
 
   return (
     <Container
@@ -241,46 +197,21 @@ const OurPartners = ({partners}: SectionProps) => {
           <Container fluid='xl' className='p-4 mt-5'>
             <Row>
               <Col className='text-center'>
-                <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
+                <h1 className={`${monumentExtendedRegular.className} partner-header`}>
                   OUR STRATEGIC PARTNERS
                 </h1>
               </Col>
             </Row>
-            <Row className='mb-3'>
-              <Col className='align-content-center align-self-center text-center d-none d-md-flex gap-5 justify-content-center'>
+            <Row className='mb-sm-5 mb-3 d-flex justify-content-center'>
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-4'
+              >
                 <Link href={''}>
                   <Image
-                    alt={'Etihad'}
-                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=200&auto=format`}
-                    // src={`https://logos-world.net/wp-content/uploads/2023/01/Etihad-Airways-Logo.png`}
-                    // className={`me-md-5`}
-                    style={{
-                      minHeight: '180px',
-                    }}
-                    width={350}
-                    height={150}
-                    loading='lazy'
-                  />
-                </Link>
-                <Link href={''}>
-                  <Image
-                    alt={'Yango Play'}
-                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=300&auto=format`}
-                    // className={`ms-md-5`}
-                    style={{
-                      minHeight: '200px',
-                    }}
-                    width={350}
-                    height={150}
-                    loading='lazy'
-                  />
-                </Link>
-              </Col>
-              <Col className='align-content-center align-self-center text-center d-md-none'>
-                <Link href={''}>
-                  <Image
-                    alt={'Etihad'}
-                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=200&auto=format`}
+                    alt={'WCW'}
+                    src={`https://cdn-1bfs.imgix.net/ajamal-shitaa.png?w=350&h=200&auto=format`}
                     className={`img-fluid`}
                     width={350}
                     height={150}
@@ -288,42 +219,91 @@ const OurPartners = ({partners}: SectionProps) => {
                   />
                 </Link>
               </Col>
-              <Col className='align-content-center align-self-center text-center  d-md-none'>
-                <Link href={''}>
-                  <Image
-                    alt={'Yango Play'}
-                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=300&auto=format`}
-                    className={`img-fluid`}
-                    width={350}
-                    height={150}
-                    loading='lazy'
-                  />
-                </Link>
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-4'
+              >
+                <Image
+                  alt={'Etihad'}
+                  src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=200&auto=format`}
+                  className={`img-fluid`}
+                  width={350}
+                  height={150}
+                  loading='lazy'
+                />
               </Col>
-              {/* <Col className='align-content-center align-self-center text-center ps-0 pe-5'>
-                <Link href={''}>
-                  <Image
-                    alt={'Etihad'}
-                    src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=250&auto=format`}
-                    className={`img-fluid`}
-                    width={350}
-                    height={150}
-                    loading='lazy'
-                  />
-                </Link>
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-4'
+              >
+                <Image
+                  alt={'Dubai Chamber'}
+                  src={`https://cdn-1bfs.imgix.net/dc.png?w=350&h=200&auto=format`}
+                  className={`img-fluid`}
+                  width={350}
+                  height={150}
+                  loading='lazy'
+                />
               </Col>
-              <Col className='align-content-center align-self-center text-center ps-0 pe-5'>
-                <Link href={''}>
-                  <Image
-                    alt={'Yango Play'}
-                    src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=250&auto=format`}
-                    className={`img-fluid`}
-                    width={350}
-                    height={150}
-                    loading='lazy'
-                  />
-                </Link>
-              </Col> */}
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-4'
+              >
+                <Image
+                  alt={'Monify'}
+                  src={`https://cdn-1bfs.imgix.net/moniify.png?w=350&h=200&auto=format`}
+                  className={`img-fluid`}
+                  width={350}
+                  height={150}
+                  loading='lazy'
+                />
+              </Col>
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-4'
+              >
+                <Image
+                  alt={'DIFC'}
+                  src={`https://cdn-1bfs.imgix.net/difc.png?w=350&h=200&auto=format`}
+                  className={`img-fluid`}
+                  width={350}
+                  height={150}
+                  loading='lazy'
+                />
+              </Col>
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-4'
+              >
+                <Image
+                  alt={'Yango Play'}
+                  src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=300&auto=format`}
+                  className={`img-fluid`}
+                  width={350}
+                  height={150}
+                  loading='lazy'
+                />
+              </Col>
+              <Col
+                sm={3}
+                xs={4}
+                className='mt-sm-4 mt-3 align-content-center align-self-center text-center px-sm-4'
+              >
+                <Image
+                  alt={'IMI'}
+                  src={`https://cdn-1bfs.imgix.net/imi-logo.png?w=350&h=300&auto=format`}
+                  className={`img-fluid`}
+                  width={350}
+                  height={150}
+                  loading='lazy'
+                />
+              </Col>
+              {/* {renderStrategicBig} */}
             </Row>
             <Row className='d-flex justify-content-center'>{renderStrategicPartners}</Row>
           </Container>
@@ -334,7 +314,7 @@ const OurPartners = ({partners}: SectionProps) => {
           <Container fluid='xl' className='p-4 mb-5'>
             <Row>
               <Col className='text-center'>
-                <h1 className={`${monumentExtendedRegular.className} mb-5 partner-header`}>
+                <h1 className={`${monumentExtendedRegular.className} my-5 partner-header`}>
                   OUR PARTNERS
                 </h1>
               </Col>
