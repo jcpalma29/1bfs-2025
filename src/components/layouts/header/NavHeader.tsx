@@ -508,26 +508,8 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
       </Offcanvas>
       <Navbar expand='lg' className='py-3 justify-content-between'>
         <Container fluid='xl'>
-          <Navbar.Brand>
-            <Nav.Link
-              href='/'
-              className='w-230px d-none d-sm-block'
-              aria-label='1 Billion Followers Summit'
-            >
-              <KTSVG path='/static/icons/new-logo.svg' />
-            </Nav.Link>
-            {/* <Nav.Link
-              href='/'
-              className='w-150px d-none d-md-block d-sm-none d-lg-none'
-              aria-label='1 Billion Followers Summit'
-            >
-              <KTSVG path='/static/icons/new-logo.svg' />
-            </Nav.Link> */}
-            <Nav.Link
-              href='/'
-              className='w-150px d-block d-sm-none'
-              aria-label='1 Billion Followers Summit'
-            >
+          <Navbar.Brand className='me-0'>
+            <Nav.Link href='/' className='logo-nv me-0' aria-label='1 Billion Followers Summit'>
               <KTSVG path='/static/icons/new-logo.svg' />
             </Nav.Link>
           </Navbar.Brand>
