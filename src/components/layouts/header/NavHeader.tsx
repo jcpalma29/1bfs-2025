@@ -170,7 +170,8 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           1B Pitches
         </Nav.Link> */}
         <Nav.Link
-          href='https://vote.1billionsummit.com'
+          href='/1b-awards'
+          // href='https://vote.1billionsummit.com'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/1b-awards'}
           aria-label='Summit 1 Billion Awards'
@@ -334,7 +335,8 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           1B Pitches
         </Nav.Link> */}
         <Nav.Link
-          href='https://vote.1billionsummit.com'
+          href='/1b-awards'
+          // href='https://vote.1billionsummit.com'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/1b-awards'}
           aria-label='Summit 1 Billion Awards'
