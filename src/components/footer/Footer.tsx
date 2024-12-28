@@ -138,7 +138,7 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                       SPONSORS
                     </Link> */}
                       {/* mobile: */}
-                      <Link
+                      {/* <Link
                         // href='/1b-awards'
                         href='https://vote.1billionsummit.com'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
@@ -146,7 +146,7 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         1B AWARD
-                      </Link>
+                      </Link> */}
                       <Link
                         href='/faq'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
@@ -247,7 +247,7 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                       xl={4}
                       className='flex-column p-0 text-center d-none d-lg-flex d-xl-flex d-md-flex'
                     >
-                      <Link
+                      {/* <Link
                         // href='/1b-awards'
                         href='https://vote.1billionsummit.com'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
@@ -255,7 +255,7 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         1B AWARD
-                      </Link>
+                      </Link> */}
                       <Link
                         href='/faq'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}

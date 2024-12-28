@@ -58,7 +58,7 @@ export default function Awards({appData, faq}: PageProps) {
                 >
                   Stand Out with the 1B Award and Win $1 Million for your Impactful Content.
                 </h3>
-                <Link
+                {/* <Link
                   // href={'https://1bfs.typeform.com/to/rblNM6cC'}
                   href='https://vote.1billionsummit.com'
                   className={monumentExtendedRegular.className}
@@ -66,7 +66,7 @@ export default function Awards({appData, faq}: PageProps) {
                   <Button className='pitches-ticket-button border-0 text-white fs-14px' size='lg'>
                     {BTN_TEXT}
                   </Button>
-                </Link>
+                </Link> */}
               </Col>
             </Row>
           </Container>
