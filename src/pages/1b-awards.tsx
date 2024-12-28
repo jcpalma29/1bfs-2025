@@ -1,8 +1,8 @@
 import {Layout} from '@/components/Layout'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import Link from 'next/link'
+// import Link from 'next/link'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
@@ -29,7 +29,7 @@ export const getServerSideProps = async () => {
 }
 
 export default function Awards({appData, faq}: PageProps) {
-  const BTN_TEXT: string = 'VOTE NOW'
+  // const BTN_TEXT: string = 'VOTE NOW'
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
   }, [])
