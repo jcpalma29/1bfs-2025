@@ -286,6 +286,7 @@ const OurPartners = ({partners}: SectionProps) => {
                   loading='lazy'
                 />
               </Col>
+
               <Col
                 sm={3}
                 xs={4}
@@ -293,10 +294,10 @@ const OurPartners = ({partners}: SectionProps) => {
               >
                 <Image
                   alt={'UAE media council'}
-                  src={`https://cdn-1bfs.imgix.net/uaemc.png?w=350&h=200&auto=format`}
+                  src={`https://cdn-1bfs.imgix.net/uaemc-01.png?w=350&h=200&auto=format`}
                   className={`img-fluid`}
                   width={200}
-                  height={200}
+                  height={220}
                   loading='lazy'
                 />
               </Col>
