@@ -13,53 +13,53 @@ interface SectionProps {
 
 export const STRATEGIC_PARTNERS: PartnerStatic[] = [
   {
-    name: 'Tiktok',
-    photo: {
-      slug: 'https://cdn-1bfs.imgix.net/tiktok.png',
-    },
-    link: 'https://www.tiktok.com/en/',
-  },
-  {
     name: 'X',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/x.png',
+      slug: 'https://cdn-1bfs.imgix.net/x.png?w=150&h=150&auto=format',
     },
     link: 'https://x.com/?lang=en',
   },
   {
-    name: 'META',
-    photo: {
-      slug: 'https://cdn-1bfs.imgix.net/meta.png',
-    },
-    link: 'https://about.meta.com/',
-  },
-  {
-    name: 'IG',
-    photo: {
-      slug: 'https://cdn-1bfs.imgix.net/ig.png',
-    },
-    link: 'https://www.instagram.com/',
-  },
-  {
     name: 'Snapchat',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/snap.png',
+      slug: 'https://cdn-1bfs.imgix.net/snapchat.png?w=100&h=150&auto=format',
     },
     link: 'https://www.snapchat.com/',
   },
   {
     name: 'Youtube',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/youtube.png',
+      slug: 'https://cdn-1bfs.imgix.net/youtube.png?w=150&h=150&auto=format',
     },
     link: 'https://www.youtube.com/',
   },
   {
     name: 'LinkedIn',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/linkedin.png',
+      slug: 'https://cdn-1bfs.imgix.net/linkedin.png?w=150&h=150&auto=format',
     },
     link: 'https://www.youtube.com/',
+  },
+  {
+    name: 'Tiktok',
+    photo: {
+      slug: 'https://cdn-1bfs.imgix.net/tiktok.png?w=150&h=150&auto=format',
+    },
+    link: 'https://www.tiktok.com/en/',
+  },
+  {
+    name: 'IG',
+    photo: {
+      slug: 'https://cdn-1bfs.imgix.net/ig.png?w=150&h=150&auto=format',
+    },
+    link: 'https://www.instagram.com/',
+  },
+  {
+    name: 'META',
+    photo: {
+      slug: 'https://cdn-1bfs.imgix.net/meta.png?w=150&h=150&auto=format',
+    },
+    link: 'https://about.meta.com/',
   },
 ]
 
@@ -81,6 +81,9 @@ export const OFFICIAL_SUPPORTERS: PartnerStatic[] = [
 ]
 
 const OurPartners = ({partners}: SectionProps) => {
+  const smallLogo = ['Snapchat']
+  const bigLogo = ['Youtube']
+  const instX = ['X', 'IG']
   const renderStrategicPartners = useMemo(() => {
     return STRATEGIC_PARTNERS.map((data, index) => (
       <Col
@@ -92,9 +95,17 @@ const OurPartners = ({partners}: SectionProps) => {
         <Link href={'/'}>
           <Image
             alt={data.name}
-            src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
+            src={`${data?.photo?.slug}`}
             className={`img-fluid ${clsx(`${index % 2 ? 'top-bottom-logo' : 'left-right-logo'}`)}`}
-            width={150}
+            width={
+              smallLogo.includes(data.name)
+                ? 70
+                : bigLogo.includes(data.name)
+                ? 170
+                : instX.includes(data.name)
+                ? 80
+                : 150
+            }
             height={150}
             loading='lazy'
           />
@@ -213,8 +224,8 @@ const OurPartners = ({partners}: SectionProps) => {
                     alt={'WCW'}
                     src={`https://cdn-1bfs.imgix.net/ajamal-shitaa.png?w=350&h=200&auto=format`}
                     className={`img-fluid`}
-                    width={350}
-                    height={150}
+                    width={200}
+                    height={200}
                     loading='lazy'
                   />
                 </Link>
@@ -228,8 +239,8 @@ const OurPartners = ({partners}: SectionProps) => {
                   alt={'Etihad'}
                   src={`https://cdn-1bfs.imgix.net/etihad.png?w=350&h=200&auto=format`}
                   className={`img-fluid`}
-                  width={350}
-                  height={150}
+                  width={200}
+                  height={200}
                   loading='lazy'
                 />
               </Col>
@@ -242,22 +253,8 @@ const OurPartners = ({partners}: SectionProps) => {
                   alt={'Dubai Chamber'}
                   src={`https://cdn-1bfs.imgix.net/dc.png?w=350&h=200&auto=format`}
                   className={`img-fluid`}
-                  width={350}
-                  height={150}
-                  loading='lazy'
-                />
-              </Col>
-              <Col
-                sm={3}
-                xs={4}
-                className='align-content-center align-self-center text-center px-sm-3'
-              >
-                <Image
-                  alt={'Monify'}
-                  src={`https://cdn-1bfs.imgix.net/moniify.png?w=350&h=200&auto=format`}
-                  className={`img-fluid`}
-                  width={350}
-                  height={150}
+                  width={200}
+                  height={200}
                   loading='lazy'
                 />
               </Col>
@@ -270,8 +267,51 @@ const OurPartners = ({partners}: SectionProps) => {
                   alt={'DIFC'}
                   src={`https://cdn-1bfs.imgix.net/difc.png?w=350&h=200&auto=format`}
                   className={`img-fluid`}
-                  width={350}
-                  height={150}
+                  width={200}
+                  height={200}
+                  loading='lazy'
+                />
+              </Col>
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-3'
+              >
+                <Image
+                  alt={'Museum of the Future'}
+                  src={`https://cdn-1bfs.imgix.net/museum.png?w=350&h=200&auto=format`}
+                  className={`img-fluid`}
+                  width={200}
+                  height={200}
+                  loading='lazy'
+                />
+              </Col>
+
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-3'
+              >
+                <Image
+                  alt={'UAE media council'}
+                  src={`https://cdn-1bfs.imgix.net/uaemc-01.png?w=350&h=200&auto=format`}
+                  className={`img-fluid`}
+                  width={200}
+                  height={220}
+                  loading='lazy'
+                />
+              </Col>
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-3'
+              >
+                <Image
+                  alt={'Monify'}
+                  src={`https://cdn-1bfs.imgix.net/moniify.png?w=350&h=200&auto=format`}
+                  className={`img-fluid`}
+                  width={200}
+                  height={200}
                   loading='lazy'
                 />
               </Col>
@@ -284,7 +324,35 @@ const OurPartners = ({partners}: SectionProps) => {
                   alt={'Yango Play'}
                   src={`https://cdn-1bfs.imgix.net/yango.png?w=350&h=300&auto=format`}
                   className={`img-fluid`}
-                  width={350}
+                  width={130}
+                  height={200}
+                  loading='lazy'
+                />
+              </Col>
+              <Col
+                sm={3}
+                xs={4}
+                className='align-content-center align-self-center text-center px-sm-3'
+              >
+                <Image
+                  alt={'Emaar'}
+                  src={`https://cdn-1bfs.imgix.net/emaar.png?w=350&h=300&auto=format`}
+                  className={`img-fluid`}
+                  width={200}
+                  height={200}
+                  loading='lazy'
+                />
+              </Col>
+              <Col
+                sm={3}
+                xs={4}
+                className='mt-sm-0 align-content-center align-self-center text-center px-sm-3'
+              >
+                <Image
+                  alt={'IMI'}
+                  src={`https://cdn-1bfs.imgix.net/imi-logo.png?w=150&h=200&auto=format`}
+                  className={`img-fluid`}
+                  width={130}
                   height={150}
                   loading='lazy'
                 />
@@ -292,14 +360,14 @@ const OurPartners = ({partners}: SectionProps) => {
               <Col
                 sm={3}
                 xs={4}
-                className='mt-sm-4 mt-3 align-content-center align-self-center text-center px-sm-3'
+                className='mt-sm-0 mt-3 align-content-center align-self-center text-center px-sm-3'
               >
                 <Image
-                  alt={'IMI'}
-                  src={`https://cdn-1bfs.imgix.net/imi-logo.png?w=350&h=300&auto=format`}
+                  alt={'Redbull'}
+                  src={`https://cdn-1bfs.imgix.net/redbull.png?w=350&h=300&auto=format`}
                   className={`img-fluid`}
-                  width={350}
-                  height={150}
+                  width={200}
+                  height={200}
                   loading='lazy'
                 />
               </Col>
