@@ -6,8 +6,7 @@ import Marquee from 'react-fast-marquee'
 import {useCallback, useRef, useState} from 'react'
 import {ProductModel} from '../models/ProductModel'
 import {KTSVG} from '../icon/KSTVG'
-
-import {CUSTOM_FIELD_HOST_CODE} from '@/data/types/Constant'
+import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_LOC_CODE} from '@/data/types/Constant'
 import {ProductDetailsModal} from '../modals/ProductDetailsModal'
 
 // const locations = [
@@ -59,26 +58,6 @@ const WorkshopSection = ({workshops}: SectionProps) => {
       scrollRef.current.scrollBy({left: 300, behavior: 'smooth'})
     }
   }
-
-  // const handleChangeAttribute = useCallback((e: any) => {
-  //   setWorkshopType(e)
-  // }, [])
-
-  // const locationList = useMemo(() => {
-  //   if (locations) {
-  //     return locations.map<SelectInputItem>((country) => ({
-  //       label: country.name,
-  //       value: country.code,
-  //     }))
-  //   } else {
-  //     return [
-  //       {
-  //         label: '',
-  //         value: '',
-  //       },
-  //     ]
-  //   }
-  // }, [])
 
   const desktopCardContent = useCallback(
     (_speakers: any[]) => {
@@ -132,6 +111,8 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                         <Col className='flex-row d-flex gap-3'>
                           {_speakers.map((item: any, i: any) => {
                             let hostName = ''
+                            let locationSlug = ''
+                            // let locationN = ''
                             if (item.customFieldValues && item.customFieldValues.length > 0) {
                               const customField = item.customFieldValues.filter((_cf: any) => {
                                 if (_cf.customFieldCode === CUSTOM_FIELD_HOST_CODE) {
@@ -144,6 +125,14 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                   hostName = value
                                 }
                               }
+                              item.customFieldValues.forEach((item: any) => {
+                                if (item.customFieldCode === CUSTOM_FIELD_LOC_CODE) {
+                                  locationSlug = item.value
+                                }
+                                // if (item.customFieldCode === CUSTOM_FIELD_LOC_NAME_CODE) {
+                                //   locationN = item.value
+                                // }
+                              })
                             }
                             const backgroundColor =
                               (item?.refCodes &&
@@ -185,15 +174,17 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                   </div>
 
                                   <div className='px-2 mt-2 flex-grow-1'>
-                                    <div>
-                                      <span
-                                        className={`${
-                                          robotoCondensedBold.className
-                                        } workshop-bg-${backgroundColor?.toLowerCase()} fs-12px`}
-                                      >
-                                        {`#${item.locations[0].slug}`}
-                                      </span>
-                                    </div>
+                                    {locationSlug && (
+                                      <div>
+                                        <span
+                                          className={`${
+                                            robotoCondensedBold.className
+                                          } workshop-bg-${backgroundColor?.toLowerCase()} fs-12px`}
+                                        >
+                                          {`#${locationSlug}`}
+                                        </span>
+                                      </div>
+                                    )}
                                     <span className={`${robotoCondensed.className} fs-12px`}>
                                       {hostName}
                                     </span>

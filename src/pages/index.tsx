@@ -129,11 +129,11 @@ export default function FollowersSummitPage({
                   prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
-      <Layout appData={appData} showMenu={false}>
+      <Layout appData={appData} showMenu={true} isBlack>
         <ContainerWrapper
           // height='60vh'
           // src={'bg-new-landing-pro.png'}
-          showMenu={false}
+          showMenu={true}
           isBlack={true}
           height='750px'
           isVideo={true}
@@ -260,9 +260,8 @@ export default function FollowersSummitPage({
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
                   >
-                    <span>HURRY UP!</span>
-                    <span>TIME IS</span>
-                    <span>RUNNING</span>
+                    <span className='fs-16px'>TIME IS</span>
+                    <span className='fs-16px'>RUNNING</span>
                   </div>
 
                   <div className='d-flex gap-1'>
