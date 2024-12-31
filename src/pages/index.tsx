@@ -1,121 +1,329 @@
-'use client'
 import {Layout} from '@/components/Layout'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
+import {Button, Col, Container, Row} from 'react-bootstrap'
+import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
+import {MetaCustomHead} from '@/components/MetaHead'
 import {
   PUBLIC_DESKTOP_THUMBNAIL,
+  PUBLIC_FILE_URL,
   PUBLIC_MOBILE_THUMBNAIL,
   PUBLIC_STREAMING_MOBILE_URL,
   PUBLIC_STREAMING_URL,
 } from '@/config/env'
-import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
-import {monumentExtendedBold, monumentExtendedRegular} from '@/utils/Fonts'
-import {useBreakpoint} from '@/hooks/useBreakPoints'
-import Link from 'next/link'
-import StatsSection from '@/components/home/StatsSection'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
-import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
-import AboutUs from '@/components/home/AboutUs'
-import OurPartners from '@/components/home/OurPartners'
-import {GetPartners} from '@/data/api/Partners'
-import {Partner} from '@/data/types/Partner'
-import FeaturedLocation from '@/components/home/FeaturedLoction'
-import {GetLocations} from '@/data/api/Locations'
-import {Location} from '@/data/types/Location'
-import {GetAboutUs} from '@/data/api/Pages'
-import {PageModel} from '@/data/types/Pages'
-import {GetFeaturedSpeakers} from '@/data/api/Speakers'
-import {gsap} from 'gsap'
-import {ScrollTrigger} from 'gsap/dist/ScrollTrigger'
+import {KTSVG} from '@/components/icon/KSTVG'
+import AboutSection from '@/components/1b-followers/AboutSection'
+import ExploreSection from '@/components/1b-followers/ExploreSection'
+import SpeakersSection from '@/components/1b-followers/SpeakersSection'
 import {Speaker} from '@/data/types/Speaker'
-import FeaturedSpeaker from '@/components/home/FeaturedSpeaker'
-import {MetaCustomHead} from '@/components/MetaHead'
-import {useState} from 'react'
+import {GetSpeakerListNewPage} from '@/data/api/Speakers'
+import WorkshopSection from '@/components/1b-followers/WorkshopSection'
+import {BOOK_YOUR_TICKET_REF_CODES, WORKSHOP_REF_CODES} from '@/data/types/Constant'
+import {GetProductsGroupByCategory} from '@/data/api/Products'
+import {ProductModel} from '@/components/models/ProductModel'
+import TopReasonsSection from '@/components/1b-followers/TopReasonsSection'
+import VenueSection from '@/components/1b-followers/VenueSection'
+import MemoriesSection from '@/components/1b-followers/MemoriesSection'
+import TicketSection from '@/components/1b-followers/TicketSection'
+import FavouriteSection from '@/components/1b-followers/FavouriteSection'
+import {ProductCategory} from '@/data/types/ProductCategory'
+import FloatingTimer from '@/components/1b-followers/FloatingTimer'
+import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
+import {useCallback, useEffect, useMemo, useState} from 'react'
+import moment from 'moment-timezone'
+import OurPartners from '@/components/home/OurPartners'
+import {Partner} from '@/data/types/Partner'
+import {GetPartners} from '@/data/api/Partners'
+import {useBreakpoint} from '@/hooks/useBreakPoints'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
   partners?: Partner[]
-  locations?: Location[]
-  aboutUs?: PageModel
   speakers?: Speaker[]
+  workshops?: ProductModel[]
+  totalSpeakers?: number
+
+  productCategory?: ProductCategory[]
 }
 
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
+    const speakerData = await GetSpeakerListNewPage(1)
     const partners = await GetPartners()
-    const locations = await GetLocations()
-    const aboutUs = await GetAboutUs()
-    const speakers = await GetFeaturedSpeakers()
-    return {props: {appData, partners, locations, speakers, aboutUs}}
+    const productCategories = await GetProductsGroupByCategory({
+      filters: {
+        refCodes: WORKSHOP_REF_CODES,
+        //  excludeFree: fromTicketPage,
+        isFree: true,
+      },
+    })
+    const productCategory = await GetProductsGroupByCategory({
+      filters: {refCodes: BOOK_YOUR_TICKET_REF_CODES},
+    })
+    return {
+      props: {
+        appData,
+        speakers: speakerData.data,
+        partners,
+        totalSpeakers: speakerData.total,
+        workshops:
+          productCategories.length && productCategories[0].products.length
+            ? productCategories[0].products
+            : [],
+        productCategory: productCategory,
+      },
+    }
   } catch (er) {
     return {}
   }
 }
 
-export default function Home({appData, partners, locations, aboutUs, speakers}: PageProps) {
+export default function FollowersSummitPage({
+  appData,
+  speakers,
+  partners,
+  totalSpeakers,
+  workshops,
+  productCategory,
+}: PageProps) {
   const {isMobile} = useBreakpoint()
-  const [loading, setIsLoading] = useState<boolean>(false)
-  gsap.registerPlugin(ScrollTrigger)
+  const imageUrl = useMemo(() => {
+    return `${PUBLIC_FILE_URL}/bg-new-landing-pro.png?fit=cover&w=360&h=130&auto=format`
+  }, [])
+
+  const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
+  const [duratn, setDuratn] = useState<any>()
+
+  const handleGotoTickets = useCallback(() => {
+    const yOffset = -100
+    const element = document.getElementById('tickets')
+    if (element) {
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+      window.scrollTo({top: y, behavior: 'smooth'})
+    }
+  }, [])
+
+  useEffect(() => {
+    const targetDate = moment.tz('2025-01-11 10:00:00', 'Asia/Dubai')
+    const interval = 1000
+
+    setInterval(() => {
+      const now = moment.tz('Asia/Dubai')
+      const diffTime = moment.duration(targetDate.diff(now))
+      setDuratn({
+        days: Math.floor(diffTime.days()),
+        hours: diffTime.hours(),
+        mins: diffTime.minutes(),
+        seconds: diffTime.seconds(),
+      })
+    }, interval)
+  }, [])
+
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit'
-        description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
+        title='1 Billion Followers Summit - JOIN 3RD EDITION'
+        ogImage={imageUrl}
+        description='With a prize of US $1 million, the 1B Award stands as the world’s most 
+                  prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
+                  cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
-      <Layout appData={appData}>
+      <Layout appData={appData} showMenu={true} isBlack>
         <ContainerWrapper
+          // height='60vh'
+          // src={'bg-new-landing-pro.png'}
+          showMenu={true}
+          isBlack={true}
           height='750px'
           isVideo={true}
           src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
           thumbnail={isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL}
         >
-          <Container className='mb-5'>
-            <Row className='mb-2'>
-              <Col md={8} lg={10} xl={10} sm={10} xs={12}>
-                <h1 className={`mb-10 text-white ${monumentExtendedRegular.className} fs-h-45px`}>
-                  JOIN THE LARGEST CONTENT CREATOR EXPO!
-                </h1>
-              </Col>
-            </Row>
-            <Row className='mb-3'>
-              <Col>
-                <h1
-                  className={`mb-10 ${isMobile ? 'mobile-gradient-heading' : 'gradient-heading'}  ${
-                    monumentExtendedBold.className
-                  }  home-tagline-text`}
-                >
-                  JAN 11, 12 & 13, 2025 DUBAI
-                </h1>
-              </Col>
-            </Row>
+          <Container fluid='xl' className='mb-5 '>
             <Row>
-              <Col>
-                <Link href={'/tickets'} className={monumentExtendedRegular.className}>
-                  <Button
-                    className='header-button border-0 text-white'
-                    size='lg'
-                    onClick={() => {
-                      setIsLoading(true)
-                    }}
+              <Col sm={12} xs={12} className='text-center'>
+                <h1
+                  className={` ${monumentExtendedRegular.className} mb-5 fs-45px fs-m-23px ls-2 join-head-txt`}
+                >
+                  1B FOLLOWERS SUMMIT
+                </h1>
+                <h2 className={` ${monumentExtendedRegular.className} text-white`}>
+                  JOIN THE LARGEST
+                </h2>
+                <h2 className={` ${monumentExtendedRegular.className} text-white`}>
+                  CONTENT CREATOR EXPO
+                </h2>
+                <div className='d-none text-white d-sm-flex justify-content-center gap-3 fs-20px'>
+                  <div className=''>
+                    <KTSVG path='/static/icons/calendar.svg' />
+
+                    <span className={`${robotoCondensed.className} ms-2 pt-1`}>
+                      Jan 11 - 13, 2025
+                    </span>
+                  </div>
+                  <div>
+                    <KTSVG path='/static/icons/location.svg' />
+                    <span className={`${robotoCondensed.className} ms-2 pt-1`}>
+                      Dubai - Emirates Towers, Museum of the Future & DIFC
+                    </span>
+                  </div>
+                </div>
+                <div className='d-flex text-white d-sm-none flex-column fs-20px mt-4'>
+                  <div className=''>
+                    <KTSVG path='/static/icons/calendar.svg' />
+
+                    <span className={`${robotoCondensed.className} ms-2 pt-1`}>
+                      Jan 11 - 13, 2025
+                    </span>
+                  </div>
+                  <div>
+                    <KTSVG path='/static/icons/location.svg' />
+                    <span className={`${robotoCondensed.className} ms-2 pt-1`}>
+                      Dubai - Emirates Towers, Museum of the Future & DIFC
+                    </span>
+                  </div>
+                </div>
+              </Col>
+              <Col sm={12} xs={12} className='d-none d-sm-flex justify-content-center px-0 mt-5'>
+                <div
+                  className='text-white d-flex align-items-center p-2 mt-5'
+                  style={{
+                    background: '#222222CC',
+                    borderRadius: '15px',
+                    minWidth: '650px',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <div
+                    className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
                   >
-                    {loading && (
-                      <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
-                    )}
-                    BOOK YOUR TICKET
+                    <span className='fs-16px'>TIME IS</span>
+                    <span className='fs-16px'>RUNNING</span>
+                  </div>
+
+                  <div className='d-flex gap-2'>
+                    <div
+                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
+                    >
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
+                      <span className='fs-15px'>DAYS</span>
+                    </div>
+                    <div className=' fs-20px'>:</div>
+                    <div
+                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
+                    >
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
+                      <span className='fs-15px'>HOURS</span>
+                    </div>
+                    <div className=' fs-20px'>:</div>
+                    <div
+                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
+                    >
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
+                      <span className='fs-15px'>MINUTES</span>
+                    </div>
+                    <div className=' fs-20px'>:</div>
+                    <div
+                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
+                    >
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
+                      <span className='fs-15px'>SECONDS</span>
+                    </div>
+                  </div>
+                  <div>
+                    <Button
+                      style={{height: '50px', borderColor: '#2977A9'}}
+                      className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
+                      size='lg'
+                      onClick={handleGotoTickets}
+                    >
+                      {BTN_TEXT}
+                    </Button>
+                  </div>
+                </div>
+              </Col>
+
+              <Col
+                sm={12}
+                xs={12}
+                className='d-flex d-sm-none justify-content-center flex-column px-3 mt-5'
+              >
+                <div
+                  className='text-white d-flex p-2'
+                  style={{
+                    background: '#222222CC',
+                    borderRadius: '15px',
+                    justifyContent: 'space-evenly',
+                  }}
+                >
+                  <div
+                    className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
+                  >
+                    <span className='fs-16px'>TIME IS</span>
+                    <span className='fs-16px'>RUNNING</span>
+                  </div>
+
+                  <div className='d-flex gap-1'>
+                    <div
+                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
+                    >
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
+                      <span className='fs-12px'>DAYS</span>
+                    </div>
+                    <div className=' fs-20px'>:</div>
+                    <div
+                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
+                    >
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
+                      <span className='fs-12px'>HOURS</span>
+                    </div>
+                    <div className=' fs-20px'>:</div>
+                    <div
+                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
+                    >
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
+                      <span className='fs-12px'>MINUTES</span>
+                    </div>
+                    <div className=' fs-20px'>:</div>
+                    <div
+                      className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
+                    >
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
+                      <span className='fs-12px'>SECONDS</span>
+                    </div>
+                  </div>
+                </div>
+                <div className={`align-self-center mt-1 ${monumentExtendedRegular.className}`}>
+                  <Button
+                    style={{height: '50px', borderColor: '#2977A9'}}
+                    className='join-ticket-button border-1 text-white fs-14px'
+                    size='lg'
+                    onClick={handleGotoTickets}
+                  >
+                    {BTN_TEXT}
                   </Button>
-                </Link>
+                </div>
               </Col>
             </Row>
           </Container>
         </ContainerWrapper>
+        <AboutSection />
+        <ExploreSection />
 
-        <StatsSection />
-        {aboutUs && <AboutUs content={aboutUs} />}
-        {speakers && speakers.length > 0 && <FeaturedSpeaker speakers={speakers} />}
-        {locations && locations?.length > 0 && <FeaturedLocation locations={locations} />}
+        <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
+        {/* <ExperienceSection /> */}
+        <FavouriteSection />
+        <WorkshopSection workshops={workshops} />
 
-        {partners && partners?.length > 0 && <OurPartners partners={partners} />}
-        <FloatingButton />
+        <TopReasonsSection />
+        <VenueSection />
+        {/* <OurPartnersSection /> */}
+        <OurPartners partners={partners} />
+        <MemoriesSection />
+        <TicketSection productCategory={productCategory} />
+        <FloatingTimer />
+        <FloatingTimerMobile />
       </Layout>
     </>
   )
