@@ -122,14 +122,14 @@ const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
                       >
                         WORKSHOPS
                       </Link>
-                      {/* <Link
+                      <Link
                         href='https://volunteers.1billionsummit.com/'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
                         aria-label='VOLUNTEERS'
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         VOLUNTEERS
-                      </Link> */}
+                      </Link>
                       {/* <Link
                       href='/sponsors'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
@@ -447,7 +447,7 @@ const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
                           <span className='py-0 my-0'>SUBMIT</span>
                         </Button>
                       </Stack> */}
-                      <div className='w-50'>
+                      <div style={{width: '40%'}}>
                         <div className='mb-2'>
                           <Link
                             href={
