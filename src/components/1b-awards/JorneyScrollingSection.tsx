@@ -27,7 +27,7 @@ export const CARDS_DATA: any[] = [
   },
   {
     title: '3. Public Voting for Finalist',
-    sub: 'Between 22 Dec - 31 Dec 2024',
+    sub: 'Between 22 Dec - 28 Dec 2024',
     body: ` Finalist stories will be showcased for public voting
                     helping to bring your project into the spotlight.`,
     hashTag: '#Engage & Build Your Audience',

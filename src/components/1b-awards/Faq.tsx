@@ -1,15 +1,8 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
 import {FaqModel} from '@/data/types/Faq'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
-import {
-  montserrat,
-  monumentExtendedRegular,
-  robotoCondensed,
-  robotoCondensedBold,
-} from '@/utils/Fonts'
-import Link from 'next/link'
+import {montserrat, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import {useMemo} from 'react'
-import {Accordion, Button, Col, Container, Row} from 'react-bootstrap'
+import {Accordion, Col, Container, Row} from 'react-bootstrap'
 
 export const FAQ_DATA: any[] = [
   {
@@ -77,7 +70,7 @@ const FaqSection = ({faq}: FaqSectionProps) => {
                 <Accordion className=' mb-5 award-acc'>{renderAccordionItems}</Accordion>
               </Col>
             </Row>
-            <Row style={{marginBottom: '-110px'}} className='position-relative mt-5 z-1'>
+            {/* <Row style={{marginBottom: '-110px'}} className='position-relative mt-5 z-1'>
               <Col>
                 <div
                   className='h-100 mh-250px br-15px'
@@ -115,7 +108,7 @@ const FaqSection = ({faq}: FaqSectionProps) => {
                   </div>
                 </div>
               </Col>
-            </Row>
+            </Row> */}
           </Container>
         </Col>
       </Row>

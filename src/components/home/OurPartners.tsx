@@ -206,7 +206,7 @@ const OurPartners = ({partners}: SectionProps) => {
               <Col
                 sm={3}
                 xs={4}
-                className='align-content-center align-self-center text-center px-sm-4'
+                className='align-content-center align-self-center text-center px-sm-3'
               >
                 <Link href={''}>
                   <Image
@@ -222,7 +222,7 @@ const OurPartners = ({partners}: SectionProps) => {
               <Col
                 sm={3}
                 xs={4}
-                className='align-content-center align-self-center text-center px-sm-4'
+                className='align-content-center align-self-center text-center px-sm-3'
               >
                 <Image
                   alt={'Etihad'}
@@ -236,7 +236,7 @@ const OurPartners = ({partners}: SectionProps) => {
               <Col
                 sm={3}
                 xs={4}
-                className='align-content-center align-self-center text-center px-sm-4'
+                className='align-content-center align-self-center text-center px-sm-3'
               >
                 <Image
                   alt={'Dubai Chamber'}
@@ -250,7 +250,7 @@ const OurPartners = ({partners}: SectionProps) => {
               <Col
                 sm={3}
                 xs={4}
-                className='align-content-center align-self-center text-center px-sm-4'
+                className='align-content-center align-self-center text-center px-sm-3'
               >
                 <Image
                   alt={'Monify'}
@@ -264,7 +264,7 @@ const OurPartners = ({partners}: SectionProps) => {
               <Col
                 sm={3}
                 xs={4}
-                className='align-content-center align-self-center text-center px-sm-4'
+                className='align-content-center align-self-center text-center px-sm-3'
               >
                 <Image
                   alt={'DIFC'}
@@ -278,7 +278,7 @@ const OurPartners = ({partners}: SectionProps) => {
               <Col
                 sm={3}
                 xs={4}
-                className='align-content-center align-self-center text-center px-sm-4'
+                className='align-content-center align-self-center text-center px-sm-3'
               >
                 <Image
                   alt={'Yango Play'}
@@ -292,7 +292,7 @@ const OurPartners = ({partners}: SectionProps) => {
               <Col
                 sm={3}
                 xs={4}
-                className='mt-sm-4 mt-3 align-content-center align-self-center text-center px-sm-4'
+                className='mt-sm-4 mt-3 align-content-center align-self-center text-center px-sm-3'
               >
                 <Image
                   alt={'IMI'}
@@ -304,6 +304,24 @@ const OurPartners = ({partners}: SectionProps) => {
                 />
               </Col>
               {/* {renderStrategicBig} */}
+            </Row>
+            <Row
+              style={{
+                paddingLeft: '110px',
+                paddingRight: '130px',
+              }}
+              className='d-flex justify-content-center '
+            >
+              <div className='border-top border-3 d-none d-md-block' />
+            </Row>
+            <Row
+              style={{
+                paddingLeft: '40px',
+                paddingRight: '40px',
+              }}
+              className='d-flex justify-content-center d-block d-sm-none'
+            >
+              <div className='border-top border-3' />
             </Row>
             <Row className='d-flex justify-content-center'>{renderStrategicPartners}</Row>
           </Container>

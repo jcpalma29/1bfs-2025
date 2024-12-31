@@ -69,7 +69,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
         productCategory.length &&
         productCategory?.findIndex((item) => item.name === name)
       let xlink = ''
-      if (productCategory?.length && findInd && findInd > -1) {
+      if (productCategory?.length && (findInd === 0 || (findInd && findInd > -1))) {
         const product = productCategory[findInd].products[0]
         xlink = product ? `${product.code}-${product.name.replaceAll(' ', '-').toLowerCase()}` : ''
         if (product) {
@@ -111,7 +111,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
       const premiumProductIndex = productCategory?.findIndex(
         (item) => item.name === PREMIUM_PRODUCT
       )
-      if (premiumProductIndex > -1) {
+      if (premiumProductIndex === 0 || premiumProductIndex > -1) {
         const lastPriceDate = productCategory[
           premiumProductIndex
         ].products[0].customFieldValues.find(

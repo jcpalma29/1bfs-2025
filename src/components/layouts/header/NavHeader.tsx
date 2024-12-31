@@ -169,14 +169,15 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           1B Pitches
         </Nav.Link> */}
-        {/* <Nav.Link
+        <Nav.Link
           href='/1b-awards'
+          // href='https://vote.1billionsummit.com'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/1b-awards'}
           aria-label='Summit 1 Billion Awards'
         >
           1B Award
-        </Nav.Link> */}
+        </Nav.Link>
         <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}
@@ -333,14 +334,15 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           1B Pitches
         </Nav.Link> */}
-        {/* <Nav.Link
+        <Nav.Link
           href='/1b-awards'
+          // href='https://vote.1billionsummit.com'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/1b-awards'}
           aria-label='Summit 1 Billion Awards'
         >
           1B Award
-        </Nav.Link> */}
+        </Nav.Link>
         <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}
@@ -463,10 +465,18 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
       <Offcanvas placement='end' show={loginCanvas} onHide={handleHideCanvas}>
         <Offcanvas.Header closeButton>
           <Offcanvas.Title>
-            <Image
+            {/* <Image
               alt={user?.name || '1BFS'}
               src='/static/icons/logo-blue.svg'
               width={100}
+              height={100}
+              loading='lazy'
+              className='img-fluid'
+            /> */}
+            <Image
+              alt={user?.name || '1BFS'}
+              src='/static/icons/solaax-colored.svg'
+              width={200}
               height={100}
               loading='lazy'
               className='img-fluid'
@@ -508,9 +518,9 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
       </Offcanvas>
       <Navbar expand='lg' className='py-3 justify-content-between'>
         <Container fluid='xl'>
-          <Navbar.Brand>
-            <Nav.Link href='/' className='w-150px' aria-label='1 Billion Followers Summit'>
-              <KTSVG path='/static/icons/logo.svg' />
+          <Navbar.Brand className='me-0'>
+            <Nav.Link href='/' className='logo-nv me-0' aria-label='1 Billion Followers Summit'>
+              <KTSVG path='/static/icons/new-logo.svg' />
             </Nav.Link>
           </Navbar.Brand>
           <Navbar.Toggle
@@ -528,7 +538,16 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           >
             <Offcanvas.Header closeButton>
               <Offcanvas.Title>
-                <KTSVG path='/static/icons/logo-blue.svg' />
+                {/* <KTSVG path='/static/icons/logo-blue.svg' /> */}
+                {/* <KTSVG path='/static/icons/solaax-colored.svg' /> */}
+                <Image
+                  alt={user?.name || '1BFS'}
+                  src='/static/icons/solaax-colored.svg'
+                  width={200}
+                  height={150}
+                  loading='lazy'
+                  className='img-fluid'
+                />
               </Offcanvas.Title>
             </Offcanvas.Header>
             <Offcanvas.Body className='align-self-end'>
