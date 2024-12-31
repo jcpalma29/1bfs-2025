@@ -161,9 +161,15 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 375px) {
   .logo-nv {
     width: 230px !important;
+  }
+}
+
+@media (max-width: 334px) {
+  .logo-nv {
+    width: 200px !important;
   }
 }
 
