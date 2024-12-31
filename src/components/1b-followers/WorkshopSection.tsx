@@ -119,7 +119,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                     maxWidth: '100%',
                     flexGrow: 1,
                     gap: '10px',
-                    height: '400px',
+                    height: '500px',
                   }}
                 >
                   <div className='d-flex stack-row align-items-center justify-content-start flex-row'>
@@ -156,7 +156,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                             return (
                               <Col
                                 sm={5}
-                                md={3}
+                                md={4}
                                 xs={8}
                                 className='d-flex'
                                 key={`${item.title}-${i}`}
@@ -183,7 +183,17 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                       loading='lazy'
                                     />
                                   </div>
+
                                   <div className='px-2 mt-2 flex-grow-1'>
+                                    <div>
+                                      <span
+                                        className={`${
+                                          robotoCondensedBold.className
+                                        } workshop-bg-${backgroundColor?.toLowerCase()} fs-12px`}
+                                      >
+                                        {`#${item.locations[0].slug}`}
+                                      </span>
+                                    </div>
                                     <span className={`${robotoCondensed.className} fs-12px`}>
                                       {hostName}
                                     </span>
@@ -194,28 +204,19 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                         {item.name}
                                       </span>
                                     </div>
-                                    <div style={{float: 'right'}}>
-                                      <span
-                                        onClick={() => {
-                                          setIspoen(true)
-                                          setProduct(item)
-                                        }}
-                                        style={{
-                                          cursor: 'pointer',
-                                        }}
-                                        className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
-                                      >
-                                        READ MORE &#8594;
-                                      </span>
-                                    </div>
                                   </div>
-                                  <div className='p-3 mt-auto'>
+                                  <div style={{float: 'left'}} className='p-2 mt-auto'>
                                     <span
-                                      className={`${
-                                        robotoCondensedBold.className
-                                      } workshop-bg-${backgroundColor?.toLowerCase()} fs-12px`}
+                                      onClick={() => {
+                                        setIspoen(true)
+                                        setProduct(item)
+                                      }}
+                                      style={{
+                                        cursor: 'pointer',
+                                      }}
+                                      className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
                                     >
-                                      {`#${item.locations[0].slug}`}
+                                      READ MORE &#8594;
                                     </span>
                                   </div>
                                 </div>

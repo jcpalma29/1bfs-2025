@@ -4,7 +4,13 @@ import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {
+  PUBLIC_DESKTOP_THUMBNAIL,
+  PUBLIC_FILE_URL,
+  PUBLIC_MOBILE_THUMBNAIL,
+  PUBLIC_STREAMING_MOBILE_URL,
+  PUBLIC_STREAMING_URL,
+} from '@/config/env'
 import {KTSVG} from '@/components/icon/KSTVG'
 import AboutSection from '@/components/1b-followers/AboutSection'
 import ExploreSection from '@/components/1b-followers/ExploreSection'
@@ -29,6 +35,7 @@ import moment from 'moment-timezone'
 import OurPartners from '@/components/home/OurPartners'
 import {Partner} from '@/data/types/Partner'
 import {GetPartners} from '@/data/api/Partners'
+import {useBreakpoint} from '@/hooks/useBreakPoints'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -81,6 +88,7 @@ export default function FollowersSummitPage({
   workshops,
   productCategory,
 }: PageProps) {
+  const {isMobile} = useBreakpoint()
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-new-landing-pro.png?fit=cover&w=360&h=130&auto=format`
   }, [])
@@ -124,10 +132,14 @@ export default function FollowersSummitPage({
       />
       <Layout appData={appData} showMenu={false}>
         <ContainerWrapper
-          height='60vh'
-          src={'bg-new-landing-pro.png'}
+          // height='60vh'
+          // src={'bg-new-landing-pro.png'}
           showMenu={false}
           isBlack={true}
+          height='750px'
+          isVideo={true}
+          src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
+          thumbnail={isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL}
         >
           <Container fluid='xl' className='mb-5 '>
             <Row>
@@ -187,9 +199,8 @@ export default function FollowersSummitPage({
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
                   >
-                    <span>HURRY UP!</span>
-                    <span>TIME IS</span>
-                    <span>RUNNING</span>
+                    <span className='fs-16px'>TIME IS</span>
+                    <span className='fs-16px'>RUNNING</span>
                   </div>
 
                   <div className='d-flex gap-2'>
@@ -301,10 +312,12 @@ export default function FollowersSummitPage({
         </ContainerWrapper>
         <AboutSection />
         <ExploreSection />
+
         <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
-        <ExperienceSection />
-        <WorkshopSection workshops={workshops} />
+        {/* <ExperienceSection /> */}
         <FavouriteSection />
+        <WorkshopSection workshops={workshops} />
+
         <TopReasonsSection />
         <VenueSection />
         {/* <OurPartnersSection /> */}
