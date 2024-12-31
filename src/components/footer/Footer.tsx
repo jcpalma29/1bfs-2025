@@ -1,13 +1,12 @@
 import React, {useEffect, useMemo, useState} from 'react'
 import Link from 'next/link'
-import {EVENT_CODE} from '@/config/env'
-import {postSubcriptionEmail} from '@/redux/axiosCrud'
+// import {EVENT_CODE} from '@/config/env'
+// import {postSubcriptionEmail} from '@/redux/axiosCrud'
 import {KTSVG} from '../icon/KSTVG'
-import {EmailSubscriptionModel} from '../models/FooterModel'
-import {useAlerts} from '../alerts/useAlerts'
-import {TextInput} from '../textInput/TextInput'
-import {Col, Container, Row, Spinner, Stack, Button} from 'react-bootstrap'
-import {robotoCondensed, monumentExtendedRegular, robotoCondensedBold} from '@/utils/Fonts'
+// import {EmailSubscriptionModel} from '../models/FooterModel'
+// import {useAlerts} from '../alerts/useAlerts'
+import {Col, Container, Row, Stack} from 'react-bootstrap'
+import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {DefaulLayoutDataProps} from '@/data'
 import {useAppSelector} from '@/setup/redux/Store'
 import {RootState} from '@/setup/redux/RootReducer'
@@ -16,13 +15,14 @@ import {AuthModel} from '../models/AuthModel'
 interface FooterProps {
   appData?: DefaulLayoutDataProps
   showMenu?: boolean
+  isBlack?: boolean
 }
 
-const Footer = ({appData, showMenu = true}: FooterProps) => {
-  const {push} = useAlerts()
+const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
+  // const {push} = useAlerts()
   const auth = useAppSelector((state: RootState) => state.auth.auth)
-  const [email, setEmail] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
+  // const [email, setEmail] = useState('')
+  // const [isLoading, setIsLoading] = useState(false)
   const [authState, setAuthState] = useState<AuthModel | undefined>(undefined)
 
   useEffect(() => {
@@ -33,48 +33,48 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
     return new Date().getFullYear().toString()
   }, [])
 
-  const onPressSubscribe = async () => {
-    try {
-      setIsLoading(true)
-      const obj: EmailSubscriptionModel = {
-        email,
-        eventCode: EVENT_CODE,
-      }
-      const res = await postSubcriptionEmail(obj)
-      if (res.status === 200) {
-        setEmail('')
-        setIsLoading(false)
-        push({
-          message: `Successfully subscribed to the newsletter`,
-          variant: 'success',
-          timeout: 3000,
-        })
-      }
-    } catch (e) {
-      setIsLoading(false)
-      setEmail('')
-      push({
-        message: `Failed to subscribe to the newsletter`,
-        variant: 'danger',
-        timeout: 3000,
-      })
-    }
-  }
-  const validateEmail = useMemo(() => {
-    if (
-      String(email)
-        .toLowerCase()
-        .match(
-          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-        )
-    ) {
-      return false
-    }
-    return true
-  }, [email])
+  // const onPressSubscribe = async () => {
+  //   try {
+  //     setIsLoading(true)
+  //     const obj: EmailSubscriptionModel = {
+  //       email,
+  //       eventCode: EVENT_CODE,
+  //     }
+  //     const res = await postSubcriptionEmail(obj)
+  //     if (res.status === 200) {
+  //       setEmail('')
+  //       setIsLoading(false)
+  //       push({
+  //         message: `Successfully subscribed to the newsletter`,
+  //         variant: 'success',
+  //         timeout: 3000,
+  //       })
+  //     }
+  //   } catch (e) {
+  //     setIsLoading(false)
+  //     setEmail('')
+  //     push({
+  //       message: `Failed to subscribe to the newsletter`,
+  //       variant: 'danger',
+  //       timeout: 3000,
+  //     })
+  //   }
+  // }
+  // const validateEmail = useMemo(() => {
+  //   if (
+  //     String(email)
+  //       .toLowerCase()
+  //       .match(
+  //         /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+  //       )
+  //   ) {
+  //     return false
+  //   }
+  //   return true
+  // }, [email])
 
   return (
-    <Container fluid className='footer-bg'>
+    <Container fluid className={`${isBlack ? 'footer-bg-blck' : 'footer-bg'}`}>
       <Row className='pt-5 mb-3'>
         <Col>
           <Container>
@@ -122,14 +122,14 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                       >
                         WORKSHOPS
                       </Link>
-                      <Link
+                      {/* <Link
                         href='https://volunteers.1billionsummit.com/'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
                         aria-label='VOLUNTEERS'
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         VOLUNTEERS
-                      </Link>
+                      </Link> */}
                       {/* <Link
                       href='/sponsors'
                       className={`text-white text-decoration-none ${robotoCondensed.className}`}
@@ -138,14 +138,7 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                       SPONSORS
                     </Link> */}
                       {/* mobile: */}
-                      <Link
-                        href='/1b-awards'
-                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
-                        aria-label='1B Awards'
-                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                      >
-                        1B AWARD
-                      </Link>
+
                       <Link
                         href='/faq'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
@@ -177,6 +170,15 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
                       >
                         SPONSORS
+                      </Link>
+                      <Link
+                        href='/1b-awards'
+                        // href='https://vote.1billionsummit.com'
+                        className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}  d-xl-none d-lg-none d-md-none`}
+                        aria-label='1B Awards'
+                        style={{width: 'auto', padding: '0', margin: '0 auto'}}
+                      >
+                        1B AWARD
                       </Link>
                       {/* <Link
                       href='/workshops'
@@ -248,6 +250,7 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                     >
                       <Link
                         href='/1b-awards'
+                        // href='https://vote.1billionsummit.com'
                         className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} `}
                         aria-label='1B Awards'
                         style={{width: 'auto', padding: '0', margin: '0 auto'}}
@@ -393,16 +396,16 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                       )}
                     </Stack>
                   </Col>
-                  {showMenu && (
+                  {isBlack && (
                     <Col
                       xs={12}
                       sm={12}
                       md={4}
                       lg={4}
                       xl={4}
-                      className='d-flex flex-column text-center p-0'
+                      className='d-flex text-center p-0 justify-content-center'
                     >
-                      <p className={`text-white fs-4 ${robotoCondensedBold.className} mb-0`}>
+                      {/* <p className={`text-white fs-4 ${robotoCondensedBold.className} mb-0`}>
                         STAY UP TO DATE
                       </p>
                       <p className={`text-white ${robotoCondensed.className}`}>
@@ -443,7 +446,32 @@ const Footer = ({appData, showMenu = true}: FooterProps) => {
                           )}
                           <span className='py-0 my-0'>SUBMIT</span>
                         </Button>
-                      </Stack>
+                      </Stack> */}
+                      <div className='w-50'>
+                        <div className='mb-2'>
+                          <Link
+                            href={
+                              'https://apps.apple.com/ae/app/1-billion-followers-summit/id6738718184'
+                            }
+                            rel='noopener noreferrer'
+                            target='_blank'
+                            aria-label='1 Billion Followers Summit LinkedIn Profile'
+                          >
+                            <KTSVG path='/static/images/icons/applestore.svg' />
+                          </Link>
+                        </div>
+
+                        <Link
+                          href={
+                            'https://play.google.com/store/apps/details?id=com.onebillionsummit.app'
+                          }
+                          rel='noopener noreferrer'
+                          target='_blank'
+                          aria-label='1 Billion Followers Summit LinkedIn Profile'
+                        >
+                          <KTSVG path='/static/images/icons/gplay.svg' />
+                        </Link>
+                      </div>
                     </Col>
                   )}
                 </Row>

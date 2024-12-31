@@ -3,6 +3,11 @@
   background: var(--gradient-footer-bg);
 }
 
+.footer-bg-blck {
+  // --gradient-footer-bg: linear-gradient(180deg, #5ee52b 5%, #1ca457 20%, #235a82 55%);
+  background: linear-gradient(180deg, #36c79c, #064b6b);
+}
+
 .copyright {
   font-size: 11px !important;
   // border-top: 1px solid #a9aaa9;

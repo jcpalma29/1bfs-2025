@@ -69,7 +69,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
         productCategory.length &&
         productCategory?.findIndex((item) => item.name === name)
       let xlink = ''
-      if (productCategory?.length && findInd && findInd > -1) {
+      if (productCategory?.length && (findInd === 0 || (findInd && findInd > -1))) {
         const product = productCategory[findInd].products[0]
         xlink = product ? `${product.code}-${product.name.replaceAll(' ', '-').toLowerCase()}` : ''
         if (product) {
@@ -111,7 +111,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
       const premiumProductIndex = productCategory?.findIndex(
         (item) => item.name === PREMIUM_PRODUCT
       )
-      if (premiumProductIndex > -1) {
+      if (premiumProductIndex === 0 || premiumProductIndex > -1) {
         const lastPriceDate = productCategory[
           premiumProductIndex
         ].products[0].customFieldValues.find(
@@ -319,15 +319,15 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                               </span>
                             )}
                           </Badge> */}
-                          <div
-                            style={{
-                              background: '#FFECEC80',
-                              borderRadius: '10px',
-                              verticalAlign: 'baseline',
-                            }}
-                            className='text-uppercase mb-4 p-2'
-                          >
-                            {lastPriceDate && (
+                          {lastPriceDate && (
+                            <div
+                              style={{
+                                background: '#FFECEC80',
+                                borderRadius: '10px',
+                                verticalAlign: 'baseline',
+                              }}
+                              className='text-uppercase mb-4 p-2'
+                            >
                               <span
                                 style={{
                                   color: 'red',
@@ -336,8 +336,8 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                               >
                                 {lastPriceDate}
                               </span>
-                            )}
-                          </div>
+                            </div>
+                          )}
                         </div>
 
                         <h2 className={`${monumentExtendedRegular.className} mt-3`}>

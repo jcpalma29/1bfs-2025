@@ -20,10 +20,11 @@ export interface LayoutProps {
   className?: string
   appData?: DefaulLayoutDataProps
   showMenu?: boolean
+  isBlack?: boolean
 }
 _redux.setupAxios(axios)
 
-export const Layout = ({children, className, appData, showMenu}: LayoutProps) => {
+export const Layout = ({children, className, appData, showMenu, isBlack = true}: LayoutProps) => {
   const router = useRouter()
   const {handleClickScroll} = useScroll()
 
@@ -52,7 +53,7 @@ export const Layout = ({children, className, appData, showMenu}: LayoutProps) =>
           )}
         >
           <main>{children}</main>
-          <Footer appData={appData} showMenu={showMenu} />
+          <Footer appData={appData} showMenu={showMenu} isBlack={isBlack} />
         </div>
       </Container>
     </LayoutProvider>

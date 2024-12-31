@@ -73,9 +73,8 @@ const FloatingTimerMobile = () => {
         <div
           className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
         >
-          <span>HURRY UP!</span>
-          <span>TIME IS</span>
-          <span>RUNNING</span>
+          <span className='fs-16px'>TIME IS</span>
+          <span className='fs-16px'>RUNNING</span>
         </div>
 
         <div className='d-flex gap-1'>

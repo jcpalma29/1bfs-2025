@@ -6,8 +6,7 @@ import Marquee from 'react-fast-marquee'
 import {useCallback, useRef, useState} from 'react'
 import {ProductModel} from '../models/ProductModel'
 import {KTSVG} from '../icon/KSTVG'
-
-import {CUSTOM_FIELD_HOST_CODE} from '@/data/types/Constant'
+import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_LOC_CODE} from '@/data/types/Constant'
 import {ProductDetailsModal} from '../modals/ProductDetailsModal'
 
 // const locations = [
@@ -60,26 +59,6 @@ const WorkshopSection = ({workshops}: SectionProps) => {
     }
   }
 
-  // const handleChangeAttribute = useCallback((e: any) => {
-  //   setWorkshopType(e)
-  // }, [])
-
-  // const locationList = useMemo(() => {
-  //   if (locations) {
-  //     return locations.map<SelectInputItem>((country) => ({
-  //       label: country.name,
-  //       value: country.code,
-  //     }))
-  //   } else {
-  //     return [
-  //       {
-  //         label: '',
-  //         value: '',
-  //       },
-  //     ]
-  //   }
-  // }, [])
-
   const desktopCardContent = useCallback(
     (_speakers: any[]) => {
       return _speakers ? (
@@ -119,7 +98,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                     maxWidth: '100%',
                     flexGrow: 1,
                     gap: '10px',
-                    height: '400px',
+                    height: '500px',
                   }}
                 >
                   <div className='d-flex stack-row align-items-center justify-content-start flex-row'>
@@ -132,6 +111,8 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                         <Col className='flex-row d-flex gap-3'>
                           {_speakers.map((item: any, i: any) => {
                             let hostName = ''
+                            let locationSlug = ''
+                            // let locationN = ''
                             if (item.customFieldValues && item.customFieldValues.length > 0) {
                               const customField = item.customFieldValues.filter((_cf: any) => {
                                 if (_cf.customFieldCode === CUSTOM_FIELD_HOST_CODE) {
@@ -144,6 +125,14 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                   hostName = value
                                 }
                               }
+                              item.customFieldValues.forEach((item: any) => {
+                                if (item.customFieldCode === CUSTOM_FIELD_LOC_CODE) {
+                                  locationSlug = item.value
+                                }
+                                // if (item.customFieldCode === CUSTOM_FIELD_LOC_NAME_CODE) {
+                                //   locationN = item.value
+                                // }
+                              })
                             }
                             const backgroundColor =
                               (item?.refCodes &&
@@ -156,7 +145,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                             return (
                               <Col
                                 sm={5}
-                                md={3}
+                                md={4}
                                 xs={8}
                                 className='d-flex'
                                 key={`${item.title}-${i}`}
@@ -183,7 +172,19 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                       loading='lazy'
                                     />
                                   </div>
+
                                   <div className='px-2 mt-2 flex-grow-1'>
+                                    {locationSlug && (
+                                      <div>
+                                        <span
+                                          className={`${
+                                            robotoCondensedBold.className
+                                          } workshop-bg-${backgroundColor?.toLowerCase()} fs-12px`}
+                                        >
+                                          {`#${locationSlug}`}
+                                        </span>
+                                      </div>
+                                    )}
                                     <span className={`${robotoCondensed.className} fs-12px`}>
                                       {hostName}
                                     </span>
@@ -194,28 +195,19 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                         {item.name}
                                       </span>
                                     </div>
-                                    <div style={{float: 'right'}}>
-                                      <span
-                                        onClick={() => {
-                                          setIspoen(true)
-                                          setProduct(item)
-                                        }}
-                                        style={{
-                                          cursor: 'pointer',
-                                        }}
-                                        className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
-                                      >
-                                        READ MORE &#8594;
-                                      </span>
-                                    </div>
                                   </div>
-                                  <div className='p-3 mt-auto'>
+                                  <div style={{float: 'left'}} className='p-2 mt-auto'>
                                     <span
-                                      className={`${
-                                        robotoCondensedBold.className
-                                      } workshop-bg-${backgroundColor?.toLowerCase()} fs-12px`}
+                                      onClick={() => {
+                                        setIspoen(true)
+                                        setProduct(item)
+                                      }}
+                                      style={{
+                                        cursor: 'pointer',
+                                      }}
+                                      className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
                                     >
-                                      {`#${item.locations[0].slug}`}
+                                      READ MORE &#8594;
                                     </span>
                                   </div>
                                 </div>

@@ -4,6 +4,8 @@ import {Col, Container, Row} from 'react-bootstrap'
 import {PUBLIC_FILE_URL} from '@/config/env'
 
 import {PartnerStatic} from '@/data/types/Partner'
+import Image from 'next/image'
+// import clsx from 'clsx'
 
 export const STRATEGIC_PARTNERS: PartnerStatic[] = [
   {
@@ -38,7 +40,7 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
   {
     name: 'Snapchat',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/snap.png',
+      slug: 'https://cdn-1bfs.imgix.net/snapchat.png',
     },
     link: 'https://www.snapchat.com/',
   },
@@ -58,23 +60,78 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
   },
 ]
 
+const smallLogo = ['Snapchat']
+// const bigLogo = ['Youtube']
+// const instX = ['X', 'IG']
+
 const FavouriteSection = () => {
+  // const renderStrategicPartners = useMemo(() => {
+  //   return STRATEGIC_PARTNERS.map((data, index) => (
+  //     <Col key={`${data.name}-${index}`}>
+  //       <div
+  //         style={{
+  //           backgroundImage: `url(${data?.photo?.slug}?w=150&h=150&auto=format)`,
+  //           // backgroundImage: `url(static/images/1b-followers/inv-insights.png)`,
+  //           // src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
+  //           backgroundRepeat: 'no-repeat',
+  //           backgroundPosition: 'center',
+  //           minHeight: '100px',
+  //           minWidth: '70px',
+  //           // backgroundColor: 'white',
+  //         }}
+  //         className=' unlock-img unlock-wide mb-3 br-15px'
+  //       ></div>
+  //     </Col>
+  //   ))
+  // }, [])
+
   const renderStrategicPartners = useMemo(() => {
     return STRATEGIC_PARTNERS.map((data, index) => (
-      <Col key={`${data.name}-${index}`}>
-        <div
-          style={{
-            backgroundImage: `url(${data?.photo?.slug}?w=150&h=150&auto=format)`,
-            // backgroundImage: `url(static/images/1b-followers/inv-insights.png)`,
-            // src={`${data?.photo?.slug}?w=150&h=150&auto=format`}
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            minHeight: '100px',
-            minWidth: '100px',
-            // backgroundColor: 'white',
-          }}
-          className=' unlock-img unlock-wide mb-3 br-15px'
-        ></div>
+      <Col
+        key={`${data.name}-${index}`}
+        className='align-content-center align-self-center text-center'
+      >
+        <Image
+          alt={data.name}
+          src={`${data?.photo?.slug}`}
+          className={`img-fluid`}
+          width={
+            smallLogo.includes(data.name) ? 65 : 100
+            //   : bigLogo.includes(data.name)
+            //   ? 170
+            //   : instX.includes(data.name)
+            //   ? 80
+            //   : 150
+          }
+          height={150}
+          loading='lazy'
+        />
+      </Col>
+    ))
+  }, [])
+
+  const renderStrategicPartnersMobile = useMemo(() => {
+    return STRATEGIC_PARTNERS.map((data, index) => (
+      <Col
+        key={`${data.name}-${index}`}
+        className='align-content-center align-self-center text-center'
+        xs={3}
+      >
+        <Image
+          alt={data.name}
+          src={`${data?.photo?.slug}`}
+          className={`img-fluid`}
+          width={
+            smallLogo.includes(data.name) ? 60 : 100
+            //   : bigLogo.includes(data.name)
+            //   ? 170
+            //   : instX.includes(data.name)
+            //   ? 80
+            //   : 150
+          }
+          height={150}
+          loading='lazy'
+        />
       </Col>
     ))
   }, [])
@@ -105,9 +162,13 @@ const FavouriteSection = () => {
                 </h4>
               </Col>
             </Row>
-            <Row>
+            <Row className='d-none d-sm-flex justify-content-center'>
               {/* <Col className='d-flex'>{renderStrategicPartners}</Col> */}
               {renderStrategicPartners}
+            </Row>
+            <Row className='d-flex d-sm-none justify-content-center'>
+              {/* <Col className='d-flex'>{renderStrategicPartners}</Col> */}
+              {renderStrategicPartnersMobile}
             </Row>
             <Row>
               <Col sm={5} className='d-flex flex-column pe-0'>
