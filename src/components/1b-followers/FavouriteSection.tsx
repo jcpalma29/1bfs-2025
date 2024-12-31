@@ -96,7 +96,33 @@ const FavouriteSection = () => {
           src={`${data?.photo?.slug}`}
           className={`img-fluid`}
           width={
-            smallLogo.includes(data.name) ? 65 : 150
+            smallLogo.includes(data.name) ? 65 : 100
+            //   : bigLogo.includes(data.name)
+            //   ? 170
+            //   : instX.includes(data.name)
+            //   ? 80
+            //   : 150
+          }
+          height={150}
+          loading='lazy'
+        />
+      </Col>
+    ))
+  }, [])
+
+  const renderStrategicPartnersMobile = useMemo(() => {
+    return STRATEGIC_PARTNERS.map((data, index) => (
+      <Col
+        key={`${data.name}-${index}`}
+        className='align-content-center align-self-center text-center'
+        xs={3}
+      >
+        <Image
+          alt={data.name}
+          src={`${data?.photo?.slug}`}
+          className={`img-fluid`}
+          width={
+            smallLogo.includes(data.name) ? 60 : 100
             //   : bigLogo.includes(data.name)
             //   ? 170
             //   : instX.includes(data.name)
@@ -136,9 +162,13 @@ const FavouriteSection = () => {
                 </h4>
               </Col>
             </Row>
-            <Row className='d-flex justify-content-center'>
+            <Row className='d-none d-sm-flex justify-content-center'>
               {/* <Col className='d-flex'>{renderStrategicPartners}</Col> */}
               {renderStrategicPartners}
+            </Row>
+            <Row className='d-flex d-sm-none justify-content-center'>
+              {/* <Col className='d-flex'>{renderStrategicPartners}</Col> */}
+              {renderStrategicPartnersMobile}
             </Row>
             <Row>
               <Col sm={5} className='d-flex flex-column pe-0'>
