@@ -75,11 +75,12 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
         >
           <div
             style={{
-              minHeight: '180px',
+              minHeight: '205px',
               minWidth: '280px',
               maxWidth: '290px',
               background: 'linear-gradient(45deg, #55cea4 15%, #0babb1 50%, #0783e4)',
               borderRadius: '5px',
+              overflow: 'visible',
             }}
             className='text-center position-relative  my-5'
           >
@@ -88,9 +89,13 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
                 color: 'transparent',
                 borderRadius: '5px',
                 position: 'absolute',
-                top: '22%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
+                // top: '32%',
+                // left: '50%',
+                // transform: 'translate(-50%, -50%)',
+                // top: '0px',
+                bottom: '0px',
+                left: '0px',
+                // transform: 'translate(-50%, -50%)',
                 zIndex: 1,
               }}
               src={imageUrl}

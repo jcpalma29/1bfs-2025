@@ -175,6 +175,15 @@ const Tickets = ({appData, productCategories, productCategoriesOff}: PageProps) 
                 ))}
             </Row>
             <Row>
+              <Col>
+                <h2
+                  className={`text-white text-center ls-3 p-3 mt-5 pt-5 ${monumentExtendedBold.className}`}
+                >
+                  {`SUMMIT TICKETS`}
+                </h2>
+              </Col>
+            </Row>
+            <Row>
               <Col lg={12} sm={12} xs={12}>
                 <Container fluid='xl' className='px-0 pt-5'>
                   <Row className='align-content-stretch gx-3 gy-3'>{renderProductCategory}</Row>
@@ -184,9 +193,9 @@ const Tickets = ({appData, productCategories, productCategoriesOff}: PageProps) 
             <Row>
               <Col>
                 <h2
-                  className={`text-white text-center ls-3 p-3 my-5 pt-5 ${monumentExtendedBold.className}`}
+                  className={`text-white text-center ls-3 p-3 mt-5 pt-5 ${monumentExtendedBold.className}`}
                 >
-                  {`OFF SUMMIT TICKETS`}
+                  {`OFF-SUMMIT TICKETS`}
                 </h2>
               </Col>
             </Row>

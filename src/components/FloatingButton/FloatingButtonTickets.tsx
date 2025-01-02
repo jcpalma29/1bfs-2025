@@ -32,7 +32,7 @@ const FloatingButtonTickets = ({activeTab, setActiveTab}: FBtnProps) => {
       const windowHeight = window.innerHeight
       const windoscrollY = window.scrollY
 
-      const bottom = windowHeight + windoscrollY - document.body.offsetHeight >= 450
+      const bottom = windowHeight + windoscrollY - document.body.offsetHeight >= 500
 
       if (bottom == true) {
         setShowButton(true)

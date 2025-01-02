@@ -154,12 +154,12 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                       onClick={() => handleMultiProductSelection(product)}
                     >
                       <Col className='px-0'>
-                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex'>
-                          <h1
+                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex py-2'>
+                          <h2
                             className={`${monumentExtendedRegular.className} name mb-0 align-content-center`}
                           >
                             {product.name}
-                          </h1>
+                          </h2>
                           {/* {(product.name === 'TECHNOLOGY' || product.name === 'ECONOMY') && (
                             <Badge
                               uppercase
@@ -324,7 +324,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                   <span className={`${robotoCondensed.className} currency fw-bold me-1 mb-0`}>
                     AED
                   </span>
-                  <h1 className='mb-0'>{renderPrice(total)}</h1>
+                  <h2 className='mb-0'>{renderPrice(total)}</h2>
                 </div>
               </Col>
             )}

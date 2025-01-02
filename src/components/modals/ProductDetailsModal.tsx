@@ -11,7 +11,12 @@ import {
 import {Button, Col, Container, Image, Offcanvas, Row, Spinner} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_TIMINGS_CODE} from '@/data/types/Constant'
+import {
+  CUSTOM_FIELD_HOST_CODE,
+  CUSTOM_FIELD_TIMINGS_CODE,
+  CUSTOM_FIELD_LOC_CODE,
+  CUSTOM_FIELD_LOC_NAME_CODE,
+} from '@/data/types/Constant'
 import {KTSVG} from '../icon/KSTVG'
 
 export interface ProductDetailsModalProps extends TableActionModalProps {
@@ -80,6 +85,38 @@ export const ProductDetailsModal = ({
     }
   }, [product?.customFieldValues])
 
+  const location = useMemo(() => {
+    if (product.customFieldValues && product.customFieldValues.length > 0) {
+      const customField = product.customFieldValues.filter((_cf) => {
+        if (_cf.customFieldCode === CUSTOM_FIELD_LOC_CODE) {
+          return _cf
+        }
+      })
+      if (customField && customField.length > 0) {
+        const value = customField[0].value
+        if (typeof value === 'string') {
+          return value
+        }
+      }
+    }
+  }, [product?.customFieldValues])
+
+  const locationName = useMemo(() => {
+    if (product.customFieldValues && product.customFieldValues.length > 0) {
+      const customField = product.customFieldValues.filter((_cf) => {
+        if (_cf.customFieldCode === CUSTOM_FIELD_LOC_NAME_CODE) {
+          return _cf
+        }
+      })
+      if (customField && customField.length > 0) {
+        const value = customField[0].value
+        if (typeof value === 'string') {
+          return value
+        }
+      }
+    }
+  }, [product?.customFieldValues])
+
   const isShowBookNow = useMemo(() => {
     if (product?.price === 0) {
       return false
@@ -128,7 +165,8 @@ export const ProductDetailsModal = ({
                     className={`d-flex flex-row justify-content-center card-bg-${backgroundColor?.toLowerCase()}`}
                   >
                     <h6 className='mb-0 fs-16px align-content-center text-white'>
-                      {product.locations && product.locations[0].slug}
+                      {/* {product.locations && product.locations[0].slug} */}
+                      {location}
                     </h6>
                   </div>
 
@@ -233,16 +271,18 @@ export const ProductDetailsModal = ({
                             {timings}
                           </h6>
                         </div>
-                        <div className='py-0 d-flex align-items-center'>
-                          <div className='mb-1 me-2'>
-                            <KTSVG path='/static/icons/location.svg' />
+                        {locationName && (
+                          <div className='py-0 d-flex align-items-center'>
+                            <div className='mb-1 me-2'>
+                              <KTSVG path='/static/icons/location.svg' />
+                            </div>
+                            <h6
+                              className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
+                            >
+                              {locationName}
+                            </h6>
                           </div>
-                          <h6
-                            className={`px-1 mb-0 text-black align-content-center ${robotoCondensed.className}`}
-                          >
-                            {(product?.locations && product?.locations[0].name) || ''}
-                          </h6>
-                        </div>
+                        )}
                         <div className='py-0 d-flex align-items-center'>
                           <div className='mb-1 me-2'>
                             <KTSVG path='/static/icons/users.svg' className='' />

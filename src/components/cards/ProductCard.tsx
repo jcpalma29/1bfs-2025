@@ -21,7 +21,7 @@ interface ProductCardProps {
   type?: 'workshops' | 'off-summit'
 }
 
-export const LANG = ['LANG.ARABIC', 'LANG.ENGLISH', 'LANG.FRENCH']
+// export const LANG = ['LANG.ARABIC', 'LANG.ENGLISH', 'LANG.FRENCH']
 const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: ProductCardProps) => {
   const [isOpen, setIspoen] = useState<boolean>(false)
 
@@ -126,22 +126,22 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
     }
   }, [product])
 
-  const language = useMemo(() => {
-    const ref = product.refCodes?.split(',')
-    if (ref?.length) {
-      const langs: any[] = []
-      for (const lang of ref) {
-        if (LANG.includes(lang)) {
-          const langSplit = lang.split('.')[1]
-          langs.push(langSplit)
-        }
-      }
+  // const language = useMemo(() => {
+  //   const ref = product.refCodes?.split(',')
+  //   if (ref?.length) {
+  //     const langs: any[] = []
+  //     for (const lang of ref) {
+  //       if (LANG.includes(lang)) {
+  //         const langSplit = lang.split('.')[1]
+  //         langs.push(langSplit)
+  //       }
+  //     }
 
-      return langs.join(', ')
-    }
+  //     return langs.join(', ')
+  //   }
 
-    return 'ARABIC'
-  }, [product])
+  //   return 'ARABIC'
+  // }, [product])
 
   return (
     <>
@@ -273,7 +273,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
           <Container className='g-0 p-0 d-flex flex-grow-1'>
             <Row style={{alignItems: 'flex-end'}} className='d-flex  flex-grow-1'>
               <Col className=''>
-                {language && (
+                {/* {language && (
                   <Row className='mt-1 g-0 mx-auto'>
                     <Col xl={1} sm={1} xs={1} lg={1} md={1}>
                       <KTSVG path='/static/icons/lang.svg' />
@@ -286,7 +286,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                       </span>
                     </Col>
                   </Row>
-                )}
+                )} */}
 
                 <Row className=' g-0 mx-auto'>
                   <Col xl={1} sm={1} xs={1} lg={1} md={1}>
@@ -393,7 +393,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
         isOpen={isOpen}
         onClose={handleCloseModal}
         type={type}
-        language={language}
+        // language={language}
       />
     </>
   )
