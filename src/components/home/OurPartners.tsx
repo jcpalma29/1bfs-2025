@@ -80,10 +80,11 @@ export const OFFICIAL_SUPPORTERS: PartnerStatic[] = [
   },
 ]
 
+const smallLogo = ['Snapchat']
+const bigLogo = ['Youtube']
+const instX = ['X', 'IG']
+
 const OurPartners = ({partners}: SectionProps) => {
-  const smallLogo = ['Snapchat']
-  const bigLogo = ['Youtube']
-  const instX = ['X', 'IG']
   const renderStrategicPartners = useMemo(() => {
     return STRATEGIC_PARTNERS.map((data, index) => (
       <Col
@@ -165,7 +166,7 @@ const OurPartners = ({partners}: SectionProps) => {
         <Col
           key={data.code}
           className='align-content-center align-self-center text-center'
-          sm={2}
+          sm={1}
           xs={3}
         >
           {data?.link ? (

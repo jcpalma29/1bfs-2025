@@ -4,22 +4,26 @@ import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {
+  PUBLIC_DESKTOP_THUMBNAIL,
+  PUBLIC_FILE_URL,
+  PUBLIC_MOBILE_THUMBNAIL,
+  PUBLIC_STREAMING_MOBILE_URL,
+  PUBLIC_STREAMING_URL,
+} from '@/config/env'
 import {KTSVG} from '@/components/icon/KSTVG'
 import AboutSection from '@/components/1b-followers/AboutSection'
 import ExploreSection from '@/components/1b-followers/ExploreSection'
 import SpeakersSection from '@/components/1b-followers/SpeakersSection'
 import {Speaker} from '@/data/types/Speaker'
 import {GetSpeakerListNewPage} from '@/data/api/Speakers'
-import ExperienceSection from '@/components/1b-followers/ExperienceSection'
+// import ExperienceSection from '@/components/1b-followers/ExperienceSection'
 import WorkshopSection from '@/components/1b-followers/WorkshopSection'
 import {BOOK_YOUR_TICKET_REF_CODES, WORKSHOP_REF_CODES} from '@/data/types/Constant'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {ProductModel} from '@/components/models/ProductModel'
 import TopReasonsSection from '@/components/1b-followers/TopReasonsSection'
 import VenueSection from '@/components/1b-followers/VenueSection'
-import OurPartnersSection from '@/components/1b-followers/OurPartnersSection'
-
 import MemoriesSection from '@/components/1b-followers/MemoriesSection'
 import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'
@@ -28,10 +32,14 @@ import FloatingTimer from '@/components/1b-followers/FloatingTimer'
 import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import moment from 'moment-timezone'
+import OurPartners from '@/components/home/OurPartners'
+import {Partner} from '@/data/types/Partner'
+import {GetPartners} from '@/data/api/Partners'
+import {useBreakpoint} from '@/hooks/useBreakPoints'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
-
+  partners?: Partner[]
   speakers?: Speaker[]
   workshops?: ProductModel[]
   totalSpeakers?: number
@@ -43,7 +51,7 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const speakerData = await GetSpeakerListNewPage(1)
-
+    const partners = await GetPartners()
     const productCategories = await GetProductsGroupByCategory({
       filters: {
         refCodes: WORKSHOP_REF_CODES,
@@ -58,6 +66,7 @@ export const getServerSideProps = async () => {
       props: {
         appData,
         speakers: speakerData.data,
+        partners,
         totalSpeakers: speakerData.total,
         workshops:
           productCategories.length && productCategories[0].products.length
@@ -74,10 +83,12 @@ export const getServerSideProps = async () => {
 export default function FollowersSummitPage({
   appData,
   speakers,
+  partners,
   totalSpeakers,
   workshops,
   productCategory,
 }: PageProps) {
+  const {isMobile} = useBreakpoint()
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-new-landing-pro.png?fit=cover&w=360&h=130&auto=format`
   }, [])
@@ -121,10 +132,14 @@ export default function FollowersSummitPage({
       />
       <Layout appData={appData} showMenu={false}>
         <ContainerWrapper
-          height='60vh'
-          src={'bg-new-landing-pro.png'}
+          // height='60vh'
+          // src={'bg-new-landing-pro.png'}
           showMenu={false}
           isBlack={true}
+          height='750px'
+          isVideo={true}
+          src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
+          thumbnail={isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL}
         >
           <Container fluid='xl' className='mb-5 '>
             <Row>
@@ -184,9 +199,8 @@ export default function FollowersSummitPage({
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
                   >
-                    <span>HURRY UP!</span>
-                    <span>TIME IS</span>
-                    <span>RUNNING</span>
+                    <span className='fs-16px'>TIME IS</span>
+                    <span className='fs-16px'>RUNNING</span>
                   </div>
 
                   <div className='d-flex gap-2'>
@@ -298,13 +312,16 @@ export default function FollowersSummitPage({
         </ContainerWrapper>
         <AboutSection />
         <ExploreSection />
+
         <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
-        <ExperienceSection />
-        <WorkshopSection workshops={workshops} />
+        {/* <ExperienceSection /> */}
         <FavouriteSection />
+        <WorkshopSection workshops={workshops} />
+
         <TopReasonsSection />
         <VenueSection />
-        <OurPartnersSection />
+        {/* <OurPartnersSection /> */}
+        <OurPartners partners={partners} />
         <MemoriesSection />
         <TicketSection productCategory={productCategory} />
         <FloatingTimer />

@@ -319,15 +319,15 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                               </span>
                             )}
                           </Badge> */}
-                          <div
-                            style={{
-                              background: '#FFECEC80',
-                              borderRadius: '10px',
-                              verticalAlign: 'baseline',
-                            }}
-                            className='text-uppercase mb-4 p-2'
-                          >
-                            {lastPriceDate && (
+                          {lastPriceDate && (
+                            <div
+                              style={{
+                                background: '#FFECEC80',
+                                borderRadius: '10px',
+                                verticalAlign: 'baseline',
+                              }}
+                              className='text-uppercase mb-4 p-2'
+                            >
                               <span
                                 style={{
                                   color: 'red',
@@ -336,8 +336,8 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                               >
                                 {lastPriceDate}
                               </span>
-                            )}
-                          </div>
+                            </div>
+                          )}
                         </div>
 
                         <h2 className={`${monumentExtendedRegular.className} mt-3`}>

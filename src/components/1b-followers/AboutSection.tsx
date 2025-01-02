@@ -27,7 +27,7 @@ const AboutSection = () => {
       }}
     >
       <Row>
-        <Col style={{zIndex: '2', marginTop: '-13px'}}>
+        <Col style={{zIndex: '2', marginTop: '-17px'}}>
           <div className='bg-slider-follower text-black'>
             <Marquee autoFill={true} speed={70}>
               <h6 className='py-3 m-0'>
