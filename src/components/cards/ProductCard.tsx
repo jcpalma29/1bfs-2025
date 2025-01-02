@@ -20,6 +20,8 @@ interface ProductCardProps {
   tabLoading?: boolean
   type?: 'workshops' | 'off-summit'
 }
+
+// export const LANG = ['LANG.ARABIC', 'LANG.ENGLISH', 'LANG.FRENCH']
 const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: ProductCardProps) => {
   const [isOpen, setIspoen] = useState<boolean>(false)
 
@@ -123,6 +125,23 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
       return true
     }
   }, [product])
+
+  // const language = useMemo(() => {
+  //   const ref = product.refCodes?.split(',')
+  //   if (ref?.length) {
+  //     const langs: any[] = []
+  //     for (const lang of ref) {
+  //       if (LANG.includes(lang)) {
+  //         const langSplit = lang.split('.')[1]
+  //         langs.push(langSplit)
+  //       }
+  //     }
+
+  //     return langs.join(', ')
+  //   }
+
+  //   return 'ARABIC'
+  // }, [product])
 
   return (
     <>
@@ -233,17 +252,19 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                 >
                   {product?.description}
                 </span>
-                <div style={{float: 'right'}}>
-                  <span
-                    onClick={() => setIspoen(true)}
-                    style={{
-                      cursor: 'pointer',
-                    }}
-                    className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
-                  >
-                    READ MORE &#8594;
-                  </span>
-                </div>
+                {product.description && (
+                  <div style={{float: 'right'}}>
+                    <span
+                      onClick={() => setIspoen(true)}
+                      style={{
+                        cursor: 'pointer',
+                      }}
+                      className={`px-0 text-end fs-14px overflow-hidden text-end mb-0 ${robotoCondensed.className}`}
+                    >
+                      READ MORE &#8594;
+                    </span>
+                  </div>
+                )}
               </Col>
             </Row>
           </div>
@@ -252,7 +273,22 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
           <Container className='g-0 p-0 d-flex flex-grow-1'>
             <Row style={{alignItems: 'flex-end'}} className='d-flex  flex-grow-1'>
               <Col className=''>
-                <Row className='mt-1 g-0 mx-auto'>
+                {/* {language && (
+                  <Row className='mt-1 g-0 mx-auto'>
+                    <Col xl={1} sm={1} xs={1} lg={1} md={1}>
+                      <KTSVG path='/static/icons/lang.svg' />
+                    </Col>
+                    <Col xl={11} sm={11} xs={11} lg={11} md={11} className='py-0'>
+                      <span
+                        className={`px-1 mb-0 fs-12px text-black fs-bold ${robotoCondensed.className}`}
+                      >
+                        {language}
+                      </span>
+                    </Col>
+                  </Row>
+                )} */}
+
+                <Row className=' g-0 mx-auto'>
                   <Col xl={1} sm={1} xs={1} lg={1} md={1}>
                     <KTSVG path='/static/icons/time.svg' />
                   </Col>
@@ -357,6 +393,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
         isOpen={isOpen}
         onClose={handleCloseModal}
         type={type}
+        // language={language}
       />
     </>
   )

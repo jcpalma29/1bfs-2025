@@ -58,8 +58,6 @@ const FloatingTimer = () => {
         left: '50%',
         transform: 'translate(-50%, 0)',
       }}
-      // sm={12}
-      // xs={12}
       className='d-none d-sm-flex justify-content-center px-0 position-fixed'
     >
       <div
