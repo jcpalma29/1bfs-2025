@@ -4,7 +4,12 @@ import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {KTSVG} from '../icon/KSTVG'
-import {CUSTOM_FIELD_HOST_CODE, CUSTOM_FIELD_TIMINGS_CODE} from '@/data/types/Constant'
+import {
+  CUSTOM_FIELD_HOST_CODE,
+  CUSTOM_FIELD_TIMINGS_CODE,
+  CUSTOM_FIELD_LOC_CODE,
+  CUSTOM_FIELD_LOC_NAME_CODE,
+} from '@/data/types/Constant'
 import Image from 'next/image'
 import {ProductDetailsModal} from '../modals/ProductDetailsModal'
 
@@ -49,6 +54,38 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
     if (product.customFieldValues && product.customFieldValues.length > 0) {
       const customField = product.customFieldValues.filter((_cf) => {
         if (_cf.customFieldCode === CUSTOM_FIELD_TIMINGS_CODE) {
+          return _cf
+        }
+      })
+      if (customField && customField.length > 0) {
+        const value = customField[0].value
+        if (typeof value === 'string') {
+          return value
+        }
+      }
+    }
+  }, [product?.customFieldValues])
+
+  const location = useMemo(() => {
+    if (product.customFieldValues && product.customFieldValues.length > 0) {
+      const customField = product.customFieldValues.filter((_cf) => {
+        if (_cf.customFieldCode === CUSTOM_FIELD_LOC_CODE) {
+          return _cf
+        }
+      })
+      if (customField && customField.length > 0) {
+        const value = customField[0].value
+        if (typeof value === 'string') {
+          return value
+        }
+      }
+    }
+  }, [product?.customFieldValues])
+
+  const locationName = useMemo(() => {
+    if (product.customFieldValues && product.customFieldValues.length > 0) {
+      const customField = product.customFieldValues.filter((_cf) => {
+        if (_cf.customFieldCode === CUSTOM_FIELD_LOC_NAME_CODE) {
           return _cf
         }
       })
@@ -263,7 +300,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                     </span>
                   </Col>
                 </Row>
-                {product?.locations && product?.locations?.length > 0 ? (
+                {locationName ? (
                   <Row style={{height: '30px'}} className='py-0 g-0 mx-auto'>
                     <Col xl={1} sm={1} xs={1} lg={1} md={1}>
                       <KTSVG path='/static/icons/location.svg' />
@@ -272,7 +309,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                       <span
                         className={`px-1 mb-0 fs-12px text-black fs-bold ${robotoCondensed.className}`}
                       >
-                        {product?.locations[0].name || ' '}
+                        {locationName || ' '}
                       </span>
                     </Col>
                   </Row>
@@ -326,11 +363,14 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
           <Col
             className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}
           >
-            {product?.locations && product?.locations?.length > 0 && (
+            {/* {product?.locations && product?.locations?.length > 0 && (
               <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
                 {product.locations[0].slug}
               </span>
-            )}
+            )} */}
+            <span className={`text-capitalize text-white fs-bold ${robotoCondensed.className}`}>
+              {location}
+            </span>
             {product.capacity && product.capacity > 0 ? (
               <div className='d-flex flex-row justify-content-center align-items-center'>
                 <span

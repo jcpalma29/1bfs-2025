@@ -1,8 +1,8 @@
 import {Layout} from '@/components/Layout'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import Link from 'next/link'
+// import Link from 'next/link'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
@@ -22,14 +22,14 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const faq = await GetFaqByEventCode()
-    return {props: {appData, faq,}}
+    return {props: {appData, faq}}
   } catch (er) {
     return {}
   }
 }
 
 export default function Awards({appData, faq}: PageProps) {
-  const BTN_TEXT: string = 'SUBMIT NOMINATION NOW'
+  // const BTN_TEXT: string = 'VOTE NOW'
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
   }, [])
@@ -58,15 +58,15 @@ export default function Awards({appData, faq}: PageProps) {
                 >
                   Stand Out with the 1B Award and Win $1 Million for your Impactful Content.
                 </h3>
-                <Link
-                  href={'https://1bfs.typeform.com/to/rblNM6cC'}
-                  target='_blank'
+                {/* <Link
+                  // href={'https://1bfs.typeform.com/to/rblNM6cC'}
+                  href='https://vote.1billionsummit.com'
                   className={monumentExtendedRegular.className}
                 >
                   <Button className='pitches-ticket-button border-0 text-white fs-14px' size='lg'>
                     {BTN_TEXT}
                   </Button>
-                </Link>
+                </Link> */}
               </Col>
             </Row>
           </Container>

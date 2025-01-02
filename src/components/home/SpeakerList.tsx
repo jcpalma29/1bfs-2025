@@ -64,7 +64,7 @@ const SpeakerList = ({speakers, isLoading, hasMore, loadMoreSpeakers}: SectionPr
               <Row className='mb-5'>
                 <Col>
                   <h3 className={` ${robotoCondensed.className}`}>
-                    {`Our 1 Billion Summit 2025 lineup welcomed a diverse range of speakers including brand executives, agency leaders 
+                    {`Our 1 Billion Summit 2025 lineup welcomes a diverse range of speakers including brand executives, agency leaders 
                   and creators to discuss trends, creator partnerships, engagement opportunities and more.`}
                   </h3>
                 </Col>
