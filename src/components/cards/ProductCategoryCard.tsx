@@ -154,7 +154,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                       onClick={() => handleMultiProductSelection(product)}
                     >
                       <Col className='px-0'>
-                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex py-2'>
+                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex '>
                           <h2
                             className={`${monumentExtendedRegular.className} name mb-0 align-content-center`}
                           >
@@ -284,11 +284,11 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                 style={{zIndex: 1}}
                 className={`${monumentExtendedRegular.className} fs-5 position-relative`}
               >
-                {productCategory?.products && productCategory?.products.length > 1 && (
+                {/* {productCategory?.products && productCategory?.products.length > 1 && (
                   <>
                     CHOOSE YOUR <br />
                   </>
-                )}
+                )} */}
                 {productCategory?.name}
               </h1>
             </div>
