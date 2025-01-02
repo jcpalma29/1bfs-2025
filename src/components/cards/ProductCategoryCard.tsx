@@ -12,7 +12,7 @@ import {Validators} from '@/utils/Validators'
 import Image from 'next/image'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import moment from 'moment'
-import {Badge} from '../badge/Badge'
+// import {Badge} from '../badge/Badge'
 
 interface Props {
   productCategory: ProductCategory
@@ -23,7 +23,7 @@ interface Props {
 
 const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}: Props) => {
   const [total, setTotal] = useState<number>(0)
-  const [maxTracked] = useState<number>(2)
+  // const [maxTracked] = useState<number>(1)
   const productRef = useRef(false)
   const [trackSelected, setTrackSelected] = useState<ProductModel[]>([])
   const router = useRouter()
@@ -38,23 +38,25 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
     return lastPriceDate.diff(currentDate, 'days')
   }, [])
 
-  const handleMultiProductSelection = useCallback(
-    (product: ProductModel) => {
-      let _selected: ProductModel[] = trackSelected
-      if (trackSelected.includes(product)) {
-        _selected = trackSelected.filter((n) => n.code !== product.code)
-        setTrackSelected(_selected)
-      } else {
-        if (_selected.length !== maxTracked) {
-          _selected.push(product)
-          setTrackSelected(_selected)
-        }
-      }
-      const _total = _.sumBy(_selected, 'price')
-      setTotal(_total)
-    },
-    [maxTracked, trackSelected]
-  )
+  const handleMultiProductSelection = useCallback((product: ProductModel) => {
+    const _selected: ProductModel[] = [product]
+    //  let _selected: ProductModel[] = trackSelected
+    // if (trackSelected.includes(product)) {
+    //   console.log('product', product)
+    //   _selected = trackSelected.filter((n) => n.code !== product.code)
+    //   setTrackSelected(_selected)
+    // } else {
+    //   console.log('product 1', _selected.length)
+    //   if (_selected.length !== maxTracked) {
+    //     _selected.push(product)
+    //     setTrackSelected(_selected)
+    //   }
+    // }
+    setTrackSelected(_selected)
+    const _total = _.sumBy(_selected, 'price')
+    setTotal(_total)
+  }, [])
+
   const bookNow = (pc: ProductCategory) => {
     setLoading(true)
     let xlink = ''
@@ -149,20 +151,15 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                   <Col key={idx} className='multiple align-content-center'>
                     <Row
                       className='align-items-center h-100 px-3 cursor-pointer'
-                      // onClick={() =>
-                      //   product.name === 'TECHNOLOGY' || product.name === 'ECONOMY'
-                      //     ? undefined
-                      //     : handleMultiProductSelection(product)
-                      // }
-                      onClick={undefined}
+                      onClick={() => handleMultiProductSelection(product)}
                     >
                       <Col className='px-0'>
-                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex'>
-                          <h1
+                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex py-2'>
+                          <h2
                             className={`${monumentExtendedRegular.className} name mb-0 align-content-center`}
                           >
                             {product.name}
-                          </h1>
+                          </h2>
                           {/* {(product.name === 'TECHNOLOGY' || product.name === 'ECONOMY') && (
                             <Badge
                               uppercase
@@ -181,13 +178,6 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                               80% SOLD
                             </Badge>
                           )} */}
-                          <Badge
-                            uppercase
-                            className={`text-center badge-status p-1 fs-14px`}
-                            variant={'gray'}
-                          >
-                            SOLD OUT
-                          </Badge>
                         </div>
                       </Col>
                       <Col xs={4} className='px-0 me-1'>
@@ -204,13 +194,14 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                         <div
                           className='form-check checkbox-access p-0 d-flex justify-content-center'
                           onClick={(e) => e.stopPropagation()}
+                          // onClick={}
                         >
                           <input
-                            type='checkbox'
-                            // className='custom-checkbox-as-radio align-self-center'
-                            className='form-check-input align-self-center'
+                            type='radio'
+                            className='custom-checkbox-as-radio align-self-center'
+                            // className='form-check-input align-self-center'
                             id={`product-${product.code}`}
-                            // checked={trackSelected.includes(product)}
+                            checked={trackSelected.includes(product)}
                             onChange={() => handleMultiProductSelection(product)}
                             // disabled={
                             //   (trackSelected.length === maxTracked &&
@@ -218,7 +209,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                             //   product.name === 'TECHNOLOGY' ||
                             //   product.name === 'ECONOMY'
                             // }
-                            disabled={true}
+                            // disabled={true}
                           />
                         </div>
                       </Col>
@@ -230,7 +221,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
         </Container>
       )
     },
-    [handleMultiProductSelection]
+    [handleMultiProductSelection, trackSelected]
   )
 
   const renderItems = useCallback(
@@ -333,7 +324,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                   <span className={`${robotoCondensed.className} currency fw-bold me-1 mb-0`}>
                     AED
                   </span>
-                  <h1 className='mb-0'>{renderPrice(total)}</h1>
+                  <h2 className='mb-0'>{renderPrice(total)}</h2>
                 </div>
               </Col>
             )}
