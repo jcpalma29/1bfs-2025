@@ -179,7 +179,8 @@ const LoginPage = ({appData}: PageProps) => {
         <Row className='justify-content-center'>
           <Col xs={12} sm={10} md={8} className='mb-5 pt-3'>
             <Link href='/' className='d-block text-center'>
-              <KTSVG path='/static/icons/logo.svg' svgClassName='w-150px' />
+              {/* <KTSVG path='/static/icons/logo.svg' svgClassName='w-150px' /> */}
+              <KTSVG path='/static/icons/new-logo.svg' svgClassName='w-230px' />
             </Link>
           </Col>
         </Row>
