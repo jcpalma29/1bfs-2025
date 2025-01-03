@@ -12,7 +12,7 @@ import {Validators} from '@/utils/Validators'
 import Image from 'next/image'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import moment from 'moment'
-// import {Badge} from '../badge/Badge'
+import {Badge} from '../badge/Badge'
 
 interface Props {
   productCategory: ProductCategory
@@ -20,6 +20,8 @@ interface Props {
   tabLoading?: boolean
   setLoading: (loading: boolean) => void
 }
+
+export const soldOutItems = ['VIP - 30 SEC CHALLENGE']
 
 const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}: Props) => {
   const [total, setTotal] = useState<number>(0)
@@ -151,25 +153,31 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                   <Col key={idx} className='multiple align-content-center'>
                     <Row
                       className='align-items-center h-100 px-3 cursor-pointer'
-                      onClick={() => handleMultiProductSelection(product)}
+                      onClick={() =>
+                        soldOutItems.includes(product.name)
+                          ? undefined
+                          : handleMultiProductSelection(product)
+                      }
                     >
                       <Col className='px-0'>
-                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex '>
+                        <div style={{justifyContent: 'space-between'}} className='d-xl-flex d-flex'>
                           <h2
                             className={`${monumentExtendedRegular.className} name mb-0 align-content-center`}
                           >
                             {product.name}
                           </h2>
-                          {/* {(product.name === 'TECHNOLOGY' || product.name === 'ECONOMY') && (
-                            <Badge
-                              uppercase
-                              className={`text-center badge-status p-1 fs-14px`}
-                              variant={'gray'}
-                            >
-                              SOLD OUT
-                            </Badge>
+                          {soldOutItems.includes(product.name) && (
+                            <span>
+                              <Badge
+                                uppercase
+                                className={`text-center badge-status p-1 fs-14px`}
+                                variant={'gray'}
+                              >
+                                SOLD OUT
+                              </Badge>
+                            </span>
                           )}
-                          {product.name === 'CONTENT' && (
+                          {/* {product.name === 'CONTENT' && (
                             <Badge
                               uppercase
                               className={`text-center badge-status p-1 fs-14px`}
@@ -180,39 +188,43 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                           )} */}
                         </div>
                       </Col>
-                      <Col xs={4} className='px-0 me-1'>
-                        <div className='d-flex flex-row justify-content-end align-items-baseline'>
-                          <span
-                            className={`${robotoCondensed.className} currency fw-bold me-1 mb-0`}
+                      {!soldOutItems.includes(product.name) && (
+                        <Col xs={4} className='px-0 me-1'>
+                          <div className='d-flex flex-row justify-content-end align-items-baseline'>
+                            <span
+                              className={`${robotoCondensed.className} currency fw-bold me-1 mb-0`}
+                            >
+                              AED
+                            </span>
+                            <h5 className='mb-0'>{renderPrice(product?.price)}</h5>
+                          </div>
+                        </Col>
+                      )}
+                      {!soldOutItems.includes(product.name) && (
+                        <Col xs={1} className='checkbox-container px-0'>
+                          <div
+                            className='form-check checkbox-access p-0 d-flex justify-content-center'
+                            onClick={(e) => e.stopPropagation()}
+                            // onClick={}
                           >
-                            AED
-                          </span>
-                          <h5 className='mb-0'>{renderPrice(product?.price)}</h5>
-                        </div>
-                      </Col>
-                      <Col xs={1} className='checkbox-container px-0'>
-                        <div
-                          className='form-check checkbox-access p-0 d-flex justify-content-center'
-                          onClick={(e) => e.stopPropagation()}
-                          // onClick={}
-                        >
-                          <input
-                            type='radio'
-                            className='custom-checkbox-as-radio align-self-center'
-                            // className='form-check-input align-self-center'
-                            id={`product-${product.code}`}
-                            checked={trackSelected.includes(product)}
-                            onChange={() => handleMultiProductSelection(product)}
-                            // disabled={
-                            //   (trackSelected.length === maxTracked &&
-                            //     !trackSelected.includes(product)) ||
-                            //   product.name === 'TECHNOLOGY' ||
-                            //   product.name === 'ECONOMY'
-                            // }
-                            // disabled={true}
-                          />
-                        </div>
-                      </Col>
+                            <input
+                              type='radio'
+                              className='custom-checkbox-as-radio align-self-center'
+                              // className='form-check-input align-self-center'
+                              id={`product-${product.code}`}
+                              checked={trackSelected.includes(product)}
+                              onChange={() => handleMultiProductSelection(product)}
+                              // disabled={
+                              //   (trackSelected.length === maxTracked &&
+                              //     !trackSelected.includes(product)) ||
+                              //   product.name === 'TECHNOLOGY' ||
+                              //   product.name === 'ECONOMY'
+                              // }
+                              disabled={!soldOutItems.includes(product.name)}
+                            />
+                          </div>
+                        </Col>
+                      )}
                     </Row>
                   </Col>
                 )
@@ -229,7 +241,10 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
       if (products)
         if (products.length > 1) {
           if (!productRef.current) {
-            handleMultiProductSelection(products[0])
+            const selectedProd = !soldOutItems.includes(products[0].name)
+              ? products[0]
+              : products[1]
+            handleMultiProductSelection(selectedProd)
             productRef.current = true
           }
 

@@ -146,7 +146,10 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
             <Row key={index} className={`topic-item py-4 my-3 ${montserrat.className}`}>
               <Col>
                 <Row>
-                  {!isPlatform ? (
+                  {moment(topic.startedAt).format('h:mm A') <
+                    moment(topic.endedAt).format('h:mm A') ||
+                  moment(topic.startedAt).format('h:mm A') !==
+                    moment(topic.endedAt).format('h:mm A') ? (
                     <Col md={12} className='d-flex align-items-center justify-content-start'>
                       <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
                         <span
