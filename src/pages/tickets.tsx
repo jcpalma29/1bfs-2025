@@ -186,7 +186,9 @@ const Tickets = ({appData, productCategories, productCategoriesOff}: PageProps) 
             <Row>
               <Col lg={12} sm={12} xs={12}>
                 <Container fluid='xl' className='px-0 pt-5'>
-                  <Row className='align-content-stretch gx-3 gy-3'>{renderProductCategory}</Row>
+                  <Row className='d-flex justify-content-center align-content-stretch gx-3 gy-3'>
+                    {renderProductCategory}
+                  </Row>
                 </Container>
               </Col>
             </Row>
@@ -202,7 +204,10 @@ const Tickets = ({appData, productCategories, productCategoriesOff}: PageProps) 
             <Row>
               <Col lg={12} sm={12} xs={12}>
                 <Container fluid='xl' className='px-0 pt-5'>
-                  <Row className='align-content-stretch gx-3 gy-3' id='offsummits'>
+                  <Row
+                    className='d-flex justify-content-center align-content-stretch gx-3 gy-3'
+                    id='offsummits'
+                  >
                     {renderProductCategoryOffSummit}
                   </Row>
                 </Container>
