@@ -78,22 +78,32 @@ const FloatingTimer = () => {
 
         <div className='d-flex gap-2'>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
+            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+              {/* {duratn?.days} */}
+              {duratn?.days > 0 ? duratn?.days : '0'}
+            </h3>
             <span className='fs-15px'>DAYS</span>
           </div>
           <div className=' fs-20px'>:</div>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
+            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+              {/* {duratn?.hours} */}
+              {duratn?.hours > 0 ? duratn?.hours : '00'}
+            </h3>
             <span className='fs-15px'>HOURS</span>
           </div>
           <div className=' fs-20px'>:</div>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
+            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+              {duratn?.mins > 0 ? duratn?.mins : '00'}
+            </h3>
             <span className='fs-15px'>MINUTES</span>
           </div>
           <div className=' fs-20px'>:</div>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
+            <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+              {duratn?.seconds > 0 ? duratn?.seconds : '00'}
+            </h3>
             <span className='fs-15px'>SECONDS</span>
           </div>
         </div>
