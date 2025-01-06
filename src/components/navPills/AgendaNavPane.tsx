@@ -1,6 +1,6 @@
 import React, {useEffect, useState, useCallback} from 'react'
 import {Col, Row} from 'react-bootstrap'
-import moment from 'moment'
+import moment from 'moment-timezone'
 import {AgendaModel} from '@/data/types/Agenda'
 import {Topic} from '@/data/types/Topic'
 import {
@@ -124,6 +124,13 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
     if (agenda && agenda.length > 0) {
       let _agenda: Topic[] | undefined = []
       for (let i = 0; i < agenda.length; i++) {
+        // agenda[i].startedAt = moment.tz(agenda[i].startedAt, 'Asia/Dubai').format()
+        if (agenda[i].startedAt) {
+          agenda[i].startedAt = moment.tz(agenda[i].startedAt, 'Asia/Dubai').format()
+        }
+        if (agenda[i].endedAt) {
+          agenda[i].endedAt = moment.tz(agenda[i].endedAt, 'Asia/Dubai').format()
+        }
         if (agenda[i].topics?.length) {
           const _topics: Topic[] = agenda[i]?.topics || []
           for (const d of _topics) {
