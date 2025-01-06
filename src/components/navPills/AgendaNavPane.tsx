@@ -13,6 +13,7 @@ import {KTSVG} from '../icon/KSTVG'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import Image from 'next/image'
 import {useOnChange} from '@/hooks/useOnChange'
+import {DEFAULT_TZ} from '@/data/types/Constant'
 
 interface AgendaNavPaneProps {
   agenda?: AgendaModel[]
@@ -126,10 +127,10 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
       for (let i = 0; i < agenda.length; i++) {
         // agenda[i].startedAt = moment.tz(agenda[i].startedAt, 'Asia/Dubai').format()
         if (agenda[i].startedAt) {
-          agenda[i].startedAt = moment.tz(agenda[i].startedAt, 'Asia/Dubai').format()
+          agenda[i].startedAt = moment.tz(agenda[i].startedAt, DEFAULT_TZ).format()
         }
         if (agenda[i].endedAt) {
-          agenda[i].endedAt = moment.tz(agenda[i].endedAt, 'Asia/Dubai').format()
+          agenda[i].endedAt = moment.tz(agenda[i].endedAt, DEFAULT_TZ).format()
         }
         if (agenda[i].topics?.length) {
           const _topics: Topic[] = agenda[i]?.topics || []
