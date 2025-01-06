@@ -156,14 +156,13 @@ export default function FollowersSummitPage({
                 </h2>
                 <div className='d-none text-white d-sm-flex justify-content-center gap-3 fs-20px'>
                   <div className=''>
-                    <KTSVG path='/static/icons/calendar.svg' />
-
+                    <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Jan 11 - 13, 2025
                     </span>
                   </div>
                   <div>
-                    <KTSVG path='/static/icons/location.svg' />
+                    <KTSVG path='/static/icons/location.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Dubai - Emirates Towers, Museum of the Future & DIFC
                     </span>
@@ -171,14 +170,13 @@ export default function FollowersSummitPage({
                 </div>
                 <div className='d-flex text-white d-sm-none flex-column fs-20px mt-4'>
                   <div className=''>
-                    <KTSVG path='/static/icons/calendar.svg' />
-
+                    <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Jan 11 - 13, 2025
                     </span>
                   </div>
                   <div>
-                    <KTSVG path='/static/icons/location.svg' />
+                    <KTSVG path='/static/icons/location.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Dubai - Emirates Towers, Museum of the Future & DIFC
                     </span>

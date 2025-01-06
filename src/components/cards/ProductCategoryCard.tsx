@@ -220,7 +220,6 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                               //   product.name === 'TECHNOLOGY' ||
                               //   product.name === 'ECONOMY'
                               // }
-                              disabled={!soldOutItems.includes(product.name)}
                             />
                           </div>
                         </Col>
@@ -241,10 +240,11 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
       if (products)
         if (products.length > 1) {
           if (!productRef.current) {
-            const selectedProd = !soldOutItems.includes(products[0].name)
-              ? products[0]
-              : products[1]
-            handleMultiProductSelection(selectedProd)
+            // const selectedProd = !soldOutItems.includes(products[0].name)
+            //   ? products[0]
+            //   : products[1]
+            const selectedProd = products.find((item) => !soldOutItems.includes(item.name))
+            if (selectedProd) handleMultiProductSelection(selectedProd)
             productRef.current = true
           }
 

@@ -408,13 +408,15 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                                       ? 'topic-spk-long-text topic-spk-md-text'
                                       : ''
                                   }
-                                  style={{
-                                    paddingLeft: `${
-                                      speaker.designation && speaker.designation.length > 58
-                                        ? '13px'
-                                        : '0px'
-                                    }`,
-                                  }}
+                                  style={
+                                    {
+                                      // paddingLeft: `${
+                                      //   speaker.designation && speaker.designation.length > 58
+                                      //     ? '13px'
+                                      //     : '0px'
+                                      // }`,
+                                    }
+                                  }
                                 >
                                   <h6 className={`${robotoCondensedBold.className}`}>
                                     {speaker.name}
@@ -450,7 +452,7 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                             <div className='d-flex flex-wrap'>
                               <div
                                 className='position-relative mod-container'
-                                style={{width: '75px', height: '65px'}}
+                                style={{minWidth: '75px', maxWidth: '145px', height: '65px'}}
                               >
                                 {speaker.photo && (
                                   <div

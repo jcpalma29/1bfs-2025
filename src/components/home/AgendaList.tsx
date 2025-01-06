@@ -7,6 +7,7 @@ import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import AgendaNavPane from '../navPills/AgendaNavPane'
+// import Link from 'next/link'
 
 interface AgendaListProps {
   data?: AgendaModel[]
@@ -86,10 +87,23 @@ const AgendaList = ({
         <Col>
           <Container className='p-0 p-sm-4 my-5' fluid='xl'>
             <Row>
-              <Col>
-                <h3 className={`${monumentExtendedRegular.className} mb-4`}>
+              <Col className='d-flex  mb-4'>
+                <h3
+                  className={`${monumentExtendedRegular.className} me-3 align-content-center mb-0`}
+                >
                   {isPlatform ? '1B SPACES' : '1B AGENDA'}
                 </h3>
+                {/* {isPlatform ? null : (
+                  <Link href='/static/media/1bfs_solaax.pdf' target='_blank'>
+                    <Button
+                      className='text-white nav-booking'
+                      size='sm'
+                      style={{backgroundColor: '#29a28d', padding: '3px 20px'}}
+                    >
+                      <span className={`${robotoCondensed.className}`}>DOWNLOAD AGENDA AS PDF</span>
+                    </Button>
+                  </Link>
+                )} */}
               </Col>
             </Row>
             <Row className='mb-4'>

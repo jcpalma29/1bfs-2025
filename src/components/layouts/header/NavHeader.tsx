@@ -100,6 +100,12 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
             MY TICKETS
           </Nav.Link>
         )}
+        {/* <Nav.Link href='/tickets' aria-label='PDF Download'>
+          <Button className='nav-booking' size='sm'>
+            <span className={`${robotoCondensed.className}`}>DOWNLOAD MAP</span>
+          </Button>
+        </Nav.Link> */}
+
         <Nav.Link
           href='/speakers'
           className={`${robotoCondensed.className}`}
@@ -179,13 +185,21 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           1B Award
         </Nav.Link> */}
         <Nav.Link
+          href='/map'
+          className={`${robotoCondensed.className}`}
+          active={currentPathName === '/map'}
+          aria-label='Map'
+        >
+          1B MAP
+        </Nav.Link>
+        {/* <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/faq'}
           aria-label='Summit Frequently Asked Questions'
         >
           FAQ
-        </Nav.Link>
+        </Nav.Link> */}
         {/* <Nav.Link
           href='/news'
           className={`${robotoCondensed.className}`}
@@ -344,12 +358,12 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           1B Award
         </Nav.Link> */}
         <Nav.Link
-          href='/faq'
+          href='/map'
           className={`${robotoCondensed.className}`}
-          active={currentPathName === '/faq'}
-          aria-label='Summit Frequently Asked Questions'
+          active={currentPathName === '/map'}
+          aria-label='1B Full Map'
         >
-          FAQ
+          MAP
         </Nav.Link>
         {/* <Nav.Link
           href='/news'

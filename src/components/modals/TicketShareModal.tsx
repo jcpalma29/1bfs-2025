@@ -4,7 +4,7 @@ import {useOnChange} from '@/hooks/useOnChange'
 import {TextInput} from '../textInput/TextInput'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import clsx from 'clsx'
-import {Button, Col, Container, Offcanvas, Row} from 'react-bootstrap'
+import {Button, Col, Container, Offcanvas, Row, Spinner} from 'react-bootstrap'
 import {TicketListModel} from '../models/TicketModel'
 import TicketDetailCard from '../cards/TicketDetailCard'
 import {AlertContainer} from '../alerts/AlertContainer'
@@ -15,9 +15,16 @@ import {RootState} from '@/setup/redux/RootReducer'
 export interface TicketShareModalProps extends TableActionModalProps {
   onSubmit: (firstName: string, lastName: string, email: string) => void
   ticket: TicketListModel
+  loading: boolean
 }
 
-export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShareModalProps) => {
+export const TicketShareModal = ({
+  isOpen,
+  onClose,
+  onSubmit,
+  ticket,
+  loading = false,
+}: TicketShareModalProps) => {
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
@@ -146,6 +153,7 @@ export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShar
 
                         <div className='d-flex justify-content-end align-items-center mt-2 '>
                           <Button
+                            disabled={loading}
                             className={
                               (clsx(
                                 `border-0 text-white text-uppercase px-3  ms-1 rounded-pill cancel-btn ${robotoCondensed.className}`
@@ -159,7 +167,7 @@ export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShar
                             <span className={`${robotoCondensed.className}`}>Cancel</span>
                           </Button>
                           <Button
-                            disabled={!isValid}
+                            disabled={!isValid || loading}
                             className={clsx(
                               'border-0 text-white px-4 py-2 ms-1 rounded-pill',
                               'booking-btn',
@@ -169,6 +177,14 @@ export const TicketShareModal = ({isOpen, onClose, onSubmit, ticket}: TicketShar
                             size='lg'
                             onClick={handleSubmit}
                           >
+                            {loading && (
+                              <Spinner
+                                className='me-2'
+                                animation='grow'
+                                size='sm'
+                                variant='secondary'
+                              />
+                            )}
                             <span className={`${robotoCondensed.className}`}>Share</span>
                           </Button>
                         </div>
