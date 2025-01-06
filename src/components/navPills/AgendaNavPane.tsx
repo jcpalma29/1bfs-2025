@@ -1,6 +1,6 @@
 import React, {useEffect, useState, useCallback} from 'react'
 import {Col, Row} from 'react-bootstrap'
-import moment from 'moment'
+import moment from 'moment-timezone'
 import {AgendaModel} from '@/data/types/Agenda'
 import {Topic} from '@/data/types/Topic'
 import {
@@ -13,6 +13,7 @@ import {KTSVG} from '../icon/KSTVG'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import Image from 'next/image'
 import {useOnChange} from '@/hooks/useOnChange'
+import {DEFAULT_TZ} from '@/data/types/Constant'
 
 interface AgendaNavPaneProps {
   agenda?: AgendaModel[]
@@ -124,6 +125,12 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
     if (agenda && agenda.length > 0) {
       let _agenda: Topic[] | undefined = []
       for (let i = 0; i < agenda.length; i++) {
+        if (agenda[i].startedAt) {
+          agenda[i].startedAt = moment.tz(agenda[i].startedAt, DEFAULT_TZ).format()
+        }
+        if (agenda[i].endedAt) {
+          agenda[i].endedAt = moment.tz(agenda[i].endedAt, DEFAULT_TZ).format()
+        }
         if (agenda[i].topics?.length) {
           const _topics: Topic[] = agenda[i]?.topics || []
           for (const d of _topics) {
@@ -133,7 +140,6 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
         }
       }
       setTopics(_agenda)
-      //  return _agenda
     }
   })
 
@@ -408,13 +414,15 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                                       ? 'topic-spk-long-text topic-spk-md-text'
                                       : ''
                                   }
-                                  style={{
-                                    paddingLeft: `${
-                                      speaker.designation && speaker.designation.length > 58
-                                        ? '13px'
-                                        : '0px'
-                                    }`,
-                                  }}
+                                  style={
+                                    {
+                                      // paddingLeft: `${
+                                      //   speaker.designation && speaker.designation.length > 58
+                                      //     ? '13px'
+                                      //     : '0px'
+                                      // }`,
+                                    }
+                                  }
                                 >
                                   <h6 className={`${robotoCondensedBold.className}`}>
                                     {speaker.name}
@@ -450,7 +458,7 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                             <div className='d-flex flex-wrap'>
                               <div
                                 className='position-relative mod-container'
-                                style={{width: '75px', height: '65px'}}
+                                style={{minWidth: '75px', maxWidth: '145px', height: '65px'}}
                               >
                                 {speaker.photo && (
                                   <div

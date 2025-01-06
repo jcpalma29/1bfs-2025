@@ -125,9 +125,7 @@ export default function FollowersSummitPage({
       <MetaCustomHead
         title='1 Billion Followers Summit - JOIN 3RD EDITION'
         ogImage={imageUrl}
-        description='With a prize of US $1 million, the 1B Award stands as the world’s most 
-                  prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
-                  cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
+        description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
       />
       <Layout appData={appData} showMenu={true} isBlack>
         <ContainerWrapper
@@ -156,14 +154,13 @@ export default function FollowersSummitPage({
                 </h2>
                 <div className='d-none text-white d-sm-flex justify-content-center gap-3 fs-20px'>
                   <div className=''>
-                    <KTSVG path='/static/icons/calendar.svg' />
-
+                    <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Jan 11 - 13, 2025
                     </span>
                   </div>
                   <div>
-                    <KTSVG path='/static/icons/location.svg' />
+                    <KTSVG path='/static/icons/location.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Dubai - Emirates Towers, Museum of the Future & DIFC
                     </span>
@@ -171,14 +168,13 @@ export default function FollowersSummitPage({
                 </div>
                 <div className='d-flex text-white d-sm-none flex-column fs-20px mt-4'>
                   <div className=''>
-                    <KTSVG path='/static/icons/calendar.svg' />
-
+                    <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Jan 11 - 13, 2025
                     </span>
                   </div>
                   <div>
-                    <KTSVG path='/static/icons/location.svg' />
+                    <KTSVG path='/static/icons/location.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Dubai - Emirates Towers, Museum of the Future & DIFC
                     </span>
