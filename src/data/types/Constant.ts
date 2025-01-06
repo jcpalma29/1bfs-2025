@@ -7,3 +7,5 @@ export const CUSTOM_FIELD_HOST_CODE = 'HOST'
 export const CUSTOM_FIELD_TIMINGS_CODE = 'TIMINGS'
 export const CUSTOM_FIELD_LOC_CODE = 'LOCALIAS'
 export const CUSTOM_FIELD_LOC_NAME_CODE = 'LOCNAME'
+
+export const DEFAULT_TZ = 'Asia/Dubai'

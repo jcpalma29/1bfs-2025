@@ -363,7 +363,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           active={currentPathName === '/map'}
           aria-label='1B Full Map'
         >
-          MAP
+          1B MAP
         </Nav.Link>
         {/* <Nav.Link
           href='/news'

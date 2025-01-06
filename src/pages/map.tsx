@@ -89,9 +89,11 @@ const MapSection = ({appData}: PageProps) => {
                 </Row>
               </Container>
               <Container
-                style={{
-                  minHeight: '350px',
-                }}
+                style={
+                  {
+                    //   minHeight: '350px',
+                  }
+                }
                 className='px-0'
               >
                 {loading && (
@@ -103,23 +105,24 @@ const MapSection = ({appData}: PageProps) => {
                   {/* {({zoomIn, zoomOut, resetTransform, ...rest}) => ( */}
                   <TransformComponent>
                     {/* <Image
-                        ref={imgEl}
-                        style={{
-                          width: '100%',
-                        }}
-                        src='https://cdn-1bfs.imgix.net/1BFS-Map-Overview-v1.png'
-                        height={350}
-                        width={500}
-                        className='img-fluid d-block d-sm-none'
-                        alt={`MAP`}
-                        loading='lazy'
-                      /> */}
+                      ref={imgEl}
+                      style={{
+                        width: '100%',
+                        // height: '650px',
+                      }}
+                      src='https://cdn-1bfs.imgix.net/1BFS-Map-Overview-v1.png'
+                      height={350}
+                      width={500}
+                      className='img-fluid '
+                      alt={`MAP`}
+                      loading='lazy'
+                    /> */}
 
                     <img
                       ref={imgEl}
                       style={{
                         width: '100%',
-                        height: '650px',
+                        // height: '650px',
                         cursor: 'pointer',
                       }}
                       src='https://cdn-1bfs.imgix.net/1BFS-Map-Overview-v1.png'
