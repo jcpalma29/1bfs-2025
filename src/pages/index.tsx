@@ -125,9 +125,7 @@ export default function FollowersSummitPage({
       <MetaCustomHead
         title='1 Billion Followers Summit - JOIN 3RD EDITION'
         ogImage={imageUrl}
-        description='With a prize of US $1 million, the 1B Award stands as the world’s most 
-                  prestigious and valuable award in the world of content creation. It honors creators whose scientific, 
-                  cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
+        description='JOIN THE LARGEST CONTENT CREATOR EXPO! - JAN 11, 12 & 13, 2025 DUBAI'
       />
       <Layout appData={appData} showMenu={true} isBlack>
         <ContainerWrapper

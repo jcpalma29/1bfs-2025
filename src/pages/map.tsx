@@ -11,8 +11,6 @@ import {TransformWrapper, TransformComponent} from 'react-zoom-pan-pinch'
 import Link from 'next/link'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 
-//1B AGENDA COMPONENT
-
 interface PageProps {
   appData: DefaulLayoutDataProps | undefined
 }
@@ -38,7 +36,7 @@ const MapSection = ({appData}: PageProps) => {
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit - Agenda'
+        title='1 Billion Followers Summit - Map'
         description='SHARE YOUR VISION WITH THE WORLD...'
       />
       <div className='bg-linear'>
@@ -88,14 +86,8 @@ const MapSection = ({appData}: PageProps) => {
                   </Col>
                 </Row>
               </Container>
-              <Container
-                style={
-                  {
-                    //   minHeight: '350px',
-                  }
-                }
-                className='px-0'
-              >
+              <Container className='px-0 bg-white'>
+                {/* <Container className='px-sm-5 px-0  bg-white' fluid='xl'> */}
                 {loading && (
                   <div className='d-flex justify-content-center align-items-center py-3'>
                     <h1 className='circle-loader text-primary' />
