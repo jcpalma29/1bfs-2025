@@ -125,7 +125,6 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
     if (agenda && agenda.length > 0) {
       let _agenda: Topic[] | undefined = []
       for (let i = 0; i < agenda.length; i++) {
-        // agenda[i].startedAt = moment.tz(agenda[i].startedAt, 'Asia/Dubai').format()
         if (agenda[i].startedAt) {
           agenda[i].startedAt = moment.tz(agenda[i].startedAt, DEFAULT_TZ).format()
         }
@@ -141,7 +140,6 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
         }
       }
       setTopics(_agenda)
-      //  return _agenda
     }
   })
 

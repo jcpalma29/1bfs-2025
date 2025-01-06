@@ -7,7 +7,7 @@ import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {useEffect, useRef, useState} from 'react'
 import {TransformWrapper, TransformComponent} from 'react-zoom-pan-pinch'
-import Image from 'next/image'
+// import Image from 'next/image'
 import Link from 'next/link'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 
