@@ -184,14 +184,14 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           1B Award
         </Nav.Link> */}
-        <Nav.Link
+        {/* <Nav.Link
           href='/map'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/map'}
           aria-label='Map'
         >
           1B MAP
-        </Nav.Link>
+        </Nav.Link> */}
         {/* <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}
@@ -357,14 +357,14 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           1B Award
         </Nav.Link> */}
-        <Nav.Link
+        {/* <Nav.Link
           href='/map'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/map'}
           aria-label='1B Full Map'
         >
           1B MAP
-        </Nav.Link>
+        </Nav.Link> */}
         {/* <Nav.Link
           href='/news'
           className={`${robotoCondensed.className}`}
