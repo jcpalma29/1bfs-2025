@@ -172,7 +172,7 @@ const Platform = ({
   return (
     <>
       <MetaCustomHead
-        title='1 Billion Followers Summit - Agenda'
+        title='1 Billion Followers Summit - 1B - Spaces'
         description='SHARE YOUR VISION WITH THE WORLD...'
       />
       <div className='bg-linear'>
