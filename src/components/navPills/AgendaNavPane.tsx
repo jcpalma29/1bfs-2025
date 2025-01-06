@@ -146,24 +146,33 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
             <Row key={index} className={`topic-item py-4 my-3 ${montserrat.className}`}>
               <Col>
                 <Row>
-                  {!isPlatform ? (
+                  {moment(topic.startedAt).format('h:mm A') <
+                    moment(topic.endedAt).format('h:mm A') ||
+                  moment(topic.startedAt).format('h:mm A') !==
+                    moment(topic.endedAt).format('h:mm A') ? (
                     <Col md={12} className='d-flex align-items-center justify-content-start'>
                       <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
                         <span
-                          className={`agenda-time-period ${monumentExtendedRegular.className} ${
-                            loaded ? 'slide-in-left' : ''
-                          }`}
+                          className={`d-none d-sm-block agenda-time-period ${
+                            monumentExtendedRegular.className
+                          } ${loaded ? 'slide-in-left' : ''}`}
                         >
+                          {moment(topic.startedAt).format('h:mm A')}
+                        </span>
+                        <span className={`d-block d-sm-none ${monumentExtendedRegular.className} `}>
                           {moment(topic.startedAt).format('h:mm A')}
                         </span>
                       </h5>
                       <h5 className='px-2'>-</h5>
                       <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
                         <span
-                          className={`agenda-time-period ${monumentExtendedRegular.className} ${
-                            loaded ? 'slide-in-left' : ''
-                          }`}
+                          className={`d-none d-sm-block agenda-time-period ${
+                            monumentExtendedRegular.className
+                          } ${loaded ? 'slide-in-left' : ''}`}
                         >
+                          {moment(topic.endedAt).format('h:mm A')}
+                        </span>
+                        <span className={`d-block d-sm-none ${monumentExtendedRegular.className} `}>
                           {moment(topic.endedAt).format('h:mm A')}
                         </span>
                       </h5>
@@ -203,7 +212,14 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                             topic
                           )}`}
                         >
-                          <h6 className={`mt-1 text-uppercase ${loaded ? 'slide-in-left' : ''}`}>
+                          <h6
+                            className={`d-none d-sm-block mt-1 text-uppercase ${
+                              loaded ? 'slide-in-left' : ''
+                            }`}
+                          >
+                            {topic.topicType?.name}
+                          </h6>
+                          <h6 className={`d-block d-sm-none mt-1 text-uppercase`}>
                             {topic.topicType?.name}
                           </h6>
                         </div>
@@ -220,10 +236,13 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                             <div className='d-flex align-items-start'>
                               <KTSVG className='mt-1' path='/static/icons/location.svg' />
                               <h6
-                                className={`ms-1 mt-1 text-uppercase ${
+                                className={`d-none d-sm-block ms-1 mt-1 text-uppercase ${
                                   loaded ? 'slide-in-left-6' : ''
                                 }`}
                               >
+                                {topic.location?.name}
+                              </h6>
+                              <h6 className={`d-block d-sm-none ms-1 mt-1 text-uppercase`}>
                                 {topic.location?.name}
                               </h6>
                             </div>
@@ -235,10 +254,13 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                 </Row>
 
                 <h3
-                  className={`${robotoCondensedBold.className} mb-2 ${
+                  className={`d-none d-sm-block ${robotoCondensedBold.className} mb-2 ${
                     loaded ? 'slide-in-left-6' : ''
                   }`}
                 >
+                  {topic.title}
+                </h3>
+                <h3 className={`d-block d-sm-none ${robotoCondensedBold.className} mb-2`}>
                   {topic.title}
                 </h3>
                 {topic.description && (
@@ -261,19 +283,21 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                           {topic.description}
                         </h4>
                         {topic.isOpen ? (
-                          <h4
-                            className={`topic-description d-block d-sm-none ${
-                              robotoCondensed.className
-                            } ${loaded ? 'slide-in-left-7' : ''}`}
-                          >
+                          // <h4
+                          //   className={`topic-description d-block d-sm-none ${
+                          //     robotoCondensed.className
+                          //   } ${loaded ? 'slide-in-left-7' : ''}`}
+                          // >
+                          <h4 className={` d-block d-sm-none ${robotoCondensed.className} `}>
                             {topic.description}
                           </h4>
                         ) : (
-                          <h4
-                            className={`topic-description d-block d-sm-none ${
-                              robotoCondensed.className
-                            } ${loaded ? 'slide-in-left-7' : ''}`}
-                          >
+                          // <h4
+                          //   className={`topic-description d-block d-sm-none ${
+                          //     robotoCondensed.className
+                          //   } ${loaded ? 'slide-in-left-7' : ''}`}
+                          // >
+                          <h4 className={` d-block d-sm-none ${robotoCondensed.className} `}>
                             <span className='agenda-description overflow-hidden'>
                               {topic.description}
                             </span>
@@ -308,14 +332,14 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                 )}
 
                 {/* speaker and moderator section */}
-                <Row>
-                  <Col lg={8} md={12} sm={12} className='mt-5'>
+                <Row className='w-100'>
+                  <Col lg={8} md={12} sm={12} xs={12} className='mt-5 pe-0'>
                     {/* {topic.cmsSpeakers && topic.cmsSpeakers.length > 0 && (
                       <div className='mb-3'>
                         <h4 className={`${robotoCondensedBold.className}`}>SPEAKERS:</h4>
                       </div>
                     )} */}
-                    <div className='d-flex flex-wrap '>
+                    <div className='d-flex flex-wrap'>
                       {topic.cmsSpeakers &&
                         topic.cmsSpeakers.map((speaker: any, speakerIndex: number) => (
                           <Col
@@ -325,9 +349,10 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                             md={6}
                             sm={12}
                             xs={12}
-                            className={`justify-content-start align-items-center mb-3 ${
-                              loaded ? 'slide-in-left-7' : ''
-                            }`}
+                            // className={`justify-content-start align-items-center mb-3 ${
+                            //   loaded ? 'slide-in-left-7' : ''
+                            // }`}
+                            className={`align-items-center mb-3`}
                           >
                             <div className='d-flex flex-wrap'>
                               <div
@@ -336,7 +361,7 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                               >
                                 <div
                                   className='position-relative'
-                                  style={{width: '75px', height: '65px'}}
+                                  style={{minWidth: '75px', maxWidth: '145px', height: '65px'}}
                                 >
                                   {/* Colored container below the image */}
                                   {speaker.photo && (
@@ -375,6 +400,7 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                                     />
                                   )}
                                 </div>
+
                                 <div
                                   className={
                                     speaker.name.split(' ')[0].length > 9 ||
@@ -382,13 +408,15 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                                       ? 'topic-spk-long-text topic-spk-md-text'
                                       : ''
                                   }
-                                  style={{
-                                    paddingLeft: `${
-                                      speaker.designation && speaker.designation.length > 58
-                                        ? '13px'
-                                        : '0px'
-                                    }`,
-                                  }}
+                                  style={
+                                    {
+                                      // paddingLeft: `${
+                                      //   speaker.designation && speaker.designation.length > 58
+                                      //     ? '13px'
+                                      //     : '0px'
+                                      // }`,
+                                    }
+                                  }
                                 >
                                   <h6 className={`${robotoCondensedBold.className}`}>
                                     {speaker.name}
@@ -405,7 +433,8 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                   </Col>
 
                   <Col lg={4} md={12} sm={12} className='mt-5'>
-                    <div className={`${loaded ? 'slide-in-left-8' : ''}`}>
+                    {/* <div className={`${loaded ? 'slide-in-left-8' : ''}`}> */}
+                    <div>
                       {/* {topic.cmsModerators && topic.cmsModerators.length > 0 && (
                         <div className='mb-3'>
                           <h4 className={`${robotoCondensedBold.className} mod-sm`}>MODERATORS:</h4>
@@ -423,7 +452,7 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                             <div className='d-flex flex-wrap'>
                               <div
                                 className='position-relative mod-container'
-                                style={{width: '75px', height: '65px'}}
+                                style={{minWidth: '75px', maxWidth: '145px', height: '65px'}}
                               >
                                 {speaker.photo && (
                                   <div

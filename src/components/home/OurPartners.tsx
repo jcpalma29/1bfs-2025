@@ -372,6 +372,20 @@ const OurPartners = ({partners}: SectionProps) => {
                   loading='lazy'
                 />
               </Col>
+              <Col
+                sm={3}
+                xs={4}
+                className='mt-sm-0 mt-3 align-content-center align-self-center text-center px-sm-3'
+              >
+                <Image
+                  alt={'Redbull'}
+                  src={`https://cdn-1bfs.imgix.net/rta.png?w=350&h=300&auto=format`}
+                  className={`img-fluid`}
+                  width={200}
+                  height={200}
+                  loading='lazy'
+                />
+              </Col>
               {/* {renderStrategicBig} */}
             </Row>
             <Row

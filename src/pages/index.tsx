@@ -156,14 +156,13 @@ export default function FollowersSummitPage({
                 </h2>
                 <div className='d-none text-white d-sm-flex justify-content-center gap-3 fs-20px'>
                   <div className=''>
-                    <KTSVG path='/static/icons/calendar.svg' />
-
+                    <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Jan 11 - 13, 2025
                     </span>
                   </div>
                   <div>
-                    <KTSVG path='/static/icons/location.svg' />
+                    <KTSVG path='/static/icons/location.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Dubai - Emirates Towers, Museum of the Future & DIFC
                     </span>
@@ -171,14 +170,13 @@ export default function FollowersSummitPage({
                 </div>
                 <div className='d-flex text-white d-sm-none flex-column fs-20px mt-4'>
                   <div className=''>
-                    <KTSVG path='/static/icons/calendar.svg' />
-
+                    <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Jan 11 - 13, 2025
                     </span>
                   </div>
                   <div>
-                    <KTSVG path='/static/icons/location.svg' />
+                    <KTSVG path='/static/icons/location.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
                       Dubai - Emirates Towers, Museum of the Future & DIFC
                     </span>
@@ -206,28 +204,36 @@ export default function FollowersSummitPage({
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+                        {duratn?.days > 0 ? duratn?.days : '0'}
+                      </h3>
                       <span className='fs-15px'>DAYS</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+                        {duratn?.hours > 0 ? duratn?.hours : '00'}
+                      </h3>
                       <span className='fs-15px'>HOURS</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+                        {duratn?.mins > 0 ? duratn?.mins : '00'}
+                      </h3>
                       <span className='fs-15px'>MINUTES</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+                        {duratn?.seconds > 0 ? duratn?.seconds : '00'}
+                      </h3>
                       <span className='fs-15px'>SECONDS</span>
                     </div>
                   </div>
@@ -268,28 +274,36 @@ export default function FollowersSummitPage({
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+                        {duratn?.days > 0 ? duratn?.days : '0'}
+                      </h3>
                       <span className='fs-12px'>DAYS</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+                        {duratn?.hours > 0 ? duratn?.hours : '00'}
+                      </h3>
                       <span className='fs-12px'>HOURS</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+                        {duratn?.mins > 0 ? duratn?.mins : '00'}
+                      </h3>
                       <span className='fs-12px'>MINUTES</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
-                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
+                      <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
+                        {duratn?.seconds > 0 ? duratn?.seconds : '00'}
+                      </h3>
                       <span className='fs-12px'>SECONDS</span>
                     </div>
                   </div>

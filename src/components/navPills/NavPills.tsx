@@ -234,21 +234,36 @@ const NavPills = <T extends Record<string, any>>({
             </Col>
           </Row>
           {!isPlatform && (
-            <Row className='location-buttons-container mt-3 overflow-auto'>
-              <Col>
-                {locations.map((location: any, i: any) => (
-                  <Button
-                    key={i}
-                    size='sm'
-                    onClick={() => handleLocationChange(location.code)}
-                    className={`location-btn ${selectedLocation === location.code ? 'active' : ''}`}
-                    disabled={isLoading}
-                  >
-                    <Col>{location.name}</Col>
-                  </Button>
-                ))}
-              </Col>
-            </Row>
+            // <Row className='location-buttons-container mt-3 overflow-auto'>
+            //   <Col sm={8}>
+            //     {locations.map((location: any, i: any) => (
+            //       <Button
+            //         key={i}
+            //         size='sm'
+            //         onClick={() => handleLocationChange(location.code)}
+            //         className={`location-btn ${selectedLocation === location.code ? 'active' : ''}`}
+            //         disabled={isLoading}
+            //       >
+            //         <Col>{location.name}</Col>
+            //       </Button>
+            //     ))}
+            //   </Col>
+            // </Row>
+            <div className='mt-3'>
+              {locations.map((location: any, i: any) => (
+                <Button
+                  key={i}
+                  size='sm'
+                  onClick={() => handleLocationChange(location.code)}
+                  className={`location-btn mb-2 ${
+                    selectedLocation === location.code ? 'active' : ''
+                  }`}
+                  disabled={isLoading}
+                >
+                  {location.name}
+                </Button>
+              ))}
+            </div>
           )}
           {/* <Row className='location-buttons-container mt-3 overflow-auto'>
             <Col>
@@ -267,20 +282,34 @@ const NavPills = <T extends Record<string, any>>({
 
           {/* set here as initial value is the first object in platforms */}
           {isPlatform && platforms && platforms.length > 0 && (
-            <Row className='platform-buttons-container mt-3 overflow-auto'>
-              <Col>
-                {platforms.map((agenda: any, i: any) => (
-                  <Button
-                    key={i}
-                    size='sm'
-                    onClick={() => handlePlatformChange(agenda.url)}
-                    className={`platform-btn ${selectedPlatform === agenda.url ? 'active' : ''}`}
-                  >
-                    <Col>{agenda.name}</Col>
-                  </Button>
-                ))}
-              </Col>
-            </Row>
+            // <Row className='platform-buttons-container mt-3 overflow-auto'>
+            //   <Col>
+            //     {platforms.map((agenda: any, i: any) => (
+            //       <Button
+            //         key={i}
+            //         size='sm'
+            //         onClick={() => handlePlatformChange(agenda.url)}
+            //         className={`platform-btn ${selectedPlatform === agenda.url ? 'active' : ''}`}
+            //       >
+            //         <Col>{agenda.name}</Col>
+            //       </Button>
+            //     ))}
+            //   </Col>
+            // </Row>
+            <div className='mt-3'>
+              {platforms.map((agenda: any, i: any) => (
+                <Button
+                  key={i}
+                  size='sm'
+                  onClick={() => handlePlatformChange(agenda.url)}
+                  className={`platform-btn  mb-2 ${
+                    selectedPlatform === agenda.url ? 'active' : ''
+                  }`}
+                >
+                  <Col>{agenda.name}</Col>
+                </Button>
+              ))}
+            </div>
           )}
 
           <Tab.Content>

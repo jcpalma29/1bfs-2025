@@ -31,7 +31,7 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
 
-    return {props: {appData,}}
+    return {props: {appData}}
   } catch (er) {
     return {}
   }
@@ -46,6 +46,7 @@ const TicketPage = ({appData}: PageProps) => {
   const router = useRouter()
   const auth = useAppSelector((state: RootState) => state.auth?.auth)
   const {pushError, push} = useAlerts()
+  const [load, setIsLoad] = useState<boolean>(false)
 
   const INITIAL_FILTERS: FilterModel = {
     filters: {
@@ -80,7 +81,7 @@ const TicketPage = ({appData}: PageProps) => {
       if (currentTableKey === '001') {
         appliedFilter.filters.status = ['active', 'confirmed', 'printed', 'downloadble']
       } else if (currentTableKey === '002') {
-        appliedFilter.filters.status = ['sent', 'shared']
+        appliedFilter.filters.status = ['sent', 'shared', 'emailed']
       }
       try {
         const {data} = await GetTicketList(appliedFilter)
@@ -96,6 +97,7 @@ const TicketPage = ({appData}: PageProps) => {
   const onShareTicket = useCallback(
     async (firstName: string, lastName: string, email: string) => {
       if (ticketCode) {
+        setIsLoad(true)
         try {
           const payload = {
             firstName,
@@ -113,6 +115,8 @@ const TicketPage = ({appData}: PageProps) => {
           onRefresh?.()
         } catch (e: any) {
           pushError(e)
+        } finally {
+          setIsLoad(false)
         }
       }
     },
@@ -138,7 +142,7 @@ const TicketPage = ({appData}: PageProps) => {
     if (currentTableKey === '001') {
       appliedFilter.filters.status = ['active', 'confirmed', 'printed', 'downloadble']
     } else if (currentTableKey === '002') {
-      appliedFilter.filters.status = ['sent', 'shared']
+      appliedFilter.filters.status = ['sent', 'shared', 'emailed']
     }
 
     onRefresh(appliedFilter)
@@ -153,7 +157,7 @@ const TicketPage = ({appData}: PageProps) => {
           status:
             currentTableKey === '001'
               ? ['active', 'confirmed', 'printed', 'downloadable']
-              : ['sent', 'shared'],
+              : ['sent', 'shared', 'emailed'],
         },
       }
 
@@ -244,6 +248,7 @@ const TicketPage = ({appData}: PageProps) => {
                     onClose={hideModal}
                     ticket={selectedTicket}
                     onSubmit={onShareTicket}
+                    loading={load}
                   />
                 )}
               </>
