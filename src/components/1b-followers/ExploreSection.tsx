@@ -35,7 +35,7 @@ const ExploreSection = () => {
             </Row>{' '}
             <Row className='text-center'>
               <Col>
-                <h2 className={`${monumentExtendedRegular.className} text-black`}>
+                <h2 className={`${monumentExtendedRegular.className} mb-5 text-black`}>
                   THREE TRACKS TAILORED FOR CREATORS
                 </h2>
               </Col>
