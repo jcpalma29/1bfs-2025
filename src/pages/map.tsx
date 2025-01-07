@@ -5,7 +5,7 @@ import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
-import {useEffect, useRef, useState} from 'react'
+import {useState} from 'react'
 import {TransformWrapper, TransformComponent} from 'react-zoom-pan-pinch'
 // import Image from 'next/image'
 import Link from 'next/link'
@@ -25,14 +25,8 @@ export const getServerSideProps = async () => {
   }
 }
 const MapSection = ({appData}: PageProps) => {
-  const imgEl = useRef<HTMLImageElement>(null)
   const [loading, setLoading] = useState<boolean>(true)
 
-  useEffect(() => {
-    if (imgEl.current) {
-      setLoading(false)
-    }
-  }, [imgEl])
   return (
     <>
       <MetaCustomHead
@@ -53,7 +47,7 @@ const MapSection = ({appData}: PageProps) => {
                   <Col>
                     <Container className='p-4 p-sm-4 mt-5' fluid='xl'>
                       <Row>
-                        <Col className='d-flex  mb-4'>
+                        <Col className='d-flex mb-4'>
                           <h3
                             className={`${monumentExtendedRegular.className} me-3 align-content-center mb-0`}
                           >
@@ -86,43 +80,28 @@ const MapSection = ({appData}: PageProps) => {
                   </Col>
                 </Row>
               </Container>
-              <Container className='px-0 bg-white'>
-                {/* <Container className='px-sm-5 px-0  bg-white' fluid='xl'> */}
+              <Container style={{minHeight: '200px'}} className='px-0 bg-white'>
                 {loading && (
                   <div className='d-flex justify-content-center align-items-center py-3'>
                     <h1 className='circle-loader text-primary' />
                   </div>
                 )}
                 <TransformWrapper initialScale={1}>
-                  {/* {({zoomIn, zoomOut, resetTransform, ...rest}) => ( */}
                   <TransformComponent>
-                    {/* <Image
-                      ref={imgEl}
-                      style={{
-                        width: '100%',
-                        // height: '650px',
-                      }}
-                      src='https://cdn-1bfs.imgix.net/1BFS-Map-Overview-v1.png'
-                      height={350}
-                      width={500}
-                      className='img-fluid '
-                      alt={`MAP`}
-                      loading='lazy'
-                    /> */}
-
                     <img
-                      ref={imgEl}
                       style={{
                         width: '100%',
-                        // height: '650px',
-                        cursor: 'pointer',
                       }}
                       src='https://cdn-1bfs.imgix.net/1BFS-Map-Overview-v1.png'
-                      alt='test'
-                      // className='d-none d-sm-block'
+                      alt='1b Map'
+                      className='img-fluid'
+                      loading='lazy'
+                      onLoad={() => {
+                        console.log('loaded')
+                        setLoading(false)
+                      }}
                     />
                   </TransformComponent>
-                  {/* )} */}
                 </TransformWrapper>
               </Container>
             </Row>

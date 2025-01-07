@@ -55,7 +55,7 @@ const MemoriesSection = () => {
         <Col sm={2} className='d-flex flex-column pe-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-4.png?fit=crop&w=500&h=300)`,
+              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-4.png?fit=crop&w=600&h=300)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-4.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
