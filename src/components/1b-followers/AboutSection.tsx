@@ -80,7 +80,7 @@ const AboutSection = () => {
                     <span className={`fs-20px ${robotoCondensed.className}`}>SPEAKERS</span>
                   </div>
                 </div>
-                <div className='d-flex d-sm-none flex-column mt-4'>
+                <div className='d-flex d-sm-none flex-column ms-3 mt-4'>
                   <span className={`${robotoCondensedBold.className} fs-40px`}>
                     {renderNumber(350)}+
                   </span>
