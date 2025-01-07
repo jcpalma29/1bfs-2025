@@ -97,7 +97,6 @@ const MapSection = ({appData}: PageProps) => {
                       className='img-fluid'
                       loading='lazy'
                       onLoad={() => {
-                        console.log('loaded')
                         setLoading(false)
                       }}
                     />
