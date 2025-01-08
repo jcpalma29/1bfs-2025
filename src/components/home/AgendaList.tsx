@@ -94,7 +94,7 @@ const AgendaList = ({
                 >
                   {isPlatform ? '1B SPACES' : '1B AGENDA'}
                 </h3>
-                {isPlatform ? null : (
+                {/* {isPlatform ? null : (
                   <Link
                     href='https://1bfs-resources.pages.dev/agenda/1BFS-Agenda-v1.pdf '
                     target='_blank'
@@ -107,7 +107,7 @@ const AgendaList = ({
                       <span className={`${robotoCondensed.className}`}>DOWNLOAD AGENDA AS PDF</span>
                     </Button>
                   </Link>
-                )}
+                )} */}
               </Col>
             </Row>
             <Row className='mb-4'>
