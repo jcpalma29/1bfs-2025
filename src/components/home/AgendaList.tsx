@@ -1,13 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, {useCallback, useEffect, useState} from 'react'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {Col, Container, Row} from 'react-bootstrap'
 import NavPills from '../navPills/NavPills'
 import {AgendaModel} from '@/data/types/Agenda'
 import {TopicTypeModel} from '@/data/types/Topic'
 import {TopicLocationModel} from '@/data/types/Location'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import AgendaNavPane from '../navPills/AgendaNavPane'
-import Link from 'next/link'
 // import Link from 'next/link'
 
 interface AgendaListProps {
@@ -94,7 +93,7 @@ const AgendaList = ({
                 >
                   {isPlatform ? '1B SPACES' : '1B AGENDA'}
                 </h3>
-                {isPlatform ? null : (
+                {/* {isPlatform ? null : (
                   <Link
                     href='https://1bfs-resources.pages.dev/agenda/1BFS-Agenda-v1.pdf '
                     target='_blank'
@@ -107,7 +106,7 @@ const AgendaList = ({
                       <span className={`${robotoCondensed.className}`}>DOWNLOAD AGENDA AS PDF</span>
                     </Button>
                   </Link>
-                )}
+                )} */}
               </Col>
             </Row>
             <Row className='mb-4'>
