@@ -205,7 +205,7 @@ export default function FollowersSummitPage({
                       <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
                         {duratn?.days > 0 ? duratn?.days : '0'}
                       </h3>
-                      <span className='fs-15px'>DAYS</span>
+                      <span className='fs-15px'>DAY</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
@@ -275,7 +275,7 @@ export default function FollowersSummitPage({
                       <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
                         {duratn?.days > 0 ? duratn?.days : '0'}
                       </h3>
-                      <span className='fs-12px'>DAYS</span>
+                      <span className='fs-12px'>DAY</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div

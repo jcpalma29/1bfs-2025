@@ -39,7 +39,7 @@ const VIP_DESC = [
     desc: 'Access to Speakers Lounge',
   },
   {
-    desc: 'Exclusive Netoworking Opportunities',
+    desc: 'Exclusive Networking Opportunities',
   },
   {
     desc: 'Valet Parking at Venue',

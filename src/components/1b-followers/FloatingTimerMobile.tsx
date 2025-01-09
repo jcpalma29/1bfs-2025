@@ -82,7 +82,7 @@ const FloatingTimerMobile = () => {
             <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
               {duratn?.days > 0 ? duratn?.days : '0'}
             </h3>
-            <span className='fs-12px'>DAYS</span>
+            <span className='fs-12px'>DAY</span>
           </div>
           <div className=' fs-20px'>:</div>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
