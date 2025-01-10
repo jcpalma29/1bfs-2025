@@ -339,9 +339,10 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                           BOOK NOW
                         </span>
                       </Button>
-                    ) : product?.price === 0 ? (
-                      <div className='py-1 px-2' />
                     ) : (
+                      // product?.price === 0 ? (
+                      //   <div className='py-1 px-2' />
+                      // ) :
                       <h5
                         className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
                       >
