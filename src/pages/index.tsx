@@ -92,7 +92,7 @@ export default function FollowersSummitPage({
     return `${PUBLIC_FILE_URL}/bg-new-landing-pro.png?fit=cover&w=360&h=130&auto=format`
   }, [])
 
-  const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
+  const BTN_TEXT: string = 'SOLD OUT'
   const [duratn, setDuratn] = useState<any>()
 
   const handleGotoTickets = useCallback(() => {
@@ -187,15 +187,15 @@ export default function FollowersSummitPage({
                   style={{
                     background: '#222222CC',
                     borderRadius: '15px',
-                    minWidth: '650px',
+                    minWidth: '600px',
                     justifyContent: 'space-between',
                   }}
                 >
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
                   >
-                    <span className='fs-16px'>TIME IS</span>
-                    <span className='fs-16px'>RUNNING</span>
+                    <span className='fs-16px'>EVENT</span>
+                    <span className='fs-16px'>STARTS IN</span>
                   </div>
 
                   <div className='d-flex gap-2'>
@@ -205,9 +205,10 @@ export default function FollowersSummitPage({
                       <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
                         {duratn?.days > 0 ? duratn?.days : '0'}
                       </h3>
-                      <span className='fs-15px'>DAY</span>
+                      <span className='fs-15px'> {duratn?.days > 1 ? 'DAYS' : 'DAY'}</span>
                     </div>
                     <div className=' fs-20px'>:</div>
+
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
@@ -241,6 +242,7 @@ export default function FollowersSummitPage({
                       className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
                       size='lg'
                       onClick={handleGotoTickets}
+                      disabled
                     >
                       {BTN_TEXT}
                     </Button>
@@ -264,8 +266,8 @@ export default function FollowersSummitPage({
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
                   >
-                    <span className='fs-16px'>TIME IS</span>
-                    <span className='fs-16px'>RUNNING</span>
+                    <span className='fs-16px'>EVENT</span>
+                    <span className='fs-16px'>STARTS IN</span>
                   </div>
 
                   <div className='d-flex gap-1'>
@@ -275,7 +277,7 @@ export default function FollowersSummitPage({
                       <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
                         {duratn?.days > 0 ? duratn?.days : '0'}
                       </h3>
-                      <span className='fs-12px'>DAY</span>
+                      <span className='fs-12px'> {duratn?.days > 1 ? 'DAYS' : 'DAY'}</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
@@ -312,6 +314,7 @@ export default function FollowersSummitPage({
                     className='join-ticket-button border-1 text-white fs-14px'
                     size='lg'
                     onClick={handleGotoTickets}
+                    disabled
                   >
                     {BTN_TEXT}
                   </Button>
