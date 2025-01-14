@@ -22,7 +22,7 @@ interface Props {
 }
 
 export const soldOutItems = ['VIP - 30 SEC CHALLENGE']
-export const disableBooked = ['VIP', 'PREMIUM']
+export const disableBooked = ['VIP', 'PREMIUM', 'Cairokee']
 
 const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}: Props) => {
   const [total, setTotal] = useState<number>(0)
@@ -215,6 +215,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                               id={`product-${product.code}`}
                               checked={trackSelected.includes(product)}
                               onChange={() => handleMultiProductSelection(product)}
+                              disabled
                               // disabled={
                               //   (trackSelected.length === maxTracked &&
                               //     !trackSelected.includes(product)) ||
