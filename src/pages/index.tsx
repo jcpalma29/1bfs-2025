@@ -27,8 +27,8 @@ import MemoriesSection from '@/components/1b-followers/MemoriesSection'
 import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'
 import {ProductCategory} from '@/data/types/ProductCategory'
-import FloatingTimer from '@/components/1b-followers/FloatingTimer'
-import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
+// import FloatingTimer from '@/components/1b-followers/FloatingTimer'
+// import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import moment from 'moment-timezone'
 import OurPartners from '@/components/home/OurPartners'
@@ -181,7 +181,7 @@ export default function FollowersSummitPage({
                   </div>
                 </div>
               </Col>
-              <Col sm={12} xs={12} className='d-none d-sm-flex justify-content-center px-0 mt-5'>
+              <Col sm={12} xs={12} className='d-none d-sm-none justify-content-center px-0 mt-5'>
                 <div
                   className='text-white d-flex align-items-center p-2 mt-5'
                   style={{
@@ -253,7 +253,7 @@ export default function FollowersSummitPage({
               <Col
                 sm={12}
                 xs={12}
-                className='d-flex d-sm-none justify-content-center flex-column px-3 mt-5'
+                className='d-none d-sm-none justify-content-center flex-column px-3 mt-5'
               >
                 <div
                   className='text-white d-flex p-2'
@@ -337,8 +337,8 @@ export default function FollowersSummitPage({
         <OurPartners partners={partners} />
         <MemoriesSection />
         <TicketSection productCategory={productCategory} />
-        <FloatingTimer />
-        <FloatingTimerMobile />
+        {/* <FloatingTimer />
+        <FloatingTimerMobile /> */}
       </Layout>
     </>
   )
