@@ -35,12 +35,14 @@ export const getServerSideProps = async () => {
     return {
       props: {
         appData,
-        productCategories: productCategories?.filter((item) => item.name !== 'TRACK ACCESS'),
-        productCategoriesOff,
+        productCategories: Array.isArray(productCategories)
+          ? productCategories?.filter((item) => item.name !== 'TRACK ACCESS')
+          : [],
+        productCategoriesOff: Array.isArray(productCategoriesOff) ? productCategoriesOff : [],
       },
     }
   } catch (er) {
-    return {props: {appData: {}, productCategories: []}}
+    return {props: {appData: {}, productCategories: [], productCategoriesOff: []}}
   }
 }
 
@@ -92,6 +94,7 @@ const Tickets = ({appData, productCategories, productCategoriesOff}: PageProps) 
 
   const renderProductCategory = useMemo(() => {
     return (
+      Array.isArray(productCategories) &&
       productCategories?.length &&
       productCategories?.map((data, idx) => (
         <Col key={idx} lg={3} sm={6} xs={12} className='align-content-stretch'>
@@ -108,6 +111,7 @@ const Tickets = ({appData, productCategories, productCategoriesOff}: PageProps) 
 
   const renderProductCategoryOffSummit = useMemo(() => {
     return (
+      Array.isArray(productCategoriesOff) &&
       productCategoriesOff?.length &&
       productCategoriesOff?.map((data, idx) => (
         <Col key={idx} lg={3} sm={6} xs={12} className='align-content-stretch'>

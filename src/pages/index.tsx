@@ -27,8 +27,8 @@ import MemoriesSection from '@/components/1b-followers/MemoriesSection'
 import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'
 import {ProductCategory} from '@/data/types/ProductCategory'
-import FloatingTimer from '@/components/1b-followers/FloatingTimer'
-import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
+// import FloatingTimer from '@/components/1b-followers/FloatingTimer'
+// import FloatingTimerMobile from '@/components/1b-followers/FloatingTimerMobile'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import moment from 'moment-timezone'
 import OurPartners from '@/components/home/OurPartners'
@@ -42,7 +42,6 @@ interface PageProps {
   speakers?: Speaker[]
   workshops?: ProductModel[]
   totalSpeakers?: number
-
   productCategory?: ProductCategory[]
 }
 
@@ -64,18 +63,27 @@ export const getServerSideProps = async () => {
     return {
       props: {
         appData,
-        speakers: speakerData.data,
-        partners,
-        totalSpeakers: speakerData.total,
+        speakers: Array.isArray(speakerData.data) ? speakerData.data : [],
+        partners: Array.isArray(partners) ? partners : [],
+        totalSpeakers: speakerData.total ? speakerData.total : 0,
         workshops:
-          productCategories.length && productCategories[0].products.length
+          Array.isArray(productCategories) &&
+          productCategories.length &&
+          productCategories[0].products.length
             ? productCategories[0].products
             : [],
-        productCategory: productCategory,
+        productCategory: Array.isArray(productCategory) ? productCategory : [],
       },
     }
   } catch (er) {
-    return {}
+    return {
+      appData: undefined,
+      speakers: [],
+      partners: [],
+      totalSpeakers: 0,
+      workshops: [],
+      productCategory: [],
+    }
   }
 }
 
@@ -92,7 +100,7 @@ export default function FollowersSummitPage({
     return `${PUBLIC_FILE_URL}/bg-new-landing-pro.png?fit=cover&w=360&h=130&auto=format`
   }, [])
 
-  const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
+  const BTN_TEXT: string = 'SOLD OUT'
   const [duratn, setDuratn] = useState<any>()
 
   const handleGotoTickets = useCallback(() => {
@@ -181,21 +189,21 @@ export default function FollowersSummitPage({
                   </div>
                 </div>
               </Col>
-              <Col sm={12} xs={12} className='d-none d-sm-flex justify-content-center px-0 mt-5'>
+              <Col sm={12} xs={12} className='d-none d-sm-none justify-content-center px-0 mt-5'>
                 <div
                   className='text-white d-flex align-items-center p-2 mt-5'
                   style={{
                     background: '#222222CC',
                     borderRadius: '15px',
-                    minWidth: '650px',
+                    minWidth: '600px',
                     justifyContent: 'space-between',
                   }}
                 >
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
                   >
-                    <span className='fs-16px'>TIME IS</span>
-                    <span className='fs-16px'>RUNNING</span>
+                    <span className='fs-16px'>EVENT</span>
+                    <span className='fs-16px'>STARTS IN</span>
                   </div>
 
                   <div className='d-flex gap-2'>
@@ -205,9 +213,10 @@ export default function FollowersSummitPage({
                       <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
                         {duratn?.days > 0 ? duratn?.days : '0'}
                       </h3>
-                      <span className='fs-15px'>DAYS</span>
+                      <span className='fs-15px'> {duratn?.days > 1 ? 'DAYS' : 'DAY'}</span>
                     </div>
                     <div className=' fs-20px'>:</div>
+
                     <div
                       className={`${robotoCondensed.className} d-flex flex-column align-items-center`}
                     >
@@ -241,6 +250,7 @@ export default function FollowersSummitPage({
                       className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
                       size='lg'
                       onClick={handleGotoTickets}
+                      disabled
                     >
                       {BTN_TEXT}
                     </Button>
@@ -251,7 +261,7 @@ export default function FollowersSummitPage({
               <Col
                 sm={12}
                 xs={12}
-                className='d-flex d-sm-none justify-content-center flex-column px-3 mt-5'
+                className='d-none d-sm-none justify-content-center flex-column px-3 mt-5'
               >
                 <div
                   className='text-white d-flex p-2'
@@ -264,8 +274,8 @@ export default function FollowersSummitPage({
                   <div
                     className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
                   >
-                    <span className='fs-16px'>TIME IS</span>
-                    <span className='fs-16px'>RUNNING</span>
+                    <span className='fs-16px'>EVENT</span>
+                    <span className='fs-16px'>STARTS IN</span>
                   </div>
 
                   <div className='d-flex gap-1'>
@@ -275,7 +285,7 @@ export default function FollowersSummitPage({
                       <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
                         {duratn?.days > 0 ? duratn?.days : '0'}
                       </h3>
-                      <span className='fs-12px'>DAYS</span>
+                      <span className='fs-12px'> {duratn?.days > 1 ? 'DAYS' : 'DAY'}</span>
                     </div>
                     <div className=' fs-20px'>:</div>
                     <div
@@ -312,6 +322,7 @@ export default function FollowersSummitPage({
                     className='join-ticket-button border-1 text-white fs-14px'
                     size='lg'
                     onClick={handleGotoTickets}
+                    disabled
                   >
                     {BTN_TEXT}
                   </Button>
@@ -324,18 +335,15 @@ export default function FollowersSummitPage({
         <ExploreSection />
 
         <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
-        {/* <ExperienceSection /> */}
         <FavouriteSection />
         <WorkshopSection workshops={workshops} />
-
         <TopReasonsSection />
         <VenueSection />
-        {/* <OurPartnersSection /> */}
         <OurPartners partners={partners} />
         <MemoriesSection />
         <TicketSection productCategory={productCategory} />
-        <FloatingTimer />
-        <FloatingTimerMobile />
+        {/* <FloatingTimer />
+        <FloatingTimerMobile /> */}
       </Layout>
     </>
   )

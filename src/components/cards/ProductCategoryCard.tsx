@@ -22,6 +22,7 @@ interface Props {
 }
 
 export const soldOutItems = ['VIP - 30 SEC CHALLENGE']
+export const disableBooked = ['VIP', 'PREMIUM', 'Cairokee']
 
 const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}: Props) => {
   const [total, setTotal] = useState<number>(0)
@@ -214,6 +215,7 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                               id={`product-${product.code}`}
                               checked={trackSelected.includes(product)}
                               onChange={() => handleMultiProductSelection(product)}
+                              disabled
                               // disabled={
                               //   (trackSelected.length === maxTracked &&
                               //     !trackSelected.includes(product)) ||
@@ -348,19 +350,24 @@ const ProductCategoryCard = ({productCategory, loading, tabLoading, setLoading}:
                 <Button
                   type='button'
                   onClick={() => bookNow(productCategory)}
-                  className={`btn-booking-${backgroundColor?.toLowerCase()} px-4 my-auto h-50px`}
+                  className={`${
+                    disableBooked.includes(productCategory.name)
+                      ? `btn-sold-out`
+                      : `btn-booking-${backgroundColor?.toLowerCase()}`
+                  } px-4 my-auto h-50px`}
                   disabled={
                     (productCategory?.products &&
                       productCategory?.products.length > 1 &&
                       trackSelected.length === 0) ||
                     loading ||
-                    tabLoading
+                    tabLoading ||
+                    disableBooked.includes(productCategory.name)
                   }
                 >
                   {loading && (
                     <Spinner className='me-2' animation='grow' size='sm' variant='secondary' />
                   )}
-                  BOOK YOUR TICKET
+                  {disableBooked.includes(productCategory.name) ? 'SOLD OUT' : 'BOOK YOUR TICKET'}
                 </Button>
               )}
             </Col>

@@ -65,18 +65,27 @@ export const getServerSideProps = async () => {
     return {
       props: {
         appData,
-        speakers: speakerData.data,
-        partners,
-        totalSpeakers: speakerData.total,
+        speakers: Array.isArray(speakerData.data) ? speakerData.data : [],
+        partners: Array.isArray(partners) ? partners : [],
+        totalSpeakers: speakerData.total ? speakerData.total : 0,
         workshops:
-          productCategories.length && productCategories[0].products.length
+          Array.isArray(productCategories) &&
+          productCategories.length &&
+          productCategories[0].products.length
             ? productCategories[0].products
             : [],
-        productCategory: productCategory,
+        productCategory: Array.isArray(productCategory) ? productCategory : [],
       },
     }
   } catch (er) {
-    return {}
+    return {
+      appData: undefined,
+      speakers: [],
+      partners: [],
+      totalSpeakers: 0,
+      workshops: [],
+      productCategory: [],
+    }
   }
 }
 

@@ -250,19 +250,20 @@ const NavPills = <T extends Record<string, any>>({
             //   </Col>
             // </Row>
             <div className='mt-3'>
-              {locations.map((location: any, i: any) => (
-                <Button
-                  key={i}
-                  size='sm'
-                  onClick={() => handleLocationChange(location.code)}
-                  className={`location-btn mb-2 ${
-                    selectedLocation === location.code ? 'active' : ''
-                  }`}
-                  disabled={isLoading}
-                >
-                  {location.name}
-                </Button>
-              ))}
+              {Array.isArray(locations) &&
+                locations.map((location: any, i: any) => (
+                  <Button
+                    key={i}
+                    size='sm'
+                    onClick={() => handleLocationChange(location.code)}
+                    className={`location-btn mb-2 ${
+                      selectedLocation === location.code ? 'active' : ''
+                    }`}
+                    disabled={isLoading}
+                  >
+                    {location.name}
+                  </Button>
+                ))}
             </div>
           )}
           {/* <Row className='location-buttons-container mt-3 overflow-auto'>
@@ -297,18 +298,19 @@ const NavPills = <T extends Record<string, any>>({
             //   </Col>
             // </Row>
             <div className='mt-3'>
-              {platforms.map((agenda: any, i: any) => (
-                <Button
-                  key={i}
-                  size='sm'
-                  onClick={() => handlePlatformChange(agenda.url)}
-                  className={`platform-btn  mb-2 ${
-                    selectedPlatform === agenda.url ? 'active' : ''
-                  }`}
-                >
-                  <Col>{agenda.name}</Col>
-                </Button>
-              ))}
+              {Array.isArray(platforms) &&
+                platforms.map((agenda: any, i: any) => (
+                  <Button
+                    key={i}
+                    size='sm'
+                    onClick={() => handlePlatformChange(agenda.url)}
+                    className={`platform-btn  mb-2 ${
+                      selectedPlatform === agenda.url ? 'active' : ''
+                    }`}
+                  >
+                    <Col>{agenda.name}</Col>
+                  </Button>
+                ))}
             </div>
           )}
 

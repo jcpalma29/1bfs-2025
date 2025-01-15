@@ -22,9 +22,9 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const faq = await GetFaqByEventCode()
-    return {props: {appData, faq}}
+    return {props: {appData, faq: Array.isArray(faq) ? faq : []}}
   } catch (er) {
-    return {}
+    return {appData: undefined, faq: []}
   }
 }
 

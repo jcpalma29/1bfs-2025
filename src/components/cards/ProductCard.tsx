@@ -1,8 +1,8 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import React, {useCallback, useMemo, useState} from 'react'
-import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
+import {Col, Container, Row} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {KTSVG} from '../icon/KSTVG'
 import {
   CUSTOM_FIELD_HOST_CODE,
@@ -22,7 +22,7 @@ interface ProductCardProps {
 }
 
 // export const LANG = ['LANG.ARABIC', 'LANG.ENGLISH', 'LANG.FRENCH']
-const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: ProductCardProps) => {
+const ProductCard = ({product, onBookProduct, loading, type}: ProductCardProps) => {
   const [isOpen, setIspoen] = useState<boolean>(false)
 
   const handleCloseModal = useCallback(() => {
@@ -109,22 +109,22 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
     }
   }, [product?.refCodes])
 
-  const isShowBookNow = useMemo(() => {
-    if (product?.price === 0) {
-      return false
-    }
-    if (product.usedCapacity && product.capacity) {
-      if (product.capacity === 0) {
-        return true
-      }
-      if (product.usedCapacity >= product.capacity) {
-        return false
-      }
-      return true
-    } else {
-      return true
-    }
-  }, [product])
+  // const isShowBookNow = useMemo(() => {
+  //   if (product?.price === 0) {
+  //     return false
+  //   }
+  //   if (product.usedCapacity && product.capacity) {
+  //     if (product.capacity === 0) {
+  //       return true
+  //     }
+  //     if (product.usedCapacity >= product.capacity) {
+  //       return false
+  //     }
+  //     return true
+  //   } else {
+  //     return true
+  //   }
+  // }, [product])
 
   // const language = useMemo(() => {
   //   const ref = product.refCodes?.split(',')
@@ -147,7 +147,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
     <>
       <Container
         fluid
-        style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7}}
+        // style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7}}
         className='card-product py-0 px-3 mx-0 gx-0'
       >
         <div style={{height: '300px'}}>
@@ -316,7 +316,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                 ) : (
                   <Row className='py-0 g-0 mx-auto' style={{height: '24px'}}></Row>
                 )}
-                <Row>
+                {/* <Row>
                   <Col className='d-flex justify-content-center mt-3'>
                     {isShowBookNow ? (
                       <Button
@@ -339,9 +339,10 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                           BOOK NOW
                         </span>
                       </Button>
-                    ) : product?.price === 0 ? (
-                      <div className='py-1 px-2' />
                     ) : (
+                      // product?.price === 0 ? (
+                      //   <div className='py-1 px-2' />
+                      // ) :
                       <h5
                         className={`mb-0  px-2 py-1 text-danger text-center ${robotoCondensedBold.className}`}
                       >
@@ -349,16 +350,13 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                       </h5>
                     )}
                   </Col>
-                </Row>
+                </Row> */}
               </Col>
             </Row>
           </Container>
         </div>
       </Container>
-      <Container
-        style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7, float: 'left'}}
-        className={`m-0 g-0 p-0 card-product-track`}
-      >
+      <Container style={{float: 'left'}} className={`m-0 g-0 p-0 card-product-track`}>
         <Row className='p-0 g-0'>
           <Col
             className={`card-bg-${backgroundColor?.toLowerCase()} px-3 py-2 justify-content-between d-flex `}

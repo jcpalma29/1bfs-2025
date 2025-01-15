@@ -4,7 +4,7 @@ import {Button} from 'react-bootstrap'
 import moment from 'moment-timezone'
 
 const FloatingTimer = () => {
-  const BTN_TEXT: string = 'BOOK YOUR TICKET NOW'
+  const BTN_TEXT: string = 'SOLD OUT'
   const [duratn, setDuratn] = useState<any>()
   const [showButton, setShowButton] = useState(false)
 
@@ -65,29 +65,27 @@ const FloatingTimer = () => {
         style={{
           background: '#222222CC',
           borderRadius: '15px',
-          minWidth: '650px',
+          minWidth: '600px',
           justifyContent: 'space-between',
         }}
       >
         <div
           className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
         >
-          <span className='fs-16px'>TIME IS</span>
-          <span className='fs-16px'>RUNNING</span>
+          <span className='fs-16px'>EVENT</span>
+          <span className='fs-16px'>STARTS IN</span>
         </div>
 
         <div className='d-flex gap-2'>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
             <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
-              {/* {duratn?.days} */}
               {duratn?.days > 0 ? duratn?.days : '0'}
             </h3>
-            <span className='fs-15px'>DAYS</span>
+            <span className='fs-15px'> {duratn?.days > 1 ? 'DAYS' : 'DAY'}</span>
           </div>
           <div className=' fs-20px'>:</div>
           <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
             <h3 className={`mb-0 ${robotoCondensedBold.className}`}>
-              {/* {duratn?.hours} */}
               {duratn?.hours > 0 ? duratn?.hours : '00'}
             </h3>
             <span className='fs-15px'>HOURS</span>
@@ -113,6 +111,7 @@ const FloatingTimer = () => {
             className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
             size='lg'
             onClick={handleGotoTickets}
+            disabled
           >
             {BTN_TEXT}
           </Button>
@@ -120,67 +119,6 @@ const FloatingTimer = () => {
       </div>
     </div>
   ) : null
-  //  <Col
-  //     style={{
-  //       zIndex: '99',
-  //       top: '55%',
-  //       left: '50%',
-  //       transform: 'translate(-50%, 0)',
-  //     }}
-  //     sm={12}
-  //     xs={12}
-  //     className='d-none d-sm-flex justify-content-center px-0 position-fixed'
-  //   >
-  //     <div
-  //       className='text-white d-flex align-items-center p-2'
-  //       style={{
-  //         background: '#222222CC',
-  //         borderRadius: '15px',
-  //         minWidth: '650px',
-  //         justifyContent: 'space-between',
-  //       }}
-  //     >
-  //       <div
-  //         className={`${robotoCondensed.className} d-flex flex-column align-items-center fs-12px`}
-  //       >
-  //         <span>HURRY UP!</span>
-  //         <span>TIME IS</span>
-  //         <span>RUNNING</span>
-  //       </div>
-
-  //       <div className='d-flex gap-2'>
-  //         <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-  //           <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.days}</h3>
-  //           <span className='fs-15px'>DAYS</span>
-  //         </div>
-  //         <div className=' fs-20px'>:</div>
-  //         <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-  //           <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.hours}</h3>
-  //           <span className='fs-15px'>HOURS</span>
-  //         </div>
-  //         <div className=' fs-20px'>:</div>
-  //         <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-  //           <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.mins}</h3>
-  //           <span className='fs-15px'>MINUTES</span>
-  //         </div>
-  //         <div className=' fs-20px'>:</div>
-  //         <div className={`${robotoCondensed.className} d-flex flex-column align-items-center`}>
-  //           <h3 className={`mb-0 ${robotoCondensedBold.className}`}>{duratn?.seconds}</h3>
-  //           <span className='fs-15px'>SECONDS</span>
-  //         </div>
-  //       </div>
-  //       <div>
-  //         <Button
-  //           style={{height: '50px', borderColor: '#2977A9'}}
-  //           className={`join-ticket-button border-1 text-white fs-14px ${monumentExtendedRegular.className}`}
-  //           size='lg'
-  //           onClick={handleGotoTickets}
-  //         >
-  //           {BTN_TEXT}
-  //         </Button>
-  //       </div>
-  //     </div>
-  //   </Col>
 }
 
 export default FloatingTimer

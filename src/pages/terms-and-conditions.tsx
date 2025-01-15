@@ -19,9 +19,12 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData()
 
     const TNC = await GetTNC()
-    return {props: {appData, TNC,}}
+    return {props: {appData, TNC}}
   } catch (er) {
-    return {}
+    return {
+      appData: undefined,
+      TNC: {},
+    }
   }
 }
 
@@ -54,7 +57,7 @@ const TNCPage = ({appData, TNC}: PageProps) => {
                       </Row>
                       <Row>
                         <Col className={`px-3`}>
-                          <DraftJsRenderer isNews>{TNC?.description}</DraftJsRenderer>
+                          <DraftJsRenderer isNews>{TNC && TNC?.description}</DraftJsRenderer>
                         </Col>
                       </Row>
                     </Container>

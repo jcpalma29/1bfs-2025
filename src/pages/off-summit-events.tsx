@@ -48,7 +48,12 @@ export const getServerSideProps = async () => {
       )
     }
 
-    return {props: {appData, productCategories}}
+    return {
+      props: {
+        appData,
+        productCategories: Array.isArray(productCategories) ? productCategories : [],
+      },
+    }
   } catch (er) {
     return {
       redirect: {
@@ -71,7 +76,7 @@ const OffSummitEventsPage = ({appData, productCategories}: PageProps) => {
           <Container fluid>
             <Row>
               <Col>
-                <NavHeader  />
+                <NavHeader />
               </Col>
             </Row>
             <Row>

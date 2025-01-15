@@ -39,7 +39,7 @@ const VIP_DESC = [
     desc: 'Access to Speakers Lounge',
   },
   {
-    desc: 'Exclusive Netoworking Opportunities',
+    desc: 'Exclusive Networking Opportunities',
   },
   {
     desc: 'Valet Parking at Venue',
@@ -404,9 +404,10 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                           }
                           className={`px-4 my-auto h-50px w-100 border-0`}
                           style={{
-                            background: 'linear-gradient(90deg, #2B449D 0%, #0B1D5D 100%)',
+                            // background: 'linear-gradient(90deg, #2B449D 0%, #0B1D5D 100%)',
+                            background: 'gray',
                           }}
-                          disabled={loading}
+                          disabled={true}
                         >
                           {loading && (
                             <Spinner
@@ -417,7 +418,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                             />
                           )}
                           <span className={`${monumentExtendedRegular.className} text-white`}>
-                            BOOK NOW
+                            SOLD OUT
                           </span>
                         </Button>
                       </Col>
@@ -497,9 +498,10 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                         }
                         className={`px-4 my-auto h-50px w-100 border-0`}
                         style={{
-                          background: 'linear-gradient(91.39deg, #C4832B 2.77%, #8F530E 99.73%)',
+                          // background: 'linear-gradient(91.39deg, #C4832B 2.77%, #8F530E 99.73%)',
+                          background: 'gray',
                         }}
-                        disabled={loading}
+                        disabled={true}
                       >
                         {loading && (
                           <Spinner
@@ -510,7 +512,7 @@ const TicketSection = ({productCategory}: TicketSectionProps) => {
                           />
                         )}
                         <span className={`${monumentExtendedRegular.className} text-white`}>
-                          BOOK NOW
+                          SOLD OUT
                         </span>
                       </Button>
                     </Col>

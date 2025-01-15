@@ -40,7 +40,7 @@ export const getServerSideProps = async (context: any) => {
       })
       const products: any = []
       let consolidated: any = []
-      if (productCategoryData.length > 1) {
+      if (Array.isArray(productCategoryData) && productCategoryData.length > 1) {
         for (const data of productCategoryData) {
           if (data.products.length) {
             for (const product of data.products) {
@@ -57,21 +57,26 @@ export const getServerSideProps = async (context: any) => {
           appData,
           // productCategories:
           //   productCategoryData.length > 1 ? [productCategoryData[0]] : productCategoryData,
-          productCategories: productCategoryData.length > 1 ? [consolidated] : productCategoryData,
+          productCategories: Array.isArray(productCategoryData)
+            ? productCategoryData.length > 1
+              ? [consolidated]
+              : productCategoryData
+            : [],
           // productCategoryData,
           // filteredProducts: orderBy(
           //   productCategoryData?.[0]?.products,
           //   ['order', 'price', 'name'],
           //   ['asc', 'desc', 'asc']
           // ),
-          filteredProducts:
-            productCategoryData.length > 1
+          filteredProducts: Array.isArray(productCategoryData)
+            ? productCategoryData.length > 1
               ? orderBy(products, ['order', 'price', 'name'], ['asc', 'desc', 'asc'])
               : orderBy(
                   productCategoryData?.[0]?.products,
                   ['order', 'price', 'name'],
                   ['asc', 'desc', 'asc']
-                ),
+                )
+            : [],
           selectedDate: date,
           fromTicketPage,
         },

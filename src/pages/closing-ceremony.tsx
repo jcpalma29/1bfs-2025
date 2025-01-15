@@ -29,7 +29,9 @@ export const getServerSideProps = async () => {
     })
 
     const product =
-      productCategories && productCategories.length > 0 && productCategories[0].products.length > 0
+      Array.isArray(productCategories) &&
+      productCategories.length > 0 &&
+      productCategories[0].products.length > 0
         ? productCategories[0].products[0]
         : null
 
@@ -44,7 +46,7 @@ export const getServerSideProps = async () => {
   }
 }
 
-const ClosingCeremony = ({appData, product, }: PageProps) => {
+const ClosingCeremony = ({appData, product}: PageProps) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [xlink, setXlink] = useState<string | undefined>(undefined)
   const router = useRouter()
@@ -79,7 +81,7 @@ const ClosingCeremony = ({appData, product, }: PageProps) => {
         description='Closing Ceremony'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='0' src={product?.emsFile.slug} >
+        <ContainerWrapper height='0' src={product?.emsFile.slug}>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>
