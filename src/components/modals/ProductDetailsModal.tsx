@@ -1,9 +1,14 @@
 import {TableActionModalProps} from '@/hooks/useTableActionModal'
 import {useMemo} from 'react'
 
-import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {
+  monumentExtendedBold,
+  monumentExtendedRegular,
+  robotoCondensed,
+  robotoCondensedBold,
+} from '@/utils/Fonts'
 
-import {Col, Container, Image, Offcanvas, Row} from 'react-bootstrap'
+import {Button, Col, Container, Image, Offcanvas, Row, Spinner} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {
@@ -25,6 +30,8 @@ export interface ProductDetailsModalProps extends TableActionModalProps {
 export const ProductDetailsModal = ({
   isOpen,
   onClose,
+  onBookProduct,
+  loading,
   product,
   type,
   language,
@@ -110,22 +117,22 @@ export const ProductDetailsModal = ({
     }
   }, [product?.customFieldValues])
 
-  // const isShowBookNow = useMemo(() => {
-  //   if (product?.price === 0) {
-  //     return false
-  //   }
-  //   if (product.usedCapacity && product.capacity) {
-  //     if (product.capacity === 0) {
-  //       return true
-  //     }
-  //     if (product.usedCapacity >= product.capacity) {
-  //       return false
-  //     }
-  //     return true
-  //   } else {
-  //     return true
-  //   }
-  // }, [product])
+  const isShowBookNow = useMemo(() => {
+    if (product?.price === 0) {
+      return false
+    }
+    if (product.usedCapacity && product.capacity) {
+      if (product.capacity === 0) {
+        return true
+      }
+      if (product.usedCapacity >= product.capacity) {
+        return false
+      }
+      return true
+    } else {
+      return true
+    }
+  }, [product])
 
   return (
     <Offcanvas className={'py-0'} show={isOpen} placement='bottom' onHide={onClose}>
@@ -290,7 +297,7 @@ export const ProductDetailsModal = ({
                           </span>
                         </div>
                       </Col>
-                      {/* <Col
+                      <Col
                         md={6}
                         xs={12}
                         className='d-none d-sm-block d-md-block d-lg-block d-xl-block'
@@ -344,14 +351,14 @@ export const ProductDetailsModal = ({
                             </h5>
                           )}
                         </Col>
-                      </Col> */}
+                      </Col>
                     </Row>
                   </Container>
                 </Col>
               </Row>
             </Container>
           </Col>
-          {/* <Col md={6} xs={12} className='d-sm-none d-md-none d-lg-none d-xl-none px-0 pb-3'>
+          <Col md={6} xs={12} className='d-sm-none d-md-none d-lg-none d-xl-none px-0 pb-3'>
             <Col className='d-flex justify-content-center mb-4'>
               <div className='d-flex flex-row justify-content-center align-items-baseline mt-5'>
                 {product.price && product.price > 0 ? (
@@ -394,7 +401,7 @@ export const ProductDetailsModal = ({
                 </h5>
               )}
             </Col>
-          </Col> */}
+          </Col>
         </Row>
       </Offcanvas.Body>
     </Offcanvas>
