@@ -35,7 +35,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       },
     })
 
-    if (!productCategories || productCategories.length === 0) {
+    if (!Array.isArray(productCategories) || productCategories.length === 0) {
       return {
         props: {
           appData,
@@ -47,7 +47,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     const products: any = []
     let consolidated: any = []
 
-    if (productCategories.length > 1) {
+    if (Array.isArray(productCategories) && productCategories.length > 1) {
       for (const data of productCategories) {
         if (data.products.length) {
           for (const product of data.products) {
@@ -59,32 +59,41 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
       consolidated = workshopIndx > -1 ? productCategories[workshopIndx] : productCategories[0]
       consolidated.products = products
     }
-    const category = productCategories[0]
-    const categoryDate = moment(category.startedAt).utcOffset(UTC_OFFSET)
-    const categoryEndDate = moment(category.endedAt).utcOffset(UTC_OFFSET)
+    const category =
+      Array.isArray(productCategories) && productCategories.length
+        ? productCategories[0]
+        : undefined
+    const categoryDate = category ? moment(category.startedAt).utcOffset(UTC_OFFSET) : undefined
+    const categoryEndDate = category ? moment(category.endedAt).utcOffset(UTC_OFFSET) : undefined
 
-    const filteredProducts: ProductModel[] = _.filter(
-      category.products,
-      (_product: ProductModel) => {
-        const startDate = moment(_product.startedAt).utcOffset(UTC_OFFSET)
-        const endDate = moment(_product.endedAt).utcOffset(UTC_OFFSET)
+    if (category) {
+      const filteredProducts: ProductModel[] = _.filter(
+        category.products,
+        (_product: ProductModel) => {
+          const startDate = moment(_product.startedAt).utcOffset(UTC_OFFSET)
+          const endDate = moment(_product.endedAt).utcOffset(UTC_OFFSET)
 
-        return (
-          startDate.isSame(categoryDate, 'day') && endDate.isSameOrBefore(categoryEndDate, 'day')
-        )
-      }
-    )
+          return (
+            startDate.isSame(categoryDate, 'day') && endDate.isSameOrBefore(categoryEndDate, 'day')
+          )
+        }
+      )
 
-    category.products = _.orderBy(
-      filteredProducts,
-      ['order', 'price', 'name'],
-      ['asc', 'desc', 'asc']
-    )
+      category.products = _.orderBy(
+        filteredProducts,
+        ['order', 'price', 'name'],
+        ['asc', 'desc', 'asc']
+      )
+    }
 
     return {
       props: {
         appData,
-        productCategories: productCategories.length > 1 ? [consolidated] : productCategories,
+        productCategories: Array.isArray(productCategories)
+          ? productCategories.length > 1
+            ? [consolidated]
+            : productCategories
+          : [],
         // productCategories,
         fromTicketPage,
       },

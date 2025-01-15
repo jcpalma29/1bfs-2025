@@ -22,15 +22,25 @@ export const getServerSideProps = async () => {
     const faq = await GetGlobalFaq()
     const faqByEvent = await GetFaqByEventCode()
 
-    return {props: {appData, faq, faqByEvent}}
+    return {
+      props: {
+        appData,
+        faq: Array.isArray(faq) ? faq : [],
+        faqByEvent: Array.isArray(faqByEvent) ? faqByEvent : [],
+      },
+    }
   } catch (er) {
-    return {}
+    return {
+      appData: undefined,
+      faq: [],
+      faqByEvent: [],
+    }
   }
 }
 
 const FaqPage = ({appData, faq, faqByEvent}: PageProps) => {
   const renderAccordionItems = useMemo(() => {
-    return faq
+    return Array.isArray(faq)
       ? faq?.map((_faq: FaqModel, i) => (
           <Accordion.Item key={i} eventKey={i.toString()}>
             <Accordion.Header className={`${montserrat.className}`}>{_faq.name}</Accordion.Header>
@@ -43,7 +53,7 @@ const FaqPage = ({appData, faq, faqByEvent}: PageProps) => {
   }, [faq])
 
   const renderAccordionItemsPitches = useMemo(() => {
-    return faqByEvent
+    return Array.isArray(faqByEvent)
       ? faqByEvent
           ?.filter(
             (item) => item.tags?.split(',').includes('1B.PITCHES') || item.tags === '1B.PITCHES'

@@ -82,12 +82,12 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     return {
       props: {
         appData: appData as DefaulLayoutDataProps,
-        agendaData,
+        agendaData: Array.isArray(agendaData) ? agendaData : [],
         initialFilters,
-        dateRangeData: dateRangeData as string[],
-        topicTypeData: topicTypeData as TopicTypeModel[],
-        locationData: locationData as TopicLocationModel[],
-        eventPlatformList: eventPlatform,
+        dateRangeData: Array.isArray(dateRangeData) ? (dateRangeData as string[]) : [],
+        topicTypeData: Array.isArray(topicTypeData) ? (topicTypeData as TopicTypeModel[]) : [],
+        locationData: Array.isArray(topicTypeData) ? (locationData as TopicLocationModel[]) : [],
+        eventPlatformList: Array.isArray(eventPlatform) ? eventPlatform : [],
       },
     }
   } catch (error) {

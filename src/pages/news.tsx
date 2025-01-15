@@ -34,12 +34,12 @@ export const getServerSideProps = async () => {
     return {
       props: {
         appData,
-        news: newsData.data,
-        totalNews: newsData.total,
+        news: Array.isArray(newsData.data) ? newsData.data : [],
+        totalNews: newsData.total ? newsData.total : 0,
       },
     }
   } catch (er) {
-    return {props: {appData: null, news: [], totalNews: 0, }}
+    return {props: {appData: null, news: [], totalNews: 0}}
   }
 }
 

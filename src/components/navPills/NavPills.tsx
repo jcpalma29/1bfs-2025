@@ -250,7 +250,7 @@ const NavPills = <T extends Record<string, any>>({
             //   </Col>
             // </Row>
             <div className='mt-3'>
-              {locations.length &&
+              {Array.isArray(locations) &&
                 locations.map((location: any, i: any) => (
                   <Button
                     key={i}
@@ -298,18 +298,19 @@ const NavPills = <T extends Record<string, any>>({
             //   </Col>
             // </Row>
             <div className='mt-3'>
-              {platforms.map((agenda: any, i: any) => (
-                <Button
-                  key={i}
-                  size='sm'
-                  onClick={() => handlePlatformChange(agenda.url)}
-                  className={`platform-btn  mb-2 ${
-                    selectedPlatform === agenda.url ? 'active' : ''
-                  }`}
-                >
-                  <Col>{agenda.name}</Col>
-                </Button>
-              ))}
+              {Array.isArray(platforms) &&
+                platforms.map((agenda: any, i: any) => (
+                  <Button
+                    key={i}
+                    size='sm'
+                    onClick={() => handlePlatformChange(agenda.url)}
+                    className={`platform-btn  mb-2 ${
+                      selectedPlatform === agenda.url ? 'active' : ''
+                    }`}
+                  >
+                    <Col>{agenda.name}</Col>
+                  </Button>
+                ))}
             </div>
           )}
 

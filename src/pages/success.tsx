@@ -18,7 +18,9 @@ export const getServerSideProps = async () => {
     const appData = await DefaulLayoutData()
     return {props: {appData}}
   } catch (er) {
-    return {}
+    return {
+      appData: undefined,
+    }
   }
 }
 

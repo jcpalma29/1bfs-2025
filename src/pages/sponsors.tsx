@@ -16,13 +16,15 @@ interface PageProps {
 export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
-    return {props: {appData, }}
+    return {props: {appData}}
   } catch (er) {
-    return {}
+    return {
+      appData: undefined,
+    }
   }
 }
 
-export default function Sponsors({appData,}: PageProps) {
+export default function Sponsors({appData}: PageProps) {
   const imageUrl = useMemo(() => {
     return `${PUBLIC_FILE_URL}/bg-partner.png?fit=cover&w=360&h=130&auto=format`
   }, [])
@@ -34,7 +36,7 @@ export default function Sponsors({appData,}: PageProps) {
         description='UNLOCK UNMATCHED OPPORTUNITIES. - Join the world’s most influential gathering of digital content creators, industry pioneers, and thought leaders. Partnering with the 1 Billion Followers Summit places your brand at the forefront of innovation and creativity, offering unparalleled exposure and engagement opportunities.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='85vh' src={'bg-partner.png'} >
+        <ContainerWrapper height='85vh' src={'bg-partner.png'}>
           <Container className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

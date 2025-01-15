@@ -61,7 +61,7 @@ const WorkshopSection = ({workshops}: SectionProps) => {
 
   const desktopCardContent = useCallback(
     (_speakers: any[]) => {
-      return _speakers ? (
+      return Array.isArray(_speakers) ? (
         <Container fluid className='px-0 '>
           <Row className='gx-0'>
             <Col

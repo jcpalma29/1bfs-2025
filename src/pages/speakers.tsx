@@ -35,7 +35,13 @@ export const getServerSideProps = async () => {
   try {
     const appData = await DefaulLayoutData()
     const speakerData = await GetSpeakerList(1)
-    return {props: {appData, speakers: speakerData.data, totalSpeakers: speakerData.total}}
+    return {
+      props: {
+        appData,
+        speakers: Array.isArray(speakerData.data) ? speakerData.data : [],
+        totalSpeakers: speakerData.total ? speakerData.total : 0,
+      },
+    }
   } catch (er) {
     return {props: {appData: null, speakers: [], totalSpeakers: 0}}
   }
