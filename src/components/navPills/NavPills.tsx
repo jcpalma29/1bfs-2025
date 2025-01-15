@@ -250,19 +250,20 @@ const NavPills = <T extends Record<string, any>>({
             //   </Col>
             // </Row>
             <div className='mt-3'>
-              {locations.map((location: any, i: any) => (
-                <Button
-                  key={i}
-                  size='sm'
-                  onClick={() => handleLocationChange(location.code)}
-                  className={`location-btn mb-2 ${
-                    selectedLocation === location.code ? 'active' : ''
-                  }`}
-                  disabled={isLoading}
-                >
-                  {location.name}
-                </Button>
-              ))}
+              {locations.length &&
+                locations.map((location: any, i: any) => (
+                  <Button
+                    key={i}
+                    size='sm'
+                    onClick={() => handleLocationChange(location.code)}
+                    className={`location-btn mb-2 ${
+                      selectedLocation === location.code ? 'active' : ''
+                    }`}
+                    disabled={isLoading}
+                  >
+                    {location.name}
+                  </Button>
+                ))}
             </div>
           )}
           {/* <Row className='location-buttons-container mt-3 overflow-auto'>
