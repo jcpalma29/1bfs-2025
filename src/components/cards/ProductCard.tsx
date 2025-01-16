@@ -1,8 +1,8 @@
 import {PUBLIC_FILE_URL} from '@/config/env'
 import React, {useCallback, useMemo, useState} from 'react'
-import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
+import {Col, Container, Row} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
+import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {KTSVG} from '../icon/KSTVG'
 import {
   CUSTOM_FIELD_HOST_CODE,
@@ -22,7 +22,7 @@ interface ProductCardProps {
 }
 
 // export const LANG = ['LANG.ARABIC', 'LANG.ENGLISH', 'LANG.FRENCH']
-const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: ProductCardProps) => {
+const ProductCard = ({product, onBookProduct, loading, type}: ProductCardProps) => {
   const [isOpen, setIspoen] = useState<boolean>(false)
 
   const handleCloseModal = useCallback(() => {

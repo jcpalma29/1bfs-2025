@@ -93,7 +93,6 @@ export default function FollowersSummitPage({
   partners,
   totalSpeakers,
   workshops,
-  productCategory,
 }: PageProps) {
   const {isMobile} = useBreakpoint()
   const imageUrl = useMemo(() => {

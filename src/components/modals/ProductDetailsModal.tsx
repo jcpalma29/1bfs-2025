@@ -8,7 +8,7 @@ import {
   robotoCondensedBold,
 } from '@/utils/Fonts'
 
-import {Button, Col, Container, Image, Offcanvas, Row, Spinner} from 'react-bootstrap'
+import {Col, Container, Image, Offcanvas, Row} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
 import {PUBLIC_FILE_URL} from '@/config/env'
 import {
