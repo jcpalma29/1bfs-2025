@@ -37,7 +37,7 @@ next-env.d.ts
 
 
 # Ignore package-lock.json
-package-lock.json
+# package-lock.json
 
 # Ignore .env files
 .env
