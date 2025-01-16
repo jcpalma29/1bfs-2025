@@ -2,7 +2,7 @@ import {Layout} from '@/components/Layout'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {Button, Col, Container, Row, Spinner} from 'react-bootstrap'
 import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useCallback, useEffect, useMemo, useState} from 'react'
@@ -118,7 +118,7 @@ const ClosingCeremony = ({appData, product}: PageProps) => {
         <ClosingCardsSection />
         <ClosingDiscountSection />
 
-        <FloatingButton url={xlink} />
+        {/* <FloatingButton url={xlink} /> */}
       </Layout>
     </>
   )

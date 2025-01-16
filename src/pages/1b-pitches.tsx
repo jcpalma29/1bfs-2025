@@ -3,7 +3,7 @@ import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Link from 'next/link'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
@@ -72,7 +72,7 @@ export default function OneBPitches({appData}: PageProps) {
             </Row>
           </Container>
         </ContainerWrapper>
-        <FloatingButton />
+        {/* <FloatingButton /> */}
       </Layout>
     </>
   )

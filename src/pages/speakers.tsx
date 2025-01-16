@@ -4,7 +4,7 @@ import {Layout} from '@/components/Layout'
 import {Col, Container, Row} from 'react-bootstrap'
 // import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 // import Link from 'next/link'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {Speaker} from '@/data/types/Speaker'
 import SpeakerList from '@/components/home/SpeakerList'
@@ -157,7 +157,7 @@ export default function Speakers({appData, speakers, totalSpeakers}: PageProps) 
             </Row>
           </Container>
 
-          <FloatingButton />
+          {/* <FloatingButton /> */}
         </Layout>
       </div>
     </>

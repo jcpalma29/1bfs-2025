@@ -1,7 +1,7 @@
 /* eslint-disable */
 import {Layout} from '@/components/Layout'
 import {Button, Col, Container, Row} from 'react-bootstrap'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
@@ -105,7 +105,7 @@ const MapSection = ({appData}: PageProps) => {
               </Container>
             </Row>
           </Container>
-          <FloatingButton />
+          {/* <FloatingButton /> */}
         </Layout>
       </div>
     </>

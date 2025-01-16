@@ -24,7 +24,7 @@ import {ProductModel} from '@/components/models/ProductModel'
 import TopReasonsSection from '@/components/1b-followers/TopReasonsSection'
 import VenueSection from '@/components/1b-followers/VenueSection'
 import MemoriesSection from '@/components/1b-followers/MemoriesSection'
-import TicketSection from '@/components/1b-followers/TicketSection'
+// import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'
 import {ProductCategory} from '@/data/types/ProductCategory'
 // import FloatingTimer from '@/components/1b-followers/FloatingTimer'
@@ -93,7 +93,6 @@ export default function FollowersSummitPage({
   partners,
   totalSpeakers,
   workshops,
-  productCategory,
 }: PageProps) {
   const {isMobile} = useBreakpoint()
   const imageUrl = useMemo(() => {
@@ -164,7 +163,7 @@ export default function FollowersSummitPage({
                   <div className=''>
                     <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
-                      Jan 11 - 13, 2025
+                      9, 10 & 11 Jan 2026
                     </span>
                   </div>
                   <div>
@@ -178,7 +177,7 @@ export default function FollowersSummitPage({
                   <div className=''>
                     <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
-                      Jan 11 - 13, 2025
+                      9, 10 & 11 Jan 2026
                     </span>
                   </div>
                   <div>
@@ -341,7 +340,7 @@ export default function FollowersSummitPage({
         <VenueSection />
         <OurPartners partners={partners} />
         <MemoriesSection />
-        <TicketSection productCategory={productCategory} />
+        {/* <TicketSection productCategory={productCategory} /> */}
         {/* <FloatingTimer />
         <FloatingTimerMobile /> */}
       </Layout>

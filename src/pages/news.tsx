@@ -1,6 +1,6 @@
 import {Layout} from '@/components/Layout'
 import {Col, Container, Row} from 'react-bootstrap'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {useState, useEffect, useCallback} from 'react'
 import {MetaCustomHead} from '@/components/MetaHead'
@@ -122,7 +122,7 @@ const NewsListPage = ({appData, news, totalNews}: PageProps) => {
               </Container>
             </Row>
           </Container>
-          <FloatingButton />
+          {/* <FloatingButton /> */}
         </div>
       </Layout>
     </>
