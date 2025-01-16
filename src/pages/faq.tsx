@@ -7,7 +7,7 @@ import {GetFaqByEventCode, GetGlobalFaq} from '@/data/api/Faqs'
 import {FaqModel} from '@/data/types/Faq'
 import {useMemo} from 'react'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {MetaCustomHead} from '@/components/MetaHead'
 
 interface PageProps {
@@ -118,7 +118,7 @@ const FaqPage = ({appData, faq, faqByEvent}: PageProps) => {
               </Col>
             </Row>
           </Container>
-          <FloatingButton />
+          {/* <FloatingButton /> */}
         </Layout>
       </div>
     </>

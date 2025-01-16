@@ -109,22 +109,22 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
     }
   }, [product?.refCodes])
 
-  const isShowBookNow = useMemo(() => {
-    if (product?.price === 0) {
-      return false
-    }
-    if (product.usedCapacity && product.capacity) {
-      if (product.capacity === 0) {
-        return true
-      }
-      if (product.usedCapacity >= product.capacity) {
-        return false
-      }
-      return true
-    } else {
-      return true
-    }
-  }, [product])
+  // const isShowBookNow = useMemo(() => {
+  //   if (product?.price === 0) {
+  //     return false
+  //   }
+  //   if (product.usedCapacity && product.capacity) {
+  //     if (product.capacity === 0) {
+  //       return true
+  //     }
+  //     if (product.usedCapacity >= product.capacity) {
+  //       return false
+  //     }
+  //     return true
+  //   } else {
+  //     return true
+  //   }
+  // }, [product])
 
   // const language = useMemo(() => {
   //   const ref = product.refCodes?.split(',')
@@ -147,7 +147,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
     <>
       <Container
         fluid
-        style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7}}
+        // style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7}}
         className='card-product py-0 px-3 mx-0 gx-0'
       >
         <div style={{height: '300px'}}>
@@ -316,7 +316,7 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                 ) : (
                   <Row className='py-0 g-0 mx-auto' style={{height: '24px'}}></Row>
                 )}
-                <Row>
+                {/* <Row>
                   <Col className='d-flex justify-content-center mt-3'>
                     {isShowBookNow ? (
                       <Button
@@ -350,14 +350,14 @@ const ProductCard = ({product, onBookProduct, loading, tabLoading, type}: Produc
                       </h5>
                     )}
                   </Col>
-                </Row>
+                </Row> */}
               </Col>
             </Row>
           </Container>
         </div>
       </Container>
       <Container
-        style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7, float: 'left'}}
+        // style={{opacity: isShowBookNow ? 1 : product?.price === 0 ? 1 : 0.7, float: 'left'}}
         className={`m-0 g-0 p-0 card-product-track`}
       >
         <Row className='p-0 g-0'>

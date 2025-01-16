@@ -1,17 +1,17 @@
-import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
-import {Button, Col, Container, Row} from 'react-bootstrap'
+import {monumentExtendedRegular, robotoCondensedBold} from '@/utils/Fonts'
+import {Col, Container, Row} from 'react-bootstrap'
 import {PUBLIC_FILE_URL} from '@/config/env'
-import {useCallback} from 'react'
+// import {useCallback} from 'react'
 
 const TopReasonsSection = () => {
-  const handleGotoTickets = useCallback(() => {
-    const yOffset = -100
-    const element = document.getElementById('tickets')
-    if (element) {
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
-      window.scrollTo({top: y, behavior: 'smooth'})
-    }
-  }, [])
+  // const handleGotoTickets = useCallback(() => {
+  //   const yOffset = -100
+  //   const element = document.getElementById('tickets')
+  //   if (element) {
+  //     const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+  //     window.scrollTo({top: y, behavior: 'smooth'})
+  //   }
+  // }, [])
 
   return (
     <Container fluid className='px-0 bg-white'>
@@ -265,7 +265,7 @@ const TopReasonsSection = () => {
                 </div>
               </Col>
             </Row>
-            <Row style={{marginBottom: '-150px'}} className='position-relative mt-5 z-1'>
+            {/* <Row style={{marginBottom: '-150px'}} className='position-relative mt-5 z-1'>
               <Col>
                 <div
                   className='h-100 mh-250px br-15px'
@@ -299,7 +299,7 @@ const TopReasonsSection = () => {
                   </div>
                 </div>
               </Col>
-            </Row>
+            </Row> */}
           </Container>
         </Col>
       </Row>

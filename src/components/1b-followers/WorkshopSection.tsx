@@ -262,11 +262,13 @@ const WorkshopSection = ({workshops}: SectionProps) => {
             <Marquee autoFill={true} speed={70}>
               <h6 className='py-3 m-0'>
                 <span className='px-3'>&#10023;</span>
-                <span className={`${monumentExtendedRegular.className} ls-3`}>
-                  BOOK TICKETS NOW
-                </span>
-                <span className='px-3'>&#10023;</span>
                 <span className={`${monumentExtendedRegular.className} ls-3`}>WORKSHOPS</span>
+                <span className='px-3'>&#10023;</span>
+                <span className={`${monumentExtendedRegular.className} ls-3`}>LEARN</span>
+                <span className='px-3'>&#10023;</span>
+                <span className={`${monumentExtendedRegular.className} ls-3`}>CREATE</span>
+                <span className='px-3'>&#10023;</span>
+                <span className={`${monumentExtendedRegular.className} ls-3`}>TRANSFORM</span>
               </h6>
             </Marquee>
           </div>

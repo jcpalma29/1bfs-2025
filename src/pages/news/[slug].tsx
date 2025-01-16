@@ -1,6 +1,6 @@
 import {Layout} from '@/components/Layout'
 import {Col, Container, Row} from 'react-bootstrap'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {GetNewsByCode} from '@/data/api/News'
@@ -31,9 +31,9 @@ export const getServerSideProps = async (context: any) => {
       const code = myArray[0]
       newsData = await GetNewsByCode(code)
     }
-    return {props: {appData, news: newsData,  }}
+    return {props: {appData, news: newsData}}
   } catch (er) {
-    return {props: {appData: null, news: {},}}
+    return {props: {appData: null, news: {}}}
   }
 }
 
@@ -116,7 +116,7 @@ const NewsPage = ({appData, news}: PageProps) => {
             </Row>
           </Container>
         </div>
-        <FloatingButton />
+        {/* <FloatingButton /> */}
       </Layout>
     </>
   )

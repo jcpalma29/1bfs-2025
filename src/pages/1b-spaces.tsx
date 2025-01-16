@@ -2,7 +2,7 @@ import {GetServerSideProps} from 'next'
 import {useRouter} from 'next/router'
 import {Layout} from '@/components/Layout'
 import {Col, Container, Row} from 'react-bootstrap'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
@@ -200,7 +200,7 @@ const Platform = ({
               </Container>
             </Row>
           </Container>
-          <FloatingButton />
+          {/* <FloatingButton /> */}
         </Layout>
       </div>
     </>

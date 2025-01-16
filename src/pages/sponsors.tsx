@@ -2,7 +2,7 @@ import {Layout} from '@/components/Layout'
 import {ContainerWrapper} from '@/components/layouts/body/ContainerWrapper'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import Link from 'next/link'
 import {MetaCustomHead} from '@/components/MetaHead'
@@ -63,7 +63,7 @@ export default function Sponsors({appData}: PageProps) {
             </Row>
           </Container>
         </ContainerWrapper>
-        <FloatingButton />
+        {/* <FloatingButton /> */}
       </Layout>
     </>
   )

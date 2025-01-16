@@ -12,7 +12,7 @@ import {monumentExtendedBold, monumentExtendedRegular} from '@/utils/Fonts'
 import {useBreakpoint} from '@/hooks/useBreakPoints'
 import Link from 'next/link'
 import StatsSection from '@/components/home/StatsSection'
-import FloatingButton from '@/components/FloatingButton/FloatingButton'
+// import FloatingButton from '@/components/FloatingButton/FloatingButton'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import AboutUs from '@/components/home/AboutUs'
 import OurPartners from '@/components/home/OurPartners'
@@ -115,7 +115,7 @@ export default function Home({appData, partners, locations, aboutUs, speakers}: 
         {locations && locations?.length > 0 && <FeaturedLocation locations={locations} />}
 
         {partners && partners?.length > 0 && <OurPartners partners={partners} />}
-        <FloatingButton />
+        {/* <FloatingButton /> */}
       </Layout>
     </>
   )

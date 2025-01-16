@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, {useCallback, useEffect, useMemo, useState} from 'react'
-import {Button, Container, Nav, Navbar, Offcanvas, Row, Stack, Col} from 'react-bootstrap'
+import {Container, Nav, Navbar, Offcanvas, Row, Stack, Col} from 'react-bootstrap'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {usePathname, useRouter} from 'next/navigation'
 import {RootState} from '@/setup/redux/RootReducer'
@@ -218,13 +218,13 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
             Login
           </Nav.Link>
         )}
-        {currentPathName !== '/tickets' && (
+        {/* {currentPathName !== '/tickets' && (
           <Nav.Link href='/tickets' aria-label='Summit Sale Tickets - Book Now'>
             <Button className='nav-booking' size='lg'>
               <span className={`${robotoCondensed.className}`}>BOOK YOUR TICKET</span>
             </Button>
           </Nav.Link>
-        )}
+        )} */}
         {user && (
           <>
             <Nav.Link
@@ -383,13 +383,13 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
             Login
           </Nav.Link>
         )}
-        {currentPathName !== '/tickets' && (
+        {/* {currentPathName !== '/tickets' && (
           <Nav.Link href='/tickets' aria-label='Summit Sale Tickets - Book Now'>
             <Button className='nav-booking' size='lg'>
               <span className={`${robotoCondensed.className}`}>BOOK YOUR TICKET</span>
             </Button>
           </Nav.Link>
-        )}
+        )} */}
         {user && (
           <>
             <Nav.Link

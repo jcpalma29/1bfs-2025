@@ -40,7 +40,7 @@ const VenueSection = () => {
                   JOIN IN THIS INCREDIBLE EVENT
                 </h3>
                 <h1 className={`${monumentExtendedRegular.className} mb-4 text-white`}>
-                  11, 12 & 13 JAN 2025
+                  9, 10 & 11 JAN 2026
                 </h1>
                 <h1
                   className={`${monumentExtendedRegular.className} mb-4 economy-gradient-heading`}

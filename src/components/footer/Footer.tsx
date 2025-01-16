@@ -447,7 +447,7 @@ const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
                           <span className='py-0 my-0'>SUBMIT</span>
                         </Button>
                       </Stack> */}
-                      <div style={{width: '40%'}}>
+                      {/* <div style={{width: '40%'}}>
                         <div className='mb-2'>
                           <Link
                             href={
@@ -471,7 +471,7 @@ const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
                         >
                           <KTSVG path='/static/images/icons/gplay.svg' />
                         </Link>
-                      </div>
+                      </div> */}
                     </Col>
                   )}
                 </Row>
