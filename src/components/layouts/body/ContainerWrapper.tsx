@@ -19,6 +19,7 @@ interface ContainerWrapperProps {
 export const ContainerWrapper = ({
   children,
   height,
+  className,
   isVideo,
   src,
   thumbnail,
@@ -31,7 +32,7 @@ export const ContainerWrapper = ({
   return (
     <Container fluid className='p-0 '>
       <Row>
-        <Col style={{minHeight: height, overflow: 'hidden'}} className={`d-flex position-relative`}>
+        <Col style={{minHeight: height, overflow: 'hidden'}} className={`d-flex position-relative ${className ?? ''}`}>
           {isVideo ? (
             <VideoPlayer src={src || ''} height={height} thumbnail={thumbnail || ''} />
           ) : src ? (

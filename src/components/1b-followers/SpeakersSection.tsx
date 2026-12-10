@@ -82,7 +82,7 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
               borderRadius: '5px',
               overflow: 'visible',
             }}
-            className='text-center position-relative  my-5'
+            className='text-center position-relative my-5 speaker-tile'
           >
             <Image
               style={{

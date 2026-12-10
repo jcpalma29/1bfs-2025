@@ -4,12 +4,10 @@ import {Button, Col, Container, Row} from 'react-bootstrap'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
-import {
-  PUBLIC_STREAMING_MOBILE_URL,
-  PUBLIC_STREAMING_URL,
-} from '@/config/env'
+import {PUBLIC_STREAMING_MOBILE_URL, PUBLIC_STREAMING_URL} from '@/config/env'
 import {KTSVG} from '@/components/icon/KSTVG'
 import AboutSection from '@/components/1b-followers/AboutSection'
+import ScrollReveal from '@/components/motion/ScrollReveal'
 import ExploreSection from '@/components/1b-followers/ExploreSection'
 import SpeakersSection from '@/components/1b-followers/SpeakersSection'
 import {Speaker} from '@/data/types/Speaker'
@@ -142,13 +140,14 @@ export default function FollowersSummitPage({
           showMenu={true}
           isBlack={true}
           height='750px'
+          className='hero-cinematic'
           isVideo={true}
           src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
           thumbnail={HERO_THUMBNAIL}
         >
           <Container fluid='xl' className='mb-5 '>
             <Row>
-              <Col sm={12} xs={12} className='text-center'>
+              <Col sm={12} xs={12} className='text-center hero-intro'>
                 <h1
                   className={` ${monumentExtendedRegular.className} mb-5 fs-45px fs-m-23px ls-2 join-head-txt`}
                 >
@@ -331,15 +330,30 @@ export default function FollowersSummitPage({
             </Row>
           </Container>
         </ContainerWrapper>
-        <AboutSection />
-        <ExploreSection />
-
-        <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
-        <FavouriteSection />
-        <WorkshopSection workshops={workshops} />
-        <TopReasonsSection />
-        <VenueSection />
-        <OurPartners partners={partners} />
+        <ScrollReveal theme='editorial' granular>
+          <AboutSection />
+        </ScrollReveal>
+        <ScrollReveal theme='unfold'>
+          <ExploreSection />
+        </ScrollReveal>
+        <ScrollReveal theme='spotlight'>
+          <SpeakersSection speakers={speakers} totalSpeakers={totalSpeakers} />
+        </ScrollReveal>
+        <ScrollReveal theme='converge'>
+          <FavouriteSection />
+        </ScrollReveal>
+        <ScrollReveal theme='glide'>
+          <WorkshopSection workshops={workshops} />
+        </ScrollReveal>
+        <ScrollReveal theme='cascade'>
+          <TopReasonsSection />
+        </ScrollReveal>
+        <ScrollReveal theme='panorama' granular>
+          <VenueSection />
+        </ScrollReveal>
+        <ScrollReveal theme='shimmer'>
+          <OurPartners partners={partners} />
+        </ScrollReveal>
         {/* <MemoriesSection /> */}
         {/* <TicketSection productCategory={productCategory} /> */}
         {/* <FloatingTimer />
