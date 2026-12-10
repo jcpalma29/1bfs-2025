@@ -7,7 +7,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import '@/styles/globals.scss'
 import {StepperStateProvider} from '../hooks/useAuthStepperState'
 import {GoogleTagManager} from '@next/third-parties/google'
-import '@/data/middleware/FetchPlus'
+// import '@/data/middleware/FetchPlus'
 import {GTM_CODE} from '@/config/env'
 import {wrapper} from '@/setup/redux/Store'
 

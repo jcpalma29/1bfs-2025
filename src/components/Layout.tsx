@@ -1,12 +1,12 @@
 import clsx from 'clsx'
 import React from 'react'
-import * as _redux from '../setup'
+// import * as _redux from '../setup'
 import {ReactNode, useEffect} from 'react'
 import {useRouter} from 'next/router'
 import {useScroll} from '../hooks/useScroll'
 // import { useBreakpoint } from "../hooks/useBreakPoints"
 // import {AlertContainer} from './alerts/AlertContainer'
-import axios from 'axios'
+// import axios from 'axios'
 import {LayoutProvider} from '@/hooks/useLayoutContext'
 import Footer from './footer/Footer'
 import {Container} from 'react-bootstrap'
@@ -22,7 +22,7 @@ export interface LayoutProps {
   showMenu?: boolean
   isBlack?: boolean
 }
-_redux.setupAxios(axios)
+// _redux.setupAxios(axios)
 
 export const Layout = ({children, className, appData, showMenu, isBlack = true}: LayoutProps) => {
   const router = useRouter()
