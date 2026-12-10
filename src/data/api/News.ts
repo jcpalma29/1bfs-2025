@@ -1,38 +1,31 @@
-import {EVENT_CODE} from '@/config/env'
-import fetchPlus from '../middleware/FetchPlus'
 import {GlobalSearchModel} from '@/components/models/GlobalSearchModel'
 import {News} from '../types/News'
+import {STATIC_NEWS} from '../static/news'
+import {StaticNews} from '../static/types'
+import {paragraphsToDraftRaw} from '../static'
+
+const PAGE_LIMIT = 10
+
+const toNews = ({paragraphs, publishedAt, ...news}: StaticNews): News => ({
+  ...news,
+  description: paragraphsToDraftRaw(paragraphs),
+  publishedAt: publishedAt as unknown as Date,
+  updatedAt: publishedAt as unknown as Date,
+})
 
 const GetNewsList = async (page: number): Promise<GlobalSearchModel<News>> => {
-  try {
-    const res = await fetchPlus(`/post/list`, {
-      method: 'POST',
-      body: JSON.stringify({filters: {event: EVENT_CODE, postType: 'NEWS', isActive: true}, page}),
-    })
-
-    const data = (await res.json()) as GlobalSearchModel<News>
-    return Promise.resolve(data)
-  } catch (error) {
-    return Promise.reject({
-      total: 0,
-      limit: 10,
-      page,
-      data: [],
-    })
+  const start = (page - 1) * PAGE_LIMIT
+  return {
+    total: STATIC_NEWS.length,
+    limit: PAGE_LIMIT,
+    page,
+    data: STATIC_NEWS.slice(start, start + PAGE_LIMIT).map(toNews),
   }
 }
 
 const GetNewsByCode = async (code: string): Promise<News> => {
-  try {
-    const res = await fetchPlus(`/post/${code}`, {
-      method: 'GET',
-    })
-
-    const data = (await res.json()) as News
-    return Promise.resolve(data)
-  } catch (error) {
-    return Promise.reject({})
-  }
+  const news = STATIC_NEWS.find((item) => item.code === code)
+  return news ? toNews(news) : Promise.reject({})
 }
 
 export {GetNewsList, GetNewsByCode}

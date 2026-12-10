@@ -1,4 +1,4 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import {Button, Col, Container, Row} from 'react-bootstrap'
 import Marquee from 'react-fast-marquee'
@@ -55,7 +55,7 @@ const SpeakersSection = ({speakers, totalSpeakers}: SpeakersSectionProps) => {
   const renderCards = useMemo(() => {
     return speakerList?.map((item, index) => {
       const imageUrl = item?.photo
-        ? `${PUBLIC_FILE_URL}/${item?.photo.slug}?fit=crop&w=278&h=280&auto=format&ar=278:280`
+        ? getFileUrl(item?.photo.slug, 'fit=crop&w=278&h=280&auto=format&ar=278:280')
         : ''
       const followers = item.tags
         ? item?.tags

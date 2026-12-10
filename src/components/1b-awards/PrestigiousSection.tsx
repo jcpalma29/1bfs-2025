@@ -1,4 +1,3 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
@@ -10,7 +9,7 @@ const PrestigiousSection = () => {
       fluid
       className='px-0 bg-awards-color'
       style={{
-        backgroundImage: `url(${PUBLIC_FILE_URL}/prestigious-bg.png)`,
+        backgroundImage: `url(/static/images/site/dark-gradient-bg.jpg)`,
         backgroundRepeat: 'repeat',
       }}
     >
@@ -59,7 +58,7 @@ const PrestigiousSection = () => {
                 <div className='d-flex h-100 justify-content-center'>
                   <div className='d-flex flex-column justify-content-center me-2 me-md-3'>
                     <Image
-                      src={`${PUBLIC_FILE_URL}/capsule-img1.png?fit=crop&w=100&h=300&auto=format`}
+                      src={`/static/images/site/capsule-1.jpg`}
                       height={300}
                       width={100}
                       className='img-fluid img-awards'
@@ -69,7 +68,7 @@ const PrestigiousSection = () => {
                   </div>
                   <div className='d-flex flex-column me-2 me-md-3'>
                     <Image
-                      src={`${PUBLIC_FILE_URL}/capsule-img2.png?fit=crop&w=100&h=300&auto=format`}
+                      src={`/static/images/site/capsule-2.jpg`}
                       height={300}
                       width={100}
                       className='img-fluid img-awards mb-3'
@@ -77,7 +76,7 @@ const PrestigiousSection = () => {
                       loading='lazy'
                     />
                     <Image
-                      src={`${PUBLIC_FILE_URL}/capsule-img3.png?fit=crop&w=100&h=300&auto=format`}
+                      src={`/static/images/site/capsule-3.jpg`}
                       height={300}
                       width={100}
                       className='img-fluid img-awards'
@@ -87,7 +86,7 @@ const PrestigiousSection = () => {
                   </div>
                   <div className='d-flex flex-column me-2 me-md-3' style={{marginTop: '-66px'}}>
                     <Image
-                      src={`${PUBLIC_FILE_URL}/capsule-img4.png?fit=crop&w=100&h=300&auto=format`}
+                      src={`/static/images/site/capsule-4.jpg`}
                       height={300}
                       width={100}
                       className='img-fluid img-awards mb-3'
@@ -95,7 +94,7 @@ const PrestigiousSection = () => {
                       loading='lazy'
                     />
                     <Image
-                      src={`${PUBLIC_FILE_URL}/capsule-img5.png?fit=crop&w=100&h=300&auto=format`}
+                      src={`/static/images/site/capsule-5.jpg`}
                       height={300}
                       width={100}
                       className='img-fluid img-awards'
@@ -105,7 +104,7 @@ const PrestigiousSection = () => {
                   </div>
                   <div className='d-flex flex-column' style={{marginTop: '-15px'}}>
                     <Image
-                      src={`${PUBLIC_FILE_URL}/capsule-img6.png?fit=crop&w=100&h=300&auto=format`}
+                      src={`/static/images/site/capsule-6.jpg`}
                       height={300}
                       width={100}
                       className='img-fluid img-awards mb-3'
@@ -113,7 +112,7 @@ const PrestigiousSection = () => {
                       loading='lazy'
                     />
                     <Image
-                      src={`${PUBLIC_FILE_URL}/capsule-img7.png?fit=crop&w=100&h=300&auto=format`}
+                      src={`/static/images/site/capsule-7.jpg`}
                       height={300}
                       width={100}
                       className='img-fluid img-awards'

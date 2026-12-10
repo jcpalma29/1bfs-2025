@@ -1,7 +1,6 @@
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import {useMemo} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
-import {PUBLIC_FILE_URL} from '@/config/env'
 
 import {PartnerStatic} from '@/data/types/Partner'
 import Image from 'next/image'
@@ -11,14 +10,14 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
   {
     name: 'META',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/meta.png',
+      slug: '/static/images/data/partners/meta.png',
     },
     link: 'https://about.meta.com/',
   },
   {
     name: 'IG',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/ig.png',
+      slug: '/static/images/data/partners/instagram.png',
     },
     link: 'https://www.instagram.com/',
   },
@@ -26,35 +25,35 @@ export const STRATEGIC_PARTNERS: PartnerStatic[] = [
   {
     name: 'X',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/x.png',
+      slug: '/static/images/data/partners/x.png',
     },
     link: 'https://x.com/?lang=en',
   },
   {
     name: 'Tiktok',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/tiktok.png',
+      slug: '/static/images/data/partners/tiktok.png',
     },
     link: 'https://www.tiktok.com/en/',
   },
   {
     name: 'Snapchat',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/snapchat.png',
+      slug: '/static/images/site/platform-snapchat.png',
     },
     link: 'https://www.snapchat.com/',
   },
   {
     name: 'Youtube',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/youtube.png',
+      slug: '/static/images/data/partners/youtube.png',
     },
     link: 'https://www.youtube.com/',
   },
   {
     name: 'LinkedIn',
     photo: {
-      slug: 'https://cdn-1bfs.imgix.net/linkedin.png',
+      slug: '/static/images/data/partners/linkedin.png',
     },
     link: 'https://www.youtube.com/',
   },
@@ -174,7 +173,7 @@ const FavouriteSection = () => {
               <Col sm={5} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-1.png?fit=crop&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/creators-market-screen-1.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/favo-card-1.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'top center',
@@ -183,7 +182,7 @@ const FavouriteSection = () => {
                 ></div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-2.png?fit=crop&crop=faces&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/creators-market-hero.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/favo-card-2.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -195,7 +194,7 @@ const FavouriteSection = () => {
               <Col sm={7} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-3.png?fit=crop&crop=faces&w=750&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-signing-amazon.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/favo-card-3.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'top center',
@@ -204,7 +203,7 @@ const FavouriteSection = () => {
                 ></div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-4.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(/static/images/site/creators-market-screen-2.jpg)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                   }}
@@ -229,7 +228,7 @@ const FavouriteSection = () => {
                   pip={false}
                   light={
                     <Image
-                      src='https://cdn-1bfs.imgix.net/energized.png?fit=crop&crop=faces&w=900&h=810'
+                      src='/static/images/site/event-night-crowd.jpg'
                       alt='Thumbnail'
                       className='img-fluid br-15px'
                       width={900}
@@ -252,7 +251,7 @@ const FavouriteSection = () => {
               <Col sm={6} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-5.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(/static/images/site/creators-market-entrance.jpg)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'top center',
                   }}
@@ -262,7 +261,7 @@ const FavouriteSection = () => {
               <Col sm={6} className='d-flex flex-column '>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/favo-card-6.png?fit=crop&crop=faces&w=650&h=200)`,
+                    backgroundImage: `url(/static/images/site/event-panel-screens.jpg)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'top center',
                   }}

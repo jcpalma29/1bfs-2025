@@ -1,4 +1,3 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
@@ -54,7 +53,7 @@ const ExperienceSection = () => {
                   success stories.
                 </span>
                 <Image
-                  src={`${PUBLIC_FILE_URL}/witness-img3.png?fit=crop&w=250&h=250`}
+                  src={`/static/images/site/event-panel-stage.jpg`}
                   // src={'/static/images/1b-followers/witness-img3.png'}
                   height={300}
                   width={250}
@@ -63,7 +62,7 @@ const ExperienceSection = () => {
                   loading='lazy'
                 />
                 <Image
-                  src={`${PUBLIC_FILE_URL}/witness-img2.png?fit=crop&crop=faces&w=300&h=250`}
+                  src={`/static/images/site/event-signing-fund.jpg`}
                   // src={'/static/images/1b-followers/witness-img2.png'}
                   height={250}
                   width={250}
@@ -72,8 +71,8 @@ const ExperienceSection = () => {
                   loading='lazy'
                 />
                 <Image
-                  // src={`${PUBLIC_FILE_URL}/wit-img1.png?fit=crop&w=250&h=250`}
-                  src={`${PUBLIC_FILE_URL}/wit-img1.png?fit=crop&crop=faces&w=250&h=250&auto=format`}
+                  // src={`/static/images/site/event-panel-screens.jpg`}
+                  src={`/static/images/site/event-panel-screens.jpg`}
                   // src={'/static/images/1b-followers/wit-img1.png'}
                   height={250}
                   width={250}
@@ -105,7 +104,7 @@ const ExperienceSection = () => {
                   and impact.
                 </span>
                 <Image
-                  src={`${PUBLIC_FILE_URL}/celeb-img3.png?fit=crop&w=250&h=250`}
+                  src={`/static/images/site/event-award-winner.jpg`}
                   // src={'/static/images/1b-followers/celeb-img3.png'}
                   height={300}
                   width={250}
@@ -114,7 +113,7 @@ const ExperienceSection = () => {
                   loading='lazy'
                 />
                 <Image
-                  src={`${PUBLIC_FILE_URL}/celeb-img2.png?fit=crop&w=250&h=250`}
+                  src={`/static/images/site/event-award-stage.jpg`}
                   // src={'/static/images/1b-followers/celeb-img2.png'}
                   height={250}
                   width={250}
@@ -125,7 +124,7 @@ const ExperienceSection = () => {
                 {/* imageUrl: `${PUBLIC_FILE_URL}
                 /card-pitches.png?fit=cover&crop=faces&w=400&h=300&auto=format`, */}
                 <Image
-                  src={`${PUBLIC_FILE_URL}/celeb-img1.png?fit=crop&crop=faces&w=250&h=300&auto=format`}
+                  src={`/static/images/site/event-ambassadors.jpg`}
                   // src={'/static/images/1b-followers/celeb-img1.png'}
                   height={250}
                   width={250}

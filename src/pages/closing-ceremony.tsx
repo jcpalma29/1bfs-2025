@@ -6,7 +6,7 @@ import {monumentExtendedBold, monumentExtendedRegular, robotoCondensed} from '@/
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {CLOSING_REF_CODES} from '@/data/types/Constant'
 import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {useRouter} from 'next/router'
@@ -52,8 +52,10 @@ const ClosingCeremony = ({appData, product}: PageProps) => {
   const router = useRouter()
 
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?fit=cover&w=360&h=130&auto=format`
-  }, [product?.emsFile.slug])
+    return product?.emsFile?.slug
+      ? getFileUrl(product.emsFile.slug, 'fit=cover&w=360&h=130&auto=format')
+      : '/static/images/site/event-night-crowd.jpg'
+  }, [product?.emsFile?.slug])
 
   const time =
     product?.customFieldValues.find((field) => field.customFieldCode === 'TIMINGS')?.value || ''

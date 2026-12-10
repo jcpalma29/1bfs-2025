@@ -75,7 +75,7 @@ const FaqSection = ({faq}: FaqSectionProps) => {
                 <div
                   className='h-100 mh-250px br-15px'
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/nominate-bottom-bg.jpg?fit=crop&w=600&h=350)`,
+                    backgroundImage: `url(/static/images/site/tickets-bg.jpg)`,
                     backgroundPosition: 'right bottom',
                     backgroundRepeat: 'no-repeat',
                   }}

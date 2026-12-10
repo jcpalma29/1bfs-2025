@@ -1,6 +1,5 @@
 import {monumentExtendedRegular} from '@/utils/Fonts'
 import {Col, Container, Row} from 'react-bootstrap'
-import {PUBLIC_FILE_URL} from '@/config/env'
 
 const MemoriesSection = () => {
   return (
@@ -22,7 +21,7 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column ps-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-1.png?fit=crop&w=650&h=300)`,
+              backgroundImage: `url(/static/images/site/event-panel-screens.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-1.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -33,7 +32,7 @@ const MemoriesSection = () => {
         <Col sm={4} className='d-flex flex-column px-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-2.png?fit=crop&w=700&h=300)`,
+              backgroundImage: `url(/static/images/site/event-expo-stage.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-2.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -44,7 +43,7 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column pe-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-3.png?fit=crop&crop=faces&w=600&h=300)`,
+              backgroundImage: `url(/static/images/site/event-ambassadors.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-3.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -55,7 +54,7 @@ const MemoriesSection = () => {
         <Col sm={2} className='d-flex flex-column pe-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-4.png?fit=crop&w=600&h=300)`,
+              backgroundImage: `url(/static/images/site/event-panel-stage.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-4.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -68,7 +67,7 @@ const MemoriesSection = () => {
         <Col sm={2} className='d-flex flex-column '>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-5.png?fit=crop&w=600&h=300)`,
+              backgroundImage: `url(/static/images/site/creators-market-entrance.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-5.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -79,7 +78,7 @@ const MemoriesSection = () => {
         <Col sm={4} className='d-flex flex-column px-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-6.png?fit=crop&w=600&h=300)`,
+              backgroundImage: `url(/static/images/site/event-award-stage.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-6.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'top center',
@@ -90,7 +89,7 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column pe-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-7.png?fit=crop&crop=faces&w=500&h=300)`,
+              backgroundImage: `url(/static/images/site/event-award-winner.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-7.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -101,7 +100,7 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column pe-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-8.png?fit=crop&w=800&h=300)`,
+              backgroundImage: `url(/static/images/site/creators-market-booths-1.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-8.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -114,7 +113,7 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column ps-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-9.png?fit=crop&crop=faces&w=600&h=300)`,
+              backgroundImage: `url(/static/images/site/creators-wall.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-9.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -125,7 +124,7 @@ const MemoriesSection = () => {
         <Col sm={4} className='d-flex flex-column px-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-ten.png?fit=crop&w=700&h=300)`,
+              backgroundImage: `url(/static/images/site/event-night-crowd.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-ten.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -136,7 +135,7 @@ const MemoriesSection = () => {
         <Col sm={3} className='d-flex flex-column pe-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-elev.png?fit=crop&w=800&h=300)`,
+              backgroundImage: `url(/static/images/site/creators-market-booths-2.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-elev.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
@@ -147,7 +146,7 @@ const MemoriesSection = () => {
         <Col sm={2} className='d-flex flex-column pe-0'>
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/memo-card-12.png?fit=crop&crop=faces&w=600&h=300)`,
+              backgroundImage: `url(/static/images/site/event-workshop.jpg)`,
               //   backgroundImage: `url(static/images/1b-followers/memo-card-12.png)`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',

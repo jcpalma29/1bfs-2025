@@ -3,7 +3,7 @@ import React, {ReactNode, useMemo} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
 import {GradientBackground} from '../header/GradientBackground'
 import {NavHeader} from '../header/NavHeader'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 
 interface ContainerWrapperProps {
   children: ReactNode
@@ -26,7 +26,7 @@ export const ContainerWrapper = ({
   isBlack,
 }: ContainerWrapperProps) => {
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/${src}?auto=format`
+    return getFileUrl(src, 'auto=format')
   }, [src])
   return (
     <Container fluid className='p-0 '>

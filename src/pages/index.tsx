@@ -5,9 +5,6 @@ import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/u
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {
-  PUBLIC_DESKTOP_THUMBNAIL,
-  PUBLIC_FILE_URL,
-  PUBLIC_MOBILE_THUMBNAIL,
   PUBLIC_STREAMING_MOBILE_URL,
   PUBLIC_STREAMING_URL,
 } from '@/config/env'
@@ -23,7 +20,7 @@ import {GetProductsGroupByCategory} from '@/data/api/Products'
 import {ProductModel} from '@/components/models/ProductModel'
 import TopReasonsSection from '@/components/1b-followers/TopReasonsSection'
 import VenueSection from '@/components/1b-followers/VenueSection'
-import MemoriesSection from '@/components/1b-followers/MemoriesSection'
+// import MemoriesSection from '@/components/1b-followers/MemoriesSection'
 // import TicketSection from '@/components/1b-followers/TicketSection'
 import FavouriteSection from '@/components/1b-followers/FavouriteSection'
 import {ProductCategory} from '@/data/types/ProductCategory'
@@ -35,6 +32,8 @@ import OurPartners from '@/components/home/OurPartners'
 import {Partner} from '@/data/types/Partner'
 import {GetPartners} from '@/data/api/Partners'
 import {useBreakpoint} from '@/hooks/useBreakPoints'
+
+const HERO_THUMBNAIL = '/static/images/site/creators-market-entrance.jpg'
 
 interface PageProps {
   appData?: DefaulLayoutDataProps
@@ -77,12 +76,14 @@ export const getServerSideProps = async () => {
     }
   } catch (er) {
     return {
-      appData: undefined,
-      speakers: [],
-      partners: [],
-      totalSpeakers: 0,
-      workshops: [],
-      productCategory: [],
+      props: {
+        appData: null,
+        speakers: [],
+        partners: [],
+        totalSpeakers: 0,
+        workshops: [],
+        productCategory: [],
+      },
     }
   }
 }
@@ -96,7 +97,7 @@ export default function FollowersSummitPage({
 }: PageProps) {
   const {isMobile} = useBreakpoint()
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/bg-new-landing-pro.png?fit=cover&w=360&h=130&auto=format`
+    return `/static/images/site/event-expo-stage.jpg`
   }, [])
 
   const BTN_TEXT: string = 'SOLD OUT'
@@ -137,13 +138,13 @@ export default function FollowersSummitPage({
       <Layout appData={appData} showMenu={true} isBlack>
         <ContainerWrapper
           // height='60vh'
-          // src={'bg-new-landing-pro.png'}
+          // src={'/static/images/site/event-expo-stage.jpg'}
           showMenu={true}
           isBlack={true}
           height='750px'
           isVideo={true}
           src={isMobile ? PUBLIC_STREAMING_MOBILE_URL : PUBLIC_STREAMING_URL}
-          thumbnail={isMobile ? PUBLIC_MOBILE_THUMBNAIL : PUBLIC_DESKTOP_THUMBNAIL}
+          thumbnail={HERO_THUMBNAIL}
         >
           <Container fluid='xl' className='mb-5 '>
             <Row>
@@ -163,7 +164,7 @@ export default function FollowersSummitPage({
                   <div className=''>
                     <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
-                      9, 10 & 11 Jan 2026
+                      11, 12 & 13 Jan 2025
                     </span>
                   </div>
                   <div>
@@ -177,7 +178,7 @@ export default function FollowersSummitPage({
                   <div className=''>
                     <KTSVG path='/static/icons/calendar.svg' svgClassName='mb-1' />
                     <span className={`${robotoCondensed.className} ms-2 pt-1`}>
-                      9, 10 & 11 Jan 2026
+                      11, 12 & 13 Jan 2025
                     </span>
                   </div>
                   <div>
@@ -339,7 +340,7 @@ export default function FollowersSummitPage({
         <TopReasonsSection />
         <VenueSection />
         <OurPartners partners={partners} />
-        <MemoriesSection />
+        {/* <MemoriesSection /> */}
         {/* <TicketSection productCategory={productCategory} /> */}
         {/* <FloatingTimer />
         <FloatingTimerMobile /> */}

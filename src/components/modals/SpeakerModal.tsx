@@ -3,7 +3,7 @@ import {useMemo} from 'react'
 import {robotoCondensed, robotoCondensedBold, monumentExtendedBold} from '@/utils/Fonts'
 
 import {Col, Container, Image, Offcanvas, Row, Stack} from 'react-bootstrap'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {KTSVG} from '../icon/KSTVG'
 import {Speaker} from '@/data/types/Speaker'
 import Link from 'next/link'
@@ -16,7 +16,7 @@ export interface SpeakerModalProps extends TableActionModalProps {
 export const SpeakerModal = ({isOpen, onClose, speaker}: SpeakerModalProps) => {
   const imageUrl = useMemo(() => {
     if (speaker?.photo) {
-      return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}?fit=crop&w=278&h=280&auto=format&ar=278:280`
+      return getFileUrl(speaker?.photo.slug, 'fit=crop&w=278&h=280&auto=format&ar=278:280')
     }
     return ''
   }, [speaker?.photo])

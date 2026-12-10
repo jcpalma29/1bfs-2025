@@ -1,4 +1,4 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {News} from '@/data/types/News'
 import {robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import moment from 'moment'
@@ -14,9 +14,10 @@ interface SpeakerProps {
 const NewsCard = ({news}: SpeakerProps) => {
   const router = useRouter()
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/${
-      news?.thumbnail ? news?.thumbnail.slug : '1bfs-default.png'
-    }?fit=crop&w=280&h=200&auto=format`
+    return getFileUrl(
+      news?.thumbnail ? news?.thumbnail.slug : '1bfs-default.png',
+      'fit=crop&w=280&h=200&auto=format'
+    )
   }, [news?.thumbnail])
 
   const onClickCard = (news: News) => {
@@ -52,9 +53,11 @@ const NewsCard = ({news}: SpeakerProps) => {
         </Row>
       </Container>
       <Card.Footer className='bg-white ps-0 h-100 pt-3'>
-        <h5 className={`${robotoCondensedBold.className} mb-2`}>
-          {moment(news?.publishedAt).format('DD MMMM YYYY').toUpperCase()}
-        </h5>
+        {news?.publishedAt && (
+          <h5 className={`${robotoCondensedBold.className} mb-2`}>
+            {moment(news.publishedAt).format('DD MMMM YYYY').toUpperCase()}
+          </h5>
+        )}
         <h3 className={`${robotoCondensed.className} fs-4 news-title`}>{`${news?.name}`}</h3>
       </Card.Footer>
     </Card>

@@ -1,4 +1,4 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Image from 'next/image'
 import {useMemo} from 'react'
@@ -13,7 +13,7 @@ export const CARDS_DATA: any[] = [
     hashTag: '#Share your project and its impact with us',
     bgGradient: 'nomination-step-1',
     labelColor: '#4fbe8d',
-    image: 'journey-step1-card-img.png',
+    image: '/static/images/site/event-workshop.jpg',
   },
   {
     title: '2. Shortlisting by Committee',
@@ -23,7 +23,7 @@ export const CARDS_DATA: any[] = [
     hashTag: '#Be Recognize by Experts',
     bgGradient: 'nomination-step-2',
     labelColor: '#51ceb2',
-    image: 'journey-step2-card-img.png',
+    image: '/static/images/site/event-panel-stage.jpg',
   },
   {
     title: '3. Public Voting for Finalist',
@@ -33,7 +33,7 @@ export const CARDS_DATA: any[] = [
     hashTag: '#Engage & Build Your Audience',
     bgGradient: 'nomination-step-3',
     labelColor: '#6f4dc7',
-    image: 'journey-step3-card-img.png',
+    image: '/static/images/site/creators-market-entrance.jpg',
   },
   {
     title: '4. Top 5 Projects Announcement',
@@ -43,7 +43,7 @@ export const CARDS_DATA: any[] = [
     hashTag: '#Global Recognization',
     bgGradient: 'nomination-step-4',
     labelColor: '#6f4dc7',
-    image: 'journey-step4-card-img.png',
+    image: '/static/images/site/event-ambassadors.jpg',
   },
   {
     title: '5. Final Deliberation: 1B Award Winner',
@@ -53,7 +53,7 @@ export const CARDS_DATA: any[] = [
     hashTag: '#1B Award Winner',
     bgGradient: 'nomination-step-5',
     labelColor: '#6f4dc7',
-    image: 'journey-step5-card-img.png',
+    image: '/static/images/site/event-award-stage.jpg',
   },
 ]
 
@@ -88,7 +88,7 @@ const JorneyScrollingSection = () => {
               </h5>
             </div>
             <Image
-              src={`${PUBLIC_FILE_URL}/${item.image}?fit=crop&w=250&h=250`}
+              src={getFileUrl(item.image, 'fit=crop&w=250&h=250')}
               height={250}
               width={250}
               className='img-fluid z-1 position-absolute br-15px nomination-img'

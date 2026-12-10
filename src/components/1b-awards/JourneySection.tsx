@@ -4,7 +4,6 @@ import JorneyScrollingSection from './JorneyScrollingSection'
 import UnlockCardSection from './UnlockCardSection'
 import FaqSection from './Faq'
 import {FaqModel} from '@/data/types/Faq'
-import {PUBLIC_FILE_URL} from '@/config/env'
 import {KTSVG} from '../icon/KSTVG'
 interface JourneySectionProps {
   faq?: FaqModel[]
@@ -20,7 +19,7 @@ const JourneySection = ({faq}: JourneySectionProps) => {
       className='px-0 pt-5 bg-awards-color'
       id='leave-scroll-area'
       style={{
-        backgroundImage: `url(${PUBLIC_FILE_URL}/prestigious-bg.png)`,
+        backgroundImage: `url(/static/images/site/dark-gradient-bg.jpg)`,
         backgroundRepeat: 'repeat',
       }}
     >

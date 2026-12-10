@@ -10,7 +10,7 @@ import {
 
 import {Col, Container, Image, Offcanvas, Row} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {
   CUSTOM_FIELD_HOST_CODE,
   CUSTOM_FIELD_TIMINGS_CODE,
@@ -37,7 +37,7 @@ export const ProductDetailsModal = ({
 }: ProductDetailsModalProps) => {
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
-      return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?fit=clamp&crop=faces&w=70&h=75&auto=format`
+      return getFileUrl(product?.emsFile.slug, 'fit=clamp&crop=faces&w=70&h=75&auto=format')
     }
   }, [product?.emsFile])
 

@@ -1,7 +1,6 @@
 import {Col, Container, Row} from 'react-bootstrap'
 import {PageModel} from '@/data/types/Pages'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
-import {PUBLIC_FILE_URL} from '@/config/env'
 // import { gsap } from "gsap";
 // import { useState } from "react";
 // import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
@@ -80,7 +79,7 @@ const AboutUs = ({content}: SectionProps) => {
         >
           <div
             style={{
-              backgroundImage: `url(${PUBLIC_FILE_URL}/bg-about-us.png?fit=crop&min-h=650&auto=format)`,
+              backgroundImage: `url(/static/images/bg-about-us.png)`,
             }}
             className='img-bg-container about-us-trigger'
           />

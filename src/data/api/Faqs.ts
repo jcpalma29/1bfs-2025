@@ -1,29 +1,23 @@
-import {EVENT_CODE} from '@/config/env'
-import fetchPlus from '../middleware/FetchPlus'
 import {FaqModel} from '../types/Faq'
+import {STATIC_FAQ_GROUPS} from '../static/faqs'
+import {paragraphsToDraftRaw} from '../static'
 
-const GetFaqByEventCode = async (): Promise<FaqModel[]> => {
-  try {
-    const res = await fetchPlus(`/faq/all/${EVENT_CODE}`)
+export const FAQ_AWARDS_TAG = '1B.AWARDS'
 
-    const data: FaqModel[] = await res.json()
+const [GENERAL_FAQS, AWARD_FAQS] = STATIC_FAQ_GROUPS
 
-    return Promise.resolve(data)
-  } catch (error) {
-    return Promise.reject([])
-  }
-}
+const toFaqModels = (faqs: typeof GENERAL_FAQS.faqs, tags?: string): FaqModel[] =>
+  faqs.map((faq) => ({
+    code: faq.code,
+    name: faq.name,
+    description: paragraphsToDraftRaw(faq.text.split(/\n\s*\n/)),
+    updatedAt: '2026-07-20T00:00:00Z',
+    ...(tags ? {tags} : {}),
+  }))
 
-const GetGlobalFaq = async (): Promise<FaqModel[]> => {
-  try {
-    const res = await fetchPlus(`/faq/all`)
+const GetFaqByEventCode = async (): Promise<FaqModel[]> =>
+  toFaqModels(AWARD_FAQS.faqs, FAQ_AWARDS_TAG)
 
-    const data: FaqModel[] = await res.json()
-
-    return Promise.resolve(data)
-  } catch (error) {
-    return Promise.reject([])
-  }
-}
+const GetGlobalFaq = async (): Promise<FaqModel[]> => toFaqModels(GENERAL_FAQS.faqs)
 
 export {GetFaqByEventCode, GetGlobalFaq}

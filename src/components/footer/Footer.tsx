@@ -220,7 +220,7 @@ const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
                       OFF-SUMMIT EVENTS
                     </Link>
                     */}
-                      {authState ? (
+                      {authState && (
                         <Link
                           href='/portal/tickets'
                           className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
@@ -228,15 +228,6 @@ const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
                           style={{width: 'auto', padding: '0', margin: '0 auto'}}
                         >
                           MY TICKETS
-                        </Link>
-                      ) : (
-                        <Link
-                          href='/portal/login'
-                          className={`fs-5 text-white text-decoration-none ${robotoCondensed.className} d-xl-none d-lg-none d-md-none`}
-                          aria-label='Log In'
-                          style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                        >
-                          LOG IN
                         </Link>
                       )}
                     </Col>
@@ -265,7 +256,7 @@ const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
                       >
                         FAQS
                       </Link>
-                      {authState ? (
+                      {authState && (
                         <Link
                           href='/portal/tickets'
                           className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
@@ -273,15 +264,6 @@ const Footer = ({appData, showMenu = true, isBlack}: FooterProps) => {
                           style={{width: 'auto', padding: '0', margin: '0 auto'}}
                         >
                           MY TICKETS
-                        </Link>
-                      ) : (
-                        <Link
-                          href='/portal/login'
-                          className={`fs-5 text-white text-decoration-none ${robotoCondensed.className}`}
-                          aria-label='Log In'
-                          style={{width: 'auto', padding: '0', margin: '0 auto'}}
-                        >
-                          LOG IN
                         </Link>
                       )}
                     </Col>

@@ -1,4 +1,4 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/utils/Fonts'
 import Image from 'next/image'
 import {Accordion, Button, Col, Container, Row} from 'react-bootstrap'
@@ -157,20 +157,20 @@ const WorkshopSection = ({workshops}: SectionProps) => {
                                   <div
                                     className={`flex-end join-bg-${backgroundColor?.toLowerCase()}`}
                                   >
-                                    <Image
-                                      style={{
-                                        borderRadius: '20px',
-                                        // height: '180px',
-                                        // maxHeight: '210px',
-                                        color: 'transparent',
-                                      }}
-                                      src={`${PUBLIC_FILE_URL}/${item.emsFile?.slug}`}
-                                      height={250}
-                                      width={200}
-                                      className='img-fluid card-img-top '
-                                      alt={`Inspire`}
-                                      loading='lazy'
-                                    />
+                                    {item.emsFile?.slug && (
+                                      <Image
+                                        style={{
+                                          borderRadius: '20px',
+                                          color: 'transparent',
+                                        }}
+                                        src={getFileUrl(item.emsFile.slug)}
+                                        height={250}
+                                        width={200}
+                                        className='img-fluid card-img-top '
+                                        alt={`Inspire`}
+                                        loading='lazy'
+                                      />
+                                    )}
                                   </div>
 
                                   <div className='px-2 mt-2 flex-grow-1'>

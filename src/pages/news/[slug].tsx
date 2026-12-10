@@ -7,7 +7,7 @@ import {GetNewsByCode} from '@/data/api/News'
 import {News} from '@/data/types/News'
 import {monumentExtendedBold, robotoCondensed} from '@/utils/Fonts'
 import {NavHeader} from '@/components/layouts/header/NavHeader'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {useEffect, useMemo} from 'react'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
 import {KTSVG} from '@/components/icon/KSTVG'
@@ -48,7 +48,7 @@ const NewsPage = ({appData, news}: PageProps) => {
 
   const imageUrl = useMemo(() => {
     if (news?.thumbnail) {
-      return `${PUBLIC_FILE_URL}/${news?.thumbnail.slug}?fit=cover&w=500&h=300&auto=format`
+      return getFileUrl(news?.thumbnail.slug, 'fit=cover&w=500&h=300&auto=format')
     }
     return null
   }, [news?.thumbnail])

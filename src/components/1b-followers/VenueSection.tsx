@@ -1,4 +1,3 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import Image from 'next/image'
 import {Col, Container, Row} from 'react-bootstrap'
@@ -40,7 +39,7 @@ const VenueSection = () => {
                   JOIN IN THIS INCREDIBLE EVENT
                 </h3>
                 <h1 className={`${monumentExtendedRegular.className} mb-4 text-white`}>
-                  9, 10 & 11 JAN 2026
+                  11, 12 & 13 JAN 2025
                 </h1>
                 <h1
                   className={`${monumentExtendedRegular.className} mb-4 economy-gradient-heading`}
@@ -68,7 +67,7 @@ const VenueSection = () => {
                     style={{
                       width: '100%',
                     }}
-                    src={`${PUBLIC_FILE_URL}/cover-big.png`}
+                    src={`/static/images/site/dubai-aerial.jpg`}
                     height={500}
                     width={500}
                     className='img-fluid br-15px'

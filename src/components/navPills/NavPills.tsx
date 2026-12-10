@@ -60,12 +60,10 @@ const NavPills = <T extends Record<string, any>>({
     const urlParams = new URLSearchParams(window.location.search)
     const dateParam = urlParams.get('date')
 
-    if (dateParam) {
-      const eventDate = moment(dateParam).utcOffset(UTC_OFFSET).startOf('day').toISOString()
-      if (itemKeys.includes(eventDate)) {
-        setSelectedKey(eventDate)
-      }
-    }
+    const eventDate = itemKeys.find(
+      (key) => moment(key).utcOffset(UTC_OFFSET).format('YYYY-MM-DD') === dateParam
+    )
+    setSelectedKey(eventDate ?? itemKeys[0] ?? null)
   }, [itemKeys])
 
   const handleResetAdvFilter = useCallback(() => {
@@ -78,7 +76,7 @@ const NavPills = <T extends Record<string, any>>({
   const handleSelect = (key: string | null) => {
     setIsloading?.(key != selectedKey)
     setSelectedKey(key)
-    const formattedDate = key ? moment(key).format('YYYY-MM-DD') : null
+    const formattedDate = key ? moment(key).utcOffset(UTC_OFFSET).format('YYYY-MM-DD') : null
     const urlParams = new URLSearchParams(window.location.search)
     const locParam = urlParams.get('location')
     const typeParam = urlParams.get('type')

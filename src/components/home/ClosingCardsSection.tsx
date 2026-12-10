@@ -2,25 +2,24 @@ import {useMemo} from 'react'
 import {Container, Row, Col} from 'react-bootstrap'
 import Image from 'next/image'
 import {robotoCondensed} from '@/utils/Fonts'
-import {PUBLIC_FILE_URL} from '@/config/env'
 
 const ClosingCardsSection = () => {
   const cardsData = useMemo(
     () => [
       {
-        imageUrl: `${PUBLIC_FILE_URL}/card-cairokee.png?fit=cover&crop=faces&w=400&h=300&auto=format`,
+        imageUrl: `/static/images/site/event-night-crowd.jpg`,
         title: 'CAIROKEE',
         description:
           "Don't miss Cairokee live at the Closing Ceremony! End the summit on a high note with this legendary band's electrifying performance.",
       },
       {
-        imageUrl: `${PUBLIC_FILE_URL}/card-awards.png?fit=cover&crop=faces&w=400&h=300&auto=format`,
+        imageUrl: `/static/images/site/event-award-winner.jpg`,
         title: 'AWARDS 2025',
         description:
           'Join us at the Closing Ceremony to celebrate excellence as the world’s largest content creator award honors top creators, innovators, and changemakers.',
       },
       {
-        imageUrl: `${PUBLIC_FILE_URL}/card-pitches.png?fit=cover&crop=faces&w=400&h=300&auto=format`,
+        imageUrl: `/static/images/site/event-panel-screens.jpg`,
         title: 'PITCHES',
         description:
           'Discover which groundbreaking projects secured investment in the 1B Pitches! Join us as we reveal the winning ideas shaping the future of the creator economy.',

@@ -1,4 +1,4 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import {Speaker} from '@/data/types/Speaker'
 import {monumentExtendedBold, robotoCondensed} from '@/utils/Fonts'
 import Image from 'next/image'
@@ -12,7 +12,7 @@ interface SpeakerProps {
 const SpeakerCard = ({speaker}: SpeakerProps) => {
   const imageUrl = useMemo(() => {
     if (speaker?.photo) {
-      return `${PUBLIC_FILE_URL}/${speaker?.photo.slug}?fit=crop&w=278&h=280&auto=format&ar=278:280`
+      return getFileUrl(speaker?.photo.slug, 'fit=crop&w=278&h=280&auto=format&ar=278:280')
     }
     return ''
   }, [speaker?.photo])

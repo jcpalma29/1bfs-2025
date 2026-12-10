@@ -1,6 +1,5 @@
 import {monumentExtendedRegular, robotoCondensedBold} from '@/utils/Fonts'
 import {Col, Container, Row} from 'react-bootstrap'
-import {PUBLIC_FILE_URL} from '@/config/env'
 // import {useCallback} from 'react'
 
 const TopReasonsSection = () => {
@@ -39,7 +38,7 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/ex-net.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(/static/images/site/creators-market-booths-1.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/ex-net.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -56,7 +55,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/un-learn.png?fit=crop&crop=faces&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-panel-stage.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/un-learn.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -73,7 +72,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/real-world.png?fit=crop&crop=faces&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-kindness-village.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/real-world.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -94,7 +93,7 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/inv-insights.png?fit=crop&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-panel-screens.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/inv-insights.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -112,7 +111,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/funding-grwth.png?fit=crop&crop=faces&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-signing-fund.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/funding-grwth.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -130,7 +129,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/interactive.png?fit=crop&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-workshop.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/interactive.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -151,7 +150,7 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column pe-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/hands-on.png?fit=crop&crop=faces&w=800&h=200)`,
+                    backgroundImage: `url(/static/images/site/creators-market-booths-2.jpg)`,
                     // src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=240&h=260&auto=format`}
                     // backgroundImage: `url(static/images/1b-followers/hands-on.png)`,
                     backgroundRepeat: 'no-repeat',
@@ -171,7 +170,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/card-inspire.png?fit=crop&crop=faces&w=500&h=250)`,
+                    backgroundImage: `url(/static/images/site/creators-wall.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/community-conn.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -188,7 +187,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/comm-innovators.png?fit=crop&w=800&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-ambassadors.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/comm-innovators.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -209,7 +208,7 @@ const TopReasonsSection = () => {
               <Col sm={3} className='d-flex flex-column'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/pitches-bottom-bg.png?fit=crop&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-award-winner.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/global-recog.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -227,7 +226,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/energized.png?fit=crop&w=600&h=300)`,
+                    backgroundImage: `url(/static/images/site/event-night-crowd.jpg)`,
                     // backgroundImage: `url(static/images/1b-followers/energized.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
@@ -246,7 +245,7 @@ const TopReasonsSection = () => {
                 </div>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/unlock-image3.jpg?fit=crop&w=500&h=400)`,
+                    backgroundImage: `url(/static/images/site/event-expo-stage.jpg)`,
                     // backgroundImage: `url(static/images/1b-pitches/prevent-card.png)`,
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'left bottom',
@@ -270,7 +269,7 @@ const TopReasonsSection = () => {
                 <div
                   className='h-100 mh-250px br-15px'
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/nominate-bottom-bg.jpg?fit=crop&w=600&h=350)`,
+                    backgroundImage: `url(/static/images/site/tickets-bg.jpg)`,
                     backgroundPosition: 'right bottom',
                     backgroundRepeat: 'no-repeat',
                   }}

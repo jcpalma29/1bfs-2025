@@ -131,7 +131,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           Workshops
         </Nav.Link>
-        <Nav.Link
+        {/* <Nav.Link
           href='/1b-spaces'
           className={clsx(
             currentPathName.startsWith('/1b-spaces?')
@@ -142,7 +142,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           aria-label='Spaces'
         >
           1B SPACES
-        </Nav.Link>
+        </Nav.Link> */}
         {/* <Nav.Link
           href='/sponsors'
           className={`${robotoCondensed.className}`}
@@ -184,14 +184,14 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           1B Award
         </Nav.Link> */}
-        <Nav.Link
+        {/* <Nav.Link
           href='/map'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/map'}
           aria-label='Map'
         >
           1B MAP
-        </Nav.Link>
+        </Nav.Link> */}
         {/* <Nav.Link
           href='/faq'
           className={`${robotoCondensed.className}`}
@@ -208,7 +208,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           NEWS
         </Nav.Link> */}
-        {!user && (
+        {/* {!user && (
           <Nav.Link
             href='/portal/login'
             className={`${robotoCondensed.className}`}
@@ -217,7 +217,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           >
             Login
           </Nav.Link>
-        )}
+        )} */}
         {/* {currentPathName !== '/tickets' && (
           <Nav.Link href='/tickets' aria-label='Summit Sale Tickets - Book Now'>
             <Button className='nav-booking' size='lg'>
@@ -304,7 +304,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           Workshops
         </Nav.Link>
-        <Nav.Link
+        {/* <Nav.Link
           href='/1b-spaces'
           className={clsx(
             currentPathName.startsWith('/1b-spaces')
@@ -315,7 +315,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           aria-label='Spaces'
         >
           1B SPACES
-        </Nav.Link>
+        </Nav.Link> */}
         {/* <Nav.Link
           href='/sponsors'
           className={`${robotoCondensed.className}`}
@@ -357,14 +357,14 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           1B Award
         </Nav.Link> */}
-        <Nav.Link
+        {/* <Nav.Link
           href='/map'
           className={`${robotoCondensed.className}`}
           active={currentPathName === '/map'}
           aria-label='1B Full Map'
         >
           1B MAP
-        </Nav.Link>
+        </Nav.Link> */}
         {/* <Nav.Link
           href='/news'
           className={`${robotoCondensed.className}`}
@@ -373,7 +373,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
         >
           NEWS
         </Nav.Link> */}
-        {!user && (
+        {/* {!user && (
           <Nav.Link
             href='/portal/login'
             className={`${robotoCondensed.className}`}
@@ -382,7 +382,7 @@ export const NavHeader = ({showMenu = true}: NavHeaderProps) => {
           >
             Login
           </Nav.Link>
-        )}
+        )} */}
         {/* {currentPathName !== '/tickets' && (
           <Nav.Link href='/tickets' aria-label='Summit Sale Tickets - Book Now'>
             <Button className='nav-booking' size='lg'>

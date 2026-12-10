@@ -10,7 +10,7 @@ import {
   robotoCondensedBold,
 } from '@/utils/Fonts'
 import {KTSVG} from '../icon/KSTVG'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import Image from 'next/image'
 import {useOnChange} from '@/hooks/useOnChange'
 import {DEFAULT_TZ} from '@/data/types/Constant'
@@ -152,10 +152,10 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
             <Row key={index} className={`topic-item py-4 my-3 ${montserrat.className}`}>
               <Col>
                 <Row>
-                  {moment(topic.startedAt).format('h:mm A') <
-                    moment(topic.endedAt).format('h:mm A') ||
-                  moment(topic.startedAt).format('h:mm A') !==
-                    moment(topic.endedAt).format('h:mm A') ? (
+                  {moment.tz(topic.startedAt, DEFAULT_TZ).format('h:mm A') <
+                    moment.tz(topic.endedAt, DEFAULT_TZ).format('h:mm A') ||
+                  moment.tz(topic.startedAt, DEFAULT_TZ).format('h:mm A') !==
+                    moment.tz(topic.endedAt, DEFAULT_TZ).format('h:mm A') ? (
                     <Col md={12} className='d-flex align-items-center justify-content-start'>
                       <h5 className='d-flex flex-column flex-md-column flex-sm-row align-items-start mb-0'>
                         <span
@@ -163,10 +163,10 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                             monumentExtendedRegular.className
                           } ${loaded ? 'slide-in-left' : ''}`}
                         >
-                          {moment(topic.startedAt).format('h:mm A')}
+                          {moment.tz(topic.startedAt, DEFAULT_TZ).format('h:mm A')}
                         </span>
                         <span className={`d-block d-sm-none ${monumentExtendedRegular.className} `}>
-                          {moment(topic.startedAt).format('h:mm A')}
+                          {moment.tz(topic.startedAt, DEFAULT_TZ).format('h:mm A')}
                         </span>
                       </h5>
                       <h5 className='px-2'>-</h5>
@@ -176,10 +176,10 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                             monumentExtendedRegular.className
                           } ${loaded ? 'slide-in-left' : ''}`}
                         >
-                          {moment(topic.endedAt).format('h:mm A')}
+                          {moment.tz(topic.endedAt, DEFAULT_TZ).format('h:mm A')}
                         </span>
                         <span className={`d-block d-sm-none ${monumentExtendedRegular.className} `}>
-                          {moment(topic.endedAt).format('h:mm A')}
+                          {moment.tz(topic.endedAt, DEFAULT_TZ).format('h:mm A')}
                         </span>
                       </h5>
                     </Col>
@@ -389,7 +389,7 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                                   )}
                                   {speaker.photo && (
                                     <Image
-                                      src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=240&h=260&auto=format`}
+                                      src={getFileUrl(speaker.photo?.slug, 'fit=clamp&crop=faces&w=240&h=260&auto=format')}
                                       alt={speaker.name || 'Speaker'}
                                       className='img-fluid'
                                       width={60}
@@ -482,7 +482,7 @@ const AgendaNavPane = ({agenda, isPlatform = false}: AgendaNavPaneProps) => {
                                 )}
                                 {speaker.photo && (
                                   <Image
-                                    src={`${PUBLIC_FILE_URL}/${speaker.photo?.slug}?fit=clamp&crop=faces&w=240&h=260&auto=format`}
+                                    src={getFileUrl(speaker.photo?.slug, 'fit=clamp&crop=faces&w=240&h=260&auto=format')}
                                     alt={speaker.name || 'Speaker'}
                                     className='img-fluid'
                                     width={60}

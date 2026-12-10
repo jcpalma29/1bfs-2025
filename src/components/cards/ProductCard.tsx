@@ -1,4 +1,4 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 import React, {useCallback, useMemo, useState} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
 import {ProductModel} from '../models/ProductModel'
@@ -30,7 +30,7 @@ const ProductCard = ({product, onBookProduct, loading, type}: ProductCardProps) 
   }, [])
   const imageUrl = useMemo(() => {
     if (product?.emsFile) {
-      return `${PUBLIC_FILE_URL}/${product?.emsFile.slug}?fit=clamp&crop=faces&w=70&h=75&auto=format`
+      return getFileUrl(product?.emsFile.slug, 'fit=clamp&crop=faces&w=70&h=75&auto=format')
     }
   }, [product?.emsFile])
 

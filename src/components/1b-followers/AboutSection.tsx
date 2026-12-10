@@ -108,7 +108,7 @@ const AboutSection = () => {
                     pip={false}
                     light={
                       <Image
-                        src='https://cdn-1bfs.imgix.net/memo-card-1.png?fit=crop&crop=faces&w=900&h=510'
+                        src='/static/images/site/event-ambassadors.jpg'
                         alt='Thumbnail'
                         className='img-fluid br-15px'
                         width={900}

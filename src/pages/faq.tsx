@@ -3,7 +3,7 @@ import {montserrat, monumentExtendedRegular, robotoCondensed} from '@/utils/Font
 import {NavHeader} from '@/components/layouts/header/NavHeader'
 import {Accordion, Col, Container, Row} from 'react-bootstrap'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
-import {GetFaqByEventCode, GetGlobalFaq} from '@/data/api/Faqs'
+import {FAQ_AWARDS_TAG, GetFaqByEventCode, GetGlobalFaq} from '@/data/api/Faqs'
 import {FaqModel} from '@/data/types/Faq'
 import {useMemo} from 'react'
 import {DraftJsRenderer} from '@/utils/DraftJsRenderer'
@@ -56,7 +56,7 @@ const FaqPage = ({appData, faq, faqByEvent}: PageProps) => {
     return Array.isArray(faqByEvent)
       ? faqByEvent
           ?.filter(
-            (item) => item.tags?.split(',').includes('1B.PITCHES') || item.tags === '1B.PITCHES'
+            (item) => item.tags?.split(',').includes(FAQ_AWARDS_TAG) || item.tags === FAQ_AWARDS_TAG
           )
           ?.map((_faq: FaqModel, i) => (
             <Accordion.Item key={i} eventKey={i.toString()}>
@@ -89,7 +89,7 @@ const FaqPage = ({appData, faq, faqByEvent}: PageProps) => {
                   <Row className='d-flex faq-col'>
                     <Col md={12} lg={4} className='pe-0 mt-5'>
                       <h4 className={`${monumentExtendedRegular.className} text-start mt-3`}>
-                        1B AWARD FAQS
+                        GENERAL EVENT FAQS
                       </h4>
                     </Col>
                     <Col md={12} lg={8} className='my-5 px-0'>
@@ -105,7 +105,7 @@ const FaqPage = ({appData, faq, faqByEvent}: PageProps) => {
                   <Row className='d-flex faq-col'>
                     <Col md={12} lg={4} className='pe-0 mt-5'>
                       <h4 className={`${monumentExtendedRegular.className} text-start mt-3`}>
-                        1B PITCHES FAQS
+                        AI FILM AWARD FAQS
                       </h4>
                     </Col>
                     <Col md={12} lg={8} className='my-5 px-0'>

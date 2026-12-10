@@ -2,23 +2,23 @@ import {monumentExtendedRegular, robotoCondensed, robotoCondensedBold} from '@/u
 import Image from 'next/image'
 import {useMemo} from 'react'
 import {Col, Container, Row} from 'react-bootstrap'
-import {PUBLIC_FILE_URL} from '@/config/env'
+import {getFileUrl} from '@/utils/FileUrl'
 
 export const CARDS_DATA: any[] = [
   {
     title: 'INSPIRE POSITIVE CHANGE',
     description: `'Content for Good' that uplifts and brings meaningful improvement to communities.`,
-    image: 'card-inspire.png',
+    image: '/static/images/site/event-kindness-village.jpg',
   },
   {
     title: 'TELL STORIES THAT MATTER',
     description: `Projects with a vision for sustainable and long-term benefits are key`,
-    image: 'card-stories.png',
+    image: '/static/images/site/ai-theme-relationships.jpg',
   },
   {
     title: 'DRIVE LASTING IMPACT',
     description: `Projects with a vision for sustainable and long-term benefits are key`,
-    image: 'card-drive.png',
+    image: '/static/images/site/kindness-village-water.jpg',
   },
 ]
 const SeekingSection = () => {
@@ -42,7 +42,7 @@ const SeekingSection = () => {
                 style={{
                   borderRadius: '15px',
                 }}
-                src={`${PUBLIC_FILE_URL}/${item.image}`}
+                src={getFileUrl(item.image)}
                 height={250}
                 width={200}
                 className='img-fluid card-img-top'

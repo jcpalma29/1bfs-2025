@@ -1,4 +1,3 @@
-import {PUBLIC_FILE_URL} from '@/config/env'
 import {monumentExtendedRegular} from '@/utils/Fonts'
 import {Col, Container, Row} from 'react-bootstrap'
 
@@ -26,7 +25,7 @@ const UnlockCardSection = () => {
               <Col sm={12} md={5} className='mb-4 mb-md-0'>
                 <div
                   style={{
-                    backgroundImage: `url(${PUBLIC_FILE_URL}/unlock-image1.jpg?fit=crop&w=600&h=800)`,
+                    backgroundImage: `url(/static/images/site/event-signing-fund.jpg)`,
                   }}
                   className='h-100 unlock-long unlock-img br-15px'
                 >
@@ -44,7 +43,7 @@ const UnlockCardSection = () => {
                     <Col sm={12}>
                       <div
                         style={{
-                          backgroundImage: `url(${PUBLIC_FILE_URL}/unlock-image3.jpg?fit=crop&w=700&h=800)`,
+                          backgroundImage: `url(/static/images/site/event-award-winner.jpg)`,
                         }}
                         className='h-100 unlock-img unlock-wide br-15px mb-3'
                       >
@@ -59,7 +58,7 @@ const UnlockCardSection = () => {
                     <Col sm={12} md={6}>
                       <div
                         style={{
-                          backgroundImage: `url(${PUBLIC_FILE_URL}/unlock-image2.jpg?fit=crop&w=600&h=800)`,
+                          backgroundImage: `url(/static/images/site/creators-wall.jpg)`,
                         }}
                         className='h-100 unlock-img unlock-short br-15px'
                       >
@@ -74,7 +73,7 @@ const UnlockCardSection = () => {
                     <Col sm={12} md={6}>
                       <div
                         style={{
-                          backgroundImage: `url(${PUBLIC_FILE_URL}/unlock-image4.jpg?fit=crop&w=600&h=800)`,
+                          backgroundImage: `url(/static/images/site/event-expo-stage.jpg)`,
                         }}
                         className='h-100 unlock-img unlock-short br-15px'
                       >

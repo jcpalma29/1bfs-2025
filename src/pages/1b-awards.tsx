@@ -6,7 +6,6 @@ import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
 import {DefaulLayoutData, DefaulLayoutDataProps} from '@/data'
 import {MetaCustomHead} from '@/components/MetaHead'
 import {useMemo} from 'react'
-import {PUBLIC_FILE_URL} from '@/config/env'
 import PrestigiousSection from '@/components/1b-awards/PrestigiousSection'
 import SeekingSection from '@/components/1b-awards/SeekingSection'
 import JourneySection from '@/components/1b-awards/JourneySection'
@@ -31,7 +30,7 @@ export const getServerSideProps = async () => {
 export default function Awards({appData, faq}: PageProps) {
   // const BTN_TEXT: string = 'VOTE NOW'
   const imageUrl = useMemo(() => {
-    return `${PUBLIC_FILE_URL}/bg-1m-dollar.jpg?fit=cover&w=360&h=130&auto=format`
+    return `/static/images/site/event-award-stage.jpg`
   }, [])
   return (
     <>
@@ -43,7 +42,7 @@ export default function Awards({appData, faq}: PageProps) {
                   cultural, humanitarian, educational, edutainment, etc. work drives positive change and progress within communities. This is the ultimate recognition for those shaping a better future through the power of content.'
       />
       <Layout appData={appData}>
-        <ContainerWrapper height='60vh' src={'bg-1m-dollar.jpg'}>
+        <ContainerWrapper height='60vh' src={'/static/images/site/event-award-stage.jpg'}>
           <Container fluid='xl' className='mb-5'>
             <Row>
               <Col md={8} lg={8} sm={10} xs={12}>

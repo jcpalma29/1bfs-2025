@@ -47,13 +47,15 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
 
     const defaultDate = moment(dateRangeData[0]).utcOffset(UTC_OFFSET).format('YYYY-MM-DD')
 
-    const isValidDate = date && moment(date, 'YYYY-MM-DD', true).isValid()
+    const eventDays = dateRangeData.map((day) =>
+      moment(day).utcOffset(UTC_OFFSET).format('YYYY-MM-DD')
+    )
 
-    if (!isValidDate) {
+    if (typeof date !== 'string' || !eventDays.includes(date)) {
       return {
         redirect: {
           destination: `/agenda?date=${defaultDate}`,
-          permanent: true,
+          permanent: false,
         },
       }
     }
