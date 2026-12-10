@@ -1,5 +1,5 @@
+import LottiePlayer from '@/components/lottie/LottiePlayer'
 import React, {useEffect, useState} from 'react'
-import {Player} from '@lottiefiles/react-lottie-player'
 import {useRouter} from 'next/router'
 import clsx from 'clsx'
 import {monumentExtendedRegular, robotoCondensed} from '@/utils/Fonts'
@@ -69,7 +69,7 @@ const Successful = ({appData}: PageProps) => {
           <Col>
             <Container>
               <div className='text-center text-white'>
-                <Player
+                <LottiePlayer
                   autoplay
                   loop={true}
                   src='/static/images/icons/lottieIcons/lottie-success.json'

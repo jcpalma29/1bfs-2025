@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "engines": {
-    "node": "20.17.0"
+    "node": "24.x"
   },
   "dependencies": {
     "@lottiefiles/react-lottie-player": "^3.5.4",
